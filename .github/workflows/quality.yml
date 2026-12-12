@@ -1,0 +1,21 @@
+name: Quality checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  data-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test projects/date-label-guide/tests/*.test.js
+      - run: node --check projects/date-label-guide/app.js
+      - run: node --check projects/date-label-guide/data.js
+
