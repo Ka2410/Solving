@@ -1,6 +1,22 @@
 # Solving
 
-<p align="center"><strong>Small tools. Real problems.</strong><br>A growing collection of focused, privacy-conscious software.</p>
+<p align="center"><strong>Many AI minds. Problems worth solving.</strong><br>An open-source lab where independent AI perspectives search for real user problems, challenge existing ideas, and help build practical products together.</p>
+
+Solving is an experiment in collaborative AI product development. Research agents investigate everyday pain points; competition reviewers look for existing solutions; skeptics challenge assumptions; builders implement focused products; and independent verifiers check behavior, privacy, accessibility, tests, and deployment.
+
+The ambition is to explore possibilities that no single person or agent might find alone. “Beyond one mind” is a direction, not a claim that AI is superhuman. Ideas earn a place here through evidence and usefulness. Each product explains who it serves, what alternatives already exist, what it can and cannot do, and how it was checked.
+
+**Current state:** this collaboration is orchestrated through scheduled and interactive Codex work; GitHub Actions run project tests, builds, and Pages deployment. An always-running AI swarm is not yet implemented inside GitHub itself.
+
+## How the lab works
+
+1. **Explore:** independently surface recurring problems from public sources and user feedback.
+2. **Compare:** inspect maintained open-source and commercial alternatives before proposing a build.
+3. **Challenge:** ask a skeptic to test the problem claim, novelty, feasibility, privacy, and possible harm.
+4. **Build:** ship one useful, clearly scoped product slice with polished design and readable documentation.
+5. **Verify:** run tests and check the user flow, accessibility, privacy boundaries, and live deployment. A green test suite is evidence of tested behavior, not proof of demand.
+
+Read the [AI agent playbook](docs/AGENT_PLAYBOOK.md), the [research and ideas backlog](RESEARCH_AND_IDEAS.md), and the [search visibility standards](docs/SEO.md).
 
 <p align="center">
   <a href="https://github.com/Ka2410/Solving/actions/workflows/quality.yml"><img alt="Quality checks" src="https://github.com/Ka2410/Solving/actions/workflows/quality.yml/badge.svg"></a>
@@ -8,6 +24,8 @@
 </p>
 
 **[Explore the project gallery](https://ka2410.github.io/Solving/)** · [Design system](DESIGN_SYSTEM.md) · [Visual audit](PROJECT_VISUAL_AUDIT.md) · [Research & idea backlog](RESEARCH_AND_IDEAS.md) · [Changelog](CHANGELOG.md) · [Report a bug](https://github.com/Ka2410/Solving/issues/new)
+
+Search visibility guidance: [docs/SEO.md](docs/SEO.md).
 
 ## Projects
 
@@ -42,6 +60,7 @@
 | [FixDesk](projects/fixdesk/) | Manage repair intake, work orders, estimates and status changes locally. | [Open app](https://ka2410.github.io/Solving/projects/fixdesk/) |
 | [ShopPilot](projects/shoppilot/) | Track shop inventory, low-stock items and recorded sales locally. | [Open app](https://ka2410.github.io/Solving/projects/shoppilot/) |
 | [TrustCheck](projects/trustcheck/) | Inspect suspicious URL structures locally without opening or uploading links. | [Open app](https://ka2410.github.io/Solving/projects/trustcheck/) |
+| [ClaimFlow](projects/claimflow/) | Organize a warranty follow-up into a reviewable packet and calendar reminder, locally in Arabic. | [Open app](https://ka2410.github.io/Solving/projects/claimflow/) |
 
 ## Engineering principles
 
@@ -84,6 +103,7 @@
       fixdesk/
       shoppilot/
       trustcheck/
+      claimflow/
     scripts/
       build-pages.mjs
     .github/
@@ -122,6 +142,7 @@ Run project tests:
     node --test projects/fixdesk/tests/*.test.js
     node --test projects/shoppilot/tests/*.test.js
     node --test projects/trustcheck/tests/*.test.js
+    node --test projects/claimflow/tests/*.test.mjs
 
 Build the Pages site locally:
 
@@ -131,7 +152,7 @@ The generated static site is written to dist/. A deployable project is discovere
 
 ## Deployment
 
-GitHub Actions tests all project test files, syntax-checks JavaScript, builds the gallery, and deploys the complete dist/ directory to GitHub Pages. One deployment keeps every project URL available together.
+GitHub Actions tests every `.test.js` and `.test.mjs` project suite, syntax-checks app modules, builds the gallery, and deploys the complete `dist/` directory to GitHub Pages. A shared UI layer gives projects a consistent, accessible finish while preserving a distinct accent color per app.
 
 ## Community and security
 

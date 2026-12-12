@@ -24,8 +24,8 @@ test("every project has a runnable entry point, documentation, license and tests
     await access(path.join(base, "LICENSE"));
     const tests = await readdir(path.join(base, "tests"));
     assert.ok(
-      tests.some((file) => file.endsWith(".test.js")),
-      project + " must include at least one .test.js file.",
+      tests.some((file) => file.endsWith(".test.js") || file.endsWith(".test.mjs")),
+      project + " must include at least one JavaScript test file.",
     );
   }
 });

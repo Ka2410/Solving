@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="جهّز ملف متابعة واضحًا لمطالبة الضمان أو الاسترجاع. يعمل محليًا في متصفحك.">
+<meta name="theme-color" content="#101827">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ClaimFlow — متابعة الضمان والاسترجاع</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header><a class="back" href="../../">← كل المشاريع</a><span class="local-badge"><i aria-hidden="true"></i> يعمل على جهازك</span></header>
+  <section class="hero">
+    <p class="eyebrow">SOLVING / ملف ضمان</p>
+    <h1>رتّب مطالبتك.<br><span>تابع بثقة.</span></h1>
+    <p class="lead">اجمع بيانات المنتج، وصف المشكلة، وسجل التواصل في ملف واحد جاهز للإرسال. أضف تذكير متابعة إلى تقويمك.</p>
+    <div class="privacy-note"><span aria-hidden="true">◈</span><span>المعلومات التي تدخلها لا تغادر هذا المتصفح. لا يوجد حساب أو رفع ملفات.</span></div>
+  </section>
+  <form id="claim-form" class="workspace" novalidate>
+    <div class="section-heading"><span class="step">01</span><div><h2>بيانات الشراء</h2><p>اكتب ما تعرفه واترك الخانات غير الضرورية فارغة.</p></div></div>
+    <div class="fields">
+      <label>اسم المنتج <span class="required">مطلوب</span><input name="product" maxlength="120" autocomplete="off" placeholder="مثال: غسالة ملابس" required></label>
+      <label>المتجر أو مركز الخدمة <span class="required">مطلوب</span><input name="seller" maxlength="120" autocomplete="organization" placeholder="اسم الجهة" required></label>
+      <label>رقم الطلب أو البلاغ <span class="optional">اختياري</span><input name="reference" maxlength="100" autocomplete="off" placeholder="مثال: 12345"></label>
+      <label>تاريخ الشراء <span class="required">مطلوب</span><input name="purchaseDate" type="date" required></label>
+      <label>نهاية الضمان <span class="optional">حسب مستنداتك</span><input name="warrantyEnd" type="date"></label>
+    </div>
+    <label class="wide">ما المشكلة؟ <span class="required">مطلوب</span><textarea name="issue" rows="4" maxlength="1800" placeholder="صف ما يحدث، ومتى بدأ. اكتب الوقائع كما لاحظتها." required></textarea></label>
+    <label class="wide">سجل التواصل السابق <span class="optional">اختياري</span><textarea name="chronology" rows="3" maxlength="1800" placeholder="مثال: ١٢ مايو — تواصلت مع خدمة العملاء — رقم البلاغ …"></textarea></label>
+    <fieldset class="evidence"><legend>الأدلة المتوفرة</legend><p>حدد ما جهزته؛ التطبيق لا يرفع أو يرفق هذه الملفات.</p>
+      <div class="check-grid">
+        <label class="check"><input type="checkbox" name="evidence" value="receipt"><span>الفاتورة أو الإيصال</span></label>
+        <label class="check"><input type="checkbox" name="evidence" value="product-photo"><span>صور المنتج أو العطل</span></label>
+        <label class="check"><input type="checkbox" name="evidence" value="serial"><span>الموديل والرقم التسلسلي</span></label>
+        <label class="check"><input type="checkbox" name="evidence" value="messages"><span>المراسلات أو أرقام البلاغات</span></label>
+        <label class="check"><input type="checkbox" name="evidence" value="manual"><span>دليل المنتج أو شروط الضمان المكتوبة</span></label>
+      </div>
+    </fieldset>
+    <div class="actions"><button id="build" type="submit">جهّز ملف المتابعة <span aria-hidden="true">↙</span></button><button class="secondary" id="copy" type="button" disabled>نسخ الملف</button><button class="secondary" id="download" type="button" disabled>تنزيل Markdown</button></div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </form>
+  <section class="workspace reminder" aria-labelledby="reminder-title">
+    <div class="section-heading"><span class="step">02</span><div><h2 id="reminder-title">ما تنساش المتابعة</h2><p>اختار تاريخًا، ونزّل تذكيرًا تضيفه لتقويمك. لن يعمل كتذكير تلقائي في الخلفية.</p></div></div>
+    <div class="reminder-row"><label for="follow-up-date">تاريخ المتابعة الذي تختاره<input id="follow-up-date" type="date"></label><button id="calendar" class="secondary" type="button">تنزيل تذكير التقويم <span aria-hidden="true">↗</span></button></div>
+  </section>
+  <section class="preview" aria-labelledby="preview-title"><div class="section-heading"><span class="step">03</span><div><h2 id="preview-title">معاينة الملف</h2><p>راجع النص وعدّله قبل أن تشاركه مع الجهة المعنية.</p></div></div><pre id="output" tabindex="0">ستظهر معاينة ملف المتابعة هنا.</pre></section>
+  <aside class="limits"><strong>مهم:</strong> ClaimFlow ينظم المعلومات التي تدخلها، لكنه لا يحدد إن كان طلبك مستحقًا قانونيًا ولا يفسر شروط الضمان. راجع مستنداتك ومصادر حماية المستهلك الرسمية في بلدك. تأكد من إزالة أي معلومات خاصة قبل مشاركة الملف.</aside>
+  <footer><span>خصوصيتك أولًا · دون تحليلات أو طلبات شبكة</span><a href="https://github.com/Ka2410/Solving/tree/main/projects/claimflow">الكود والتوثيق ↗</a></footer>
+</main>
+</body>
+</html>

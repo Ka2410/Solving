@@ -24,8 +24,43 @@ test("builds a gallery from deployable project folders and escapes README conten
     const html = await readFile(path.join(root, "dist", "index.html"), "utf8");
     assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
     assert.match(html, /A safe tool &amp; helper/);
+    assert.match(html, /<select id="category"/);
+    assert.match(html, /prefers-reduced-motion/);
+    assert.match(html, /<link rel="canonical" href="https:\/\/ka2410\.github\.io\/Solving\/">/);
     assert.doesNotMatch(html, /Not deployable/);
     assert.equal(await readFile(path.join(root, "dist", "projects", "alpha", "index.html"), "utf8"), "<h1>App</h1>");
+    assert.match(await readFile(path.join(root, "dist", "docs", "AGENT_PLAYBOOK.md"), "utf8"), /AI agent product lab playbook/);
+    assert.match(await readFile(path.join(root, "dist", "RESEARCH_AND_IDEAS.md"), "utf8"), /Higher-reach product shortlist/);
+    assert.match(await readFile(path.join(root, "dist", "robots.txt"), "utf8"), /Sitemap: https:\/\/ka2410\.github\.io\/Solving\/sitemap\.xml/);
+    const sitemap = await readFile(path.join(root, "dist", "sitemap.xml"), "utf8");
+    assert.match(sitemap, /https:\/\/ka2410\.github\.io\/Solving\/projects\/alpha\//);
+    const collectionData = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(collectionData.mainEntity.numberOfItems, 1);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("adds the shared, reduced-motion-aware project theme to real app pages", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "solving-theme-build-"));
+  try {
+    const app = path.join(root, "projects", "claimflow");
+    await mkdir(app, { recursive: true });
+    await writeFile(path.join(app, "index.html"), "<!doctype html><html><head><title>Claims</title></head><body class=\"app\"><main><h1>Claims</h1></main></body></html>");
+    await writeFile(path.join(app, "README.md"), "# ClaimFlow\n\nOrganize a warranty request.");
+    const result = spawnSync(process.execPath, [builder], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    const built = await readFile(path.join(root, "dist", "projects", "claimflow", "index.html"), "utf8");
+    assert.match(built, /href="\.\.\/\.\.\/assets\/solving-ui\.css"/);
+    assert.match(built, /<body class="app" data-solving-project="claimflow">/);
+    assert.match(built, /<link rel="canonical" href="https:\/\/ka2410\.github\.io\/Solving\/projects\/claimflow\//);
+    assert.match(built, /<meta property="og:description" content="Organize a warranty request\."/);
+    const appData = JSON.parse(built.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(appData.name, "Claims");
+    assert.equal(appData.url, "https://ka2410.github.io/Solving/projects/claimflow/");
+    const themes = await readFile(path.join(root, "dist", "assets", "project-themes.css"), "utf8");
+    assert.match(themes, /data-solving-project="claimflow"/);
+    assert.ok((await readFile(path.join(root, "dist", "assets", "solving-social.svg"), "utf8")).includes("Many AI minds."));
   } finally {
     await rm(root, { recursive: true, force: true });
   }

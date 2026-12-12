@@ -1,0 +1,34 @@
+/* Shared polish for every Solving project. Project pages keep their own layouts and colors. */
+body[data-solving-project]{--solving-hue:158;--solving-accent:hsl(var(--solving-hue) 78% 72%);isolation:isolate;position:relative}
+body[data-solving-project]::before{position:fixed;z-index:-1;inset:0;pointer-events:none;content:"";background:radial-gradient(ellipse at 88% 0%,hsl(var(--solving-hue) 55% 32% / .16),transparent 38%)}
+body[data-solving-project] ::selection{background:hsl(var(--solving-hue) 75% 60% / .35)}
+body[data-solving-project] a{transition:color .18s ease,opacity .18s ease}
+body[data-solving-project] a:hover{color:var(--solving-accent)}
+body[data-solving-project] header{border-color:hsl(var(--solving-hue) 45% 62% / .22)}
+body[data-solving-project] .hero{animation:solving-enter .55s both}
+body[data-solving-project] .panel,
+body[data-solving-project] .workspace,
+body[data-solving-project] .note,
+body[data-solving-project] .card,
+body[data-solving-project] .tool,
+body[data-solving-project] .editor{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+body[data-solving-project] .panel:hover,
+body[data-solving-project] .workspace:hover,
+body[data-solving-project] .note:hover{border-color:hsl(var(--solving-hue) 48% 62% / .55);box-shadow:0 14px 38px #0002}
+body[data-solving-project] button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+body[data-solving-project] button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 7px 20px hsl(var(--solving-hue) 65% 55% / .16)}
+body[data-solving-project] button:active:not(:disabled){transform:translateY(0)}
+body[data-solving-project] button:focus-visible,
+body[data-solving-project] input:focus-visible,
+body[data-solving-project] textarea:focus-visible,
+body[data-solving-project] select:focus-visible,
+body[data-solving-project] a:focus-visible{outline:2px solid var(--solving-accent);outline-offset:3px}
+body[data-solving-project] input,
+body[data-solving-project] textarea,
+body[data-solving-project] select{transition:border-color .16s ease,box-shadow .16s ease}
+body[data-solving-project] input:focus,
+body[data-solving-project] textarea:focus,
+body[data-solving-project] select:focus{border-color:hsl(var(--solving-hue) 68% 65%);box-shadow:0 0 0 3px hsl(var(--solving-hue) 68% 65% / .13)}
+body[data-solving-project] footer{border-top-color:hsl(var(--solving-hue) 40% 62% / .18)}
+@keyframes solving-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){body[data-solving-project] *,body[data-solving-project] *::before,body[data-solving-project] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}

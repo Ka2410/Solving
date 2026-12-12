@@ -6,7 +6,9 @@ on:
       - "README.md"
       - "CONTRIBUTING.md"
       - "CHANGELOG.md"
+      - "RESEARCH_AND_IDEAS.md"
       - "SECURITY.md"
+      - "docs/**"
       - "projects/**"
       - "scripts/build-pages.mjs"
       - "scripts/tests/**"
@@ -36,7 +38,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -t test_files < <(find projects -type f -path "*/tests/*.test.js" | sort)
+          mapfile -t test_files < <(find projects -type f \( -path "*/tests/*.test.js" -o -path "*/tests/*.test.mjs" \) | sort)
           (("${#test_files[@]}" > 0)) || { echo "No project tests found"; exit 1; }
           for test_file in "${test_files[@]}"; do
             echo "Testing $test_file"
@@ -47,7 +49,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          while IFS= read -r -d '' file; do node --check "$file"; done < <(find projects -type f -name "*.js" -print0)
+          while IFS= read -r -d '' file; do node --check "$file"; done < <(find projects -type f \( -name "*.js" -o -name "*.mjs" \) -print0)
           node --check scripts/build-pages.mjs
           node --check scripts/tests/build-pages.test.mjs
       - name: Build project gallery

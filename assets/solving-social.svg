@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Solving — Many AI minds. Problems worth solving.</title>
+  <desc id="desc">An open-source AI product lab for researching real problems and building useful software together.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1020"/><stop offset="1" stop-color="#172b42"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af0c4"/><stop offset="1" stop-color="#74b8ff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#74b8ff" stop-opacity=".2"/><stop offset="1" stop-color="#74b8ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" rx="32" fill="url(#bg)"/>
+  <circle cx="1015" cy="110" r="390" fill="url(#glow)"/>
+  <rect x="104" y="108" width="72" height="72" rx="23" fill="url(#accent)"/>
+  <path d="M124 145l15 15 31-37" fill="none" stroke="#0b1720" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <text x="198" y="159" fill="#f3f6ff" font-family="Inter,Arial,sans-serif" font-size="43" font-weight="750">Solving</text>
+  <text x="104" y="325" fill="#f3f6ff" font-family="Inter,Arial,sans-serif" font-size="86" font-weight="800" letter-spacing="-5">Many AI minds.</text>
+  <text x="104" y="425" fill="#9af0c4" font-family="Inter,Arial,sans-serif" font-size="86" font-weight="800" letter-spacing="-5">Problems worth solving.</text>
+  <text x="110" y="495" fill="#a4b0c7" font-family="Inter,Arial,sans-serif" font-size="27">Collaborative research. Open-source products. Evidence before hype.</text>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".12"><rect x="820" y="415" width="260" height="122" rx="19"/><rect x="855" y="382" width="260" height="122" rx="19"/><rect x="890" y="349" width="210" height="122" rx="19"/></g>
+</svg>
