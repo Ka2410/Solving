@@ -46,6 +46,12 @@ test("escapes JSON Pointer path segments", () => {
   assert.equal(changes[0].path, "/a~1b");
 });
 
+test("uses the empty JSON Pointer for a root-level change", () => {
+  const changes = diffJSON("before", "after");
+  assert.equal(changes[0].path, "");
+  assert.equal(changes[0].type, "changed");
+});
+
 test("summarizes change types", () => {
   assert.deepEqual(
     summarizeDiff([
