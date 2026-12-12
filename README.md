@@ -39,6 +39,9 @@
 | [ReceiptVault Lite](projects/receiptvault-lite/) | Export purchase records in a password-protected encrypted file. | [Open app](https://ka2410.github.io/Solving/projects/receiptvault-lite/) |
 | [OpsRunbook](projects/opsrunbook/) | Run incident checklists and export timestamped execution records. | [Open app](https://ka2410.github.io/Solving/projects/opsrunbook/) |
 | [CSV Sentinel](projects/csv-sentinel/) | Inspect CSV/TSV exports for spreadsheet formula-injection risks and create a reviewed copy locally. | [Open app](https://ka2410.github.io/Solving/projects/csv-sentinel/) |
+| [FixDesk](projects/fixdesk/) | Manage repair intake, work orders, estimates and status changes locally. | [Open app](https://ka2410.github.io/Solving/projects/fixdesk/) |
+| [ShopPilot](projects/shoppilot/) | Track shop inventory, low-stock items and recorded sales locally. | [Open app](https://ka2410.github.io/Solving/projects/shoppilot/) |
+| [TrustCheck](projects/trustcheck/) | Inspect suspicious URL structures locally without opening or uploading links. | [Open app](https://ka2410.github.io/Solving/projects/trustcheck/) |
 
 ## Engineering principles
 
@@ -78,6 +81,9 @@
       receiptvault-lite/
       opsrunbook/
       csv-sentinel/
+      fixdesk/
+      shoppilot/
+      trustcheck/
     scripts/
       build-pages.mjs
     .github/
@@ -113,6 +119,9 @@ Run project tests:
     node --test projects/receiptvault-lite/tests/*.test.js
     node --test projects/opsrunbook/tests/*.test.js
     node --test projects/csv-sentinel/tests/*.test.js
+    node --test projects/fixdesk/tests/*.test.js
+    node --test projects/shoppilot/tests/*.test.js
+    node --test projects/trustcheck/tests/*.test.js
 
 Build the Pages site locally:
 

@@ -35,3 +35,11 @@ Notable repository changes are recorded here. Individual project behavior and li
 - Expanded the root project catalog and gallery discovery through the existing automatic project builder.
 - MVP limitations are documented explicitly. In particular, RestoreProof checks file integrity and does not claim to prove application-level restorability; SchemaSentry supports a deliberately narrow JSON-only subset.
 - Added research-backed competitor notes and a staged validation plan to RESEARCH_AND_IDEAS.md.
+
+
+## 2026-12-12 · Product expansion
+
+- Added **FixDesk**, a local-first repair work-order workflow.
+- Added **ShopPilot**, a local-first small-shop inventory and sale recorder.
+- Added **TrustCheck**, a local URL-structure heuristic with explicit non-verdict safety boundaries.
+- Added core tests, independent project documentation, and distinct product visual identities.
