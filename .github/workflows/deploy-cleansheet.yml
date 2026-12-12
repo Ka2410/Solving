@@ -10,6 +10,8 @@ on:
       - "projects/**"
       - "scripts/build-pages.mjs"
       - "scripts/tests/**"
+      - "SEO_AUDIT.md"
+      - "gallery.css"
       - ".github/workflows/deploy-cleansheet.yml"
   workflow_dispatch:
 permissions:
