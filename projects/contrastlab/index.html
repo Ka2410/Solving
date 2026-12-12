@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101714">
+<meta name="description" content="Check text and background color contrast against WCAG accessibility thresholds.">
+<title>ContrastLab | Color contrast checker</title>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./"><span class="brand-icon">◐</span>ContrastLab</a><span class="top-note">A practical accessibility tool</span></header>
+<main class="shell">
+<section class="hero"><span class="eyebrow">DESIGN WITH CLARITY</span><h1>Make every<br><span>word readable.</span></h1><p>Test foreground and background colors against WCAG contrast thresholds. Fast, local, and built for real interface work.</p></section>
+<section class="workspace">
+<div class="controls card">
+<div class="card-heading"><div><span class="step">01 / COLOR PAIR</span><h2>Choose your colors</h2></div><button id="swap" class="quiet-button" type="button" aria-label="Swap foreground and background">⇄ Swap</button></div>
+<div class="color-fields">
+<div class="color-field"><label for="foreground">Text color <small>Foreground</small></label><div class="color-input"><input id="foreground" type="color" value="#18392D"><input id="foregroundHex" type="text" value="#18392D" maxlength="7" spellcheck="false" aria-label="Foreground hex color"></div></div>
+<div class="color-field"><label for="background">Background color <small>Surface</small></label><div class="color-input"><input id="background" type="color" value="#F4F7F2"><input id="backgroundHex" type="text" value="#F4F7F2" maxlength="7" spellcheck="false" aria-label="Background hex color"></div></div>
+</div>
+<div class="presets"><span>Try a preset</span><button type="button" data-fg="#18392D" data-bg="#F4F7F2">Forest</button><button type="button" data-fg="#FFFFFF" data-bg="#2563EB">Blue</button><button type="button" data-fg="#5B214A" data-bg="#FCE7F3">Berry</button><button type="button" data-fg="#777777" data-bg="#FFFFFF">Low contrast</button></div>
+<div id="error" class="error" role="alert" hidden></div>
+</div>
+<div class="result card">
+<div class="result-heading"><span class="step">02 / LIVE RESULT</span><span class="live"><i></i> LIVE</span></div>
+<div class="ratio-row"><div><span class="muted-label">Contrast ratio</span><strong id="ratio" class="ratio">—</strong></div><span id="verdict" class="verdict">Checking…</span></div>
+<div class="preview" id="preview"><span class="preview-label">LIVE PREVIEW</span><h2>Readable by design.</h2><p>Good contrast helps more people read, understand, and use your interface.</p><button type="button">Example button</button></div>
+<div class="standards">
+<div class="standard-title"><span>WCAG 2.2 contrast guidance</span><span>Pass criteria</span></div>
+<div class="standard"><span><b class="status" id="aaNormal">•</b> AA · Normal text</span><strong>4.5:1</strong></div>
+<div class="standard"><span><b class="status" id="aaLarge">•</b> AA · Large text</span><strong>3:1</strong></div>
+<div class="standard"><span><b class="status" id="aaaNormal">•</b> AAA · Normal text</span><strong>7:1</strong></div>
+<div class="standard"><span><b class="status" id="aaaLarge">•</b> AAA · Large text</span><strong>4.5:1</strong></div>
+</div>
+<div class="suggestion"><div><span class="muted-label">Best text color on this background</span><strong id="suggested">#18392D</strong></div><button id="useSuggestion" class="quiet-button" type="button">Use suggestion ↗</button></div>
+<div class="actions"><button id="copy" class="primary-button" type="button">Copy CSS variables</button><span id="copyStatus" role="status"></span></div>
+</div>
+</section>
+<section class="note"><strong>What this checks</strong><p>Text contrast for the selected pair using the WCAG relative luminance formula. AA and AAA results are shown for normal and large text. Large text means at least 18pt regular or 14pt bold.</p><p>This is a focused contrast check, not a complete accessibility audit. It does not assess color-only meaning, focus visibility, images of text, or every UI state.</p></section>
+<footer><span>ContrastLab · Runs entirely in your browser</span><span>No uploads. No tracking. No guesswork.</span></footer>
+</main>
+<script type="module" src="./src/app.js"></script>
+</body></html>
