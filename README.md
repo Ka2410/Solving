@@ -20,6 +20,7 @@
 | [JSON Lens](projects/json-lens/) | Format, validate, and structurally compare JSON documents in the browser. | [Open app](https://ka2410.github.io/Solving/projects/json-lens/) |
 | [UploadReady](projects/uploadready/) | Prepare batches of photos for file-size and dimension limits, locally in the browser. | [Open app](https://ka2410.github.io/Solving/projects/uploadready/) |
 | [CronPilot](projects/cronpilot/) | Validate five-field cron expressions and preview upcoming UTC runs. | [Open app](https://ka2410.github.io/Solving/projects/cronpilot/) |
+| [TokenLens](projects/tokenlens/) | Decode JWT headers and claims locally without pretending to verify signatures. | [Open app](https://ka2410.github.io/Solving/projects/tokenlens/) |
 
 ## Engineering principles
 
@@ -40,6 +41,7 @@
       json-lens/
       uploadready/
       cronpilot/
+      tokenlens/
     scripts/
       build-pages.mjs
     .github/
@@ -59,6 +61,7 @@ Run project tests:
     node --test scripts/tests/*.test.mjs
     node --test projects/uploadready/tests/*.test.js
     node --test projects/cronpilot/tests/*.test.js
+    node --test projects/tokenlens/tests/*.test.js
 
 Build the Pages site locally:
 
