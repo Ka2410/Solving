@@ -76,7 +76,7 @@ function renderDiff(changes) {
     const after = change.type === "removed" ? "" : displayValue(change.after);
     const value = change.type === "added" ? after : change.type === "removed" ? before : before + " → " + after;
     return '<article class="diff-row"><span class="diff-type ' + change.type + '">' +
-      change.type + '</span><code class="diff-path">' + escapeHTML(change.path) +
+      change.type + '</span><code class="diff-path">' + escapeHTML(change.path || "(root)") +
       '</code><div class="diff-value">' + escapeHTML(value) + '</div></article>';
   }).join("");
 }
