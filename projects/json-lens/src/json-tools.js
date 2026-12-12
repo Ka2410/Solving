@@ -44,7 +44,7 @@ export function diffJSON(before, after) {
       }
       return;
     }
-    changes.push({ path: path || "/", type: "changed", before: left, after: right });
+    changes.push({ path, type: "changed", before: left, after: right });
   }
   visit(before, after, "");
   return changes;
