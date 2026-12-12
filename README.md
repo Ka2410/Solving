@@ -1,22 +1,59 @@
 # Solving
 
-Small, carefully scoped tools for everyday problems. Each project folder contains its own application, documentation, and checks.
+<p align="center"><strong>Small tools. Real problems.</strong><br>A growing collection of focused, privacy-conscious software.</p>
+
+<p align="center">
+  <a href="https://github.com/Ka2410/Solving/actions/workflows/quality.yml"><img alt="Quality checks" src="https://github.com/Ka2410/Solving/actions/workflows/quality.yml/badge.svg"></a>
+  <a href="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml"><img alt="Pages deployment" src="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml/badge.svg"></a>
+</p>
+
+**[Explore the project gallery](https://ka2410.github.io/Solving/)** · [Report a bug](https://github.com/Ka2410/Solving/issues/new)
 
 ## Projects
 
-| Project | What it helps with | Status |
+| Project | What it helps with | Live demo |
 | --- | --- | --- |
-| [Date Label Guide](projects/date-label-guide/) | Understand common food date-label wording with country-specific official sources. | First release |
-| [CleanSheet](projects/cleansheet/) | Privately inspect, clean, and export messy CSV/TSV files in the browser. | v1.0.0 · initial release |
+| [CleanSheet](projects/cleansheet/) | Inspect, clean, and export CSV/TSV files locally in your browser. | [Open app](https://ka2410.github.io/Solving/projects/cleansheet/) |
+| [Date Label Guide](projects/date-label-guide/) | Understand food date-label wording with region-aware official sources. | [Open app](https://ka2410.github.io/Solving/projects/date-label-guide/) |
 
-## Principles
+## Engineering principles
 
-- Start from a documented user problem and compare existing options.
-- Keep the first version focused and explain what it cannot determine.
-- Prefer accessible, dependency-light solutions that protect user data.
-- Include setup instructions, source references, and repeatable checks.
-- Never claim a test, deployment, or capability that was not verified.
+- **Problem-first:** document the user problem and compare existing approaches before building.
+- **Small, complete releases:** prefer a useful, tested product over a feature-heavy mockup.
+- **Privacy by default:** avoid collecting or transmitting user data unless the product genuinely requires it.
+- **Accessible by design:** responsive layouts, keyboard support, readable contrast, and reduced-motion support.
+- **Evidence over claims:** tests, sources, limitations, and deployment status are explicit.
+- **Independent projects, shared standards:** each project owns its app, docs, tests, and license.
+
+## Repository structure
+
+    projects/
+      cleansheet/
+      date-label-guide/
+    scripts/
+      build-pages.mjs
+    .github/
+      workflows/
+
+## Development
+
+Requirements: Node.js 22 or newer.
+
+Run project tests:
+
+    node --test projects/cleansheet/tests/*.test.js
+    node --test projects/date-label-guide/tests/*.test.js
+
+Build the Pages site locally:
+
+    node scripts/build-pages.mjs
+
+The generated static site is written to dist/. A deployable project is discovered automatically when its folder contains an index.html. Its README title and opening description appear in the gallery.
+
+## Deployment
+
+GitHub Actions tests all project test files, syntax-checks JavaScript, builds the gallery, and deploys the complete dist/ directory to GitHub Pages. One deployment keeps every project URL available together.
 
 ## Contributing
 
-See each project folder for its scope and contribution notes. Suggestions and issue reports are welcome.
+Issues and focused pull requests are welcome. Read the project-specific README and preserve its documented privacy and safety boundaries. Never claim checks or capabilities that have not been verified.
