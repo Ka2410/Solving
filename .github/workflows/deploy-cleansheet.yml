@@ -5,6 +5,7 @@ on:
     paths:
       - "projects/**"
       - "scripts/build-pages.mjs"
+      - "scripts/tests/**"
       - ".github/workflows/deploy-cleansheet.yml"
   workflow_dispatch:
 permissions:
