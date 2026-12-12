@@ -25,6 +25,7 @@
 | [TextDiff](projects/textdiff/) | Compare text and code line by line with local, bounded diff processing. | [Open app](https://ka2410.github.io/Solving/projects/textdiff/) |
 | [BillSplit](projects/billsplit/) | Split bills with discounts, tax, service, tip, and exact minor-unit allocation. | [Open app](https://ka2410.github.io/Solving/projects/billsplit/) |
 | [EnvShield](projects/envshield/) | Generate a safer .env.example by flagging and redacting likely secrets locally. | [Open app](https://ka2410.github.io/Solving/projects/envshield/) |
+| [CommitSmith](projects/commitsmith/) | Compose Conventional Commit messages with scope, breaking-change, and issue validation. | [Open app](https://ka2410.github.io/Solving/projects/commitsmith/) |
 
 ## Engineering principles
 
@@ -50,6 +51,7 @@
       textdiff/
       billsplit/
       envshield/
+      commitsmith/
     scripts/
       build-pages.mjs
     .github/
