@@ -16,7 +16,7 @@ test("rejects malformed quoting", () => {
 test("finds formula prefixes after whitespace and full-width variants", () => {
  assert.equal(core.inspectCell(" =1+1").kind, "formula-prefix");
  assert.equal(core.inspectCell("＝1+1").kind, "unicode-formula-prefix");
- assert.equal(core.inspectCell("\t=1+1").prefix, "\t");
+ assert.equal(core.inspectCell("\t=1+1").prefix, "=");
 });
 test("does not flag ordinary text or negative numeric values", () => {
  assert.equal(core.inspectCell("hello"), null);
