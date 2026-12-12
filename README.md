@@ -52,6 +52,7 @@ Run project tests:
     node --test projects/quotekit/tests/*.test.js
     node --test projects/contrastlab/tests/*.test.js
     node --test projects/json-lens/tests/*.test.js
+    node --test scripts/tests/*.test.mjs
 
 Build the Pages site locally:
 
