@@ -7,7 +7,7 @@
   <a href="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml"><img alt="Pages deployment" src="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml/badge.svg"></a>
 </p>
 
-**[Explore the project gallery](https://ka2410.github.io/Solving/)** · [Changelog](CHANGELOG.md) · [Report a bug](https://github.com/Ka2410/Solving/issues/new)
+**[Explore the project gallery](https://ka2410.github.io/Solving/)** · [Research & idea backlog](RESEARCH_AND_IDEAS.md) · [Changelog](CHANGELOG.md) · [Report a bug](https://github.com/Ka2410/Solving/issues/new)
 
 ## Projects
 
