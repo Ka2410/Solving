@@ -1,44 +1,50 @@
-name: Deploy CleanSheet to GitHub Pages
-
+name: Deploy project gallery to GitHub Pages
 on:
   push:
     branches: [main]
     paths:
-      - "projects/cleansheet/**"
+      - "projects/**"
+      - "scripts/build-pages.mjs"
       - ".github/workflows/deploy-cleansheet.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
-  group: pages
+  group: github-pages
   cancel-in-progress: true
-
 jobs:
   build-and-deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+      url: \${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Run CleanSheet tests
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test projects/cleansheet/tests/*.test.js
-      - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
+      - name: Run every project test suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t test_files < <(find projects -type f -path "*/tests/*.test.js" | sort)
+          (("\${#test_files[@]}" > 0)) || { echo "No project tests found"; exit 1; }
+          for test_file in "\${test_files[@]}"; do
+            echo "Testing $test_file"
+            node --test "$test_file"
+          done
+      - name: Check project JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do node --check "$file"; done < <(find projects -type f -name "*.js" -print0)
+      - name: Build project gallery
+        run: node scripts/build-pages.mjs
+      - uses: actions/upload-pages-artifact@v3
         with:
-          path: projects/cleansheet
+          path: dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
