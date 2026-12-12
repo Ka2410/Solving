@@ -21,4 +21,4 @@ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 await writeFile(path.join(out,"index.html"),html);
 await writeFile(path.join(out,"gallery.css"),await readFile(path.join(root,"gallery.css"),"utf8").catch(()=>""));
 await writeFile(path.join(out,".nojekyll"),"");
-console.log("Built "+projects.length+" projects.");
+console.log("Built "+projects.length+" projects: "+projects.map(p=>p.slug).join(", "));
