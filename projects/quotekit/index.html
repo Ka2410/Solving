@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f5f2">
+  <meta name="description" content="Create clean quotes and invoices in Arabic or English. Private, local-first, and ready to print.">
+  <title>QuoteKit | عروض أسعار وفواتير</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="QuoteKit home"><span class="brand-mark">Q</span><span>QuoteKit</span></a>
+    <div class="top-actions"><span class="privacy"><i></i><span data-i18n="local">بياناتك على جهازك</span></span><button id="language" class="button button-quiet" type="button">English</button></div>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow" data-i18n="eyebrow">أدوات بسيطة لشغل أذكى</p>
+      <h1 data-i18n="heading">عرض سعر مرتب،<br><span>في دقائق.</span></h1>
+      <p class="intro-copy" data-i18n="intro">جهّز عرض سعر أو فاتورة واضحة لعميلك. عدّل البنود وشاهد الإجمالي مباشرة، ثم اطبع أو احفظ PDF.</p>
+    </section>
+    <div class="workspace">
+      <section class="editor panel" aria-labelledby="editor-title">
+        <div class="section-head"><div><p class="eyebrow" data-i18n="step">01 / التفاصيل</p><h2 id="editor-title" data-i18n="details">تفاصيل المستند</h2></div><button id="reset" class="text-button" type="button" data-i18n="reset">مسح البيانات</button></div>
+        <div class="field-grid">
+          <label><span data-i18n="docType">نوع المستند</span><select id="docType"><option value="quote" data-i18n="quote">عرض سعر</option><option value="invoice" data-i18n="invoice">فاتورة</option></select></label>
+          <label><span data-i18n="docNumber">رقم المستند</span><input id="docNumber" value="Q-2026-001" maxlength="32"></label>
+          <label><span data-i18n="business">اسم نشاطك</span><input id="business" placeholder="اسم الشركة أو المستقل" maxlength="80"></label>
+          <label><span data-i18n="email">البريد الإلكتروني</span><input id="email" type="email" placeholder="you@example.com" maxlength="120"></label>
+          <label><span data-i18n="client">اسم العميل</span><input id="client" placeholder="اسم العميل" maxlength="80"></label>
+          <label><span data-i18n="clientEmail">بريد العميل (اختياري)</span><input id="clientEmail" type="email" placeholder="client@example.com" maxlength="120"></label>
+          <label><span data-i18n="issueDate">تاريخ الإصدار</span><input id="issueDate" type="date"></label>
+          <label><span data-i18n="dueDate">صالح حتى / تاريخ الاستحقاق</span><input id="dueDate" type="date"></label>
+        </div>
+        <div class="section-head items-heading"><div><p class="eyebrow" data-i18n="step2">02 / التسعير</p><h2 data-i18n="lineItems">بنود المستند</h2></div><button id="addItem" class="button button-dark" type="button"><span>＋</span><span data-i18n="addItem">إضافة بند</span></button></div>
+        <div class="items-labels"><span data-i18n="description">الوصف</span><span data-i18n="quantity">الكمية</span><span data-i18n="price">سعر الوحدة</span><span data-i18n="amount">الإجمالي</span><span></span></div>
+        <div id="items" class="items-list"></div>
+        <div class="adjustments">
+          <label><span data-i18n="discount">خصم %</span><input id="discount" type="number" min="0" max="100" step="0.01" value="0"></label>
+          <label><span data-i18n="tax">ضريبة % (اختياري)</span><input id="tax" type="number" min="0" max="100" step="0.01" value="0"></label>
+          <label><span data-i18n="currency">العملة</span><select id="currency"><option value="EGP">EGP · جنيه مصري</option><option value="USD">USD · US Dollar</option><option value="SAR">SAR · ريال سعودي</option><option value="EUR">EUR · Euro</option></select></label>
+        </div>
+        <label class="notes-field"><span data-i18n="notes">ملاحظات وشروط الدفع</span><textarea id="notes" rows="3" maxlength="500" placeholder="مثال: العرض صالح لمدة 14 يومًا..."></textarea></label>
+        <div class="editor-footer"><span data-i18n="privacyNote">لا يتم إرسال بياناتك إلى أي خادم.</span><button id="print" class="button button-primary" type="button"><span data-i18n="print">طباعة / حفظ PDF</span><span>↗</span></button></div>
+      </section>
+      <aside class="preview-wrap">
+        <div class="preview-top"><span class="eyebrow" data-i18n="livePreview">معاينة مباشرة</span><span class="live-dot" data-i18n="live">مباشر</span></div>
+        <article id="preview" class="paper" aria-live="polite"></article>
+        <p class="preview-hint" data-i18n="previewHint">المعاينة تتحدث تلقائيًا مع كل تعديل.</p>
+      </aside>
+    </div>
+    <footer><span>QuoteKit · <span data-i18n="footer">أداة مجانية تعمل محليًا في متصفحك.</span></span><span data-i18n="disclaimer">ليست أداة محاسبية أو استشارة ضريبية.</span></footer>
+  </main>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
