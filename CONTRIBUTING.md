@@ -9,6 +9,7 @@ Thanks for helping make these tools more useful.
 3. Preserve the project's privacy and safety boundaries.
 4. Add or update tests for behavior changes.
 5. Update documentation when behavior, setup, or limitations change.
+6. Keep the page's restrictive Content Security Policy intact and update local asset references when adding scripts, styles, or media.
 
 ## Local setup
 
@@ -36,11 +37,18 @@ Build the project gallery:
 node scripts/build-pages.mjs
 ```
 
+Run repository-level checks:
+
+```sh
+node --test scripts/tests/*.test.mjs
+```
+
 ## Project standards
 
 - Prefer small, dependency-light solutions.
 - Do not add telemetry, analytics, or remote data processing without a clear need and explicit documentation.
 - Use semantic HTML, visible focus states, keyboard-operable controls, and reduced-motion support.
+- Keep local assets same-origin and preserve the Content Security Policy; do not add inline scripts or styles without a documented security review.
 - Keep business logic testable outside the UI when practical.
 - Document known limitations. Do not describe a prototype as production-ready.
 - Do not commit secrets, personal data, generated build output, or unrelated formatting changes.
