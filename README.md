@@ -18,6 +18,7 @@
 | [QuoteKit](projects/quotekit/) | Create bilingual quotations and invoices with local calculations and print-ready previews. | [Open app](https://ka2410.github.io/Solving/projects/quotekit/) |
 | [ContrastLab](projects/contrastlab/) | Check text and background color pairs against WCAG contrast thresholds. | [Open app](https://ka2410.github.io/Solving/projects/contrastlab/) |
 | [JSON Lens](projects/json-lens/) | Format, validate, and structurally compare JSON documents in the browser. | [Open app](https://ka2410.github.io/Solving/projects/json-lens/) |
+| [UploadReady](projects/uploadready/) | Prepare batches of photos for file-size and dimension limits, locally in the browser. | [Open app](https://ka2410.github.io/Solving/projects/uploadready/) |
 
 ## Engineering principles
 
@@ -36,6 +37,7 @@
       quotekit/
       contrastlab/
       json-lens/
+      uploadready/
     scripts/
       build-pages.mjs
     .github/
@@ -53,6 +55,7 @@ Run project tests:
     node --test projects/contrastlab/tests/*.test.js
     node --test projects/json-lens/tests/*.test.js
     node --test scripts/tests/*.test.mjs
+    node --test projects/uploadready/tests/*.test.js
 
 Build the Pages site locally:
 

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Prepare photos for upload limits in seconds. Resize and compress images on your device, never on a server.">
+  <title>UploadReady — Make every image fit</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../../" aria-label="Solving home"><span class="brand-mark" aria-hidden="true">U</span><span>uploadready<span class="brand-dot">.</span></span></a>
+      <div class="top-actions">
+        <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span><span data-i18n="private">Your files stay on this device</span></span>
+        <button class="language-button" id="language-toggle" type="button" lang="ar" aria-label="Switch to Arabic">العربية</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow"><span data-i18n="eyebrow">THE LAST STEP BEFORE UPLOAD</span><span class="eyebrow-line" aria-hidden="true"></span></p>
+        <h1 id="page-title"><span data-i18n="headline">Make every image</span><br><span class="headline-accent" data-i18n="headlineAccent">fit the first time.</span></h1>
+        <p class="hero-copy" data-i18n="subhead">Set the limit your form asks for. Prepare a whole batch in one go, right here in your browser.</p>
+        <div class="hero-proof"><span class="proof-check" aria-hidden="true">✓</span><span data-i18n="proof">No account. No upload. No guesswork.</span></div>
+      </section>
+
+      <section class="workspace" aria-label="Image preparation">
+        <div class="workspace-header">
+          <div><p class="step-label" data-i18n="step">YOUR IMAGES</p><h2 data-i18n="workspaceTitle">Start with your files</h2></div>
+          <span class="file-count" id="file-count" aria-live="polite" data-i18n="noFiles">0 files</span>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-describedby="file-help">
+          <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 21V5m0 0L9.5 11.5M16 5l6.5 6.5M5 19.5v5A2.5 2.5 0 0 0 7.5 27h17a2.5 2.5 0 0 0 2.5-2.5v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="drop-title" data-i18n="dropTitle">Drop images here, or <span class="browse-link">browse files</span></span>
+          <span class="drop-meta" id="file-help" data-i18n="dropHelp">JPG, PNG or WebP · Up to 20 MB each</span>
+        </div>
+        <p class="input-error" id="input-error" role="status" hidden></p>
+
+        <div class="queue-wrap" id="queue-wrap" hidden>
+          <div class="queue-heading"><h3 data-i18n="queueTitle">Ready to prepare</h3><button class="text-button" id="clear-button" type="button" data-i18n="clear">Clear all</button></div>
+          <div class="queue" id="queue" aria-live="polite"></div>
+        </div>
+
+        <div class="settings">
+          <div class="settings-heading"><div><p class="step-label" data-i18n="step2">SET THE DESTINATION LIMIT</p><h2 data-i18n="settingsTitle">What does the form allow?</h2></div><span class="settings-icon" aria-hidden="true">↘</span></div>
+          <div class="settings-grid">
+            <label class="field"><span data-i18n="sizeLabel">Maximum file size</span><span class="input-with-unit"><input id="size-limit" type="number" inputmode="decimal" min="10" max="20000" step="10" value="1024" aria-describedby="size-help"><span>KB</span></span><span class="field-help" id="size-help" data-i18n="sizeHelp">Choose the limit shown by the upload form</span></label>
+            <label class="field"><span data-i18n="edgeLabel">Longest image edge</span><span class="select-wrap"><select id="edge-limit"><option value="4000" data-i18n="edgeOriginal">Keep original dimensions</option><option value="2400">2400 px</option><option value="1600" selected>1600 px</option><option value="1200">1200 px</option><option value="800">800 px</option><option value="600">600 px</option></select></span><span class="field-help" data-i18n="edgeHelp">Keeps the original shape, never stretches</span></label>
+          </div>
+          <div class="settings-footer"><span class="output-note"><span aria-hidden="true">✳</span><span data-i18n="outputNote">JPEG output · Transparent areas become white</span></span><button class="prepare-button" id="prepare-button" type="button" disabled><span data-i18n="prepare">Prepare images</span><span aria-hidden="true">↗</span></button></div>
+          <p class="limit-error" id="limit-error" role="alert" hidden></p>
+        </div>
+
+        <div class="results" id="results" hidden>
+          <div class="results-heading"><div><p class="step-label" data-i18n="step3">YOUR RESULTS</p><h2 data-i18n="resultsTitle">Made for the upload form</h2></div></div>
+          <div class="result-list" id="result-list"></div>
+          <p class="review-note"><span aria-hidden="true">◉</span><span data-i18n="review">Image quality can change during compression. Review each preview before you upload it.</span></p>
+        </div>
+      </section>
+
+      <section class="how-it-works" aria-label="How UploadReady works">
+        <div class="how-heading"><p class="step-label" data-i18n="simple">SIMPLE BY DESIGN</p><h2 data-i18n="howTitle">One small fix. One less roadblock.</h2></div>
+        <div class="how-grid">
+          <article class="how-card"><span class="how-number">01</span><h3 data-i18n="howOneTitle">Add once</h3><p data-i18n="howOne">Select all the photos your form needs. They never leave your device.</p></article>
+          <article class="how-card"><span class="how-number">02</span><h3 data-i18n="howTwoTitle">Set the limit</h3><p data-i18n="howTwo">Enter the maximum file size and dimensions from the form.</p></article>
+          <article class="how-card"><span class="how-number">03</span><h3 data-i18n="howThreeTitle">Upload with confidence</h3><p data-i18n="howThree">See which files fit and download each ready-to-use copy.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a href="https://github.com/Ka2410/Solving/tree/main/projects/uploadready" data-i18n="openSource">Open source on GitHub</a><span>·</span><span data-i18n="footer">A small tool from Solving</span></footer>
+    <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</body>
+</html>

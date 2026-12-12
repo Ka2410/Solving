@@ -1,0 +1,7 @@
+{
+  "name": "uploadready",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Prepare images for strict upload limits, privately in the browser"
+}
