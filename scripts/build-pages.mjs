@@ -20,7 +20,7 @@ for(const d of dirs){
  const meta=(name,content)=>'<meta name="'+name+'" content="'+esc(content)+'">';
  const property=(name,content)=>'<meta property="'+name+'" content="'+esc(content)+'">';
  if(page.includes("</head>")){
-  const titleTag=page.match(/<title>(.*?)<\/title>/i)?.[1]?.trim()||title+" · Solving";
+  const titleTag=page.includes("<title>")?page.split("<title>")[1].split("</title>")[0].trim():title+" · Solving";
   const description=page.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1]||desc;
   const additions='<link rel="canonical" href="'+canonical+'">'+property("og:type","website")+property("og:title",titleTag)+property("og:description",description)+property("og:url",canonical)+meta("twitter:card","summary")+meta("twitter:title",titleTag)+meta("twitter:description",description);
   if(!/rel=["']canonical["']/i.test(page))page=page.replace("</head>",additions+"</head>");
