@@ -1,0 +1,7 @@
+{
+  "name": "arabic-rescue",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Repair garbled Arabic subtitle and text files locally in the browser"
+}

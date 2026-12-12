@@ -1,0 +1,24 @@
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0d1420;color:#f1f5fb;font:16px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{width:min(760px,100% - 32px);margin:auto;padding:24px 0 48px}
+a{color:#8fe3bd}
+h1{font-size:clamp(2rem,7vw,3rem);margin:12px 0 4px}
+section{margin-top:28px}
+.drop{border:2px dashed #46608a;border-radius:16px;padding:24px;text-align:center}
+.drop.over{border-color:#8fe3bd}
+.drop label{display:block;font-weight:700;margin-bottom:10px}
+.drop input{max-width:100%}
+.check{display:block;margin-top:12px}
+.card{margin-top:14px;padding:16px;border:1px solid #2b3a55;border-radius:14px;background:#131d2e}
+.card h3{margin:0;font-size:1rem;overflow-wrap:anywhere}
+.status.good{color:#8fe3bd}
+.status.bad{color:#ffc46b}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0a101a;border-radius:10px;padding:12px;font:inherit}
+textarea,select{width:100%;background:#0a101a;color:inherit;border:1px solid #46608a;border-radius:10px;padding:10px;font:inherit}
+select{margin-bottom:10px}
+button{margin:8px 0;padding:10px 18px;border:0;border-radius:10px;background:#8fe3bd;color:#07130e;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #82baff;outline-offset:3px}
+footer{margin-top:36px;color:#a9b6cc;border-top:1px solid #2b3a55}
+section>label{display:block}
