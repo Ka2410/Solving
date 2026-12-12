@@ -10,7 +10,7 @@ test("decodes UTF-8 JSON header and payload", () => {
   assert.equal(result.payload.name, "كرم");
   assert.equal(result.signaturePresent, true);
 });
-test("rejects malformed compact tokens", () => {
+test("decodes unsecured JWTs with an empty signature segment", () => {\n  const result = decodeJwt(token({ alg: "none" }, { sub: "public" }, ""));\n  assert.equal(result.signaturePresent, false);\n});\ntest("rejects malformed compact tokens", () => {
   for (const value of ["", "one.two", "one.two.three.four", "a..c"]) assert.throws(() => decodeJwt(value));
 });
 test("rejects invalid base64url and invalid JSON segments", () => {
