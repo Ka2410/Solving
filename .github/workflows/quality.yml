@@ -34,3 +34,5 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done < <(find projects -type f -name "*.js" -print0)
+          node --check scripts/build-pages.mjs
+          node --check scripts/tests/build-pages.test.mjs
