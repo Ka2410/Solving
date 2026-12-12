@@ -3,7 +3,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "README.md"\n      - "CONTRIBUTING.md"\n      - "SECURITY.md"\n      - "projects/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "projects/**"
       - "scripts/build-pages.mjs"
       - "scripts/tests/**"
       - ".github/workflows/deploy-cleansheet.yml"
