@@ -54,3 +54,17 @@ The owner asked for a second round the same day. This is a reliability fix to an
 **Checks.** All test files, syntax check and Pages build passed; Chromium check of the live flow had no console errors.
 
 **Still open.** Detection remains heuristic: a password written in free text, or an unknown token format under a harmless name, is still copied. Redaction is now stricter, so some harmless values may be blanked.
+
+## Round 3: Stamp My Copy (`projects/stamp-my-copy`)
+
+The owner asked for a new product.
+
+**Problem and evidence (2026, Egypt, press reports, not prevalence data).** [El-Nabaa, 5 July](https://www.elnabaa.net/1181195/%D8%AE%D8%B7%D8%A7%D9%86-%D8%A8%D8%A7%D8%B3%D9%85-%D8%B6%D8%AD%D9%8A%D8%A9-%D9%88%D9%85%D8%AD%D9%81%D8%B8%D8%A9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%B5%D9%88%D8%B1%D8%A9-%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D9%88%D8%B1%D8%A7%D8%A1-%D8%B3%D9%82%D9%88%D8%B7-%D9%85%D9%88%D8%B8%D9%81%D8%A9-%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D9%81%D9%8A-%D9%82%D8%A8%D8%B6%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D9%86): an ID photo sent to a trips page was used to open two phone lines. [26 August](https://alarabyalasil.com/2026/08/26/%D8%B5%D9%88%D8%B1%D8%A9-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D9%82%D8%AF-%D8%AA%D9%88%D8%B1%D8%B7%D9%83-%D9%81%D9%8A-%D9%82%D8%B1%D9%88%D8%B6-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1/): alleged finance contracts using parents' ID photos. A stamp would not necessarily have stopped either.
+
+**Alternatives.** safe-mark-doc, cachety, docstamp and filigrane facile already do this (seen in search results, features not audited). Differentiation is low: Arabic, phone-first flow only.
+
+**Score** (evidence 4, severity 4, differentiation 2, feasibility 5, reach 4, maintenance 5): **3.85/5**.
+
+**Checks.** 6 unit tests; all repository tests and Pages build; Chromium at 390px: download blocked without recipient, covered pixel is black, EXIF test string absent, no console errors or overflow. Not tested on iOS or real phones.
+
+**Also noticed, not yet verified or fixed:** by reading its patterns, BugPack redaction appears to miss JSON-quoted passwords and URL credentials; FixDesk CSV export does not neutralize formulas.

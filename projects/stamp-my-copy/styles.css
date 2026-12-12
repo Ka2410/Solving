@@ -1,0 +1,18 @@
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#101521;color:#f2f5fb;font:16px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{width:min(720px,100% - 32px);margin:auto;padding:24px 0 48px}
+a{color:#ffb4a9}
+h1{font-size:clamp(2rem,8vw,3rem);margin:10px 0 0}
+.pick{display:block;font-weight:700}
+#file{width:100%;border:2px dashed #596a8d;border-radius:14px;padding:18px}
+canvas{display:block;max-width:100%;max-height:70vh;margin:auto;border-radius:10px;touch-action:none;cursor:crosshair}
+label{display:block;margin:10px 0}
+input:not([type=checkbox],[type=range],[type=file]){display:block;width:100%;background:#0a0e17;color:inherit;border:1px solid #596a8d;border-radius:10px;padding:10px;font:inherit}
+input[type=range]{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{padding:11px 18px;border:0;border-radius:10px;background:#ffb4a9;color:#2a0906;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid #82baff;outline-offset:3px}
+footer{margin-top:32px;border-top:1px solid #2d3a57;color:#aab6cd}
