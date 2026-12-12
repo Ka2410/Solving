@@ -35,11 +35,14 @@ jobs:
             echo "Testing $test_file"
             node --test "$test_file"
           done
+          node --test scripts/tests/*.test.mjs
       - name: Check project JavaScript
         shell: bash
         run: |
           set -euo pipefail
           while IFS= read -r -d '' file; do node --check "$file"; done < <(find projects -type f -name "*.js" -print0)
+          node --check scripts/build-pages.mjs
+          node --check scripts/tests/build-pages.test.mjs
       - name: Build project gallery
         run: node scripts/build-pages.mjs
       - uses: actions/upload-pages-artifact@v5
