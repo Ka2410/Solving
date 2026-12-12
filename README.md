@@ -24,6 +24,7 @@
 | [PackValue](projects/packvalue/) | Compare package offers by the amount you expect to use, with unit conversion and estimated waste. | [Open app](https://ka2410.github.io/Solving/projects/packvalue/) |
 | [TextDiff](projects/textdiff/) | Compare text and code line by line with local, bounded diff processing. | [Open app](https://ka2410.github.io/Solving/projects/textdiff/) |
 | [BillSplit](projects/billsplit/) | Split bills with discounts, tax, service, tip, and exact minor-unit allocation. | [Open app](https://ka2410.github.io/Solving/projects/billsplit/) |
+| [EnvShield](projects/envshield/) | Generate a safer .env.example by flagging and redacting likely secrets locally. | [Open app](https://ka2410.github.io/Solving/projects/envshield/) |
 
 ## Engineering principles
 
@@ -48,6 +49,7 @@
       packvalue/
       textdiff/
       billsplit/
+      envshield/
     scripts/
       build-pages.mjs
     .github/
@@ -71,6 +73,7 @@ Run project tests:
     node --test projects/packvalue/tests/*.test.js
     node --test projects/textdiff/tests/*.test.js
     node --test projects/billsplit/tests/*.test.js
+    node --test projects/envshield/tests/*.test.js
 
 Build the Pages site locally:
 
