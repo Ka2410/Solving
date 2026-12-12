@@ -10,10 +10,11 @@ Notable repository changes are recorded here. Individual project behavior and li
 - **EnvShield:** heuristic secret redaction and safer .env.example generation.
 - **CommitSmith:** Conventional Commit composition and validation.
 - **TableForge:** CSV/TSV parsing and Markdown table generation with cell escaping.
+- **QueryGuard:** local URL inspection, sensitive query redaction, and safer share links.
 
 ### Improved
-- Added a restrictive Content Security Policy to all 14 project entry pages.
+- Added a restrictive Content Security Policy to all 15 project entry pages.
 - Added repository checks that require every project to include an entry point, README, license, tests, and CSP.
 - Added a smoke test that verifies local JavaScript, stylesheet, and media references exist.
 - Updated Pages workflow path filters so repository documentation changes also rebuild the project gallery.
-- Expanded automated verification to 100 passing tests across project and repository test suites.
+- Expanded automated verification to 108 passing tests across project and repository test suites.
