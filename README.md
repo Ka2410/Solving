@@ -27,6 +27,7 @@
 | [EnvShield](projects/envshield/) | Generate a safer .env.example by flagging and redacting likely secrets locally. | [Open app](https://ka2410.github.io/Solving/projects/envshield/) |
 | [CommitSmith](projects/commitsmith/) | Compose Conventional Commit messages with scope, breaking-change, and issue validation. | [Open app](https://ka2410.github.io/Solving/projects/commitsmith/) |
 | [TableForge](projects/tableforge/) | Convert CSV and TSV data into safe, clean Markdown tables. | [Open app](https://ka2410.github.io/Solving/projects/tableforge/) |
+| [QueryGuard](projects/queryguard/) | Inspect URLs locally and remove likely secrets before sharing. | [Open app](https://ka2410.github.io/Solving/projects/queryguard/) |
 
 ## Engineering principles
 
@@ -54,6 +55,7 @@
       envshield/
       commitsmith/
       tableforge/
+      queryguard/
     scripts/
       build-pages.mjs
     .github/
