@@ -3,11 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Build and verify SHA-256 manifests for selected files. Local-only, with explicit limits: integrity is not proof of restorability.">
+<meta name="description" content="Create, import and verify SHA-256 manifests for backup files and folders. Local-first integrity checks with clear failure states.">
 <meta name="theme-color" content="#101827">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>RestoreProof | Solving</title>
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 </head>
-<body><main class="shell"><header><a href="../../">← Solving</a><span>LOCAL-FIRST TOOL</span></header><section class="hero"><p class="eyebrow">SOLVING / PRODUCT LAB</p><h1>RestoreProof</h1><p>Verify backup file integrity before a restore drill</p><p class="intro">A backup job succeeding does not prove the data can be restored. This first release verifies selected file bytes against a SHA-256 manifest and records a repeatable check. It does not extract archives or perform a restore.</p></section><section class="panel"><h2>Workspace</h2><label>Select files to fingerprint<input id="files" type="file" multiple></label><div class="actions"><button id="create">Create manifest</button><button id="verify" class="secondary">Verify selected files</button><button id="export" class="secondary">Export manifest</button></div><pre id="output" aria-live="polite">Select files to create a SHA-256 manifest.</pre><p class="note">Integrity check only. A matching manifest does not prove application-level restore success. Keep the manifest separately from the backup.</p></section><footer>Runs locally in this browser. No analytics, accounts, or network requests. <a href="https://github.com/Ka2410/Solving/tree/main/projects/restoreproof">Source & documentation</a></footer></main></body></html>
+<body>
+<main class="shell">
+<header><a href="../../">← Solving</a><span>LOCAL-FIRST TOOL</span></header>
+<section class="hero">
+<p class="eyebrow">SOLVING / PRODUCT LAB</p>
+<h1>RestoreProof</h1>
+<p>Verify backup file integrity before a restore drill</p>
+<p class="intro">Create a SHA-256 manifest, keep it separate from your backup, then import it later to check the files you recovered. Integrity is one checkpoint, not proof that an application can be restored.</p>
+</section>
+<section class="panel">
+<h2>1. Select backup files</h2>
+<label>Select individual files<input id="files" type="file" multiple></label>
+<label>Select a whole folder<input id="folder" type="file" webkitdirectory multiple></label>
+<div class="actions"><button id="create">Create manifest</button></div>
+<h2>2. Import a previous manifest</h2>
+<label>Choose a RestoreProof JSON manifest<input id="manifest-file" type="file" accept="application/json,.json"></label>
+<div class="actions">
+<button id="verify" class="secondary">Verify selected files</button>
+<button id="export" class="secondary" disabled>Export manifest</button>
+</div>
+<pre id="output" aria-live="polite">Select files or a folder to create a SHA-256 manifest, or import an existing manifest.</pre>
+<p class="note">Results: match, mismatch, missing, ambiguous, or unexpected. Keep the manifest separately from the backup. A matching hash does not validate archive extraction, application state, permissions, or a complete restore.</p>
+</section>
+<footer>Runs locally in this browser. No analytics, accounts, or network requests. <a href="https://github.com/Ka2410/Solving/tree/main/projects/restoreproof">Source & documentation</a></footer>
+</main>
+</body>
+</html>
