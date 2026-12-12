@@ -1,0 +1,7 @@
+{
+  "name": "packvalue",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Compare what a package costs after accounting for what you will use"
+}

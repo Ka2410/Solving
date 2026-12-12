@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ee">
+  <meta name="description" content="Compare pack prices by what you will actually use. Convert units and account for food or household waste, privately in your browser.">
+  <title>PackValue — Buy the amount that makes sense</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="../../" aria-label="Solving home"><span class="brand-symbol" aria-hidden="true">P</span><span>packvalue<span class="brand-dot">.</span></span></a>
+      <div class="top-actions"><span class="local-tag"><span class="local-dot" aria-hidden="true"></span><span data-copy="local">Your numbers stay here</span></span><button class="language-button" id="language-button" type="button" lang="ar" aria-label="Switch to Arabic">العربية</button></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span><span data-copy="eyebrow">A SMARTER WAY TO COMPARE</span></p>
+        <h1><span data-copy="headline">A bigger pack</span><br><span class="highlight" data-copy="headlineAccent">isn't always a better buy.</span></h1>
+        <p class="hero-copy" data-copy="intro">Compare the price per amount you expect to use — not just what’s printed on the shelf.</p>
+        <div class="value-note"><span aria-hidden="true">↗</span><span data-copy="valueNote">More useful math. Less money left unused.</span></div>
+      </section>
+
+      <section class="calculator" aria-labelledby="calc-title">
+        <div class="section-head"><div><p class="eyebrow-small" data-copy="compare">COMPARE OFFERS</p><h2 id="calc-title" data-copy="calcTitle">What are you choosing between?</h2></div><button class="reset-button" id="reset-button" type="button" data-copy="reset">Reset</button></div>
+
+        <div class="global-settings">
+          <label class="global-field"><span data-copy="measureLabel">Compare by</span><span class="select-shell"><select id="family-select" aria-label="Measurement type"><option value="weight" data-copy="weight">Weight</option><option value="volume" data-copy="volume">Volume</option><option value="count" data-copy="count">Items or uses</option></select></span></label>
+          <label class="global-field currency-field"><span data-copy="currencyLabel">Currency</span><span class="select-shell"><select id="currency-select" aria-label="Currency"><option value="EGP">EGP</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="CAD">CAD</option><option value="AUD">AUD</option><option value="JPY">JPY</option></select></span><span class="field-hint" data-copy="currencyHint">Use one currency for all offers; no conversion</span></label>
+          <button class="demo-button" id="demo-button" type="button"><span aria-hidden="true">✦</span><span data-copy="demo">Try a sample</span></button>
+        </div>
+
+        <div class="offers" id="offers"></div>
+        <button class="add-offer" id="add-offer" type="button"><span aria-hidden="true">＋</span><span data-copy="addOffer">Add another offer</span><span class="offer-cap" data-copy="offerCap">up to 3</span></button>
+
+        <section class="results" id="results" aria-live="polite" aria-atomic="false" hidden>
+          <div class="results-head"><div><p class="eyebrow-small" data-copy="yourComparison">YOUR COMPARISON</p><h2 data-copy="resultTitle">The amount that costs less to use</h2></div><span class="standard-unit" id="standard-unit">per 100 g</span></div>
+          <div class="winner-callout" id="winner-callout"></div>
+          <div class="result-list" id="result-list"></div>
+          <p class="assumption-note"><span aria-hidden="true">i</span><span data-copy="assumption">Estimated usable share is your best guess, not a prediction. Compare similar products and check quality, too.</span></p>
+        </section>
+
+        <div class="empty-results" id="empty-results"><span class="empty-icon" aria-hidden="true">↳</span><p data-copy="empty">Enter at least two prices and package sizes to see which one fits your needs best.</p></div>
+      </section>
+
+      <section class="how-section" aria-labelledby="how-title"><div class="how-title"><p class="eyebrow-small" data-copy="simple">CLEAR BY DESIGN</p><h2 id="how-title" data-copy="howTitle">See the whole value, at a glance.</h2></div><div class="how-grid">
+        <article class="how-card"><span class="how-number">01</span><h3 data-copy="howOneTitle">Enter the offer</h3><p data-copy="howOne">Add the price, package amount, and how many packs you get.</p></article>
+        <article class="how-card"><span class="how-number">02</span><h3 data-copy="howTwoTitle">Estimate what gets used</h3><p data-copy="howTwo">Account for the share you expect to use before it expires or runs out.</p></article>
+        <article class="how-card"><span class="how-number">03</span><h3 data-copy="howThreeTitle">Choose with context</h3><p data-copy="howThree">Compare normalized cost, money paid now, and possible waste.</p></article>
+      </div></section>
+    </main>
+    <footer class="footer"><a href="https://github.com/Ka2410/Solving/tree/main/projects/packvalue" data-copy="source">Open source · PackValue</a><span>·</span><span data-copy="footer">Part of Solving’s everyday tools</span></footer>
+    <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</body>
+</html>

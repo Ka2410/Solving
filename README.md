@@ -21,6 +21,7 @@
 | [UploadReady](projects/uploadready/) | Prepare batches of photos for file-size and dimension limits, locally in the browser. | [Open app](https://ka2410.github.io/Solving/projects/uploadready/) |
 | [CronPilot](projects/cronpilot/) | Validate five-field cron expressions and preview upcoming UTC runs. | [Open app](https://ka2410.github.io/Solving/projects/cronpilot/) |
 | [TokenLens](projects/tokenlens/) | Decode JWT headers and claims locally without pretending to verify signatures. | [Open app](https://ka2410.github.io/Solving/projects/tokenlens/) |
+| [PackValue](projects/packvalue/) | Compare package offers by the amount you expect to use, with unit conversion and estimated waste. | [Open app](https://ka2410.github.io/Solving/projects/packvalue/) |
 
 ## Engineering principles
 
@@ -42,6 +43,7 @@
       uploadready/
       cronpilot/
       tokenlens/
+      packvalue/
     scripts/
       build-pages.mjs
     .github/
@@ -62,6 +64,7 @@ Run project tests:
     node --test projects/uploadready/tests/*.test.js
     node --test projects/cronpilot/tests/*.test.js
     node --test projects/tokenlens/tests/*.test.js
+    node --test projects/packvalue/tests/*.test.js
 
 Build the Pages site locally:
 
