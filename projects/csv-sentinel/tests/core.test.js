@@ -37,7 +37,7 @@ test("exports all fields quoted and applies mitigation only to findings", () => 
 test("quotes embedded separators and quotes", () => {
  const out = core.exportSafe([["x", '=1+1";=2+2']], "apostrophe");
  assert.match(out, /""/);
- assert.equal(core.parseCSV(out).rows[0][1], ''=1+1";=2+2');
+ assert.equal(core.parseCSV(out).rows[0][1], "'=1+1\";=2+2");
 });
 test("supports column labels beyond Z and rejects unknown profiles", () => {
  assert.equal(core.columnLabel(25),"Z"); assert.equal(core.columnLabel(26),"AA"); assert.equal(core.columnLabel(701),"ZZ");
