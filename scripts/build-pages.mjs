@@ -30,6 +30,7 @@ await cp(path.join(sharedAssets, "solving-ui.css"), path.join(out, "assets", "so
 await cp(path.join(sharedAssets, "solving-social.svg"), path.join(out, "assets", "solving-social.svg"));
 await cp(path.join(repositoryRoot, "docs", "AGENT_PLAYBOOK.md"), path.join(out, "docs", "AGENT_PLAYBOOK.md"));
 await cp(path.join(repositoryRoot, "RESEARCH_AND_IDEAS.md"), path.join(out, "RESEARCH_AND_IDEAS.md"));
+await cp(path.join(repositoryRoot, "AI_COMPETITOR_AGENT.md"), path.join(out, "AI_COMPETITOR_AGENT.md"));
 
 const dirs = (await readdir(projectsRoot, { withFileTypes: true }))
   .filter(entry => entry.isDirectory())

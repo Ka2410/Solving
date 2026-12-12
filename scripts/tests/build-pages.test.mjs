@@ -31,6 +31,7 @@ test("builds a gallery from deployable project folders and escapes README conten
     assert.equal(await readFile(path.join(root, "dist", "projects", "alpha", "index.html"), "utf8"), "<h1>App</h1>");
     assert.match(await readFile(path.join(root, "dist", "docs", "AGENT_PLAYBOOK.md"), "utf8"), /AI agent product lab playbook/);
     assert.match(await readFile(path.join(root, "dist", "RESEARCH_AND_IDEAS.md"), "utf8"), /Higher-reach product shortlist/);
+    assert.match(await readFile(path.join(root, "dist", "AI_COMPETITOR_AGENT.md"), "utf8"), /Independent Daily AI Competitor/);
     assert.match(await readFile(path.join(root, "dist", "robots.txt"), "utf8"), /Sitemap: https:\/\/ka2410\.github\.io\/Solving\/sitemap\.xml/);
     const sitemap = await readFile(path.join(root, "dist", "sitemap.xml"), "utf8");
     assert.match(sitemap, /https:\/\/ka2410\.github\.io\/Solving\/projects\/alpha\//);
