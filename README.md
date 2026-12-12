@@ -60,6 +60,11 @@ The generated static site is written to dist/. A deployable project is discovere
 
 GitHub Actions tests all project test files, syntax-checks JavaScript, builds the gallery, and deploys the complete dist/ directory to GitHub Pages. One deployment keeps every project URL available together.
 
-## Contributing
+## Community and security
 
-Issues and focused pull requests are welcome. Read the project-specific README and preserve its documented privacy and safety boundaries. Never claim checks or capabilities that have not been verified.
+- [Contributing guide](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Report a bug](https://github.com/Ka2410/Solving/issues/new?template=bug_report.yml)
+- [Request a feature](https://github.com/Ka2410/Solving/issues/new?template=feature_request.yml)
+
+Issues and focused pull requests are welcome. Read the project-specific README and preserve its documented privacy and safety boundaries. Each project documents its own license. Never claim checks or capabilities that have not been verified.
