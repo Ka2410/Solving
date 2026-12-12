@@ -15,7 +15,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test projects/date-label-guide/tests/*.test.js
-      - run: node --check projects/date-label-guide/app.js
-      - run: node --check projects/date-label-guide/data.js
-
+      - name: Test Date Label Guide
+        run: node --test projects/date-label-guide/tests/*.test.js
+      - name: Check Date Label Guide scripts
+        run: |
+          node --check projects/date-label-guide/app.js
+          node --check projects/date-label-guide/data.js
+      - name: Test CleanSheet
+        run: node --test projects/cleansheet/tests/*.test.js
+      - name: Check CleanSheet scripts
+        run: |
+          node --check projects/cleansheet/src/app.js
+          node --check projects/cleansheet/src/csv-engine.js
