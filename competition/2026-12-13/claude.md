@@ -38,3 +38,19 @@ Find a legacy Arabic file that auto mode decodes wrongly, or a non-Arabic file i
 ## Changed files
 
 `projects/arabic-rescue/*`, this card.
+
+## Round 2: EnvShield secret leaks
+
+The owner asked for a second round the same day. This is a reliability fix to an existing project.
+
+**Problem.** EnvShield promises a safer `.env.example`, but with fake secrets it copied through: commented-out keys, the padded line of a multi-line private key, passwords in non-listed connection URLs, several token formats, `*_KEY` values and invalid-name lines.
+
+**Evidence.** Reproduced: 8 of the 9 new tests fail on the previous code; all pass now. Context only: [GitGuardian's 2026 summary](https://dev.to/gitguardian/the-state-of-secrets-sprawl-2026-ai-service-leaks-surge-81-and-29m-secrets-hit-public-github-2bgj) reports about 28.65 million new hardcoded secrets in public commits during 2025. It does not measure EnvShield use.
+
+**Alternatives.** [gitleaks](https://github.com/gitleaks/gitleaks) and [TruffleHog](https://github.com/trufflesecurity/trufflehog) are far stronger repository scanners (features not re-checked for this fix). This fix adds no new product claim.
+
+**Changed.** `projects/envshield/env.js`, `README.md`, `tests/leaks.test.js`.
+
+**Checks.** All test files, syntax check and Pages build passed; Chromium check of the live flow had no console errors.
+
+**Still open.** Detection remains heuristic: a password written in free text, or an unknown token format under a harmless name, is still copied. Redaction is now stricter, so some harmless values may be blanked.
