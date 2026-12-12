@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | [CleanSheet](projects/cleansheet/) | Inspect, clean, and export CSV/TSV files locally in your browser. | [Open app](https://ka2410.github.io/Solving/projects/cleansheet/) |
 | [Date Label Guide](projects/date-label-guide/) | Understand food date-label wording with region-aware official sources. | [Open app](https://ka2410.github.io/Solving/projects/date-label-guide/) |
+| [QuoteKit](projects/quotekit/) | Create bilingual quotations and invoices with local calculations and print-ready previews. | [Open app](https://ka2410.github.io/Solving/projects/quotekit/) |
 
 ## Engineering principles
 
@@ -30,6 +31,7 @@
     projects/
       cleansheet/
       date-label-guide/
+      quotekit/
     scripts/
       build-pages.mjs
     .github/
@@ -43,6 +45,7 @@ Run project tests:
 
     node --test projects/cleansheet/tests/*.test.js
     node --test projects/date-label-guide/tests/*.test.js
+    node --test projects/quotekit/tests/*.test.js
 
 Build the Pages site locally:
 
