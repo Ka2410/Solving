@@ -34,9 +34,9 @@ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 await writeFile(path.join(out,"index.html"),html.replace("</head>",'<link rel="canonical" href="'+site+'/"><meta property="og:url" content="'+site+'/"></head>'));
 await writeFile(path.join(out,"gallery.css"),await readFile(path.join(root,"gallery.css"),"utf8").catch(()=>""));
 const urls=[site+"/",...projects.map(p=>p.canonical)];
-const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join("\n")+"\n</urlset>\n";
+const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join("\n")+"\n</urlset>\n";
 await writeFile(path.join(out,"sitemap.xml"),xml);
-await writeFile(path.join(out,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: "+site+"/sitemap.xml\\n");
+await writeFile(path.join(out,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: "+site+"/sitemap.xml\n");
 await writeFile(path.join(out,"404.html"),'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Solving</title><link rel="stylesheet" href="./gallery.css"><main class="shell"><h1>Page not found.</h1><p>This project page may have moved.</p><a href="./">Return to the Solving project gallery</a></main></html>');
 
 await writeFile(path.join(out,".nojekyll"),"");
