@@ -28,6 +28,16 @@
 | [CommitSmith](projects/commitsmith/) | Compose Conventional Commit messages with scope, breaking-change, and issue validation. | [Open app](https://ka2410.github.io/Solving/projects/commitsmith/) |
 | [TableForge](projects/tableforge/) | Convert CSV and TSV data into safe, clean Markdown tables. | [Open app](https://ka2410.github.io/Solving/projects/tableforge/) |
 | [QueryGuard](projects/queryguard/) | Inspect URLs locally and remove likely secrets before sharing. | [Open app](https://ka2410.github.io/Solving/projects/queryguard/) |
+| [BugPack](projects/bugpack/) | Build reviewable bug reports and redact likely secrets locally. | [Open app](https://ka2410.github.io/Solving/projects/bugpack/) |
+| [EnvDoctor](projects/envdoctor/) | Diagnose common development environment issues from pasted output. | [Open app](https://ka2410.github.io/Solving/projects/envdoctor/) |
+| [SchemaSentry](projects/schemasentry/) | Flag a narrow set of breaking changes between OpenAPI JSON snapshots. | [Open app](https://ka2410.github.io/Solving/projects/schemasentry/) |
+| [RestoreProof](projects/restoreproof/) | Verify selected backup files against SHA-256 manifests. | [Open app](https://ka2410.github.io/Solving/projects/restoreproof/) |
+| [LaunchCheck](projects/launchcheck/) | Run a local pre-flight check on static HTML metadata and structure. | [Open app](https://ka2410.github.io/Solving/projects/launchcheck/) |
+| [DataPort](projects/dataport/) | Convert CSV and JSON records locally with quoted-field support. | [Open app](https://ka2410.github.io/Solving/projects/dataport/) |
+| [PolicyDiff](projects/policydiff/) | Compare policy text and identify changed paragraphs locally. | [Open app](https://ka2410.github.io/Solving/projects/policydiff/) |
+| [AccessMap](projects/accessmap/) | Review common accessibility issues in pasted HTML. | [Open app](https://ka2410.github.io/Solving/projects/accessmap/) |
+| [ReceiptVault Lite](projects/receiptvault-lite/) | Export purchase records in a password-protected encrypted file. | [Open app](https://ka2410.github.io/Solving/projects/receiptvault-lite/) |
+| [OpsRunbook](projects/opsrunbook/) | Run incident checklists and export timestamped execution records. | [Open app](https://ka2410.github.io/Solving/projects/opsrunbook/) |
 
 ## Engineering principles
 
@@ -56,6 +66,16 @@
       commitsmith/
       tableforge/
       queryguard/
+      bugpack/
+      envdoctor/
+      schemasentry/
+      restoreproof/
+      launchcheck/
+      dataport/
+      policydiff/
+      accessmap/
+      receiptvault-lite/
+      opsrunbook/
     scripts/
       build-pages.mjs
     .github/
@@ -80,6 +100,16 @@ Run project tests:
     node --test projects/textdiff/tests/*.test.js
     node --test projects/billsplit/tests/*.test.js
     node --test projects/envshield/tests/*.test.js
+    node --test projects/bugpack/tests/*.test.js
+    node --test projects/envdoctor/tests/*.test.js
+    node --test projects/schemasentry/tests/*.test.js
+    node --test projects/restoreproof/tests/*.test.js
+    node --test projects/launchcheck/tests/*.test.js
+    node --test projects/dataport/tests/*.test.js
+    node --test projects/policydiff/tests/*.test.js
+    node --test projects/accessmap/tests/*.test.js
+    node --test projects/receiptvault-lite/tests/*.test.js
+    node --test projects/opsrunbook/tests/*.test.js
 
 Build the Pages site locally:
 

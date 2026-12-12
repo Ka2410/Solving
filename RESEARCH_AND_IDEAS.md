@@ -1,86 +1,54 @@
-# Research Notes & Product Idea Backlog
+# Product Research Addendum: Ten MVPs
 
-Last reviewed: 2026-12-12
+Reviewed: 2026-12-12
 
-This document records product patterns observed in widely adopted open-source projects and a ranked backlog for Solving. It is a discovery queue, not a promise that every idea should be built.
+This addendum records the first competitive checks made before implementing the ten MVPs. The products are intentionally scoped; the existence of an MVP is not evidence of product-market fit.
 
-## What successful repositories teach us
+## Competitive reality and differentiation
 
-The star counts below are dated snapshots, not quality scores or growth guarantees.
-
-| Reference | Adoption signal | Product lesson |
-| --- | ---: | --- |
-| [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | 568k+ stars (2026-12-10 snapshot) | Teach by building real systems; organize content around outcomes and technologies. |
-| [sindresorhus/awesome](https://github.com/sindresorhus/awesome) | 550k+ stars (2026-12-10 snapshot) | Curation itself can be a product when quality rules and navigation are strong. |
-| [public-apis](https://github.com/public-apis/public-apis) | 504k+ stars (2026-12-10 snapshot) | A searchable, maintained catalog can remove discovery friction for a large audience. |
-| [freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | 460k+ stars (2026-12-10 snapshot) | A coherent learning journey and a clear first success matter more than a pile of disconnected features. |
-| [system-design-primer](https://github.com/donnemartin/system-design-primer) | 380k+ stars (2026-12-10 snapshot) | Explain difficult topics with structure, examples, exercises, and reusable reference material. |
-| [Uptime Kuma](https://github.com/louislam/uptime-kuma) | 95k+ stars (self-hosted category snapshot, 2026-12-05) | Solve one operational pain end-to-end; show a real demo, screenshots, install path, integrations, motivation, and contribution guidance. |
-| [awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) | 343k+ stars (2026-12-05 snapshot) | Cover a real domain broadly, but keep taxonomy, inclusion rules, and maintenance visible. |
-
-### Patterns to copy, not code
-
-1. **One-sentence value proposition:** a visitor should understand the user, pain, and outcome immediately.
-2. **Fast first success:** the first useful result should happen in minutes, ideally without account creation.
-3. **Evidence in the README:** screenshots, demo, sample input/output, supported platforms, limitations, and reproducible setup.
-4. **Trust as a feature:** explicit data-flow statements, privacy defaults, safe failure behavior, and no exaggerated claims.
-5. **A narrow wedge with room to grow:** ship one workflow exceptionally well before adding adjacent features.
-6. **Community ergonomics:** predictable structure, tests, issue templates, contribution rules, releases, and a clear roadmap.
-7. **Maintenance is product work:** stale data, broken links, unsupported platforms, and unclear limitations erode trust.
-
-Stars are an outcome signal, not a product strategy. We should also watch repeat usage, successful task completion, issue quality, forks, outside contributions, and whether users recommend the tool without prompting.
-
-## Current portfolio diagnosis
-
-Solving currently contains 15 focused browser tools. The strongest shared traits are low-friction use, local processing, small scope, and independent projects. The main portfolio gap is category concentration: many tools are developer/data utilities, while people operating websites, teams, small businesses, and learning workflows are less represented.
-
-New projects should broaden the audience without diluting the shared engineering bar. Avoid making another formatter, converter, calculator, or generic dashboard unless research shows a distinct unmet need.
-
-## Ranked product opportunities
-
-Scores are directional discovery scores (1-5), not market-size estimates. Priority combines pain frequency, audience breadth, differentiation potential, MVP feasibility, and fit with the current portfolio.
-
-| Priority | Idea | Primary user and recurring pain | Differentiated MVP | Key risk / validation |
+| Product | Established alternatives | What they already do well | Our narrow wedge | Explicit limitation |
 | --- | --- | --- | --- | --- |
-| 1 | **BugPack** | Developers and support teams lose time collecting reproducible bug reports; logs often contain secrets. | Local-first diagnostic bundle builder: paste logs, add environment/runtime details, redact likely secrets, preview every field, export a shareable Markdown/JSON bundle. | Redaction can miss secrets. Test against a curated secret corpus; never auto-upload; make review mandatory. |
-| 2 | **EnvDoctor** | Developers lose time debugging broken local environments, PATH issues, wrong runtime versions, occupied ports, and package-manager conflicts. | Read-only CLI diagnostics with plain-language explanations, confidence levels, and safe copyable fixes; support Node/Python first. | Platform-specific behavior. Start with a narrow supported matrix and fixture-based tests. |
-| 3 | **SchemaSentry** | API and data teams discover breaking schema changes late. | Compare OpenAPI/JSON Schema snapshots, classify breaking vs non-breaking changes, show affected fields, and provide CI-friendly JSON output. | Existing tools are strong. Validate a focused gap such as readable impact explanations and migration hints. |
-| 4 | **RestoreProof** | Teams assume backups work but rarely verify that they can restore. | Safe backup verification workflow: inspect archive, restore into an isolated temporary directory, verify hashes/counts, produce a report, never modify the source backup. | Destructive operations and archive bombs. Strict size limits, sandboxing, no extraction traversal, and explicit safety boundaries are mandatory. |
-| 5 | **LaunchCheck** | Indie developers and small businesses launch sites with missing metadata, broken assets, weak headers, or accessibility issues. | Local CLI audit for static sites: metadata, local links/assets, CSP/security headers where available, image alt text, and basic accessibility checks; actionable HTML report. | Overlap with Lighthouse and existing scanners. Differentiate through offline/local repo checks and beginner-friendly fixes. |
-| 6 | **DataPort** | People get trapped in apps because exports are inconsistent, duplicated, or hard to migrate. | Local-first import/preview/transform tool for a deliberately small set of common export formats, preserving timestamps and attachments where possible. | Format sprawl. Support only two formats initially and prove lossless round trips with fixtures. |
-| 7 | **PolicyDiff** | Users cannot easily understand what changed when a service updates its privacy policy or terms. | Compare two policy versions, highlight changed clauses, categorize data collection/retention/sharing changes, and preserve source links and dates. | Legal interpretation risk. Present evidence and plain-language summaries, never legal advice or definitive legal conclusions. |
-| 8 | **AccessMap** | Small teams struggle to turn accessibility findings into a prioritized fix list. | Scan a local page/build, group WCAG-related findings by user impact, show the exact element and a suggested code-level fix. | False positives and incomplete automated coverage. Label heuristics and require manual review for subjective criteria. |
-| 9 | **ReceiptVault Lite** | Freelancers and households lose receipts, warranty dates, and purchase details. | Private local-first receipt organizer with manual entry, searchable metadata, warranty reminders exported as calendar files, and encrypted export. | OCR accuracy and sensitive financial data. Start without cloud sync and make encryption/export behavior explicit. |
-| 10 | **OpsRunbook** | Small teams repeat incident response steps from scattered notes and forget what was done. | Versioned, executable checklists with timestamps, owner, evidence attachments, and a post-incident export. | Workflow overlap with project-management tools. Focus on lightweight incident runbooks, not a general task manager. |
+| BugPack | Sentry, GlitchTip, GitHub issue templates, browser devtools | Production error aggregation, issue tracking, team workflows | Local report assembly and pre-share secret review without an account or upload | Heuristic redaction cannot guarantee secrets are removed |
+| EnvDoctor | envinfo, mise, asdf, nvm, language-specific version managers | Runtime inventory and version management | Explain pasted diagnostic output in plain language without running commands | Not a real machine scanner or auto-fixer |
+| SchemaSentry | oasdiff, swagger-diff, APIDiff | Deep OpenAPI comparison, breaking-change rules, CI integration | A zero-install educational first pass with JSON-only narrow rules | Not a replacement for oasdiff; no YAML or external refs |
+| RestoreProof | restic check, Borg check, Kopia verify, cloud backup products | Repository consistency and backup integrity checks | Portable SHA-256 manifest for a selected set of files | Does not validate archive extraction or a complete application restore |
+| LaunchCheck | Lighthouse, axe, Pa11y, html-proofer | Browser-based performance and accessibility testing, CI audits | Quick static HTML preflight with understandable checks | Not a full security, SEO, runtime or WCAG audit |
+| DataPort | jq, csvkit, Miller, spreadsheet import/export | Powerful format processing and large-data pipelines | Simple browser conversion for small CSV/JSON exports | No proprietary application formats or attachment migration |
+| PolicyDiff | diff tools, browser text comparison, policy monitoring services | Version comparison and change notifications | Paragraph-level readable comparison with local-only processing | No legal interpretation or significance assessment |
+| AccessMap | axe-core, WAVE, Pa11y, Lighthouse | Mature accessibility rules and browser integration | Beginner-friendly static review of a few common HTML patterns | Automated checks cover only a subset of barriers |
+| ReceiptVault Lite | Paperless-ngx, expense apps, warranty trackers | OCR, categorization, sync, reminders, document management | Small manual-first encrypted export workflow with no cloud account | No OCR, persistent database, or automatic reminders in this MVP |
+| OpsRunbook | PagerDuty, Rootly, incident.io, runbook automation platforms | Incident lifecycle, integrations, collaboration and automation | Tiny manual checklist with evidence-ready JSON export | No collaboration, alert ingestion, command execution, or audit-grade event store |
 
-## Recommended build sequence
+## Evidence consulted
 
-1. **BugPack** first: clear developer pain, useful as a standalone tool, and a strong opportunity to demonstrate privacy engineering.
-2. **EnvDoctor** second: recurring developer pain with a practical CLI distribution path.
-3. **SchemaSentry** third: deeper engineering value and a natural CI integration path.
-4. **RestoreProof** fourth: high-impact reliability problem, but only after a careful security design and adversarial test suite.
+- [oasdiff project and feature documentation](https://github.com/oasdiff/oasdiff): mature CLI and GitHub Action for OpenAPI diff and breaking-change checks.
+- [oasdiff breaking-change documentation](https://github.com/oasdiff/oasdiff/blob/main/docs/BREAKING-CHANGES.md): demonstrates the breadth of compatibility rules required for a trustworthy contract checker.
+- [oasdiff recent changes](https://www.oasdiff.com/whats-new): active maintenance and ongoing rule improvements show that API compatibility is a deep problem, not a few string comparisons.
+- [Restic/Borg/Kopia comparative restore and verification analysis](https://www.melonslab.com/guides/restic-vs-borg-vs-kopia): distinguishes metadata checks, full-data verification, and actual restore drills.
+- [Backup verification guidance and practical drills](https://revisit.tech/blog/backups-in-2026-revisit-restic-borgbackup-and-kopia-before-you-trust-another-backup-job/): reinforces that an integrity check is not equivalent to proving a usable restore.
+- [APIDiff](https://github.com/Dukotah/apidiff): a close browser-based competitor; confirms that a generic OpenAPI diff UI is not a defensible differentiator by itself.
+- [Accessibility audit tool comparison](https://www.humanstandards.org/accessibility/testing-audit-tools/): outlines the complementary strengths and limitations of axe, Lighthouse, WAVE, and Pa11y.
 
-Do not start all four at once. Ship one complete product, observe usage and feedback, then choose the next.
+## Product decisions
 
-## Required discovery gate before implementation
+1. SchemaSentry is deliberately positioned as a learning/demo subset. For real CI enforcement, use established engines such as oasdiff until this project has broad conformance fixtures and rule coverage.
+2. RestoreProof uses the term "integrity manifest" precisely. A real restore drill must restore into an isolated target and validate application-level behavior.
+3. LaunchCheck and AccessMap are separate only because they answer different jobs: launch readiness vs accessible interaction. They should not grow into competing generic scanners.
+4. ReceiptVault Lite must not add persistent storage or sync casually. A later release needs a documented threat model, key derivation, recovery UX, and explicit handling of lost passwords.
+5. OpsRunbook must not execute arbitrary shell commands in its browser MVP. Execution would require a separate trusted runner, permissions model, and audit design.
 
-For each candidate:
+## Next validation experiments
 
-- Identify at least three existing solutions and compare their workflows, pricing/licensing, maintenance, and gaps.
-- Find evidence of recurring pain: issue discussions, support threads, repeated workarounds, or credible user reports.
-- Define one primary user and one measurable job-to-be-done.
-- State why the proposed MVP is meaningfully different from the closest alternative.
-- Define privacy, security, accessibility, and failure-mode requirements before coding.
-- Build a small vertical slice and test it with realistic fixtures.
-- Publish screenshots, a live demo or reproducible local demo, installation steps, limitations, and a roadmap.
-- Revisit the idea if the differentiation cannot be demonstrated.
+- Ask 5 developers to prepare a real bug report using BugPack and measure time saved plus redaction misses.
+- Ask 5 developers to diagnose a real environment failure using EnvDoctor; record incorrect or vague recommendations.
+- Compare SchemaSentry findings against oasdiff on a fixed OpenAPI regression corpus; publish false negatives and false positives.
+- Test RestoreProof against changed, missing, renamed, and same-size altered files; then separately design a sandboxed restore drill.
+- Run LaunchCheck and AccessMap on a small set of real static sites and compare findings against axe and Lighthouse.
+- Test DataPort on exports with quotes, CRLF, Unicode, empty cells, duplicate headers, and nested JSON.
+- Compare PolicyDiff results against hand-reviewed policy edits; do not infer legal impact.
+- Threat-model ReceiptVault Lite before adding persistence, sharing, or OCR.
+- Run an OpsRunbook checklist during a simulated incident and assess whether the exported record is useful to a reviewer.
 
-## Research references
+## Go / no-go rule
 
-- [MostStarred: top 1,000 repositories, 2026-12-10 snapshot](https://moststarred.com/stars)
-- [OpenCurious: open-source projects by industry](https://www.opencurious.com/explore-open-source)
-- [OSS Charts: developer tools](https://osscharts.com/topic/developer-tools/)
-- [OSS Charts: self-hosted projects](https://osscharts.com/topic/self-hosted/)
-- [Uptime Kuma README and product demo](https://github.com/louislam/uptime-kuma)
-- [Public APIs contribution-led catalog](https://github.com/public-apis/public-apis)
-- [Awesome Selfhosted taxonomy and contribution guide](https://github.com/awesome-selfhosted/awesome-selfhosted)
+A project advances beyond MVP only when it has: reproducible test fixtures, a documented user problem, evidence from real users, a defensible distinction from the closest maintained alternative, and an explicit security/privacy review. A demo that merely works is not enough.
