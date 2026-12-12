@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ec">
+    <meta name="description" content="A plain-language, source-linked guide to food date labels in the US, UK, and Egypt.">
+    <title>Date Label Guide — Solving</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-copy="skip">Skip to guide</a>
+    <header class="topbar">
+      <a class="brand" href="../../" aria-label="Solving home"><span class="brand-mark">S</span><span>Solving</span></a>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">العربية</button>
+    </header>
+
+    <main id="main" class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow" data-copy="eyebrow">A clearer read on food dates</p>
+        <h1 id="page-title" data-copy="title">What does this date label mean?</h1>
+        <p class="intro-copy" data-copy="subtitle">Meanings can change by country. Choose where the food is sold, then look up the words on its package.</p>
+      </section>
+
+      <section class="lookup panel" aria-label="Date label lookup">
+        <div class="controls">
+          <label class="field-label" for="region" data-copy="regionLabel">Food sold in</label>
+          <select id="region" class="region-select">
+            <option value="eg" data-region="eg">Egypt</option>
+            <option value="uk" data-region="uk">United Kingdom</option>
+            <option value="us" data-region="us">United States</option>
+          </select>
+          <label class="field-label search-label" for="search" data-copy="searchLabel">Find a phrase</label>
+          <div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="Try “best before”" data-copy-placeholder="searchPlaceholder"></div>
+        </div>
+
+        <div class="lookup-grid">
+          <div class="label-list-wrap">
+            <div class="list-heading"><h2 data-copy="labelsHeading">Common label words</h2><span id="result-count" class="count"></span></div>
+            <div id="label-list" class="label-list" aria-label="Food date labels"></div>
+            <p id="empty-state" class="empty-state" hidden data-copy="empty">No matching phrases for this region. Try another search.</p>
+          </div>
+
+          <article id="detail" class="detail-card" aria-live="polite" aria-atomic="true">
+            <div class="detail-topline"><span id="detail-region" class="region-chip"></span><span id="detail-kind" class="kind-chip"></span></div>
+            <h2 id="detail-title"></h2>
+            <p id="detail-meaning" class="meaning"></p>
+            <div id="detail-note" class="detail-note"></div>
+            <a id="detail-source" class="source-link" href="#" target="_blank" rel="noopener noreferrer"><span data-copy="sourceLabel">Read official guidance</span><span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <aside class="safety-note" aria-labelledby="safety-title">
+        <span class="note-icon" aria-hidden="true">i</span>
+        <div><h2 id="safety-title" data-copy="safetyTitle">A label guide, not a safety test</h2><p data-copy="safetyBody">This guide explains wording only. It cannot tell whether a particular food is safe. Follow its storage instructions and local official advice. For infant formula, follow the printed date and manufacturer instructions.</p></div>
+      </aside>
+
+      <footer class="footer"><span data-copy="footerText">Plain-language summaries based on official guidance.</span><span>·</span><span data-copy="updated">Sources reviewed Dec 12, 2026</span><a href="README.md" data-copy="aboutLink">About this project</a></footer>
+    </main>
+  </body>
+</html>
+
