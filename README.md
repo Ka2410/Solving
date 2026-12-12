@@ -1,13 +1,13 @@
 # Solving
 
-Small, carefully scoped tools for everyday problems. Each published project folder contains its own application, documentation, and checks.
+Small, carefully scoped tools for everyday problems. Each project folder contains its own application, documentation, and checks.
 
 ## Projects
 
 | Project | What it helps with | Status |
 | --- | --- | --- |
-| [CleanSheet](projects/cleansheet/) | Privately inspect, clean, and export messy CSV/TSV files in the browser. | v1.0.0 · source and tests added |
-| Date Label Guide | Understand common food date-label wording with country-specific official sources. | Planned · not published |
+| [Date Label Guide](projects/date-label-guide/) | Understand common food date-label wording with country-specific official sources. | First release |
+| [CleanSheet](projects/cleansheet/) | Privately inspect, clean, and export messy CSV/TSV files in the browser. | v1.0.0 · initial release |
 
 ## Principles
 
