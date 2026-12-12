@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculateOffer, formatQuantity, rankOffers } from "../core.js";
+import { calculateOffer, formatQuantity, rankOffers, savingsPercent } from "../core.js";
 
 test("normalizes metric and imperial package amounts to a shared weight unit", () => {
   const gram = calculateOffer({ price: 20, quantity: 500, unit: "g", family: "weight" });
@@ -40,6 +40,13 @@ test("ranks comparable offers and preserves ties", () => {
   const ranked = rankOffers([{ name: "A", unitPrice: 4 }, { name: "B", unitPrice: 3 }, { name: "C", unitPrice: 3 }]);
   assert.deepEqual(ranked.filter((offer) => offer.isBest).map((offer) => offer.name), ["B", "C"]);
   assert.deepEqual(rankOffers([{ unitPrice: null }]), []);
+});
+
+test("keeps small but real savings visible and rejects invalid comparisons", () => {
+  assert.ok(Math.abs(savingsPercent(9.96, 10) - 0.4) < 1e-10);
+  assert.equal(savingsPercent(0, 10), 100);
+  assert.throws(() => savingsPercent(1, 0), RangeError);
+  assert.throws(() => savingsPercent(11, 10), RangeError);
 });
 
 test("formats normalized amounts in the active locale", () => {

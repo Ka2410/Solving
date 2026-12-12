@@ -56,6 +56,13 @@ export function rankOffers(offers) {
   return valid.map((offer) => ({ ...offer, isBest: Math.abs(offer.unitPrice - lowest) < 1e-10 }));
 }
 
+export function savingsPercent(bestPrice, nextPrice) {
+  if (![bestPrice, nextPrice].every(Number.isFinite) || bestPrice < 0 || nextPrice <= 0 || bestPrice > nextPrice) {
+    throw new RangeError("Provide a non-negative best price no greater than a positive next price.");
+  }
+  return (1 - bestPrice / nextPrice) * 100;
+}
+
 export function formatQuantity(baseAmount, family, locale = "en") {
   if (!Number.isFinite(baseAmount) || baseAmount < 0 || !UNITS[family]) return "—";
   const value = family === "weight" || family === "volume" ? baseAmount / 1000 : baseAmount;

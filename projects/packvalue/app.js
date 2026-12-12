@@ -1,4 +1,4 @@
-import { UNITS, calculateOffer, formatQuantity, rankOffers } from "./core.js";
+import { UNITS, calculateOffer, formatQuantity, rankOffers, savingsPercent } from "./core.js";
 
 const text = {
   en: {
@@ -163,7 +163,7 @@ function renderResults(valid) {
   const callout = $("#winner-callout");
   if (!next) callout.textContent = t("bestSame");
   else {
-    const percent = Math.round((1 - best[0].unitPrice / next.unitPrice) * 100);
+    const percent = new Intl.NumberFormat(language === "ar" ? "ar-EG" : "en", { maximumFractionDigits: 1 }).format(savingsPercent(best[0].unitPrice, next.unitPrice));
     callout.replaceChildren();
     const icon = document.createElement("span");
     icon.className = "winner-icon";
