@@ -38,6 +38,7 @@
 | [AccessMap](projects/accessmap/) | Review common accessibility issues in pasted HTML. | [Open app](https://ka2410.github.io/Solving/projects/accessmap/) |
 | [ReceiptVault Lite](projects/receiptvault-lite/) | Export purchase records in a password-protected encrypted file. | [Open app](https://ka2410.github.io/Solving/projects/receiptvault-lite/) |
 | [OpsRunbook](projects/opsrunbook/) | Run incident checklists and export timestamped execution records. | [Open app](https://ka2410.github.io/Solving/projects/opsrunbook/) |
+| [CSV Sentinel](projects/csv-sentinel/) | Inspect CSV/TSV exports for spreadsheet formula-injection risks and create a reviewed copy locally. | [Open app](https://ka2410.github.io/Solving/projects/csv-sentinel/) |
 
 ## Engineering principles
 
@@ -76,6 +77,7 @@
       accessmap/
       receiptvault-lite/
       opsrunbook/
+      csv-sentinel/
     scripts/
       build-pages.mjs
     .github/
@@ -110,6 +112,7 @@ Run project tests:
     node --test projects/accessmap/tests/*.test.js
     node --test projects/receiptvault-lite/tests/*.test.js
     node --test projects/opsrunbook/tests/*.test.js
+    node --test projects/csv-sentinel/tests/*.test.js
 
 Build the Pages site locally:
 

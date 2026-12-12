@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inspect CSV and TSV files for spreadsheet formula-injection risks locally in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CSV Sentinel · Spreadsheet safety check</title>
+<link rel="stylesheet" href="styles.css"><script src="core.js" defer></script><script src="app.js" defer></script>
+</head><body><main class="shell">
+<header class="top"><a class="brand" href="../../">SOLVING <span>/ CSV SENTINEL</span></a><span class="local">LOCAL-ONLY SCAN</span></header>
+<section class="hero"><p class="eyebrow">SPREADSHEET EXPORT SECURITY</p><h1>Catch formula traps<br><em>before the file travels.</em></h1><p class="intro">Inspect CSV and TSV data for cells that spreadsheet apps may interpret as formulas. Review findings, then export a mitigated copy.</p></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">01 / INPUT</p><h2>Bring a file into the scanner</h2></div><span class="step">10 MB MAX</span></div>
+<label class="drop" for="file-input"><span class="upload-icon">↑</span><strong>Choose CSV or TSV file</strong><small>Processed in this browser. Nothing is uploaded.</small><input id="file-input" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values"></label>
+<div class="or"><span>OR PASTE DATA</span></div><label class="sr-only" for="csv-input">Paste CSV or TSV content</label>
+<textarea id="csv-input" rows="6" spellcheck="false" placeholder="name,email,note&#10;Alex,alex@example.com,normal text&#10;Example,person@example.com,=HYPERLINK(&quot;https://example.invalid&quot;)"></textarea>
+<div class="actions"><button id="scan-paste" class="primary">Scan pasted data</button><button id="clear" class="quiet">Clear</button></div><p id="status" class="status" role="status" aria-live="polite">Ready for a CSV or TSV file.</p></section>
+<section id="results" class="panel results" hidden><div class="panel-head"><div><p class="eyebrow">02 / FINDINGS</p><h2>Review the cells</h2></div><span class="step">STATIC ANALYSIS</span></div>
+<div class="metrics"><div><strong id="finding-count">0</strong><span>Potentially risky cells</span></div><div><strong id="row-count">0</strong><span>Rows parsed</span></div><div><strong id="delimiter">Comma</strong><span>Detected delimiter</span></div></div>
+<ul id="finding-list" class="findings"></ul><div class="export"><div><p class="eyebrow">03 / EXPORT</p><h2>Apply a review profile</h2><p>Excel-tab mode prefixes flagged cells with a tab. Apostrophe mode prefixes them with a single quote. Both alter cell data.</p></div>
+<label for="profile">Mitigation profile<select id="profile"><option value="excel-tab">Excel-oriented tab prefix</option><option value="apostrophe">Apostrophe prefix</option></select></label><button id="download-safe" class="primary" disabled>Download mitigated CSV</button></div></section>
+<aside class="warning"><strong>Important limitation</strong><p>No CSV mitigation is universal across Excel, LibreOffice, Google Sheets, locales, and save/re-open workflows. A tab prefix can alter underlying values. Always test the downloaded file in the exact spreadsheet application and workflow used by recipients. This scanner is a review aid, not a security certification.</p></aside>
+<footer><span>CSV SENTINEL · v1.0</span><span>Offline by design · No analytics · No uploads</span></footer>
+</main></body></html>

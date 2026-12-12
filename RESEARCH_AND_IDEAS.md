@@ -52,3 +52,81 @@ This addendum records the first competitive checks made before implementing the 
 ## Go / no-go rule
 
 A project advances beyond MVP only when it has: reproducible test fixtures, a documented user problem, evidence from real users, a defensible distinction from the closest maintained alternative, and an explicit security/privacy review. A demo that merely works is not enough.
+
+
+## First autonomous idea-discovery cycle (2026-12-12)
+
+### Candidate pool: 30 hypotheses, not demand claims
+
+| # | Candidate | Pain hypothesis | Decision |
+|---:|---|---|---|
+| 1 | CSV Sentinel | Spreadsheet formula risks in shared exports | Selected: OWASP guidance and real security reports |
+| 2 | SQL Migration Review | Lock-heavy or destructive schema changes | Defer: mature PostgreSQL linters |
+| 3 | Webhook Payload Diff | Compare webhook retries and payload drift | Defer: integration context needed |
+| 4 | Log Secret Scrubber | Tokens leak into shared logs | Defer: overlaps BugPack and EnvShield |
+| 5 | API Error Contract Mapper | Inconsistent backend error shapes | Defer: crowded space |
+| 6 | Feature Flag Cleanup Report | Stale flags accumulate | Defer: source parsing required |
+| 7 | Time Zone Meeting Auditor | Unreasonable meeting hours | Defer: calendar tools dominate |
+| 8 | Invoice Payment Reminder Ledger | Freelancers lose overdue invoice follow-up | Defer: overlaps QuoteKit |
+| 9 | Warranty Expiry Organizer | Lost warranty dates and receipts | Defer: overlaps ReceiptVault Lite |
+| 10 | Accessible Form Error Tester | Missing labels and unclear errors | Defer: overlaps AccessMap |
+| 11 | Dependency License Snapshot | Hidden transitive license obligations | Defer: mature scanners |
+| 12 | Markdown Link Rot Checker | Broken documentation links | Defer: established CLI tools |
+| 13 | JSON Schema Fixture Generator | Repetitive valid/invalid fixtures | Defer: existing generators |
+| 14 | Email Header Explainer | Confusing authentication/routing headers | Defer: protocol UX needed |
+| 15 | Browser Storage Inspector | Hard-to-understand browser storage | Defer: DevTools solve this |
+| 16 | Screenshot PII Blur Queue | PII leaks in support screenshots | Defer: image false-negative risk |
+| 17 | DNS Change Planner | Fear of breaking DNS migrations | Defer: provider-specific live checks |
+| 18 | Backup Retention Calculator | Retention/storage tradeoff errors | Defer: adjacent existing tools |
+| 19 | Meeting Notes Action Extractor | Tasks lost in notes | Reject: generic AI wrapper |
+| 20 | Study Spaced-Repetition Planner | Syllabus-to-study planning | Defer: broad market, evidence needed |
+| 21 | Arabic CSV Encoding Inspector | Arabic export corruption | Defer: cellsafe already targets Arabic/UTF-8 |
+| 22 | Product SKU Normalizer | Supplier SKU inconsistency | Defer: domain interviews needed |
+| 23 | Return Policy Comparator | Confusing return terms | Defer: freshness/jurisdiction complexity |
+| 24 | Privacy Policy Change Watch | Meaningful policy changes hidden | Defer: overlaps PolicyDiff |
+| 25 | PDF Metadata Inspector | Hidden author/device metadata | Defer: robust parser needed |
+| 26 | Image EXIF Batch Cleaner | Location metadata in shared photos | Defer: adjacent to UploadReady |
+| 27 | Cron Timezone Explainer | DST schedule confusion | Defer: overlaps CronPilot |
+| 28 | Form CSV Import Validator | Import failures discovered too late | Defer: overlaps CleanSheet/DataPort |
+| 29 | Open Redirect Test Fixture | Reproducible redirect validation | Defer: user evidence needed |
+| 30 | Incident Timeline Merger | Manual timestamp reconciliation | Defer: overlaps OpsRunbook |
+
+### Scoring rubric
+
+Finalists use 1–5 scores: problem evidence (25%), severity/frequency (20%), differentiation (20%), feasibility (15%), usefulness/reach (10%), maintenance/security posture (10%). Scores are screening judgments, not market measurements.
+
+### Selected finalist: CSV Sentinel
+
+| Criterion | Score | Reason |
+|---|---:|---|
+| Problem evidence | 5/5 | OWASP WSTG covers formula prefixes, quote/separator breakout, Unicode variants, and save/re-open caveats; public security reports document real export findings |
+| Severity/frequency | 4/5 | CSV exports are common in admin/support/finance; impact depends on recipient and spreadsheet settings |
+| Differentiation | 3/5 | Libraries and CLI scanners are strong; wedge is a no-install local artifact review UI |
+| Feasibility | 5/5 | Static browser parser and downloadable output, no backend |
+| Usefulness/reach | 4/5 | Relevant to developers and operations staff |
+| Maintenance/security | 4/5 | Small offline app; heuristics and mitigations are explicitly limited |
+
+**Decision:** ship one focused MVP, not ten shallow variations. It does not replace server-side export hardening, source-code scanning, or spreadsheet-specific testing.
+
+### Competitive comparison
+
+- **OWASP WSTG / CSV Injection:** authoritative security explanation and testing checklist, not a ready-to-use artifact scanner.
+- **cellsafe:** Python package for auditing and safe CSV writing, including encoding features; requires Python/package usage.
+- **csvfend:** Go static-analysis gate for risky CSV-writing source code; scans source patterns rather than a selected CSV artifact.
+- **go-safe-csv-writer:** Go library for safe CSV writing; aimed at application developers rather than manual artifact review.
+
+### Sources
+
+- OWASP WSTG: https://wstg.owasp.org/latest/11-Injection/18-CSV_Injection/
+- OWASP CSV Injection: https://owasp.org/www-community/attacks/CSV_Injection
+- Netresearch TimeTracker security issue #318 (2026-06-10): https://github.com/netresearch/timetracker/issues/318
+- OpenProject advisory: https://github.com/opf/openproject/security/advisories/GHSA-fv8m-h8hc-57gq
+- cellsafe: https://pypi.org/project/cellsafe/
+- csvfend: https://github.com/jay-tank/csvfend
+- go-safe-csv-writer: https://github.com/samber/go-safe-csv-writer
+
+Public topic listings were discovery signals only; the comparison relies on OWASP and project documentation, not star counts.
+
+### Deferred validation
+
+Parser and mitigation behavior have automated tests. The app has **not** been tested in real Excel/LibreOffice/Google Sheets installations or with real users. Validate benign fixtures through open/save/close/re-open in target applications and interview at least five developers or operations users before claiming spreadsheet compatibility.

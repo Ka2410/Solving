@@ -4,6 +4,9 @@ Notable repository changes are recorded here. Individual project behavior and li
 
 ## 2026-12-12
 
+### Added
+- **CSV Sentinel:** local CSV/TSV formula-injection review with cell coordinates, conservative detection, and explicitly caveated mitigation exports.
+
 ### Improved
 - **RestoreProof:** introduced folder-aware v2 SHA-256 manifests, manifest import, legacy v1 verification, duplicate-path validation, and explicit missing/mismatch/ambiguous/unexpected results.
 - Expanded RestoreProof coverage for same-name files in different folders, malformed manifests, tampered data, missing files, and unexpected files.
