@@ -20,7 +20,7 @@ function decodeBase64Url(segment) {
 export function decodeJwt(token) {
   if (typeof token !== "string") throw new TypeError("Token must be text.");
   const parts = token.trim().split(".");
-  if (parts.length !== 3 || parts.some(part => !part)) throw new Error("A compact JWT must contain three non-empty segments.");
+  if (parts.length !== 3 || !parts[0] || !parts[1] || !/^[A-Za-z0-9_-]*$/.test(parts[2])) throw new Error("A compact JWT must contain three valid segments.");
   let header, payload;
   try { header = JSON.parse(decodeBase64Url(parts[0])); }
   catch (error) { throw new Error("Header: " + error.message); }
