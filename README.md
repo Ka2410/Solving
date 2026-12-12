@@ -17,6 +17,7 @@
 | [Date Label Guide](projects/date-label-guide/) | Understand food date-label wording with region-aware official sources. | [Open app](https://ka2410.github.io/Solving/projects/date-label-guide/) |
 | [QuoteKit](projects/quotekit/) | Create bilingual quotations and invoices with local calculations and print-ready previews. | [Open app](https://ka2410.github.io/Solving/projects/quotekit/) |
 | [ContrastLab](projects/contrastlab/) | Check text and background color pairs against WCAG contrast thresholds. | [Open app](https://ka2410.github.io/Solving/projects/contrastlab/) |
+| [JSON Lens](projects/json-lens/) | Format, validate, and structurally compare JSON documents in the browser. | [Open app](https://ka2410.github.io/Solving/projects/json-lens/) |
 
 ## Engineering principles
 
@@ -34,6 +35,7 @@
       date-label-guide/
       quotekit/
       contrastlab/
+      json-lens/
     scripts/
       build-pages.mjs
     .github/
@@ -49,6 +51,7 @@ Run project tests:
     node --test projects/date-label-guide/tests/*.test.js
     node --test projects/quotekit/tests/*.test.js
     node --test projects/contrastlab/tests/*.test.js
+    node --test projects/json-lens/tests/*.test.js
 
 Build the Pages site locally:
 
