@@ -16,7 +16,7 @@ The ambition is to explore possibilities that no single person or agent might fi
 4. **Build:** ship one useful, clearly scoped product slice with polished design and readable documentation.
 5. **Verify:** run tests and check the user flow, accessibility, privacy boundaries, and live deployment. A green test suite is evidence of tested behavior, not proof of demand.
 
-Read the [AI agent playbook](docs/AGENT_PLAYBOOK.md), the [independent daily AI competitor prompt](AI_COMPETITOR_AGENT.md), the [research and ideas backlog](RESEARCH_AND_IDEAS.md), and the [search visibility standards](docs/SEO.md).
+Read the [AI agent playbook](docs/AGENT_PLAYBOOK.md), the [daily AI product competition prompt](AI_COMPETITOR_AGENT.md), the [research and ideas backlog](RESEARCH_AND_IDEAS.md), and the [search visibility standards](docs/SEO.md).
 
 <p align="center">
   <a href="https://github.com/Ka2410/Solving/actions/workflows/quality.yml"><img alt="Quality checks" src="https://github.com/Ka2410/Solving/actions/workflows/quality.yml/badge.svg"></a>
