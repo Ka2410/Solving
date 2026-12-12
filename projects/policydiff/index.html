@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two pasted policy versions and surface added, removed and changed paragraphs locally.">
+<meta name="theme-color" content="#101827">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PolicyDiff | Solving</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body><main class="shell"><header><a href="../../">← Solving</a><span>LOCAL-FIRST TOOL</span></header><section class="hero"><p class="eyebrow">SOLVING / PRODUCT LAB</p><h1>PolicyDiff</h1><p>Understand what changed between two policy texts</p><p class="intro">Privacy policies and terms change over time, but diffs can be hard to read. PolicyDiff compares text and labels changed paragraphs. It does not interpret legal meaning or provide legal advice.</p></section><section class="panel"><h2>Workspace</h2><div class="split"><label>Older version<textarea id="before" rows="12"></textarea></label><label>Newer version<textarea id="after" rows="12"></textarea></label></div><div class="actions"><button id="compare">Compare versions</button><button id="sample" class="secondary">Load sample</button></div><div id="output" class="results" aria-live="polite">Paste two policy versions.</div></section><footer>Runs locally in this browser. No analytics, accounts, or network requests. <a href="https://github.com/Ka2410/Solving/tree/main/projects/policydiff">Source & documentation</a></footer></main></body></html>

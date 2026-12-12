@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paste diagnostic output and get safe, read-only checks for Node, npm, Python, PATH and ports.">
+<meta name="theme-color" content="#101827">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EnvDoctor | Solving</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body><main class="shell"><header><a href="../../">← Solving</a><span>LOCAL-FIRST TOOL</span></header><section class="hero"><p class="eyebrow">SOLVING / PRODUCT LAB</p><h1>EnvDoctor</h1><p>Explain common local environment problems</p><p class="intro">Environment failures are often caused by version mismatches, missing executables, or occupied ports. EnvDoctor parses pasted diagnostics and suggests checks without executing commands or changing your machine.</p></section><section class="panel"><h2>Workspace</h2><label>Paste diagnostic output<textarea id="input" rows="12" placeholder="node -v&#10;npm -v&#10;python --version&#10;Port 3000: EADDRINUSE&#10;PATH=..."></textarea></label><div class="actions"><button id="analyze">Analyze</button><button id="sample" class="secondary">Load sample</button></div><div id="output" aria-live="polite" class="results">Paste output to see findings.</div></section><footer>Runs locally in this browser. No analytics, accounts, or network requests. <a href="https://github.com/Ka2410/Solving/tree/main/projects/envdoctor">Source & documentation</a></footer></main></body></html>

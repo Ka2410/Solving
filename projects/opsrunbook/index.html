@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Create an incident checklist, track owners and completion, then export a timestamped incident record.">
+<meta name="theme-color" content="#101827">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OpsRunbook | Solving</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body><main class="shell"><header><a href="../../">← Solving</a><span>LOCAL-FIRST TOOL</span></header><section class="hero"><p class="eyebrow">SOLVING / PRODUCT LAB</p><h1>OpsRunbook</h1><p>Run repeatable incident checklists with evidence</p><p class="intro">During an incident, teams need a small, shared sequence of checks rather than scattered notes. OpsRunbook creates structured checklists and exports the execution record. It does not execute commands or replace an incident-management platform.</p></section><section class="panel"><h2>Workspace</h2><label>Incident title<input id="title" placeholder="API latency spike"></label><label>Owner<input id="owner" placeholder="On-call engineer"></label><label>Checklist items<textarea id="items" rows="8" placeholder="Confirm alert and scope&#10;Check recent deployments&#10;Review service health"></textarea></label><div class="actions"><button id="start">Create runbook</button><button id="export" class="secondary">Export incident record</button></div><div id="output" class="results" aria-live="polite">Create a checklist to begin.</div></section><footer>Runs locally in this browser. No analytics, accounts, or network requests. <a href="https://github.com/Ka2410/Solving/tree/main/projects/opsrunbook">Source & documentation</a></footer></main></body></html>

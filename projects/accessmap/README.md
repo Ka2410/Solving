@@ -1,0 +1,36 @@
+# AccessMap
+
+Find common accessible-name, image-alt, heading and form-label problems with actionable pointers.
+
+## Problem
+
+Automated accessibility checks catch only a subset of barriers. AccessMap checks common structural issues in pasted HTML and gives a practical review list. It is not a WCAG conformance certification.
+
+## MVP scope
+
+- One focused workflow with no account or server dependency.
+- Local browser processing and explicit export.
+- Keyboard-operable controls and responsive layout.
+- Automated tests for the core logic.
+
+## Run
+
+Open `index.html` in a modern browser. Run the core tests from the repository root:
+
+```sh
+node --test projects/accessmap/tests/*.test.js
+```
+
+No build step or third-party runtime dependency is required.
+
+## Privacy and security
+
+The page has a restrictive Content Security Policy and makes no network requests. Data is processed in the current browser session. Review outputs before sharing. Browser-local processing does not protect against a compromised device, malicious browser extensions, or someone with access to the open session.
+
+## Limitations
+
+Static checks cover a small subset of accessibility issues. Keyboard, screen-reader, contrast, zoom, and human testing remain necessary.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

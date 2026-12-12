@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two OpenAPI JSON snapshots and flag removed operations, required parameters and schema fields.">
+<meta name="theme-color" content="#101827">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SchemaSentry | Solving</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body><main class="shell"><header><a href="../../">← Solving</a><span>LOCAL-FIRST TOOL</span></header><section class="hero"><p class="eyebrow">SOLVING / PRODUCT LAB</p><h1>SchemaSentry</h1><p>Catch obvious OpenAPI contract breaks before release</p><p class="intro">An API can compile while deployed clients still depend on the previous contract. SchemaSentry offers a deliberately scoped JSON-only first pass. It is not a replacement for mature OpenAPI diff engines.</p></section><section class="panel"><h2>Workspace</h2><div class="split"><label>Previous OpenAPI JSON<textarea id="before" rows="12" placeholder='{"openapi":"3.0.0","paths":{}}'></textarea></label><label>New OpenAPI JSON<textarea id="after" rows="12" placeholder='{"openapi":"3.0.0","paths":{}}'></textarea></label></div><div class="actions"><button id="compare">Compare contracts</button><button id="sample" class="secondary">Load breaking example</button></div><div id="output" aria-live="polite" class="results">Add two JSON specifications.</div></section><footer>Runs locally in this browser. No analytics, accounts, or network requests. <a href="https://github.com/Ka2410/Solving/tree/main/projects/schemasentry">Source & documentation</a></footer></main></body></html>

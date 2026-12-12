@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Convert CSV to JSON and JSON records to CSV locally, with quoted-field parsing and safe previews.">
+<meta name="theme-color" content="#101827">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DataPort | Solving</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body><main class="shell"><header><a href="../../">← Solving</a><span>LOCAL-FIRST TOOL</span></header><section class="hero"><p class="eyebrow">SOLVING / PRODUCT LAB</p><h1>DataPort</h1><p>Move simple datasets between CSV and JSON</p><p class="intro">Data exports are often trapped in incompatible formats. DataPort starts with transparent CSV and JSON conversion, strict validation, and local processing. It does not claim to migrate proprietary application backups.</p></section><section class="panel"><h2>Workspace</h2><label>Input format<select id="mode"><option value="csv-json">CSV → JSON</option><option value="json-csv">JSON → CSV</option></select></label><label>Paste data<textarea id="input" rows="12" placeholder='name,role&#10;Karam,developer'></textarea></label><div class="actions"><button id="convert">Convert</button><button id="sample" class="secondary">Load sample</button><button id="download" class="secondary">Download result</button></div><pre id="output" aria-live="polite">Converted data appears here.</pre></section><footer>Runs locally in this browser. No analytics, accounts, or network requests. <a href="https://github.com/Ka2410/Solving/tree/main/projects/dataport">Source & documentation</a></footer></main></body></html>

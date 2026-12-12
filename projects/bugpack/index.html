@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn raw logs into a reviewable, redacted bug report. Everything runs in this browser tab.">
+<meta name="theme-color" content="#101827">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>BugPack | Solving</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body><main class="shell"><header><a href="../../">← Solving</a><span>LOCAL-FIRST TOOL</span></header><section class="hero"><p class="eyebrow">SOLVING / PRODUCT LAB</p><h1>BugPack</h1><p>Reproducible bug reports, without leaking secrets</p><p class="intro">Bug reports often arrive without context, and pasted logs can contain tokens or personal data. BugPack structures the report and flags likely secrets before export.</p></section><section class="panel"><h2>Workspace</h2><label>Issue title<input id="title" maxlength="120" placeholder="App crashes after sign in"></label><label>Environment<input id="environment" placeholder="Windows 11 · Node 22 · Chrome"></label><label>Steps to reproduce<textarea id="steps" rows="3" placeholder="1. Open settings&#10;2. Select..."></textarea></label><label>Logs<textarea id="logs" rows="8" placeholder="Paste logs here. Review redactions before export."></textarea></label><label class="check"><input id="redact" type="checkbox" checked> Redact likely secrets</label><div class="actions"><button id="preview">Build report</button><button id="copy" class="secondary">Copy Markdown</button><button id="download" class="secondary">Download</button></div><pre id="output" aria-live="polite">Your report preview appears here.</pre></section><footer>Runs locally in this browser. No analytics, accounts, or network requests. <a href="https://github.com/Ka2410/Solving/tree/main/projects/bugpack">Source & documentation</a></footer></main></body></html>
