@@ -26,6 +26,7 @@
 | [BillSplit](projects/billsplit/) | Split bills with discounts, tax, service, tip, and exact minor-unit allocation. | [Open app](https://ka2410.github.io/Solving/projects/billsplit/) |
 | [EnvShield](projects/envshield/) | Generate a safer .env.example by flagging and redacting likely secrets locally. | [Open app](https://ka2410.github.io/Solving/projects/envshield/) |
 | [CommitSmith](projects/commitsmith/) | Compose Conventional Commit messages with scope, breaking-change, and issue validation. | [Open app](https://ka2410.github.io/Solving/projects/commitsmith/) |
+| [TableForge](projects/tableforge/) | Convert CSV and TSV data into safe, clean Markdown tables. | [Open app](https://ka2410.github.io/Solving/projects/tableforge/) |
 
 ## Engineering principles
 
@@ -52,6 +53,7 @@
       billsplit/
       envshield/
       commitsmith/
+      tableforge/
     scripts/
       build-pages.mjs
     .github/
