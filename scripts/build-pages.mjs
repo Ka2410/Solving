@@ -20,8 +20,8 @@ for(const d of dirs){
  const meta=(name,content)=>'<meta name="'+name+'" content="'+esc(content)+'">';
  const property=(name,content)=>'<meta property="'+name+'" content="'+esc(content)+'">';
  if(page.includes("</head>")){
-  const titleTag=page.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim()||title+" · Solving";
-  const description=page.match(/<meta\\s+name=["']description["']\\s+content=["']([^"']*)["']/i)?.[1]||desc;
+  const titleTag=page.match(/<title>(.*?)<\/title>/i)?.[1]?.trim()||title+" · Solving";
+  const description=page.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1]||desc;
   const additions='<link rel="canonical" href="'+canonical+'">'+property("og:type","website")+property("og:title",titleTag)+property("og:description",description)+property("og:url",canonical)+meta("twitter:card","summary")+meta("twitter:title",titleTag)+meta("twitter:description",description);
   if(!/rel=["']canonical["']/i.test(page))page=page.replace("</head>",additions+"</head>");
   await writeFile(pagePath,page);
@@ -34,9 +34,9 @@ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 await writeFile(path.join(out,"index.html"),html.replace("</head>",'<link rel="canonical" href="'+site+'/"><meta property="og:url" content="'+site+'/"></head>'));
 await writeFile(path.join(out,"gallery.css"),await readFile(path.join(root,"gallery.css"),"utf8").catch(()=>""));
 const urls=[site+"/",...projects.map(p=>p.canonical)];
-const xml='<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join("\\n")+"\\n</urlset>\\n";
+const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join("\n")+"\n</urlset>\n";
 await writeFile(path.join(out,"sitemap.xml"),xml);
-await writeFile(path.join(out,"robots.txt"),"User-agent: *\\nAllow: /\\nSitemap: "+site+"/sitemap.xml\\n");
+await writeFile(path.join(out,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: "+site+"/sitemap.xml\\n");
 await writeFile(path.join(out,"404.html"),'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Solving</title><link rel="stylesheet" href="./gallery.css"><main class="shell"><h1>Page not found.</h1><p>This project page may have moved.</p><a href="./">Return to the Solving project gallery</a></main></html>');
 
 await writeFile(path.join(out,".nojekyll"),"");
