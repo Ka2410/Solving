@@ -4,6 +4,11 @@ Notable repository changes are recorded here. Individual project behavior and li
 
 ## 2026-12-12
 
+### Improved
+- **RestoreProof:** introduced folder-aware v2 SHA-256 manifests, manifest import, legacy v1 verification, duplicate-path validation, and explicit missing/mismatch/ambiguous/unexpected results.
+- Expanded RestoreProof coverage for same-name files in different folders, malformed manifests, tampered data, missing files, and unexpected files.
+- Quality checks now cover 145 passing tests across 26 project and repository test suites.
+
 ### Added
 - **TextDiff:** local line-level text comparison with whitespace-insensitive matching and bounded LCS memory.
 - **BillSplit:** bill calculations with discount, tax, service charge, tip, and exact minor-unit distribution.
