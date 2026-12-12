@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: \${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,8 +30,8 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t test_files < <(find projects -type f -path "*/tests/*.test.js" | sort)
-          (("\${#test_files[@]}" > 0)) || { echo "No project tests found"; exit 1; }
-          for test_file in "\${test_files[@]}"; do
+          (("${#test_files[@]}" > 0)) || { echo "No project tests found"; exit 1; }
+          for test_file in "${test_files[@]}"; do
             echo "Testing $test_file"
             node --test "$test_file"
           done
