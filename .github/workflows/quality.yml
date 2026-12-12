@@ -25,6 +25,7 @@ jobs:
             echo "Testing $test_file"
             node --test "$test_file"
           done
+          node --test scripts/tests/*.test.mjs
       - name: Check all project JavaScript
         shell: bash
         run: |
