@@ -33,7 +33,7 @@ function parseField(source, spec) {
 
 export function parseCron(expression) {
   if (typeof expression !== "string") throw new TypeError("Cron expression must be text.");
-  const fields = expression.trim().split(/\\s+/);
+  const fields = expression.trim().split(/\s+/);
   if (fields.length !== 5) throw new Error("Use five fields: minute hour day month weekday.");
   return { expression: fields.join(" "), fields: fields.map((field, index) => parseField(field, SPECS[index])) };
 }
