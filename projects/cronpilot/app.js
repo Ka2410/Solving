@@ -15,7 +15,7 @@ function render() {
       card.append(label, values, range); fields.append(card);
     });
     const reference = new Date(from.value);
-    if (!from.value || Number.isNaN(reference.getTime())) throw new Error("Choose a valid reference date and time.");
+    if (!from.value || Number.isNaN(reference.getTime())) throw new Error("Choose a valid reference date and time in your local timezone.");
     const occurrences = nextRuns(expression.value, reference, 5);
     if (!occurrences.length) { const item = document.createElement("li"); item.className = "empty"; item.textContent = "No matching runs found in the next 366 days."; runs.append(item); }
     else occurrences.forEach(date => { const item = document.createElement("li"); const time = document.createElement("time"); time.dateTime = date.toISOString(); time.textContent = date.toISOString().replace("T"," ").slice(0,16) + " UTC"; item.append(time); runs.append(item); });
