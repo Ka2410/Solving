@@ -16,7 +16,8 @@ function render() {
       const value = document.createElement("span"); value.textContent = claim.valid ? claim.date + " · " + claim.status : claim.message;
       row.append(key, value); times.append(row);
     });
-    $(".signature").textContent = "Signature segment: " + (result.signaturePresent ? "present" : "empty") + "; this tool does not verify it.";\n    output.hidden = false;
+    $(".signature").textContent = "Signature segment: " + (result.signaturePresent ? "present" : "empty") + "; this tool does not verify it.";
+    output.hidden = false;
   } catch (exception) { error.textContent = exception.message; error.hidden = false; }
 }
 $("#decode").addEventListener("click", render);
