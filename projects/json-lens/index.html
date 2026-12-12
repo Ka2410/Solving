@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><meta name="description" content="Format, validate, and compare JSON locally in your browser.">
+<title>JSON Lens | Format · Validate · Diff</title><link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./"><span class="logo">{ }</span>JSON Lens</a><span class="local"><i></i> Local processing</span></header>
+<main class="shell">
+<section class="hero"><span class="eyebrow">A DEVELOPER'S POCKET TOOL</span><h1>See your JSON<br><span>clearly.</span></h1><p>Format messy payloads, validate syntax, and compare two JSON documents with a readable structural diff. Everything stays in this browser tab.</p></section>
+<section class="toolbar" aria-label="JSON actions"><div class="mode-label"><strong>JSON workspace</strong><span>Two documents · One clear diff</span></div><div class="actions"><button id="formatLeft" class="button button-quiet" type="button">Format left</button><button id="formatRight" class="button button-quiet" type="button">Format right</button><button id="swap" class="button button-quiet" type="button">⇄ Swap</button><button id="compare" class="button button-primary" type="button">Compare JSON</button></div></section>
+<section class="editors">
+<article class="editor-card"><div class="editor-head"><div><span class="pane-tag">01 / SOURCE</span><h2>Original JSON</h2></div><span id="leftStatus" class="status">Ready</span></div><textarea id="left" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Original JSON editor"></textarea><div class="editor-foot"><button id="validateLeft" class="text-button" type="button">Validate JSON</button><button id="copyLeft" class="text-button" type="button">Copy formatted</button></div></article>
+<article class="editor-card"><div class="editor-head"><div><span class="pane-tag">02 / TARGET</span><h2>Updated JSON</h2></div><span id="rightStatus" class="status">Ready</span></div><textarea id="right" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Updated JSON editor"></textarea><div class="editor-foot"><button id="validateRight" class="text-button" type="button">Validate JSON</button><button id="copyRight" class="text-button" type="button">Copy formatted</button></div></article>
+</section>
+<section class="diff-card"><div class="diff-head"><div><span class="pane-tag">03 / ANALYSIS</span><h2>Structural differences</h2></div><span id="diffCount" class="diff-count">Not compared yet</span></div><div id="summary" class="summary" hidden></div><div id="diffResults" class="diff-results"><div class="empty"><span>⌁</span><strong>Your diff will appear here</strong><p>Enter JSON in both editors and select Compare JSON.</p></div></div></section>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+<section class="privacy-note"><strong>Private by default</strong><p>Parsing, formatting, and comparison run locally. JSON Lens has no upload endpoint, account, analytics, or remote processing. Do not paste secrets into a shared device.</p></section>
+<footer><span>JSON Lens · Built for focused debugging</span><span>Uses standard JSON parsing and JSON Pointer-style paths.</span></footer>
+</main><script type="module" src="./src/app.js"></script>
+</body></html>
