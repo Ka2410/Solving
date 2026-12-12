@@ -1,0 +1,10 @@
+{
+  "name": "cleansheet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A private, local-first CSV cleaner that runs entirely in your browser.",
+  "scripts": { "test": "node --test", "check": "node --check src/csv-engine.js && node --check src/app.js && npm test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
