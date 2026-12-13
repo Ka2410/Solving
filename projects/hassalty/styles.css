@@ -27,3 +27,12 @@ summary{cursor:pointer;padding:8px 0}
 li{overflow-wrap:anywhere}
 :focus-visible{outline:2px solid #82baff;outline-offset:3px}
 footer{margin-top:32px;border-top:1px solid #2b4237;padding-top:12px}
+
+@media(max-width:600px){
+  main{width:calc(100% - 24px);padding:16px 0 32px}
+  section{margin-top:20px}
+  .row{align-items:stretch}
+  .row>button{flex:1 1 100%}
+  .order{padding:12px}
+  footer{padding-top:12px}
+}

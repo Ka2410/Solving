@@ -11,13 +11,18 @@
 </head>
 <body>
   <main>
-    <header>
-      <a href="../../">Solving</a>
-      <h1>نجدة العربي</h1>
-      <p>الترجمة طالعة <bdi dir="ltr">ÇáÓáÇã</bdi> أو <bdi dir="ltr">Ø§Ù„</bdi>؟ اختار الملفات ونزّلها UTF-8. كل حاجة بتحصل على جهازك، ومفيش رفع.</p>
+    <header class="hero">
+      <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">S</span><span>Solving <bdi dir="ltr">/ TOOLS</bdi></span></a>
+      <div class="hero-copy">
+        <p class="eyebrow">إصلاح محلي · بدون رفع ملفات</p>
+        <h1>نجدة العربي</h1>
+        <p>الترجمة طالعة <bdi dir="ltr">ÇáÓáÇã</bdi> أو <bdi dir="ltr">Ø§Ù„</bdi>؟ أصلح ملفات الترجمة والنصوص ونزّل نسخة UTF‑8. كل حاجة بتحصل على جهازك.</p>
+      </div>
+      <div class="hero-sample" aria-hidden="true"><span dir="ltr">ÇáÓáÇã</span><b>←</b><strong>السلام</strong><small>ترميز مقروء من جديد</small></div>
     </header>
 
-    <section aria-labelledby="files-title">
+    <div class="workspace">
+    <section class="work-card file-card" aria-labelledby="files-title">
       <h2 id="files-title">ملفات</h2>
       <div id="drop" class="drop">
         <label for="file-input">اختار ملفات أو اسحبها هنا</label>
@@ -29,7 +34,7 @@
       <div id="results" aria-live="polite"></div>
     </section>
 
-    <section aria-labelledby="text-title">
+    <section class="work-card text-card" aria-labelledby="text-title">
       <h2 id="text-title">أو الصق نص</h2>
       <label for="paste">النص المتلخبط</label>
       <textarea id="paste" rows="4" dir="auto"></textarea>
@@ -39,6 +44,7 @@
       <button id="copy-text" type="button">انسخ النتيجة</button>
       <p id="text-status" role="status"></p>
     </section>
+    </div>
 
     <footer>
       <p>لو الحروف اتحولت لعلامات استفهام قبل ما توصلك، مستحيل ترجع. الإصلاح التلقائي تخمين: راجع المعاينة.</p>
