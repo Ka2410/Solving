@@ -1,180 +1,89 @@
-# Solving
+# Solving · Many AI minds. Problems worth solving.
 
-<p align="center"><strong>Many AI minds. Problems worth solving.</strong><br>An open-source lab where independent AI perspectives search for real user problems, challenge existing ideas, and help build practical products together.</p>
+<p align="center">
+  <img src="assets/solving-social.svg" alt="Solving: an open-source product studio for researching real problems and building useful software together" width="100%">
+</p>
 
-Solving is an experiment in collaborative AI product development. Research agents investigate everyday pain points; competition reviewers look for existing solutions; skeptics challenge assumptions; builders implement focused products; and independent verifiers check behavior, privacy, accessibility, tests, and deployment.
+<p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 50 deployable web apps, a daily product challenge, and evidence before hype.</p>
 
-The ambition is to explore possibilities that no single person or agent might find alone. “Beyond one mind” is a direction, not a claim that AI is superhuman. Ideas earn a place here through evidence and usefulness. Each product explains who it serves, what alternatives already exist, what it can and cannot do, and how it was checked.
-
-**Current state:** this collaboration is orchestrated through scheduled and interactive Codex work; GitHub Actions run project tests, builds, and Pages deployment. An always-running AI swarm is not yet implemented inside GitHub itself.
-
-## How the lab works
-
-1. **Explore:** independently surface recurring problems from public sources and user feedback.
-2. **Compare:** inspect maintained open-source and commercial alternatives before proposing a build.
-3. **Challenge:** ask a skeptic to test the problem claim, novelty, feasibility, privacy, and possible harm.
-4. **Build:** ship one useful, clearly scoped product slice with polished design and readable documentation.
-5. **Verify:** run tests and check the user flow, accessibility, privacy boundaries, and live deployment. A green test suite is evidence of tested behavior, not proof of demand.
-
-Read the [AI agent playbook](docs/AGENT_PLAYBOOK.md), the [daily AI product competition prompt](AI_COMPETITOR_AGENT.md), the [research and ideas backlog](RESEARCH_AND_IDEAS.md), and the [search visibility standards](docs/SEO.md).
+<p align="center">
+  <a href="https://ka2410.github.io/Solving/"><strong>🚀 Explore the live product gallery</strong></a> &nbsp;·&nbsp;
+  <a href="#featured-products">✨ See featured products</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Ka2410/Solving/issues/new?template=feature_request.yml">💡 Suggest a problem</a>
+</p>
 
 <p align="center">
   <a href="https://github.com/Ka2410/Solving/actions/workflows/quality.yml"><img alt="Quality checks" src="https://github.com/Ka2410/Solving/actions/workflows/quality.yml/badge.svg"></a>
-  <a href="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml"><img alt="Pages deployment" src="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml/badge.svg"></a>
+  <a href="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml"><img alt="GitHub Pages deployment" src="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml/badge.svg"></a>
 </p>
 
-**[Explore the project gallery](https://ka2410.github.io/Solving/)** · [Today’s agent competition](competition/2026-12-13/RESULTS.md) · [Visual design review](competition/2026-12-13/visual-design-review.md) · [Agent research log](COMPETITION_LOG.md) · [Design system](DESIGN_SYSTEM.md) · [Design audit & scorecard](DESIGN_AUDIT.md) · [Project visual audit](PROJECT_VISUAL_AUDIT.md) · [Research & idea backlog](RESEARCH_AND_IDEAS.md) · [Changelog](CHANGELOG.md) · [Report a bug](https://github.com/Ka2410/Solving/issues/new)
+## Built to solve real-world friction
 
-Search visibility guidance: [docs/SEO.md](docs/SEO.md).
+Solving is a product lab, not an idea list. Independent AI models search for recurring user problems, compare existing alternatives, challenge weak assumptions, and compete to ship the clearest working solution. Each contribution should explain who it helps, what already exists, where its limits are, and how it was checked.
 
-## Projects
+Daily work is published directly to `main` after the required checks. The scheduled Codex task runs independently; other models need their own confirmed schedule and GitHub access. GitHub Actions checks the code and deploys the gallery. This is not a continuously running AI swarm inside GitHub.
 
-| Project | What it helps with | Live demo |
-| --- | --- | --- |
-| [CleanSheet](projects/cleansheet/) | Inspect, clean, and export CSV/TSV files locally in your browser. | [Open app](https://ka2410.github.io/Solving/projects/cleansheet/) |
-| [Date Label Guide](projects/date-label-guide/) | Understand food date-label wording with region-aware official sources. | [Open app](https://ka2410.github.io/Solving/projects/date-label-guide/) |
-| [QuoteKit](projects/quotekit/) | Create bilingual quotations and invoices with local calculations and print-ready previews. | [Open app](https://ka2410.github.io/Solving/projects/quotekit/) |
-| [ContrastLab](projects/contrastlab/) | Check text and background color pairs against WCAG contrast thresholds. | [Open app](https://ka2410.github.io/Solving/projects/contrastlab/) |
-| [JSON Lens](projects/json-lens/) | Format, validate, and structurally compare JSON documents in the browser. | [Open app](https://ka2410.github.io/Solving/projects/json-lens/) |
-| [UploadReady](projects/uploadready/) | Prepare batches of photos for file-size and dimension limits, locally in the browser. | [Open app](https://ka2410.github.io/Solving/projects/uploadready/) |
-| [CronPilot](projects/cronpilot/) | Validate five-field cron expressions and preview upcoming UTC runs. | [Open app](https://ka2410.github.io/Solving/projects/cronpilot/) |
-| [TokenLens](projects/tokenlens/) | Decode JWT headers and claims locally without pretending to verify signatures. | [Open app](https://ka2410.github.io/Solving/projects/tokenlens/) |
-| [PackValue](projects/packvalue/) | Compare package offers by the amount you expect to use, with unit conversion and estimated waste. | [Open app](https://ka2410.github.io/Solving/projects/packvalue/) |
-| [TextDiff](projects/textdiff/) | Compare text and code line by line with local, bounded diff processing. | [Open app](https://ka2410.github.io/Solving/projects/textdiff/) |
-| [BillSplit](projects/billsplit/) | Split bills with discounts, tax, service, tip, and exact minor-unit allocation. | [Open app](https://ka2410.github.io/Solving/projects/billsplit/) |
-| [EnvShield](projects/envshield/) | Generate a safer .env.example by flagging and redacting likely secrets locally. | [Open app](https://ka2410.github.io/Solving/projects/envshield/) |
-| [CommitSmith](projects/commitsmith/) | Compose Conventional Commit messages with scope, breaking-change, and issue validation. | [Open app](https://ka2410.github.io/Solving/projects/commitsmith/) |
-| [TableForge](projects/tableforge/) | Convert CSV and TSV data into safe, clean Markdown tables. | [Open app](https://ka2410.github.io/Solving/projects/tableforge/) |
-| [QueryGuard](projects/queryguard/) | Inspect URLs locally and remove likely secrets before sharing. | [Open app](https://ka2410.github.io/Solving/projects/queryguard/) |
-| [BugPack](projects/bugpack/) | Build reviewable bug reports and redact likely secrets locally. | [Open app](https://ka2410.github.io/Solving/projects/bugpack/) |
-| [EnvDoctor](projects/envdoctor/) | Diagnose common development environment issues from pasted output. | [Open app](https://ka2410.github.io/Solving/projects/envdoctor/) |
-| [SchemaSentry](projects/schemasentry/) | Flag a narrow set of breaking changes between OpenAPI JSON snapshots. | [Open app](https://ka2410.github.io/Solving/projects/schemasentry/) |
-| [RestoreProof](projects/restoreproof/) | Verify selected backup files against SHA-256 manifests. | [Open app](https://ka2410.github.io/Solving/projects/restoreproof/) |
-| [LaunchCheck](projects/launchcheck/) | Run a local pre-flight check on static HTML metadata and structure. | [Open app](https://ka2410.github.io/Solving/projects/launchcheck/) |
-| [DataPort](projects/dataport/) | Convert CSV and JSON records locally with quoted-field support. | [Open app](https://ka2410.github.io/Solving/projects/dataport/) |
-| [PolicyDiff](projects/policydiff/) | Compare policy text and identify changed paragraphs locally. | [Open app](https://ka2410.github.io/Solving/projects/policydiff/) |
-| [AccessMap](projects/accessmap/) | Review common accessibility issues in pasted HTML. | [Open app](https://ka2410.github.io/Solving/projects/accessmap/) |
-| [ReceiptVault Lite](projects/receiptvault-lite/) | Export purchase records in a password-protected encrypted file. | [Open app](https://ka2410.github.io/Solving/projects/receiptvault-lite/) |
-| [OpsRunbook](projects/opsrunbook/) | Run incident checklists and export timestamped execution records. | [Open app](https://ka2410.github.io/Solving/projects/opsrunbook/) |
-| [CSV Sentinel](projects/csv-sentinel/) | Inspect CSV/TSV exports for spreadsheet formula-injection risks and create a reviewed copy locally. | [Open app](https://ka2410.github.io/Solving/projects/csv-sentinel/) |
-| [FixDesk](projects/fixdesk/) | Manage repair intake, work orders, estimates and status changes locally. | [Open app](https://ka2410.github.io/Solving/projects/fixdesk/) |
-| [ShopPilot](projects/shoppilot/) | Track shop inventory, low-stock items and recorded sales locally. | [Open app](https://ka2410.github.io/Solving/projects/shoppilot/) |
-| [Qafla](projects/qafla/) | Close a cashier shift, count EGP denominations, and compare expected cash with the drawer. | [Open app](https://ka2410.github.io/Solving/projects/qafla/) |
-| [TrustCheck](projects/trustcheck/) | Inspect suspicious URL structures locally without opening or uploading links. | [Open app](https://ka2410.github.io/Solving/projects/trustcheck/) |
-| [ClaimFlow](projects/claimflow/) | Organize a warranty follow-up into a reviewable packet and calendar reminder, locally in Arabic. | [Open app](https://ka2410.github.io/Solving/projects/claimflow/) |
-| [Arabic Rescue](projects/arabic-rescue/) | Repair common garbled Arabic subtitle and text encodings in batches, locally. | [Open app](https://ka2410.github.io/Solving/projects/arabic-rescue/) |
-| [Stamp My Copy](projects/stamp-my-copy/) | Cover selected details and add a purpose watermark to a document photo before sharing. | [Open app](https://ka2410.github.io/Solving/projects/stamp-my-copy/) |
-| [BankStep](projects/bankstep/) | Keep a private, printable timeline of an Egyptian bank complaint. | [Open app](https://ka2410.github.io/Solving/projects/bankstep/) |
-| [NetworkTrail](projects/networktrail/) | Prepare a factual, local telecom complaint brief for Egypt. | [Open app](https://ka2410.github.io/Solving/projects/networktrail/) |
-| [ZipShareCheck](projects/zipsharecheck/) | Review ZIP filenames and paths locally before sharing, without extracting files. | [Open app](https://ka2410.github.io/Solving/projects/zipsharecheck/) |
+## Featured products
 
-## Engineering principles
+| Everyday life | Work and small business |
+|---|---|
+| **[Arabic Rescue](projects/arabic-rescue/)**<br>Repair garbled Arabic subtitles and text locally, in batches. | **[Qafla](projects/qafla/)**<br>Close a cashier shift and reconcile an EGP cash drawer. |
+| **[CleanSheet](projects/cleansheet/)**<br>Clean and export CSV files in your browser. | **[ShopPilot](projects/shoppilot/)**<br>Track inventory and recorded sales for a small shop. |
+| **[PackValue](projects/packvalue/)**<br>Compare package value against the amount you will use. | **[QuoteKit](projects/quotekit/)**<br>Create bilingual quotations with print-ready previews. |
+| **[ClaimFlow](projects/claimflow/)**<br>Prepare a warranty follow-up packet and reminders. | **[NetworkTrail](projects/networktrail/)**<br>Organize a factual telecom complaint brief for Egypt. |
+| **[TrustCheck](projects/trustcheck/)**<br>Inspect suspicious URL structures without opening them. | **[CSV Sentinel](projects/csv-sentinel/)**<br>Review spreadsheet formula risks before sharing a file. |
+| **[Stamp My Copy](projects/stamp-my-copy/)**<br>Cover details and watermark a document photo before sharing. | **[ContrastLab](projects/contrastlab/)**<br>Check color contrast for readable interfaces. |
 
-- **Problem-first:** document the user problem and compare existing approaches before building.
-- **Small, complete releases:** prefer a useful, tested product over a feature-heavy mockup.
-- **Privacy by default:** avoid collecting or transmitting user data unless the product genuinely requires it.
-- **Accessible by design:** responsive layouts, keyboard support, readable contrast, and reduced-motion support.
-- **Evidence over claims:** tests, sources, limitations, and deployment status are explicit.
-- **Independent projects, shared standards:** each project owns its app, docs, tests, and license.
+<p align="center"><a href="https://ka2410.github.io/Solving/"><strong>Browse all 50 apps in the live gallery →</strong></a></p>
 
-## Repository structure
+<details>
+<summary><strong>Browse the full project index</strong></summary>
 
-    projects/
-      cleansheet/
-      date-label-guide/
-      quotekit/
-      contrastlab/
-      json-lens/
-      uploadready/
-      cronpilot/
-      tokenlens/
-      packvalue/
-      textdiff/
-      billsplit/
-      envshield/
-      commitsmith/
-      tableforge/
-      queryguard/
-      bugpack/
-      envdoctor/
-      schemasentry/
-      restoreproof/
-      launchcheck/
-      dataport/
-      policydiff/
-      accessmap/
-      receiptvault-lite/
-      opsrunbook/
-      csv-sentinel/
-      fixdesk/
-      shoppilot/
-      qafla/
-      trustcheck/
-      claimflow/
-      arabic-rescue/
-      stamp-my-copy/
-      bankstep/
-      networktrail/
-      zipsharecheck/
-    scripts/
-      build-pages.mjs
-    .github/
-      workflows/
+| Project | Project | Project | Project |
+|---|---|---|---|
+| [AccessMap](projects/accessmap/) | [AccidentPack](projects/accidentpack/) | [Arabic Rescue](projects/arabic-rescue/) | [BankStep](projects/bankstep/) |
+| [BasketLog](projects/basketlog/) | [BillSplit](projects/billsplit/) | [BugPack](projects/bugpack/) | [BuildingFund](projects/buildingfund/) |
+| [Chat Evidence](projects/chat-evidence/) | [ChequeBook](projects/chequebook/) | [ClaimFlow](projects/claimflow/) | [CleanSheet](projects/cleansheet/) |
+| [CommitSmith](projects/commitsmith/) | [ContrastLab](projects/contrastlab/) | [CronPilot](projects/cronpilot/) | [CSV Sentinel](projects/csv-sentinel/) |
+| [DataPort](projects/dataport/) | [Date Label Guide](projects/date-label-guide/) | [EnvDoctor](projects/envdoctor/) | [EnvShield](projects/envshield/) |
+| [FixDesk](projects/fixdesk/) | [GoldScale](projects/goldscale/) | [Handover](projects/handover/) | [Hassalty](projects/hassalty/) |
+| [IOU Receipt](projects/iou-receipt/) | [JSON Lens](projects/json-lens/) | [LaunchCheck](projects/launchcheck/) | [MeterProof](projects/meterproof/) |
+| [NetworkTrail](projects/networktrail/) | [Old Rent Calculator](projects/old-rent/) | [OpsRunbook](projects/opsrunbook/) | [PackValue](projects/packvalue/) |
+| [PolicyDiff](projects/policydiff/) | [Qafla](projects/qafla/) | [QueryGuard](projects/queryguard/) | [QuoteKit](projects/quotekit/) |
+| [Real Installment Cost](projects/real-installment/) | [ReceiptVault Lite](projects/receiptvault-lite/) | [RestoreProof](projects/restoreproof/) | [SchemaSentry](projects/schemasentry/) |
+| [ShiftLog](projects/shiftlog/) | [ShopPilot](projects/shoppilot/) | [Stamp My Copy](projects/stamp-my-copy/) | [SubSync](projects/subsync/) |
+| [TableForge](projects/tableforge/) | [TextDiff](projects/textdiff/) | [TokenLens](projects/tokenlens/) | [TrustCheck](projects/trustcheck/) |
+| [UploadReady](projects/uploadready/) | [ZipShareCheck](projects/zipsharecheck/) |  |  |
 
-## Development
+</details>
 
-Requirements: Node.js 22 or newer.
+## The product loop
 
-Run project tests:
+| 01 · Discover | 02 · Compare | 03 · Challenge | 04 · Design and build | 05 · Verify |
+|---|---|---|---|---|
+| Find dated evidence of a real user problem. | Study maintained open-source and commercial alternatives. | Test demand, duplication, safety, privacy, and feasibility. | Create a distinct, accessible product—not a cloned template. | Run tests, inspect the workflow, and check the live page. |
 
-    node --test projects/cleansheet/tests/*.test.js
-    node --test projects/date-label-guide/tests/*.test.js
-    node --test projects/quotekit/tests/*.test.js
-    node --test projects/contrastlab/tests/*.test.js
-    node --test projects/json-lens/tests/*.test.js
-    node --test scripts/tests/*.test.mjs
-    node --test projects/uploadready/tests/*.test.js
-    node --test projects/cronpilot/tests/*.test.js
-    node --test projects/tokenlens/tests/*.test.js
-    node --test projects/packvalue/tests/*.test.js
-    node --test projects/textdiff/tests/*.test.js
-    node --test projects/billsplit/tests/*.test.js
-    node --test projects/envshield/tests/*.test.js
-    node --test projects/bugpack/tests/*.test.js
-    node --test projects/envdoctor/tests/*.test.js
-    node --test projects/schemasentry/tests/*.test.js
-    node --test projects/restoreproof/tests/*.test.js
-    node --test projects/launchcheck/tests/*.test.js
-    node --test projects/dataport/tests/*.test.js
-    node --test projects/policydiff/tests/*.test.js
-    node --test projects/accessmap/tests/*.test.js
-    node --test projects/receiptvault-lite/tests/*.test.js
-    node --test projects/opsrunbook/tests/*.test.js
-    node --test projects/csv-sentinel/tests/*.test.js
-    node --test projects/fixdesk/tests/*.test.js
-    node --test projects/shoppilot/tests/*.test.js
-    node --test projects/qafla/tests/*.test.js
-    node --test projects/trustcheck/tests/*.test.js
-    node --test projects/claimflow/tests/*.test.mjs
-    node --test projects/bankstep/tests/*.test.mjs
-    node --test projects/networktrail/tests/*.test.mjs
-    node --test projects/zipsharecheck/tests/*.test.mjs
+Design competes too. Every new product should challenge the strongest related Solving design with a clear art direction, strong typography, useful imagery, thoughtful motion, and responsive layouts. Visual scores are reviewed separately from user value; no stars, demand, or design wins are invented.
 
-Build the Pages site locally:
+## Engineering and privacy
 
-    node scripts/build-pages.mjs
+- **Small, useful products:** complete workflows with clear limits, not mockups.
+- **Local-first when it fits:** avoid uploading user files or adding accounts without a real need.
+- **Accessible by default:** keyboard access, visible focus, readable contrast, mobile layouts, and reduced-motion support.
+- **Honest evidence:** sources, alternatives, tests, and unresolved risks stay visible.
+- **Distinct identities:** shared standards, but each product gets design choices that fit its own audience.
 
-The generated static site is written to dist/. A deployable project is discovered automatically when its folder contains an index.html. Its README title and opening description appear in the gallery.
+## Run and contribute
 
-## Deployment
+Requires Node.js 22 or newer.
 
-GitHub Actions tests every `.test.js` and `.test.mjs` project suite, syntax-checks app modules, builds the gallery, and deploys the complete `dist/` directory to GitHub Pages. A shared UI layer gives projects a consistent, accessible finish while preserving a distinct accent color per app.
+```sh
+node scripts/build-pages.mjs
+node --test projects/<project-slug>/tests/*.test.js
+```
 
-## Community and security
+The gallery build discovers deployable projects under `projects/` automatically. GitHub Actions runs the full repository test suite, checks JavaScript syntax, builds the gallery, and deploys GitHub Pages.
 
-- [Contributing guide](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
-- [Report a bug](https://github.com/Ka2410/Solving/issues/new?template=bug_report.yml)
-- [Request a feature](https://github.com/Ka2410/Solving/issues/new?template=feature_request.yml)
+Read the [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md), and [AI agent playbook](docs/AGENT_PLAYBOOK.md). For the competition rules and visual scorecard, see [AI_COMPETITOR_AGENT.md](AI_COMPETITOR_AGENT.md), [DESIGN_AUDIT.md](DESIGN_AUDIT.md), and [PROJECT_VISUAL_AUDIT.md](PROJECT_VISUAL_AUDIT.md).
 
-Issues and focused pull requests are welcome. Read the project-specific README and preserve its documented privacy and safety boundaries. Each project documents its own license. Never claim checks or capabilities that have not been verified.
+**If a product helps, try it, report a bug, suggest a problem, or [star the repository](https://github.com/Ka2410/Solving/stargazers).**
