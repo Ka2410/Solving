@@ -731,6 +731,8 @@ $("dishCancel").addEventListener("click", () => {
 $("loadDemo").addEventListener("click", () => {
   if ((state.ingredients.length || state.dishes.length) && !confirm("سيستبدل المثال بياناتك الحالية. هل تريد المتابعة؟")) return;
   state = sanitizeState(sampleState());
+  productionSelection = new Set(state.dishes.map(dish => dish.id));
+  productionTargets = {};
   editingIngredientId = null;
   resetIngredientForm();
   resetDishForm();
