@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="دفتر طلبات لبائعين الأونلاين: الصق رسالة الزبون، تابع الدفع عند الاستلام والمرتجعات، وطابق كشف شركة الشحن.">
+  <meta name="theme-color" content="#0f1714">
+  <title>حصّالتي — طلباتك وفلوسك عند شركة الشحن</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <a href="../../">Solving</a>
+    <h1>حصّالتي</h1>
+    <p>اعرف فلوسك فين: مين استلم، مين رجّع، وشركة الشحن لسه ليك عندها كام. البيانات على جهازك بس.</p>
+  </header>
+  <p id="toast" role="status"></p>
+  <section id="stats" aria-label="ملخص الفلوس"></section>
+
+  <section>
+    <h2>طلب جديد</h2>
+    <label>الصق رسالة الزبون<textarea id="message" rows="4" placeholder="منى أحمد&#10;01012345678&#10;١٢ شارع النصر، المنصورة&#10;350 جنيه"></textarea></label>
+    <button id="read" type="button">اقرا الرسالة</button>
+    <details id="form-box">
+      <summary>بيانات الطلب (أو اكتبها بإيدك)</summary>
+      <form id="order-form">
+        <label>الاسم<input name="name" required maxlength="100"></label>
+        <label>الموبايل<input name="phone" inputmode="tel" maxlength="20"></label>
+        <label>المحافظة<input name="governorate" list="governorates" maxlength="40"></label>
+        <label>العنوان<input name="address" maxlength="500"></label>
+        <label>الطلب<input name="items" maxlength="500"></label>
+        <label>رقم البوليصة<input name="tracking" maxlength="60"></label>
+        <label>المطلوب تحصيله من الزبون<input name="price" inputmode="decimal" required></label>
+        <label>مصاريف الشحن اللي الشركة بتخصمها<input name="shipping" inputmode="decimal"></label>
+        <label>تكلفة البضاعة عليك<input name="cost" inputmode="decimal"></label>
+        <label>رسوم المرتجع<input name="returnFee" inputmode="decimal"></label>
+        <button type="submit">احفظ الطلب</button>
+      </form>
+    </details>
+    <datalist id="governorates"></datalist>
+  </section>
+
+  <section>
+    <h2>طابق كشف شركة الشحن</h2>
+    <p>الكشف لازم يكون فيه عمود رقم البوليصة أو الموبايل، وعمود <strong>الصافي المحوّل</strong> لكل طلب.</p>
+    <label>ملف CSV<input id="statement-file" type="file" accept=".csv,.txt,.tsv,.xlsx"></label>
+    <label>أو انسخ الخانات من Excel والصقها هنا<textarea id="statement-text" rows="3"></textarea></label>
+    <button id="use-paste" type="button">استخدم النص الملصوق</button>
+    <div id="mapping" hidden>
+      <label>عمود البوليصة أو الموبايل<select id="key-col"></select></label>
+      <label>عمود الصافي المحوّل<select id="amount-col"></select></label>
+      <button id="match" type="button">طابق</button>
+    </div>
+    <div id="report" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>الطلبات</h2>
+    <div class="row">
+      <input id="search" type="search" placeholder="دوّر بالاسم أو الرقم" aria-label="بحث">
+      <select id="filter" aria-label="تصفية حسب الحالة"><option value="all">كل الحالات</option></select>
+    </div>
+    <p id="empty">مفيش طلبات لسه. ابدأ بلصق رسالة زبون.</p>
+    <div id="list"></div>
+  </section>
+
+  <section>
+    <h2>بياناتك</h2>
+    <p>محفوظة في المتصفح ده بس، ومسح بيانات المتصفح بيمسحها. نزّل نسخة احتياطية باستمرار.</p>
+    <div class="row">
+      <button id="backup" type="button">نسخة احتياطية</button>
+      <button id="csv" type="button" class="ghost">تصدير CSV</button>
+    </div>
+    <label>استرجاع نسخة<input id="restore" type="file" accept=".json,application/json"></label>
+  </section>
+  <footer><a href="https://github.com/Ka2410/Solving/tree/main/projects/hassalty">الكود على GitHub</a></footer>
+</main>
+</body>
+</html>
