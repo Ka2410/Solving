@@ -256,3 +256,8 @@ No new idea is approved for implementation in this cycle. A product must first s
 ### Limits of this review
 
 The live gallery could not be retrieved by the external browser in this run. GitHub Pages' latest deployment workflow run was successful for the reviewed main head. No Search Console connector or account data was available, so indexing, impressions, clicks, ranking, and sitemap submission remain unverified. The 30 ideas are hypotheses, not demand validation.
+
+
+## 2026-12-13 cycle — Qafla cash drawer closeout
+
+The research and shipped product are documented in projects/qafla/docs/research.md. Qafla was selected after screening a 30-item candidate pool against existing projects and reviewing three direct alternatives: Loyverse, Odoo POS, and Tillsheet. The opportunity is a lightweight Arabic-first manual closeout sheet with Egyptian denominations and strict separation of non-cash receipts. The idea remains a hypothesis pending observation with real shop owners; the project does not claim validated demand or unique functionality.

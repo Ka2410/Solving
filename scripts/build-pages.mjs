@@ -18,6 +18,7 @@ const categoryFor = slug => {
   if (["accessmap", "contrastlab", "uploadready"].includes(slug)) return "Design & accessibility";
   if (["arabic-rescue", "stamp-my-copy"].includes(slug)) return "Everyday life";
   if (["billsplit", "claimflow", "date-label-guide", "packvalue", "quotekit", "receiptvault-lite"].includes(slug)) return "Everyday life";
+  if (["qafla", "hassalty", "shoppilot", "fixdesk"].includes(slug)) return "Small business";
   if (["cleansheet", "csv-sentinel", "dataport", "json-lens", "policydiff", "tableforge", "textdiff"].includes(slug)) return "Files & information";
   if (["bugpack", "commitsmith", "cronpilot", "envdoctor", "envshield", "launchcheck", "opsrunbook", "queryguard", "restoreproof", "schemasentry", "tokenlens"].includes(slug)) return "Developer tools";
   return "Useful tools";

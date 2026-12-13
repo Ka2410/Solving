@@ -59,6 +59,7 @@ Search visibility guidance: [docs/SEO.md](docs/SEO.md).
 | [CSV Sentinel](projects/csv-sentinel/) | Inspect CSV/TSV exports for spreadsheet formula-injection risks and create a reviewed copy locally. | [Open app](https://ka2410.github.io/Solving/projects/csv-sentinel/) |
 | [FixDesk](projects/fixdesk/) | Manage repair intake, work orders, estimates and status changes locally. | [Open app](https://ka2410.github.io/Solving/projects/fixdesk/) |
 | [ShopPilot](projects/shoppilot/) | Track shop inventory, low-stock items and recorded sales locally. | [Open app](https://ka2410.github.io/Solving/projects/shoppilot/) |
+| [Qafla](projects/qafla/) | Close a cashier shift, count EGP denominations, and compare expected cash with the drawer. | [Open app](https://ka2410.github.io/Solving/projects/qafla/) |
 | [TrustCheck](projects/trustcheck/) | Inspect suspicious URL structures locally without opening or uploading links. | [Open app](https://ka2410.github.io/Solving/projects/trustcheck/) |
 | [ClaimFlow](projects/claimflow/) | Organize a warranty follow-up into a reviewable packet and calendar reminder, locally in Arabic. | [Open app](https://ka2410.github.io/Solving/projects/claimflow/) |
 | [Arabic Rescue](projects/arabic-rescue/) | Repair common garbled Arabic subtitle and text encodings in batches, locally. | [Open app](https://ka2410.github.io/Solving/projects/arabic-rescue/) |
@@ -104,6 +105,7 @@ Search visibility guidance: [docs/SEO.md](docs/SEO.md).
       csv-sentinel/
       fixdesk/
       shoppilot/
+      qafla/
       trustcheck/
       claimflow/
       arabic-rescue/
@@ -145,6 +147,7 @@ Run project tests:
     node --test projects/csv-sentinel/tests/*.test.js
     node --test projects/fixdesk/tests/*.test.js
     node --test projects/shoppilot/tests/*.test.js
+    node --test projects/qafla/tests/*.test.js
     node --test projects/trustcheck/tests/*.test.js
     node --test projects/claimflow/tests/*.test.mjs
 

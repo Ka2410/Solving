@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13
+
+### Added
+- **Qafla:** an Arabic-first Egyptian Pound cashier closeout worksheet with denomination counting, cash-only reconciliation, variance reporting, print output, JSON export, and pure-logic tests. It is a manual companion, not a POS or accounting system.
+
+
 Notable repository changes are recorded here. Individual project behavior and limitations are documented in each project's README.
 
 ## 2026-12-12

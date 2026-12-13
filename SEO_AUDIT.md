@@ -46,3 +46,13 @@ For each project, record the primary audience, target language/region, one prima
 
 ## Release gate
 Run all project tests, build the gallery, parse sitemap XML, verify every listed URL maps to a generated page, verify unique canonical URLs and titles, inspect broken links and metadata, and check mobile/accessibility/performance. Update this file with actual results.
+
+## 2026-12-13 — Qafla search landing page
+
+- Published route: /projects/qafla/ (generated from projects/qafla/index.html).
+- Audience and locale: Egyptian small-shop owners, cashiers and shift supervisors; Arabic-first RTL page.
+- Search intents: حساب عجز الخزنة، تسوية درج الكاشير، نموذج إغلاق وردية محل، cash drawer closeout calculator EGP، cash denomination counter Egypt.
+- Initial HTML contains the H1, user problem, audience, steps, formula, privacy boundary, limitations and genuine FAQ content. The existing gallery build adds canonical, Open Graph/Twitter and WebApplication structured data.
+- The page uses no external images or scripts and has a restrictive CSP. The app itself makes no network requests.
+- The sitemap is generated from deployable project directories; Qafla is included automatically because its project folder contains index.html.
+- Technical readiness is not evidence of indexing or ranking. Search Console access, URL inspection, indexing, impressions and rankings remain unverified.

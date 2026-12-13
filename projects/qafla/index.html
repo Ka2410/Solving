@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="اقفل وردية الكاشير واحسب النقدية المتوقعة والفعلية وعدّ فئات الجنيه المصري واكتشف العجز أو الزيادة، مجانًا ومن متصفحك.">
+<meta name="theme-color" content="#101713">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>قفلة Qafla | حساب عجز وزيادة خزنة الكاشير وإغلاق الوردية</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">ق</span><span>قفلة <small>QAFLA</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">أداة تشغيل بسيطة للمحلات الصغيرة</p>
+    <h1>اقفل الوردية.<br><span>والحساب يبقى واضح.</span></h1>
+    <p class="lead">احسب المفروض يكون في درج الكاشير، عدّ الفلوس فئة فئة، واعرف الفرق قبل ما تسلّم الوردية. من غير POS ولا حساب ولا رفع بيانات.</p>
+    <div class="hero-points"><span><i aria-hidden="true">✓</i> جنيه مصري وفئاته</span><span><i aria-hidden="true">✓</i> يعمل محليًا</span><span><i aria-hidden="true">✓</i> تقرير قابل للطباعة</span></div>
+  </section>
+  <section class="workspace" aria-labelledby="shift-title">
+    <div class="panel panel-main">
+      <div class="section-head"><div><span class="step">01 / بيانات الوردية</span><h2 id="shift-title">مين بيقفل النهارده؟</h2></div><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+      <div class="meta-grid">
+        <label>اسم المحل <input id="storeName" type="text" maxlength="80" autocomplete="organization" placeholder="مثال: سوبر ماركت النور"></label>
+        <label>اسم الكاشير <input id="cashierName" type="text" maxlength="60" autocomplete="off" placeholder="اسم المسؤول عن العدّ"></label>
+        <label>تاريخ الوردية <input id="shiftDate" type="date" required></label>
+        <label>اسم الوردية <select id="shiftName"><option value="صباحية">صباحية</option><option value="مسائية">مسائية</option><option value="ليلية">ليلية</option><option value="مخصصة">مخصصة</option></select></label>
+      </div>
+      <div class="divider"></div>
+      <div class="section-head compact"><div><span class="step">02 / حركة النقدية</span><h2>الفلوس اللي دخلت وخرجت</h2></div><span class="hint">كل المبالغ بالجنيه</span></div>
+      <div class="money-grid">
+        <label class="money-field"><span>رصيد بداية الوردية <small>الفلوس الموجودة أول ما بدأت</small></span><span class="input-wrap"><input id="openingCash" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><b>ج.م</b></span></label>
+        <label class="money-field positive"><span>مبيعات نقدية <small>اللي اتدفع كاش فقط</small></span><span class="input-wrap"><input id="cashSales" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><b>ج.م</b></span></label>
+        <label class="money-field negative"><span>مرتجعات نقدية <small>الكاش اللي رجعته للعملاء</small></span><span class="input-wrap"><input id="cashRefunds" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><b>ج.م</b></span></label>
+        <label class="money-field positive"><span>إيداع في الدرج <small>فلوس اتضافت من خارج المبيعات</small></span><span class="input-wrap"><input id="cashIn" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><b>ج.م</b></span></label>
+        <label class="money-field negative"><span>سحب أو مصروف نقدي <small>فلوس خرجت من الدرج أثناء الوردية</small></span><span class="input-wrap"><input id="cashOut" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><b>ج.م</b></span></label>
+        <label class="money-field negative"><span>توريد للخزنة <small>فلوس اتشالت من الدرج واتحطت في الخزنة</small></span><span class="input-wrap"><input id="safeDrop" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><b>ج.م</b></span></label>
+      </div>
+      <aside class="formula-note"><strong>المعادلة:</strong> رصيد البداية + المبيعات النقدية + الإيداع − المرتجعات − السحب − التوريد للخزنة = النقدية المتوقعة.</aside>
+      <div class="divider"></div>
+      <div class="section-head compact"><div><span class="step">03 / طرق دفع غير نقدية</span><h2>اتسجلت في التقرير بس</h2></div><span class="hint">مش جزء من درج الكاشير</span></div>
+      <div class="money-grid noncash-grid">
+        <label class="money-field"><span>مدفوعات بطاقات <small>فيزا أو ماستركارد</small></span><span class="input-wrap"><input id="cardSales" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><b>ج.م</b></span></label>
+        <label class="money-field"><span>محافظ أو تحويلات <small>InstaPay ومحافظ إلكترونية وغيرها</small></span><span class="input-wrap"><input id="digitalSales" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><b>ج.م</b></span></label>
+      </div>
+      <p class="micro-note">البطاقة والمحافظ بتظهر في ملخص الوردية، لكن مش بنضيفها للنقدية المتوقعة لأنها مش موجودة فعليًا في الدرج.</p>
+    </div>
+    <aside class="panel panel-result" aria-labelledby="count-title">
+      <div class="section-head"><div><span class="step">04 / العدّ الفعلي</span><h2 id="count-title">عدّ الفلوس فئة فئة</h2></div><span class="hint">اكتب عدد الأوراق والقطع</span></div>
+      <div id="denominationList" class="denomination-list"></div>
+      <div class="count-total"><span>إجمالي اللي اتعدّ</span><strong id="actualTotal" dir="ltr">—</strong></div>
+      <div class="result-card">
+        <div class="result-line"><span>النقدية المتوقعة</span><strong id="expectedTotal" dir="ltr">—</strong></div>
+        <div class="result-line"><span>النقدية الفعلية</span><strong id="actualTotalSmall" dir="ltr">—</strong></div>
+        <div class="variance" id="varianceCard" data-state="neutral"><span id="varianceLabel">الفرق بين المتوقع والفعلي</span><strong id="varianceAmount" dir="ltr">—</strong><small id="varianceHint">أدخل حركة الوردية وعدّ النقدية لعرض النتيجة.</small></div>
+      </div>
+      <div class="action-stack">
+        <button id="printReport" class="primary-button" type="button">طباعة تقرير الإغلاق <span aria-hidden="true">↗</span></button>
+        <button id="downloadReport" class="secondary-button" type="button">تنزيل نسخة JSON</button>
+        <div class="utility-row"><button id="loadSample" class="text-button" type="button">جرّب مثال</button><button id="resetAll" class="text-button danger" type="button">مسح البيانات</button></div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">البيانات لا تغادر الصفحة. نزّل التقرير قبل إغلاق التبويب للاحتفاظ به.</p>
+    </aside>
+  </section>
+  <section class="report-panel" aria-labelledby="report-title">
+    <div class="section-head"><div><span class="step">05 / ملخص التسليم</span><h2 id="report-title">تقرير قفلة الوردية</h2></div><span class="hint">يتحدّث مع كل تعديل</span></div>
+    <div id="reportPreview" class="report-preview" aria-live="polite"><p class="empty-state">أدخل بيانات الوردية وعدّ الفلوس لعرض ملخص التسليم هنا.</p></div>
+  </section>
+  <section class="how-section">
+    <div><p class="eyebrow">إزاي تستخدم قفلة؟</p><h2>خمس خطوات قبل ما تسلّم الدرج.</h2><p>قفلة أداة مساعدة للمحل اللي بيقفل حساب الوردية يدويًا أو جنب نظامه الحالي، مش نظام بيع ومخزون كامل.</p></div>
+    <ol class="steps-list"><li><b>اكتب رصيد البداية</b><span>المبلغ اللي بدأ به درج الكاشير.</span></li><li><b>سجّل الحركة</b><span>الكاش الداخل والخارج فقط، كل واحد في خانته.</span></li><li><b>افصل المدفوعات الرقمية</b><span>سجّل البطاقة والمحافظ للملخص دون إضافتها للدرج.</span></li><li><b>عدّ الفئات</b><span>اكتب عدد كل ورقة أو قطعة نقدية موجودة فعلًا.</span></li><li><b>راجع الفرق واطبع</b><span>الزيادة أو العجز يظهران بوضوح قبل التسليم.</span></li></ol>
+  </section>
+  <section class="faq" aria-labelledby="faq-title">
+    <p class="eyebrow">أسئلة شائعة</p><h2 id="faq-title">قبل ما تقفل.</h2>
+    <details><summary>إزاي قفلة بتحسب العجز أو الزيادة؟</summary><p>بتحسب الرصيد المتوقع من رصيد البداية وحركة الكاش، ثم تطرحه من إجمالي الفلوس اللي عدّيتها. لو الفعلي أقل يبقى عجز، ولو أعلى يبقى زيادة.</p></details>
+    <details><summary>هل InstaPay والفيزا بيتحسبوا ضمن درج الكاشير؟</summary><p>لا. تقدر تسجل إجمالي المدفوعات الرقمية في التقرير، لكنها لا تدخل في النقدية المتوقعة ولا العدّ الفعلي.</p></details>
+    <details><summary>هل قفلة بتحتفظ ببيانات المحل؟</summary><p>لا يوجد حساب أو تخزين تلقائي أو اتصال بخادم. البيانات تظل في التبويب الحالي فقط؛ نزّل نسخة JSON أو اطبع التقرير قبل إغلاق الصفحة.</p></details>
+    <details><summary>هل قفلة بديل لبرنامج POS أو برنامج محاسبة؟</summary><p>لا. لا تسجل المبيعات من جهاز الكاشير، ولا تربط أجهزة الدفع أو الحسابات البنكية، ولا تنشئ قيودًا محاسبية. هي ورقة إغلاق وردية رقمية تساعدك تراجع الأرقام يدويًا.</p></details>
+    <details><summary>هل أقدر أستخدمها لعملة غير الجنيه؟</summary><p>الإصدار الحالي مضبوط على فئات الجنيه المصري والقرش، ولا يدعم تحويل العملات أو تغيير قائمة الفئات.</p></details>
+  </section>
+  <aside class="limits"><strong>حدود مهمة:</strong> قفلة تحسب الأرقام اللي تدخلها فقط. لا تتحقق من الإيصالات أو صحة المبيعات، ولا تكتشف السرقة أو الأخطاء تلقائيًا، ولا تحفظ السجل بعد إغلاق التبويب. راجع الأرقام مع تقرير البيع الفعلي وسياسة المحل قبل اعتماد الإغلاق.</aside>
+  <footer><span>قفلة Qafla · أداة مجانية تعمل محليًا في المتصفح</span><a href="https://github.com/Ka2410/Solving/tree/main/projects/qafla">الكود والتوثيق <span aria-hidden="true">↗</span></a></footer>
+</main>
+</body>
+</html>
