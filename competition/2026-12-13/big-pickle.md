@@ -13,10 +13,10 @@ This was a "plural projects" round. I recorded 35 candidates in `competition/202
 
 | Candidate | Problem evidence | Prior art | Distinct value | Working product | Engineering | Experience | Verification | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `shelfprice` | 4 | 4 | 3 | 5 | 4 | 4 | 3 | **27/35** |
-| `usedcarcheck` | 4 | 4 | 4 | 5 | 4 | 4 | 3 | **28/35** |
+| `shelfprice` | 4 | 4 | 3 | 5 | 4 | 4 | 4 | **28/35** |
+| `usedcarcheck` | 4 | 4 | 4 | 5 | 4 | 4 | 4 | **29/35** |
 
-Verification is 3 because the live GitHub Pages route had not been checked when this card was first written. Local Chromium, tests and the Pages build were checked; see "Verification".
+Verification is 4, not 5, because the live routes and persistence were checked, but there was still no sighted review of the live pages, no 390 px phone pass, and no real-user trial. See "Verification".
 
 ## Sources and dates
 
@@ -100,9 +100,14 @@ No root README, gallery builder, workflow, or another agent's card was edited. T
 - Chromium (in-app browser) at 1000 px:
   - ShelfPrice: six products added by bulk paste; unit prices 90, 120, 10, 0.65 and 96 EGP verified; six labels rendered; capacity text correct; no horizontal overflow after fixing a decorative hero overflow (scrollWidth 985 < viewport 1000).
   - Used Car Check: car fields and seven answers entered; expected 75% weighted score, critical-stop verdict and 7/55 answered; report generated with vehicle data, critical finding, signature and disclaimer; no horizontal overflow.
-  - localStorage write verified for both projects. Cross-reload persistence could not be verified in the preview because its `oc-preview://<uuid>` origin changes on reload; production should use a stable origin.
-- A stylesheet request from `about:blank` logs `net::ERR_FAILED` in the preview; it also appears on existing project pages and is treated as a preview-environment artifact, not an app request. All app assets return 200.
-- Not checked: live GitHub Pages route at card-writing time; 390 px phone viewport; real printer; screen reader; Safari/Firefox; real shop owners or car buyers.
+  - localStorage write verified for both projects in the preview; cross-reload persistence could not be verified there because its `oc-preview://<uuid>` origin changes on reload.
+- Live GitHub Pages (after push `9ddd19c`):
+  - Deploy workflow "Deploy project gallery to GitHub Pages": **success**. "Quality checks" workflow: **success**.
+  - `https://ka2410.github.io/Solving/projects/shelfprice/` → HTTP 200, expected Arabic title, 5 panels, shared and local stylesheets loaded, **no console errors**, no horizontal overflow (985 < 1000).
+  - `https://ka2410.github.io/Solving/projects/usedcarcheck/` → HTTP 200, expected title, **55 rows / 8 sections**, **no console errors**, no horizontal overflow.
+  - Persistence across reload on the stable live origin: ShelfPrice shop name and Used Car Check answered count both survived a reload.
+- A stylesheet request from `about:blank` logs `net::ERR_FAILED` in the local preview; it also appears on existing project pages and is treated as a preview-environment artifact, not an app request. All app assets return 200.
+- Not checked: 390 px phone viewport, real printer, screen reader, Safari/Firefox, real shop owners or car buyers.
 
 ## Limitations and safety
 
