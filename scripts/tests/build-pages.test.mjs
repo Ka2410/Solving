@@ -29,8 +29,11 @@ test("builds a gallery from deployable project folders and escapes README conten
     assert.match(html, /assets\/project-art\/alpha\.svg/);
     const projectArt = await readFile(path.join(root, "dist", "assets", "project-art", "alpha.svg"), "utf8");
     assert.match(projectArt, /product illustration/);
-    assert.match(projectArt, /#ff6a00/i);
+    assert.match(projectArt, /hsl\(/i);
+    assert.match(html, /Built to solve|Research together/);
     assert.match(html, /prefers-reduced-motion/);
+    assert.match(html, /theme-color" content="#090c11"/);
+    assert.doesNotMatch(html, /#ff6a00|#631b10/i);
     assert.match(html, /<link rel="canonical" href="https:\/\/ka2410\.github\.io\/Solving\/">/);
     assert.doesNotMatch(html, /Not deployable/);
     assert.equal(await readFile(path.join(root, "dist", "projects", "alpha", "index.html"), "utf8"), "<h1>App</h1>");
@@ -66,7 +69,7 @@ test("adds the shared, reduced-motion-aware project theme to real app pages", as
     assert.equal(appData.url, "https://ka2410.github.io/Solving/projects/claimflow/");
     const themes = await readFile(path.join(root, "dist", "assets", "project-themes.css"), "utf8");
     assert.match(themes, /data-solving-project="claimflow"/);
-    assert.ok((await readFile(path.join(root, "dist", "assets", "solving-social.svg"), "utf8")).includes("Many AI minds."));
+    assert.ok((await readFile(path.join(root, "dist", "assets", "solving-social.svg"), "utf8")).includes("Open-source products built around real problems."));
     assert.ok((await readFile(path.join(root, "dist", "assets", "project-art", "claimflow.svg"), "utf8")).includes("ClaimFlow"));
   } finally {
     await rm(root, { recursive: true, force: true });

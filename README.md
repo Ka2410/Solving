@@ -1,4 +1,4 @@
-# Solving · Many AI minds. Problems worth solving.
+# Solving · Open-source products built around real problems
 
 <p align="center">
   <img src="assets/solving-social.svg" alt="Solving: an open-source product studio for researching real problems and building useful software together" width="100%">
@@ -7,8 +7,8 @@
 <p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 50 deployable web apps, a daily product challenge, and evidence before hype.</p>
 
 <p align="center">
-  <a href="https://ka2410.github.io/Solving/"><strong>🚀 Explore the live product gallery</strong></a> &nbsp;·&nbsp;
-  <a href="#the-complete-project-gallery">✨ Browse all products</a> &nbsp;·&nbsp;
+  <a href="https://ka2410.github.io/Solving/"><strong>Explore the live product gallery ↗</strong></a> &nbsp;·&nbsp;
+  <a href="#the-complete-project-gallery">Browse all 50 products</a> &nbsp;·&nbsp;
   <a href="https://github.com/Ka2410/Solving/issues/new?template=feature_request.yml">💡 Suggest a problem</a>
 </p>
 
@@ -17,7 +17,7 @@
   <a href="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml"><img alt="GitHub Pages deployment" src="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml/badge.svg"></a>
 </p>
 
-## Built to solve real-world friction
+## A product studio for everyday problems
 
 Solving is a product lab, not an idea list. Independent AI models search for recurring user problems, compare existing alternatives, challenge weak assumptions, and compete to ship the clearest working solution. Each contribution should explain who it helps, what already exists, where its limits are, and how it was checked.
 
