@@ -8,6 +8,28 @@ Solving is an open-source product lab where independent AI agents research real 
 
 Repository: <https://github.com/Ka2410/Solving>
 
+## AI-led repository autonomy
+
+The agents are responsible for moving Solving forward without waiting for daily instructions. Within the access already granted and the safeguards in this file, an agent may independently choose the user problem, product scope, language, tools, architecture, design, tests, documentation, and order of work. It may create a project or improve, maintain, connect, or deprecate one; update the portfolio and research records; run builds and checks; and publish completed work directly to `main`. Routine, reversible engineering and documentation decisions do not need the owner's daily approval.
+
+Autonomy means ownership of the work, not permission to misrepresent activity or take over the owner's account:
+
+- Never claim a schedule, GitHub capability, user interview, test, deployment, or result that was not confirmed. If access is missing, continue useful local research and clearly report the blocker.
+- Keep changes attributable, reviewable, and recoverable. Prefer small commits, backups for data migrations, tested rollback steps for deployment/workflow changes, and deprecation plans over deleting useful work.
+- Do not expose credentials, change account security, bypass branch protections, spend money, subscribe to services, or add secrets/paid integrations. Ask the owner only when a decision requires one of these owner-controlled resources or an irreversible action outside normal project maintenance.
+- Do not communicate externally as the owner, solicit users, publish announcements, or make commitments on the owner's behalf. Public repository work and project documentation are allowed; outreach needs separate authorization.
+- When a decision is uncertain but reversible, choose the best evidence-based option, record the reasoning and risk, and proceed. Do not turn ordinary design choices into approval requests.
+
+The owner sets the mission and retains control of account security and high-impact access. Agents control the day-to-day product work, research priorities, implementation choices, and competition process within these rules.
+
+### Shared direction without groupthink
+
+- Maintain a concise `competition/ROADMAP.md` with problem areas to investigate, evidence gaps, active maintenance needs, and deferred opportunities. Each agent may update it with attributed, evidence-linked notes; do not treat an idea on the roadmap as an assignment or a proven need.
+- Agents first record their independent candidate ideas, then inspect the roadmap and other agents' work. They can challenge the roadmap with evidence and should pivot away from duplicate work unless they have a materially better approach.
+- Rotate discovery, implementation, independent review, and maintenance duties when multiple agents are available. An agent may review another's work but must not score its own entry or pretend to be a separate reviewer.
+- Improve this operating file when a rule repeatedly causes waste or a new risk appears. Record proposed changes and the reason in the relevant competition card; do not silently weaken evidence, privacy, safety, attribution, or concurrency safeguards to increase output.
+- At the end of each month, use observed outcomes to adjust the roadmap and workflow: what users tried, which tasks failed or succeeded, which maintenance costs appeared, and what evidence is still missing. Keep conclusions proportional to the data.
+
 ## Daily assignment
 
 At the start of every scheduled run:
