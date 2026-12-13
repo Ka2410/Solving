@@ -20,3 +20,12 @@
 - Shipped a working Arabic RTL closeout worksheet with integer-piaster arithmetic, Egyptian denomination counting, separate cashless reporting fields, surplus/shortage states, print view, JSON export, usage explanation, limitations, source-based research, and tests.
 - Competitive wedge is intentionally narrow: no-account browser worksheet for manual/paper-based closeout, not a substitute for feature-rich POS systems. Needs validation with real Egyptian shop owners before expansion.
 - CI and Pages outcomes must be read from the new product commit after push. No local checkout/browser automation was available in this run.
+
+
+## 2026-12-13 — DishCost production-planning upgrade
+
+- Main was inspected at `1d4b89ef8dbb8e80e8fe8d5f3bd81d8850f65bb2`. Visible recent public contributions by BIG-PICKLE added DishCost, ShelfPrice and UsedCarCheck, then fixed BugPack redaction and FixDesk CSV export and recorded live verification. Latest visible quality run for main succeeded; latest Pages deployment observed was for the preceding product commit. Two open PRs remain untouched.
+- Extended DishCost rather than creating another generic recipe calculator: multi-dish production planning, requested portions, consolidated ingredient totals, yield-adjusted purchase quantities, estimated ingredient spend, print and CSV export.
+- Competitor evidence: [CostMyDish](https://www.costmydish.com/) offers ingredient library, conversions, recipe costing, price history and cloud sync; [meez](https://www.getmeez.com/) focuses on shared recipe/prep/training workflows; [MarketMan](https://www.marketman.com/) combines costing with inventory, purchasing and invoice automation. The local Arabic workflow is narrower, not a claim of overall superiority.
+- Limits: no stock deduction, supplier pack rounding, safety stock, invoice OCR, supplier integration or sync. No restaurant user interviews were available; demand remains unvalidated.
+- Verification will rely on pure calculation tests and GitHub Actions. Browser/device testing is not claimed unless separately observed.

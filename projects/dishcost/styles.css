@@ -1033,3 +1033,15 @@ input[type="number"] {
     animation-duration: 0.01ms !important;
   }
 }
+
+.production-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.9rem 0}
+.production-choice{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(5rem,6rem);align-items:center;gap:.6rem;padding:.7rem;border:1px solid var(--line);border-radius:12px;background:rgba(255,253,247,.72);font-size:.82rem}
+.production-choice input[type=checkbox]{accent-color:var(--green);width:1.1rem;height:1.1rem}
+.production-choice strong{overflow-wrap:anywhere}
+.production-portions{width:100%;min-width:0;padding:.45rem;border:1px solid var(--line);border-radius:8px;font:inherit}
+.production-list{list-style:none;margin:.7rem 0;padding:0;border-top:1px solid var(--line)}
+.production-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:1rem;align-items:center;padding:.65rem .25rem;border-bottom:1px solid var(--line);font-size:.88rem}
+.production-row span{font-variant-numeric:tabular-nums}
+.production-total{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 1rem;border-radius:12px;background:#e8eee6;color:var(--green)}
+.production-total strong{font-size:1.25rem;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.production-choices{grid-template-columns:1fr}.production-choice{grid-template-columns:auto minmax(0,1fr) minmax(5rem,6rem)}.production-choice span{grid-column:2;grid-row:2}.production-choice input[type=number]{grid-column:3;grid-row:1/span 2}.production-row{grid-template-columns:1fr auto}.production-row span:last-child{grid-column:2}}

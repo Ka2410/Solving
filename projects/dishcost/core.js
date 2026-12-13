@@ -366,3 +366,28 @@ export function sampleState() {
     ],
   };
 }
+
+export function computeProductionList(dishes, ingredients = [], portionsByDish = {}) {
+  if (!Array.isArray(dishes) || !dishes.length) return { rows: [], totalCost: 0, dishCount: 0 };
+  const byId = new Map(ingredients.map(item => [item.id, item]));
+  const totals = new Map();
+  for (const dish of dishes) {
+    const basePortions = Number(dish.portions);
+    if (!Number.isFinite(basePortions) || basePortions <= 0) throw new Error("عدد حصص الوصفة غير صالح.");
+    const requested = parseNumber(portionsByDish[dish.id] ?? basePortions, "الحصص المطلوبة لطبق " + dish.name, { max: 50000, integer: true });
+    const factor = requested / basePortions;
+    for (const line of dish.lines || []) {
+      const ingredient = byId.get(line.ingredientId);
+      if (!ingredient) throw new Error("مكوّن مفقود: " + line.ingredientId);
+      const usableQty = toBaseQty(line.qty, line.unit, ingredient.unit) * factor;
+      const purchaseQty = usableQty / (Number(ingredient.yieldPct) / 100);
+      const cost = usableQty * ingredientBaseCost(ingredient).baseCost;
+      const row = totals.get(ingredient.id) || { ingredientId: ingredient.id, name: ingredient.name, unit: ingredient.unit, qty: 0, cost: 0 };
+      row.qty += purchaseQty;
+      row.cost += cost;
+      totals.set(ingredient.id, row);
+    }
+  }
+  const rows = [...totals.values()].sort((a,b) => a.name.localeCompare(b.name, "ar"));
+  return { rows: rows.map(row => ({ ...row, qty: Math.round(row.qty * 10000) / 10000, cost: Math.round(row.cost * 100) / 100 })), totalCost: rows.reduce((sum,row) => sum + row.cost, 0), dishCount: dishes.length };
+}

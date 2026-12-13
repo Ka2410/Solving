@@ -4,6 +4,7 @@ import {
   STATUS_LABELS,
   buildCostSheet,
   computeDish,
+  computeProductionList,
   dishStatus,
   formatEGP,
   formatNumber,
@@ -222,4 +223,21 @@ test("sample data is valid and produces two costed dishes", () => {
 
 test("generates distinct ids", () => {
   assert.notEqual(newId("ing"), newId("ing"));
+});
+
+test("consolidates recipe quantities and includes trim loss in purchase quantities", () => {
+  const chicken = ingredient();
+  const rice = ingredient({ id: "rice", name: "أرز", buyPrice: 40, yieldPct: 100 });
+  const first = dish({ id: "first", portions: 4, lines: [{ ingredientId: "ing-1", qty: 600, unit: "جم" }] });
+  const second = dish({ id: "second", portions: 2, lines: [{ ingredientId: "ing-1", qty: 200, unit: "جم" }, { ingredientId: "rice", qty: 300, unit: "جم" }] });
+  const result = computeProductionList([first, second], [chicken, rice], { first: 8, second: 4 });
+  close(result.rows.find(row => row.ingredientId === "ing-1").qty, 2.133333, 0.001);
+  close(result.rows.find(row => row.ingredientId === "ing-1").cost, 256);
+  close(result.rows.find(row => row.ingredientId === "rice").qty, 0.6);
+  close(result.totalCost, 280);
+});
+test("production planning rejects invalid portions and missing ingredients", () => {
+  assert.throws(() => computeProductionList([dish()], [ingredient()], { "dish-1": 0 }), /أكبر من صفر/);
+  assert.throws(() => computeProductionList([dish()], [], {}), /مكوّن مفقود/);
+  assert.deepEqual(computeProductionList([], []).rows, []);
 });

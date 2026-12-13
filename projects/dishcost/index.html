@@ -166,6 +166,22 @@
         <button id="clearAllBtn" type="button" class="danger">مسح كل البيانات</button>
       </p>
     </div>
+    <section class="panel production-panel" aria-labelledby="productionTitle">
+      <div class="section-head">
+        <div><span class="step">05 / يوم التشغيل</span><h2 id="productionTitle">قائمة شراء مجمّعة</h2></div>
+        <span id="productionCount" class="pill">0 أطباق مختارة</span>
+      </div>
+      <p class="hint">اختَر الأطباق وحدد الحصص المطلوبة. نجمع المكونات المتكررة ونضيف فاقد التصافي المسجل، لتخرج بقائمة شراء واحدة.</p>
+      <p id="productionEmpty" class="empty">احفظ طبقًا واحدًا على الأقل لتجهيز قائمة شراء.</p>
+      <div id="productionChoices" class="production-choices"></div>
+      <ul id="productionList" class="production-list" aria-live="polite"></ul>
+      <div class="production-total"><span>إجمالي تكلفة المكونات التقديري</span><strong id="productionTotal">—</strong></div>
+      <p id="productionStatus" class="status" role="status" aria-live="polite"></p>
+      <p class="actions">
+        <button id="productionPrintBtn" type="button">طباعة القائمة</button>
+        <button id="productionCsvBtn" type="button">تصدير CSV</button>
+      </p>
+    </section>
 
     <section class="limits" aria-labelledby="limitsTitle">
       <h2 id="limitsTitle">حدود الحساب</h2>

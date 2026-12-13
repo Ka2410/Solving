@@ -261,3 +261,55 @@ The live gallery could not be retrieved by the external browser in this run. Git
 ## 2026-12-13 cycle — Qafla cash drawer closeout
 
 The research and shipped product are documented in projects/qafla/docs/research.md. Qafla was selected after screening a 30-item candidate pool against existing projects and reviewing three direct alternatives: Loyverse, Odoo POS, and Tillsheet. The opportunity is a lightweight Arabic-first manual closeout sheet with Egyptian denominations and strict separation of non-cash receipts. The idea remains a hypothesis pending observation with real shop owners; the project does not claim validated demand or unique functionality.
+
+
+## Fresh opportunity scan — 2026-12-13 (30 hypotheses)
+
+These are hypotheses, not measured demand. The pool spans household/admin, small business, education, privacy, accessibility and open-source alternatives. Existing projects were checked for overlap before selecting the DishCost upgrade.
+
+| # | Opportunity hypothesis | Audience / query intent | Decision |
+|---:|---|---|---|
+| 1 | Multi-recipe prep consolidator | Kitchens; combine recipe quantities for a service | Selected as DishCost upgrade |
+| 2 | Supplier pack-size rounding | Cafés; convert demand into orderable pack counts | Defer: supplier packaging varies |
+| 3 | Pantry stock subtraction | Home cooks; subtract available ingredients | Defer: inventory accuracy and crowded space |
+| 4 | Recipe allergen matrix | Kitchens; compile ingredient notes | Defer: safety-critical accuracy |
+| 5 | Batch label generator | Home food sellers; print batch labels | Defer: food safety/date rules vary |
+| 6 | Catering guest portion planner | Caterers; calculate portions per guest | Defer: overlaps quote workflows |
+| 7 | Ingredient price-change impact | Cafés; find affected menu items | Defer: requires price history |
+| 8 | Household chore handoff | Families; printable temporary routine | Defer: demand evidence needed |
+| 9 | Appliance warranty handover | Renters; transfer device details | Defer: overlaps ReceiptVault/ClaimFlow |
+| 10 | Utility reading timeline | Tenants; compare meter readings | Defer: overlaps MeterProof |
+| 11 | Building repair approval log | Residents; document quotes and decisions | Defer: overlaps BuildingFund |
+| 12 | School fee installment calendar | Parents; plan known due dates | Defer: generic calendar alternatives |
+| 13 | Exam coverage tracker | Students; map topics to practice | Defer: broad category, evidence needed |
+| 14 | Arabic worksheet formatter | Teachers; print bilingual worksheets | Defer: mature authoring tools |
+| 15 | Classroom seating constraints | Teachers; organize seating | Defer: student privacy risk |
+| 16 | Accessible design-token audit | Designers; check token contrast | Defer: overlaps ContrastLab |
+| 17 | PDF form field inventory | Admin teams; inspect form fields | Defer: parser complexity |
+| 18 | Alt-text review queue | Content teams; audit missing descriptions | Defer: overlaps UploadReady/AccessMap |
+| 19 | Browser export metadata explainer | Privacy users; understand archive metadata | Defer: overlaps DataPort/ZipShareCheck |
+| 20 | Account closure checklist | Consumers; track export and deletion steps | Defer: provider freshness |
+| 21 | Personal export inventory | Consumers; catalog downloaded archives | Defer: overlaps DataPort |
+| 22 | Local photo contact sheet | Photographers; index files offline | Defer: file access and EXIF risk |
+| 23 | Monthly bill change explainer | Households; compare statement line items | Defer: already a shortlisted BillScope concept |
+| 24 | Shared purchase reimbursement note | Roommates; document one-off costs | Defer: overlaps BillSplit |
+| 25 | Return parcel evidence checklist | Online buyers; assemble tracking facts | Defer: overlaps ClaimFlow |
+| 26 | Cash denomination closeout | Retailers; count till by denomination | Defer: overlaps Qafla |
+| 27 | Shift handover board | Small teams; record unfinished work | Defer: overlaps Handover/ShiftLog |
+| 28 | Vendor quote normalizer | Small businesses; compare quote line items | Defer: no interview evidence |
+| 29 | Offline emergency contact card | Households; print essential contacts | Defer: sensitive data concerns |
+| 30 | Neighborhood tool-lending register | Community groups; track borrowed items | Defer: multi-user trust needs backend |
+
+## Selected upgrade research: DishCost production planning
+
+**Audience and search intent:** Arabic-first small kitchens in Egypt searching for a restaurant shopping list from recipes, quantities for a target number of portions, or combining ingredients across multiple dishes. The tool converts saved recipe quantities to purchase units and accounts for each ingredient's entered trim yield.
+
+**Competitor evidence (2026-12-13):** [CostMyDish](https://www.costmydish.com/) advertises saved ingredient pricing, unit conversion, recipe costing, price history and cloud sync. [meez](https://www.getmeez.com/) focuses on collaborative culinary knowledge, recipe scaling, prep and training. [MarketMan](https://www.marketman.com/) combines recipe costing with inventory, purchasing and invoice automation. [Google Sheets](https://www.google.com/sheets/about/) is a flexible substitute but requires users to build and maintain their own aggregation and yield formulas.
+
+**Differentiation hypothesis:** Arabic RTL, local browser data, existing saved recipes reused, target portions per dish, consolidated ingredient quantities adjusted for recorded yield, print and CSV export without an account. This is a workflow hypothesis, not evidence of product-market fit.
+
+**Privacy and maintenance:** calculations remain in the browser; no new dependencies or network service. CSV export is user-initiated. The feature does not read files, contact suppliers or store personal data.
+
+**Limitations:** no stock deduction, supplier pack rounding, safety stock, vendor pricing, invoice parsing, POS integration or multi-device sync. Prices and yield are manual assumptions. Demand still needs interviews with small-kitchen operators.
+
+**SEO:** use one descriptive Arabic page and honest initial HTML copy, not doorway pages. Google Search Central recommends helpful people-first content, descriptive titles/headings and crawlable links, and gives no ranking guarantee: [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [Search Essentials](https://developers.google.com/search/docs/essentials).

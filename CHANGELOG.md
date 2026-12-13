@@ -3,6 +3,7 @@
 ## 2026-12-13
 
 ### Added
+- **DishCost:** added a consolidated production shopping list. Select recipes, set target portions, aggregate repeated ingredients with recorded trim/yield loss, then print or export UTF-8 CSV locally.
 - **Qafla:** an Arabic-first Egyptian Pound cashier closeout worksheet with denomination counting, cash-only reconciliation, variance reporting, print output, JSON export, and pure-logic tests. It is a manual companion, not a POS or accounting system.
 - **BankStep:** local Arabic notes for organizing the CBE bank complaint process; it does not submit a complaint or calculate official deadlines.
 - **NetworkTrail:** local Arabic telecom complaint chronology and preparation checklist based on current NTRA sources.

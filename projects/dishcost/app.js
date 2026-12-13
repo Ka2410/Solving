@@ -2,6 +2,7 @@ import {
   STATUS_LABELS,
   buildCostSheet,
   computeDish,
+  computeProductionList,
   formatEGP,
   formatNumber,
   formatPercent,
@@ -33,6 +34,9 @@ let editingIngredientId = null;
 let editingDishId = null;
 let draftLines = [];
 let sheetDate = todayISO();
+let productionSelection = new Set();
+let productionTargets = {};
+let productionInitialized = false;
 
 function todayISO() {
   const now = new Date();
@@ -87,6 +91,7 @@ function renderAll() {
   renderDraftLines();
   renderDishes();
   renderSummary();
+  renderProductionPlan();
   $("ingredientCount").textContent = countLabel(state.ingredients.length, "مكوّن واحد", "مكوّنان", "مكونات", "مكوّنًا");
   $("dishCount").textContent = countLabel(state.dishes.length, "طبق واحد", "طبقان", "أطباق", "طبقًا");
   $("printAllBtn").disabled = state.dishes.length === 0;
@@ -311,6 +316,108 @@ function renderDishes() {
     card.append(actions);
     list.append(card);
   }
+}
+
+
+function renderProductionPlan() {
+  if (!productionInitialized) {
+    productionSelection = new Set(state.dishes.map(dish => dish.id));
+    productionInitialized = true;
+  }
+  productionSelection = new Set([...productionSelection].filter(id => state.dishes.some(dish => dish.id === id)));
+  const choices = $("productionChoices");
+  choices.replaceChildren();
+  const list = $("productionList");
+  list.replaceChildren();
+  $("productionEmpty").hidden = state.dishes.length > 0;
+  for (const dish of state.dishes) {
+    if (!(dish.id in productionTargets)) productionTargets[dish.id] = dish.portions;
+    const label = el("label", "production-choice");
+    const check = el("input");
+    check.type = "checkbox";
+    check.checked = productionSelection.has(dish.id);
+    check.dataset.productionId = dish.id;
+    check.setAttribute("aria-label", "إدراج " + dish.name + " في قائمة التحضير");
+    const target = el("input", "production-portions");
+    target.type = "number";
+    target.min = "1";
+    target.max = "50000";
+    target.step = "1";
+    target.value = String(productionTargets[dish.id]);
+    target.dataset.portionsId = dish.id;
+    target.setAttribute("aria-label", "الحصص المطلوبة من " + dish.name);
+    label.append(check, el("strong", "", dish.name), el("span", "", "الحصص المطلوبة"), target);
+    choices.append(label);
+  }
+  const selected = state.dishes.filter(dish => productionSelection.has(dish.id));
+  $("productionCount").textContent = selected.length + " أطباق مختارة";
+  $("productionPrintBtn").disabled = !selected.length;
+  $("productionCsvBtn").disabled = !selected.length;
+  if (!selected.length) {
+    list.append(el("p", "empty", "اختَر طبقًا واحدًا على الأقل."));
+    $("productionTotal").textContent = "—";
+    $("productionStatus").textContent = "لم يتم اختيار أطباق.";
+    return;
+  }
+  try {
+    const result = computeProductionList(selected, state.ingredients, productionTargets);
+    for (const row of result.rows) {
+      const item = el("li", "production-row");
+      item.append(el("strong", "", row.name), el("span", "", formatQty(row.qty) + " " + row.unit), el("span", "", formatEGP(row.cost)));
+      list.append(item);
+    }
+    $("productionTotal").textContent = formatEGP(result.totalCost);
+    $("productionStatus").textContent = "الكميات تشمل فاقد التصافي المسجل. لا تخصم الأداة المخزون المتاح.";
+    $("productionStatus").dataset.type = "ok";
+  } catch (error) {
+    list.append(el("li", "status", error.message));
+    $("productionTotal").textContent = "—";
+    $("productionStatus").textContent = error.message;
+    $("productionStatus").dataset.type = "error";
+  }
+}
+
+function getProductionResult() {
+  const dishes = state.dishes.filter(dish => productionSelection.has(dish.id));
+  return { dishes, result: computeProductionList(dishes, state.ingredients, productionTargets) };
+}
+
+function printProductionPlan() {
+  const { dishes, result } = getProductionResult();
+  if (!dishes.length) return;
+  const sheet = el("article", "cost-sheet");
+  sheet.append(el("p", "sheet-kicker", "قائمة مشتريات وتحضير"), el("h2", "", state.shopName || "قائمة التحضير"));
+  const table = el("table", "sheet-table");
+  const caption = el("caption", "", "المكونات المجمعة");
+  const head = el("thead"), row = el("tr");
+  for (const value of ["المكوّن", "كمية الشراء", "التكلفة التقديرية"]) row.append(el("th", "", value));
+  head.append(row);
+  const body = el("tbody");
+  for (const item of result.rows) {
+    const tr = el("tr");
+    tr.append(el("td", "", item.name), el("td", "", formatQty(item.qty) + " " + item.unit), el("td", "", formatEGP(item.cost)));
+    body.append(tr);
+  }
+  table.append(caption, head, body);
+  sheet.append(table, el("p", "sheet-disclaimer", "تقدير مبني على الأسعار والتصافي المدخلين. لا يشمل المخزون المتاح أو حد أمان أو أحجام عبوات المورد."));
+  $("printRoot").replaceChildren(sheet);
+  window.print();
+}
+
+function downloadProductionCsv() {
+  const { dishes, result } = getProductionResult();
+  if (!dishes.length) return;
+  const quote = value => '"' + String(value).replace(/"/g, '""') + '"';
+  const rows = [["المكوّن", "كمية الشراء", "الوحدة", "التكلفة التقديرية (ج.م)"], ...result.rows.map(item => [item.name, item.qty, item.unit, item.cost])];
+  const csv = "\uFEFF" + rows.map(row => row.map(quote).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = el("a");
+  link.href = url;
+  link.download = "dishcost-production-list.csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
 }
 
 function metric(label, value) {
@@ -603,7 +710,9 @@ $("dishForm").addEventListener("submit", (event) => {
       Object.assign(existing, value);
       setStatus($("dishStatus"), "حُفظ تعديل «" + value.name + "».", "ok");
     } else {
-      state.dishes.unshift({ id: newId("dish"), ...value });
+      const created = { id: newId("dish"), ...value };
+      state.dishes.unshift(created);
+      productionSelection.add(created.id);
       setStatus($("dishStatus"), "أُضيف «" + value.name + "» إلى قائمة الأطباق.", "ok");
     }
     save();
@@ -652,6 +761,8 @@ $("dishList").addEventListener("click", (event) => {
     case "delete-dish":
       if (!confirm("حذف «" + dish.name + "» من القائمة؟ لا يمكن التراجع.")) return;
       state.dishes = state.dishes.filter((item) => item.id !== dish.id);
+      productionSelection.delete(dish.id);
+      delete productionTargets[dish.id];
       if (editingDishId === dish.id) resetDishForm();
       save();
       renderAll();
@@ -659,6 +770,19 @@ $("dishList").addEventListener("click", (event) => {
       break;
   }
 });
+
+$("productionChoices").addEventListener("change", event => {
+  const check = event.target.closest("[data-production-id]");
+  const target = event.target.closest("[data-portions-id]");
+  if (check) {
+    if (check.checked) productionSelection.add(check.dataset.productionId);
+    else productionSelection.delete(check.dataset.productionId);
+  }
+  if (target) productionTargets[target.dataset.portionsId] = target.value;
+  renderProductionPlan();
+});
+$("productionPrintBtn").addEventListener("click", printProductionPlan);
+$("productionCsvBtn").addEventListener("click", downloadProductionCsv);
 
 // Ingredient list actions
 $("ingredientList").addEventListener("click", (event) => {
