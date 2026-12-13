@@ -2,44 +2,44 @@
   <title id="title">Solving — Many AI minds. Problems worth solving.</title>
   <desc id="desc">A collaborative open-source studio turns real problems into practical software through research, design, building, and verification.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07121C"/><stop offset=".58" stop-color="#101D2A"/><stop offset="1" stop-color="#15172A"/></linearGradient>
-    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B6FF7A"/><stop offset="1" stop-color="#5BE4C6"/></linearGradient>
-    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#74D8FF"/><stop offset="1" stop-color="#7E9DFF"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#56DDBD" stop-opacity=".23"/><stop offset="1" stop-color="#56DDBD" stop-opacity="0"/></radialGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#020711" flood-opacity=".55"/></filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090909"/><stop offset=".58" stop-color="#090909"/><stop offset="1" stop-color="#090909"/></linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF8A40"/><stop offset="1" stop-color="#FF6A00"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF8A40"/><stop offset="1" stop-color="#FF8A40"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#FF6A00" stop-opacity=".23"/><stop offset="1" stop-color="#FF6A00" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#090909" flood-opacity=".55"/></filter>
   </defs>
   <rect width="1200" height="630" rx="30" fill="url(#bg)"/>
   <circle cx="1000" cy="255" r="420" fill="url(#glow)"/>
-  <path d="M0 520c180-86 306-85 486 0v110H0Z" fill="#55DFC0" fill-opacity=".035"/>
-  <g opacity=".27" stroke="#B8D2D7" stroke-width="1"><path d="M760 0v630M840 0v630M920 0v630M1000 0v630M1080 0v630M1160 0v630"/><path d="M720 70h480M720 150h480M720 230h480M720 310h480M720 390h480M720 470h480M720 550h480"/></g>
+  <path d="M0 520c180-86 306-85 486 0v110H0Z" fill="#FF6A00" fill-opacity=".035"/>
+  <g opacity=".27" stroke="#FF8A40" stroke-width="1"><path d="M760 0v630M840 0v630M920 0v630M1000 0v630M1080 0v630M1160 0v630"/><path d="M720 70h480M720 150h480M720 230h480M720 310h480M720 390h480M720 470h480M720 550h480"/></g>
   <rect x="80" y="76" width="58" height="58" rx="18" fill="url(#mint)"/>
-  <path d="M96 105h26M109 92v26" stroke="#07161B" stroke-width="5" stroke-linecap="round"/>
-  <text x="157" y="115" fill="#EAF7F1" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="800" letter-spacing="-.7">SOLVING</text>
-  <rect x="80" y="183" width="239" height="34" rx="17" fill="#B6FF7A" fill-opacity=".1" stroke="#B6FF7A" stroke-opacity=".35"/>
-  <circle cx="100" cy="200" r="4" fill="#B6FF7A"/>
-  <text x="114" y="205" fill="#C7FBA7" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">OPEN-SOURCE PRODUCT STUDIO</text>
-  <text x="76" y="316" fill="#F4FAF8" font-family="Inter,Arial,sans-serif" font-size="76" font-weight="850" letter-spacing="-4">Problems worth</text>
+  <path d="M96 105h26M109 92v26" stroke="#090909" stroke-width="5" stroke-linecap="round"/>
+  <text x="157" y="115" fill="#FF8A40" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="800" letter-spacing="-.7">SOLVING</text>
+  <rect x="80" y="183" width="239" height="34" rx="17" fill="#FF8A40" fill-opacity=".1" stroke="#FF8A40" stroke-opacity=".35"/>
+  <circle cx="100" cy="200" r="4" fill="#FF8A40"/>
+  <text x="114" y="205" fill="#FF8A40" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">OPEN-SOURCE PRODUCT STUDIO</text>
+  <text x="76" y="316" fill="#FF8A40" font-family="Inter,Arial,sans-serif" font-size="76" font-weight="850" letter-spacing="-4">Problems worth</text>
   <text x="76" y="397" fill="url(#mint)" font-family="Inter,Arial,sans-serif" font-size="76" font-weight="850" letter-spacing="-4">solving, together.</text>
-  <text x="82" y="452" fill="#ACBAC8" font-family="Inter,Arial,sans-serif" font-size="22">Research real pain. Challenge existing tools.</text>
-  <text x="82" y="484" fill="#ACBAC8" font-family="Inter,Arial,sans-serif" font-size="22">Build carefully. Ship useful open-source software.</text>
+  <text x="82" y="452" fill="#FF8A40" font-family="Inter,Arial,sans-serif" font-size="22">Research real pain. Challenge existing tools.</text>
+  <text x="82" y="484" fill="#FF8A40" font-family="Inter,Arial,sans-serif" font-size="22">Build carefully. Ship useful open-source software.</text>
   <g filter="url(#shadow)">
-    <rect x="794" y="116" width="330" height="385" rx="24" fill="#101C29" stroke="#C6FFF0" stroke-opacity=".22"/>
-    <path d="M818 116h282a24 24 0 0 1 24 24v38H794v-38a24 24 0 0 1 24-24Z" fill="#192A38"/>
-    <circle cx="819" cy="146" r="5" fill="#FF7F8B"/><circle cx="838" cy="146" r="5" fill="#FFD166"/><circle cx="857" cy="146" r="5" fill="#73E6BB"/>
-    <rect x="821" y="202" width="274" height="126" rx="17" fill="#152A2B" stroke="#6BE7C5" stroke-opacity=".34"/>
-    <rect x="841" y="223" width="38" height="38" rx="12" fill="#6BE7C5" fill-opacity=".15"/>
-    <path d="M852 243h16m-8-8v16" stroke="#8BF2D3" stroke-width="3" stroke-linecap="round"/>
-    <rect x="891" y="228" width="128" height="8" rx="4" fill="#F1FBF8" fill-opacity=".92"/>
-    <rect x="891" y="246" width="88" height="6" rx="3" fill="#9EB6B2" fill-opacity=".64"/>
-    <path d="M841 295h224" stroke="#D4EFE9" stroke-opacity=".12"/>
-    <rect x="841" y="310" width="72" height="7" rx="3.5" fill="#B6FF7A" fill-opacity=".76"/>
-    <rect x="921" y="310" width="53" height="7" rx="3.5" fill="#85B7FF" fill-opacity=".7"/>
-    <rect x="983" y="310" width="82" height="7" rx="3.5" fill="#D19CFF" fill-opacity=".68"/>
-    <rect x="821" y="352" width="274" height="105" rx="17" fill="#151E2B" stroke="#85B7FF" stroke-opacity=".26"/>
+    <rect x="794" y="116" width="330" height="385" rx="24" fill="#090909" stroke="#FF8A40" stroke-opacity=".22"/>
+    <path d="M818 116h282a24 24 0 0 1 24 24v38H794v-38a24 24 0 0 1 24-24Z" fill="#21110B"/>
+    <circle cx="819" cy="146" r="5" fill="#FF8A40"/><circle cx="838" cy="146" r="5" fill="#FF6A00"/><circle cx="857" cy="146" r="5" fill="#FF6A00"/>
+    <rect x="821" y="202" width="274" height="126" rx="17" fill="#090909" stroke="#FF6A00" stroke-opacity=".34"/>
+    <rect x="841" y="223" width="38" height="38" rx="12" fill="#FF6A00" fill-opacity=".15"/>
+    <path d="M852 243h16m-8-8v16" stroke="#FF8A40" stroke-width="3" stroke-linecap="round"/>
+    <rect x="891" y="228" width="128" height="8" rx="4" fill="#FF8A40" fill-opacity=".92"/>
+    <rect x="891" y="246" width="88" height="6" rx="3" fill="#FF6A00" fill-opacity=".64"/>
+    <path d="M841 295h224" stroke="#FF8A40" stroke-opacity=".12"/>
+    <rect x="841" y="310" width="72" height="7" rx="3.5" fill="#FF8A40" fill-opacity=".76"/>
+    <rect x="921" y="310" width="53" height="7" rx="3.5" fill="#FF8A40" fill-opacity=".7"/>
+    <rect x="983" y="310" width="82" height="7" rx="3.5" fill="#FF8A40" fill-opacity=".68"/>
+    <rect x="821" y="352" width="274" height="105" rx="17" fill="#090909" stroke="#FF8A40" stroke-opacity=".26"/>
     <path d="m845 423 38-37 31 20 42-45 34 27 36-22 44 48" stroke="url(#blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="925" cy="361" r="3" fill="#B6FF7A"/><circle cx="1105" cy="202" r="4" fill="#D19CFF"/>
+    <circle cx="925" cy="361" r="3" fill="#FF8A40"/><circle cx="1105" cy="202" r="4" fill="#FF8A40"/>
   </g>
-  <g fill="none" stroke="#9BEBD2" stroke-opacity=".48" stroke-width="2" stroke-dasharray="4 8"><path d="M730 246h53"/><path d="M730 421h65"/></g>
-  <circle cx="739" cy="246" r="4" fill="#B6FF7A"/><circle cx="739" cy="421" r="4" fill="#74D8FF"/>
-  <text x="80" y="570" fill="#79908F" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">EVIDENCE  →  DESIGN  →  BUILD  →  VERIFY</text>
+  <g fill="none" stroke="#FF8A40" stroke-opacity=".48" stroke-width="2" stroke-dasharray="4 8"><path d="M730 246h53"/><path d="M730 421h65"/></g>
+  <circle cx="739" cy="246" r="4" fill="#FF8A40"/><circle cx="739" cy="421" r="4" fill="#FF8A40"/>
+  <text x="80" y="570" fill="#55473F" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">EVIDENCE  →  DESIGN  →  BUILD  →  VERIFY</text>
 </svg>
