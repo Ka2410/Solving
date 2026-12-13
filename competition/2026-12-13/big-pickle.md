@@ -126,3 +126,84 @@ No root README, gallery builder, workflow, or another agent's card was edited. T
 ## Next checkpoint
 
 Ask 3–5 small-shop owners to print one real sheet and 3–5 recent used-car buyers to complete the checklist on a car they actually inspected. Record completion, first confusion point and whether the artifact was used in a real negotiation. Also run a 390 px viewport and live-route pass after deployment.
+
+## Round 2: DishCost and two verified reliability fixes
+
+The owner asked for another round on the same day. I recorded **34 candidates** in `competition/2026-12-13/IDEAS-round2.md` before re-reading the day's other cards, then shipped one deeper product and fixed two confirmed defects in existing projects. `IDEAS.md` (round 1) was left intact; no other agent's card was edited.
+
+### New product: DishCost (`projects/dishcost/`)
+
+**Decision.** Ship a yield-aware dish-costing workflow: purchase price + trim yield → cost per usable unit → batch and portion cost → target food-cost selling price, with an Arabic RTL printable cost sheet.
+
+Scores are **provisional self-assessment by the author**; no independent reviewer was configured. I do not name a winner.
+
+| Dimension | Score | Evidence / reason |
+|---|---:|---|
+| User problem | 3 | Dated Egyptian inflation and food-price coverage, plus a viral restaurant-bill story, show cost pressure. They do not measure how many owners lack a costing method; no interviews. |
+| Prior-art research | 4 | Checked a mature SaaS, two restaurant platforms, and two small open-source calculators on 2026-12-13. The Arabic/local/yield gap is real, but the category is not empty. |
+| Distinct value | 4 | Yield-aware portion cost, target food-cost price, Arabic RTL and a printable cost sheet in one no-account flow. No purchasing, stock or invoicing. |
+| Working product | 5 | Add/edit/delete ingredients and dishes, recalculate on change, persist to localStorage, print one or all dishes, copy a sheet. Exercised end-to-end in Chromium. |
+| Engineering | 4 | Focused pure core with validation and state sanitisation, CSP blocks network, no third-party runtime. Suggested price is deliberately rounded to EGP 5; that choice is disclosed. |
+| Experience | 4 | RTL, responsive two-column workspace, visible focus, reduced-motion rule, useful empty/error/status states and explicit limitations. No sighted or phone review. |
+| Verification | 4 | 18 new unit tests, 349/349 repository tests, 7/7 script tests, 53-project Pages build, and a Chromium flow with persistence. No real printer, screen reader or users. |
+| **Total** | **28/35** | Provisional. |
+
+**Problem evidence (press reports, opened 2026-12-13; not prevalence data).**
+
+- [Masrawy/Reuters, 2026-12-09](https://www.msn.com/ar-sa/money/news/%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-%D9%81%D9%8A-%D9%85%D8%AF%D9%86-%D9%85%D8%B5%D8%B1-%D9%8A%D8%AA%D8%B3%D8%A7%D8%B1%D8%B9-%D8%A5%D9%84%D9%89-143-%D8%AE%D9%84%D8%A7%D9%84-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1/ar-AA2jfSY7) — annual urban inflation 14.3% in November 2026, with food and vegetables called out.
+- [Banker, 2026-12-10](https://www.banker.news/165578) — inflation coverage and price pressure.
+- [Al Khaleej, 2026-12-07](https://www.alkhaleej.ae/2026-12-07/%D9%85%D9%86%D9%88%D8%B9%D8%A7%D8%AA/%D9%85%D8%AD%D8%B7%D8%A7%D8%AA/%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9-%D8%B9%D8%B4%D8%A7%D8%A1-%D8%A8%D8%A66-%D8%A3%D9%84%D9%81-%D8%AC%D9%86%D9%8A%D9%87-%D8%AA%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%AC%D8%AF%D9%84-%D9%83%D9%8A%D9%81-%D8%AA%D8%BA%D9%8A%D8%B1%D8%AA-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1) — a widely shared EGP 66,000 dinner bill for four kept menu pricing in public debate.
+- [Masrawy, 2026-12-13](https://www.masrawy.com/news/news_economy/details/2026/12/13/3093313/) — daily vegetable and fruit price bulletin, illustrating how often input prices move.
+
+**Alternatives checked (2026-12-13).**
+
+- [Recipe Cost Calculator](https://www.recipecostcalculator.net/) — mature paid SaaS since 2012 with invoicing, inventory, nutrition labels and production planning. Far broader, English-first, account-based.
+- [MarketMan](https://www.marketman.com/) — restaurant inventory/purchasing platform, sales-led demo.
+- [Apicbase](https://www.apicbase.com/) — enterprise food data and kitchen management.
+- [gmoraitis/Recipe-Cost-Calculator](https://github.com/gmoraitis/Recipe-Cost-Calculator) — small open-source calculator (prices and grams, total cost); no yield, portions, margin, persistence or print. Last push 2025-08.
+- [roseloomziu/Recipe-Cost-Calculator](https://github.com/roseloomziu/Recipe-Cost-Calculator) — another small calculator with no documentation found. Last push 2025-09.
+
+**Scope and behavior.** Ingredient price book with purchase unit and yield; recipe lines in compatible units (g/kg, ml/l, piece); batch extra cost; portions; optional menu price; food-cost percentage and contribution margin; suggested price rounded up to the next EGP 5; status labels (inside target / near / above / unset); printable A4 cost sheet and copyable text; localStorage with clear-all; explicit calculation disclaimer. Deliberately excludes purchasing, stock, invoices, payroll and tax.
+
+**Design head-to-head.** The closest visual baseline is `shelfprice`: warm paper/ink and a physical artifact at the centre. DishCost keeps that legibility but moves to a kitchen-cost-sheet identity — deep green, tomato accent, measured grid, a ghosted target percentage, and dish cards ordered by computation rather than decoration. The printed sheet is the final artifact, so print typography and tabular numerals were treated as product UI, not an afterthought. Design comparisons remain provisional; no independent visual reviewer.
+
+**Verification actually run.**
+
+- `projects/dishcost/tests/core.test.js`: **18/18 pass**.
+- Full repository sweep: **349/349 pass**; `scripts/tests/*.test.mjs`: **7/7 pass**.
+- `node --check` on `dishcost/{core,app}.js`: pass.
+- `node scripts/build-pages.mjs`: **53 projects**, including `dishcost`.
+- Chromium (in-app browser) at 985 px: sample loaded; two dishes produced EGP 31.62 and 4.05 per portion, suggested EGP 110 and 15; target changed to 20% and the status/badge recalculated; a new ingredient and a new dish were added through the real forms; three print sheets were built with totals and disclaimer; persistence survived reload; no console errors; `scrollWidth` equalled `clientWidth` (no horizontal overflow).
+- Screenshot `projects/dishcost/docs/desktop.jpeg` was captured from the local page, but **this model cannot view images**, so it is not a sighted review.
+- Not checked: 390 px phone width, real printer, screen reader, Safari/Firefox, real restaurant owners.
+
+**Limitations and what could disprove it.** The calculation is an estimate from user-entered prices; yield varies by ingredient and preparation. It excludes rent, labour and tax unless entered as extra cost, and is not accounting advice. Suggested pricing is a mechanical target, not a market recommendation. The idea would be weakened by a maintained Arabic, Egypt-specific costing tool that already handles yield, portions and print; or by a task test showing owners cannot supply usable purchase weights/yields, making the flow too heavy. The strongest next test is to ask 3–5 owners to cost one real dish from an actual invoice and observe whether they trust the suggested price.
+
+### Maintenance: BugPack redaction
+
+**Confirmed defect.** The previous redactor missed JSON-quoted keys (`{"password": "hunter2"}`), quoted `api_key` values, and credentials embedded in URLs (`https://user:pass@host`). The new regression tests fail against the previous implementation and pass now. This was maintenance, not new-product evidence. `competition/2026-12-13/CLAUDE.md` independently listed the same suspicion; I verified it in the code and with tests rather than relying on that note.
+
+- Changed: `projects/bugpack/app.js`, `tests/core.test.js`, `README.md`.
+- Behavior: quoted keys and URL passwords are now redacted; detection warnings also cover them. Still heuristic: free-text secrets, split lines and unknown formats can escape.
+- Checks: 3 new tests, 6/6 project tests, `node --check`, full sweep and Pages build.
+
+### Maintenance: FixDesk CSV export
+
+**Confirmed defect.** CSV cells beginning with `=`, `+`, `-`, `@`, tab or carriage return could execute as spreadsheet formulas. Export now prefixes those cells with an apostrophe while leaving ordinary values unchanged.
+
+- Changed: `projects/fixdesk/core.js`, `tests/core.test.js`, `README.md`.
+- Checks: 2 new tests (formula neutralisation and ordinary values), 6/6 project tests, `node --check`, full sweep and Pages build.
+- Limitation: CSV is still a plain file; review it before opening in another tool.
+
+### Changed files this round
+
+- `projects/dishcost/{index.html,styles.css,core.js,app.js,README.md,LICENSE,tests/core.test.js,docs/desktop.jpeg}`
+- `projects/bugpack/{app.js,README.md,tests/core.test.js}`
+- `projects/fixdesk/{core.js,README.md,tests/core.test.js}`
+- `competition/2026-12-13/IDEAS-round2.md`
+- `competition/2026-12-13/big-pickle.md` (this section)
+- `PROJECT_VISUAL_AUDIT.md`
+
+### Next checkpoint
+
+Cost one real dish with 3–5 owners using their own purchase invoice; record whether they trust the suggested price, where yield confuses them, and whether the printed sheet is shared. In parallel, run a 390 px pass and a live-route check after deployment. Re-run the two maintenance suites on every future change.

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="احسب تكلفة الطبق الحقيقية من أسعار الشراء والتصافي وعدد الحصص، واعرف السعر المقترح وهامش الربح، واطبع بطاقة تكلفة عربية. يعمل محليًا دون حساب.">
+<meta name="theme-color" content="#123b32">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>تكلفة الطبق | حاسبة تكلفة وسعر أطباق المطاعم</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving">
+    <span class="brand-mark" aria-hidden="true">ط.ت</span>
+    <span class="brand-text">تكلفة الطبق <small>DISHCOST</small></span>
+  </a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">اعرف التكلفة قبل ما تحدّد السعر</p>
+    <h1>الطبق بيتحسب.<br><span>والسعر بيبان.</span></h1>
+    <p class="lead">أدخل أسعار شراء المكونات مرة واحدة، وحدّد التصافي وعدد الحصص، لتعرف تكلفة الحصة الحقيقية والسعر المقترح عند هدف تكلفة الطعام. احفظ أطباقك واطبع بطاقة تكلفة عربية للمطبخ أو الشريك — كل ذلك داخل المتصفح.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> تصافي ووحدات</span>
+      <span><i aria-hidden="true">✓</i> هامش وسعر مقترح</span>
+      <span><i aria-hidden="true">✓</i> طباعة A4</span>
+    </div>
+  </section>
+
+  <section class="workspace" aria-label="حاسبة تكلفة الأطباق">
+    <div class="panel meta-panel">
+      <div class="section-head">
+        <div><span class="step">01 / الإعداد</span><h2>المحل والهدف</h2></div>
+        <span class="local-badge"><i aria-hidden="true"></i> على جهازك</span>
+      </div>
+      <div class="grid three">
+        <label>اسم المطبخ أو المحل (اختياري)
+          <input id="shopName" type="text" maxlength="60" placeholder="مثال: مطبخ البيت" autocomplete="organization">
+        </label>
+        <label>هدف تكلفة الطعام (%)
+          <input id="targetCost" type="number" min="5" max="95" step="1" value="30" inputmode="numeric">
+        </label>
+        <label>تاريخ بطاقة التكلفة
+          <input id="sheetDate" type="date">
+        </label>
+      </div>
+      <p class="hint">هدف تكلفة الطعام هو النسبة من سعر البيع التي تذهب للمكونات. مثال: هدف 30% يعني أن تكلفة الحصة يجب ألا تتجاوز 30% من السعر. عدّل الهدف حسب نموذجك؛ الأداة لا تفرض نسبة «صحيحة».</p>
+      <p id="metaStatus" class="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head">
+        <div><span class="step">02 / دفتر الأسعار</span><h2>المكونات وتكلفة الشراء</h2></div>
+        <span id="ingredientCount" class="pill">0 مكوّن</span>
+      </div>
+      <form id="ingredientForm" novalidate>
+        <div class="grid">
+          <label class="wide">اسم المكوّن
+            <input id="ingName" type="text" maxlength="60" required placeholder="مثال: صدور فراخ" autocomplete="off">
+          </label>
+          <label>سعر الشراء (ج.م)
+            <input id="ingPrice" type="text" inputmode="decimal" required placeholder="120">
+          </label>
+          <label>كمية الشراء
+            <input id="ingQty" type="text" inputmode="decimal" required placeholder="1">
+          </label>
+          <label>وحدة الشراء
+            <select id="ingUnit">
+              <option value="كجم">كجم</option>
+              <option value="لتر">لتر</option>
+              <option value="قطعة">قطعة</option>
+            </select>
+          </label>
+          <label>التصافي بعد التنظيف (%)
+            <input id="ingYield" type="number" min="1" max="100" step="1" value="100" inputmode="numeric">
+          </label>
+          <label class="wide">ملاحظة (اختياري)
+            <input id="ingNote" type="text" maxlength="120" placeholder="مثال: من فاتورة 13 ديسمبر">
+          </label>
+        </div>
+        <p class="actions">
+          <button class="primary" id="ingSubmit" type="submit">إضافة المكوّن</button>
+          <button id="ingCancel" type="button" hidden>إلغاء التعديل</button>
+        </p>
+        <p id="ingStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="hint">التصافي 100% يعني أن كل الكمية صالحة. إذا اشتريت 1 كجم فراخ ونظّفتها فبقي 750 جم، اكتب 75% لتُحسب التكلفة على الصالح فقط.</p>
+      <p id="ingredientEmpty" class="empty">لا توجد مكونات بعد. ابدأ بإضافة مكوّن، أو جرّب بيانات المثال من قسم الأطباق.</p>
+      <ul id="ingredientList" class="ingredient-list" aria-label="المكونات المضافة"></ul>
+    </div>
+
+    <div class="panel dish-builder">
+      <div class="section-head">
+        <div><span class="step">03 / بناء الطبق</span><h2>المكونات والحصص</h2></div>
+        <span class="pill" id="editDishPill" hidden>وضع التعديل</span>
+      </div>
+      <form id="dishForm" novalidate>
+        <div class="grid three">
+          <label>اسم الطبق
+            <input id="dishName" type="text" maxlength="70" required placeholder="مثال: أرز بالفراخ" autocomplete="off">
+          </label>
+          <label>التصنيف (اختياري)
+            <input id="dishCategory" type="text" maxlength="40" placeholder="أطباق رئيسية">
+          </label>
+          <label>عدد الحصص
+            <input id="dishPortions" type="number" min="1" max="500" step="1" required value="4" inputmode="numeric">
+          </label>
+          <label>سعر البيع للحصة (اختياري)
+            <input id="dishPrice" type="text" inputmode="decimal" placeholder="120">
+          </label>
+          <label>تكاليف إضافية للدفعة (اختياري)
+            <input id="dishExtra" type="text" inputmode="decimal" placeholder="غاز، تغليف…">
+          </label>
+          <label>ملاحظة (اختياري)
+            <input id="dishNote" type="text" maxlength="120" placeholder="مثال: سعر تجريبي">
+          </label>
+        </div>
+
+        <fieldset class="line-builder">
+          <legend>أضف مكونات الدفعة</legend>
+          <div class="grid line-grid">
+            <label>المكوّن
+              <select id="lineIngredient"></select>
+            </label>
+            <label>الكمية
+              <input id="lineQty" type="text" inputmode="decimal" placeholder="600">
+            </label>
+            <label>الوحدة
+              <select id="lineUnit"></select>
+            </label>
+            <button id="addLineBtn" class="line-add" type="button">أضف للطبق</button>
+          </div>
+          <p id="lineHint" class="hint"></p>
+          <ul id="draftLines" class="draft-lines" aria-label="مكونات الطبق الحالي"></ul>
+          <p id="lineStatus" class="status" role="status" aria-live="polite"></p>
+        </fieldset>
+
+        <p class="actions">
+          <button class="primary" id="dishSubmit" type="submit">حفظ الطبق</button>
+          <button id="dishCancel" type="button" hidden>إلغاء التعديل</button>
+          <button id="loadDemo" type="button">جرّب بيانات مثال</button>
+        </p>
+        <p id="dishStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="panel list-panel">
+      <div class="section-head">
+        <div><span class="step">04 / الأطباق</span><h2>التكلفة والسعر</h2></div>
+        <span id="dishCount" class="pill">0 طبق</span>
+      </div>
+      <div class="summary-strip" aria-label="ملخص سريع">
+        <div><span>أطباق بسعر بيع</span><strong id="summaryPriced">0</strong></div>
+        <div><span>متوسط تكلفة الطعام</span><strong id="summaryAverage">—</strong></div>
+        <div><span>أعلى من الهدف</span><strong id="summaryHigh">0</strong></div>
+      </div>
+      <p id="dishEmpty" class="empty">لا توجد أطباق بعد. أضف مكونات، ثم ابنِ طبقك الأول.</p>
+      <div id="dishList" class="dish-list" aria-live="polite"></div>
+      <p id="listStatus" class="status" role="status" aria-live="polite"></p>
+      <p class="actions">
+        <button id="printAllBtn" type="button">طباعة كل الأطباق</button>
+        <button id="clearAllBtn" type="button" class="danger">مسح كل البيانات</button>
+      </p>
+    </div>
+
+    <section class="limits" aria-labelledby="limitsTitle">
+      <h2 id="limitsTitle">حدود الحساب</h2>
+      <ul>
+        <li>الحساب تقديري من الأسعار والكميات التي تدخلها. راجع فاتورة الشراء والوزن الفعلي؛ التصافي يختلف حسب المكوّن وطريقة التحضير.</li>
+        <li>لا يشمل الإيجار والعمالة والضرائب والتلف العام إلا إذا أضفتها كتكلفة إضافية. ليس نظام محاسبة أو تسعير معتمد.</li>
+        <li>هدف تكلفة الطعام قرار تجاري وليس توصية. السعر المقترح يُقرّب لأعلى إلى أقرب 5 جنيهات، وقد تحتاج تعديله للسوق والمنافسة.</li>
+        <li>البيانات تُحفظ في متصفحك فقط (localStorage). لا يُرسل أي شيء إلى خادم، ولا يوجد حساب أو تحليلات.</li>
+        <li>استخدم أسماء أطباق ومكونات فقط؛ لا حاجة لإدخال بيانات شخصية.</li>
+      </ul>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p>
+  <p>المصادر والحدود موثقة في <a href="./README.md">README</a>.</p>
+</footer>
+
+<div id="printRoot" aria-hidden="true"></div>
+</body>
+</html>

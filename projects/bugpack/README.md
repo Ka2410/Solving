@@ -29,7 +29,7 @@ The page has a restrictive Content Security Policy and makes no network requests
 
 ## Limitations
 
-Secret detection is heuristic and can miss credentials or redact ordinary text. Always review the report before sharing.
+Secret detection is heuristic and can miss credentials or redact ordinary text. Quoted keys such as `"password": "..."` and credentials inside URLs are now covered, but secrets written only in free text, split across lines, or in an unknown format can still slip through. Always review the report before sharing.
 
 ## License
 
