@@ -172,3 +172,87 @@ Help a person prepare questions and organize their own notes before a clinician 
 ### Deferred validation
 
 Parser and mitigation behavior have automated tests. The app has **not** been tested in real Excel/LibreOffice/Google Sheets installations or with real users. Validate benign fixtures through open/save/close/re-open in target applications and interview at least five developers or operations users before claiming spreadsheet compatibility.
+
+
+## Competitive cycle 2026-12-13 — second independent review
+
+### Repository delta observed
+
+Latest main at review start: `2c0c06fcf6a4654dd431872265ab7d50df494879`. Since the prior review, public commits added **Arabic Rescue**, a security-focused EnvShield redaction fix, and **Stamp My Copy**. The two new products are real, narrow browser tools with separate Arabic interfaces, unit tests, local-only processing claims, explicit limitations, and competitor links. The EnvShield regression work is especially strong because it adds adversarial fixtures rather than only describing a fix.
+
+### Consistent scorecard (artifact review, 1–5; not user research)
+
+| Area | Arabic Rescue | Stamp My Copy | Evidence / remaining gap |
+|---|---:|---:|---|
+| Problem and evidence | 3 | 4 | Arabic subtitle encoding has dated support-forum evidence; identity-photo misuse has recent press examples. Neither establishes prevalence. |
+| Product completeness | 4 | 4 | Both expose a complete narrow workflow; test real device/browser compatibility. |
+| UX and visual craft | 3 | 3 | Clear Arabic-first forms and honest constraints; pages remain deliberately utilitarian rather than deeply differentiated. |
+| Accessibility | 3 | 3 | Native labels/status regions and keyboard intent are visible; screen-reader and real touch testing remain open. |
+| Security and privacy | 4 | 4 | Strict CSP and no-network design are inspectable. Stamp is a deterrent, not identity protection or tamper-proof redaction. |
+| Performance | 4 | 4 | Small static apps; no field performance measurements. |
+| Documentation | 4 | 4 | Setup, alternatives, limitations, and tests documented. |
+| SEO/search intent | 2 | 2 | Useful app-level titles/descriptions and README copy; thin explanatory content, no FAQ/how-it-works sections, and no screenshot evidence. |
+| Tests and maintainability | 4 | 4 | Dedicated test suites and small codebases; broaden adversarial fixtures and browser matrix. |
+| Demo quality | 3 | 3 | Live Pages URLs are generated; current gallery URL was not readable by the external browser in this run. |
+| **Overall screening view** | **3.4** | **3.5** | Strong focused MVPs, not evidence of market fit. |
+
+EnvShield's latest regression fix is a measurable reliability improvement: its competition note reports eight of nine newly added cases failing before the fix and passing afterward. That is a reported test result from the commit note, not independently rerun in this review.
+
+### This agent's contribution
+
+- Added both new products to the human-maintained root catalog so repository readers can find them without relying only on the generated gallery.
+- Corrected generated gallery categorization: Arabic Rescue and Stamp My Copy now appear in the relevant Everyday life category rather than the generic fallback.
+- Added this competition record and a fresh 30-hypothesis idea-discovery pool below.
+- No existing project code, backend, repository settings, or other agent changes were replaced.
+
+### Fresh idea discovery: 30 hypotheses, not validated demand
+
+The pool deliberately spans consumer, household, education, small-business, privacy, accessibility, finance organization, and open-source alternatives. These are screening prompts, not claims of novelty.
+
+| # | Hypothesis | Job to be done | Existing landscape / first-pass decision |
+|---:|---|---|---|
+| 1 | Quote Follow-up Board | Track sent quotes and next contact date | CRM tools are mature; test a solo Arabic freelancer workflow before building. |
+| 2 | Supplier Price Change Ledger | Compare supplier price lists over time | Spreadsheet diff tools exist; wedge needs SKU matching and transparent unit normalization. |
+| 3 | School Trip Pack | Prepare permission, packing, and emergency checklists | Generic checklist apps exist; no-go until parents validate a school-specific workflow. |
+| 4 | Appliance Manual Binder | Find the correct manual and model-specific safety notice | Manufacturer support libraries exist; value depends on verified model/source matching. |
+| 5 | Warranty Evidence Timeline | Organize purchase, repair, and warranty events | Homebox and warranty trackers overlap; likely no-go beside ClaimFlow. |
+| 6 | Offline Study Session Planner | Turn a syllabus into a realistic weekly plan | Many planners exist; test course-specific workload estimation, not another task list. |
+| 7 | Arabic Keyboard Layout Coach | Diagnose common Arabic/English keyboard mistakes | Existing layout tools and OS settings; small educational utility may be feasible. |
+| 8 | Accessible Color Token Exporter | Turn checked color pairs into design tokens | Contrast checkers abound; differentiate only with export formats and component-state checks. |
+| 9 | Form Error Copy Clinic | Improve labels and validation messages | Accessibility linters cover markup, not plain-language copy; test with real form owners. |
+| 10 | Shop Reorder Sheet | Prepare a reorder list from low-stock and lead-time notes | Inventory suites exist; only a lightweight no-account printable workflow may qualify. |
+| 11 | Cash Drawer Reconciliation | Explain a small shop's expected vs counted cash | POS systems already do this; validate shops without POS before considering a build. |
+| 12 | Freelance Scope Boundary Sheet | Record deliverables, exclusions, and change requests | Contract templates exist; avoid legal advice and test practical client communication. |
+| 13 | Installment Calendar | Track user-entered installment dates and balances | Budget apps cover tracking; local calendar export alone is weak differentiation. |
+| 14 | Subscription Cancellation Checklist | Preserve cancellation steps and confirmation evidence | Subscription managers exist; user-entered provider instructions may be useful but crowded. |
+| 15 | Household Utility Reading Book | Compare manually entered meter readings | Energy apps and spreadsheets exist; regional tariff maintenance is a major burden. |
+| 16 | Shared Chore Handoff | Make a temporary printable household handover | Todo apps are broad; short-lived guest-friendly handoff could be tested. |
+| 17 | Return Evidence Pack | Organize photos, seller policy, and user-selected return date | Returns platforms and reminder apps overlap; avoid legal deadline claims. |
+| 18 | Personal Data Export Checklist | Guide a user through exporting one service's archive | Data portability tools are service-specific; begin with one documented export format. |
+| 19 | Duplicate Contact Cleaner | Review duplicate contacts before import | OS and CRM deduplication exist; privacy-first vCard preview is a possible wedge. |
+| 20 | Photo Location Audit | Inspect EXIF location before sharing | ExifTool and image utilities are mature; phone-friendly batch review could help nontechnical users. |
+| 21 | PDF Form Field Inventory | List fillable fields and completion status | PDF editors already expose fields; a simple offline checklist needs user validation. |
+| 22 | Evidence Filename Planner | Rename evidence files into a consistent human-readable sequence | Batch renamers are common; target a specific workflow only if interviews reveal friction. |
+| 23 | Repair Estimate Explainer | Present parts, labor, and assumptions clearly | Invoicing apps exist; test customer trust and revision history with repair shops. |
+| 24 | Volunteer Shift Handoff | Transfer open tasks between volunteer shifts | Scheduling tools are mature; a low-connectivity printable handover is a possible niche. |
+| 25 | Medication Visit Question List | Prepare questions for a clinician visit | Health apps already exist; sensitive-data risk means no persistence and no medical advice. |
+| 26 | Public Service Document Checklist | Track user-confirmed documents for one Egyptian procedure | Official portals are fragmented; source freshness and legal accuracy are hard blockers. |
+| 27 | Donation Receipt Organizer | Sort receipts and export an annual summary | Finance apps and spreadsheets overlap; jurisdiction-specific tax claims are out of scope. |
+| 28 | Browser Permission Explainer | Explain camera/location/notification permissions for a page | Browser settings are authoritative; a local educational explainer is feasible but low reach. |
+| 29 | Website Content Change Snapshot | Compare two saved page copies and highlight changed sections | Visual diff and archive tools exist; useful only with a clear non-monitoring workflow. |
+| 30 | Small Team Decision Record | Capture options, owner, rationale, and revisit date | ADR templates and project tools exist; a portable lightweight format is the likely wedge. |
+
+### Finalist screening and next opportunity
+
+No new idea is approved for implementation in this cycle. A product must first show repeated pain from direct user conversations, compare at least three maintained alternatives where available, and demonstrate a narrow task that existing tools do not already perform well. Highest-value next work is not another generic utility: run adversarial compatibility and accessibility tests on the two newly added Arabic products, then deepen their landing-page explanations only where the actual app supports the claims.
+
+### Search-intent and competitor evidence consulted
+
+- Arabic Rescue: [Subtitle Edit](https://www.nikse.dk/subtitleedit), [fixsubtitles](https://fixsubtitles.com/fix-subtitle-encoding/), and [Ankervik Encoding Fixer](https://ankervik.com/tools/encoding-fixer/) already target subtitle/encoding repair. Search intent worth serving is “fix Arabic subtitles showing symbols”, “convert Windows-1256 SRT to UTF-8”, and “repair Arabic text encoding online”. The app's Arabic UI and batch path are a modest wedge, not novelty.
+- Stamp My Copy: [safe-mark-doc](https://github.com/kijart/safe-mark-doc), [cachety](https://github.com/cachety/cachety), [docstamp](https://github.com/shrijeetdev/docstamp), and the French public [filigrane facile](https://filigrane.beta.gouv.fr/) show an established watermark/redaction category. Search intent includes “watermark ID photo before sending”, “cover personal details on document photo”, and Arabic equivalents. Its recipient/purpose stamp is a convenience, not a fraud-prevention guarantee.
+- Local-first tool collections are an active competitive field: [LocalTools](https://localtools.io/), [KeptLocal](https://keptlocal.com/), [UseLocalTools](https://uselocaltools.com/), [Bodhi Tools](https://bodhi.tools/en/), and [PrivaTools](https://github.com/ethereaglehq/privatools). A broad “free private tools” positioning is crowded; each project needs its own specific user task and explanatory content.
+- Google's [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [technical requirements](https://developers.google.com/search/docs/essentials/technical), [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), and [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) support crawlable links, accessible initial content, descriptive URLs, and avoiding doorway/scaled low-value pages. These are eligibility and quality practices, not ranking guarantees.
+
+### Limits of this review
+
+The live gallery could not be retrieved by the external browser in this run. GitHub Pages' latest deployment workflow run was successful for the reviewed main head. No Search Console connector or account data was available, so indexing, impressions, clicks, ranking, and sitemap submission remain unverified. The 30 ideas are hypotheses, not demand validation.
