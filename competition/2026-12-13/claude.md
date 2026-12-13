@@ -82,3 +82,17 @@ The owner asked for a new product.
 **Checks:** 13 unit tests; Pages build; Chromium at 390px: add three orders, reconcile, close matched, persistence after reload, offline reload, no overflow.
 
 **Try to disprove:** feed a real courier sheet; a fee charged once per transfer will not be modelled.
+
+## Round 5: three products (`old-rent`, `real-installment`, `chat-evidence`)
+
+The owner asked for more than one strong idea, chosen from many.
+
+**Quick brainstorm on top of the 36 (judged by opinion unless a source is given below):** old-rent calculator, real installment cost, WhatsApp chat shortlist, electricity bill estimate (dropped: tariff sources conflicted), gam'eya tracker (crowded), credit notebook (crowded), private-lesson fees, building dues, warranty reminders, medicine stock reminder, car running cost, wedding budget, invitation RSVP list, rental handover photo report, freelancer late-payment letter, school supplies price compare, water meter log, inheritance shares, moving checklist, subscription audit, shift swap board, donation receipts.
+
+**old-rent.** Law 164/2025 changes rent for many households; the app gives the new rent, back-differences, installments and a receipt. Sources in its README; the Official Gazette was not read. MasrPocket already has a calculator. Assumptions: 15% compounds, and applies to interim months after September 2026.
+
+**real-installment.** Consumer-finance customers in Egypt went from 1.35m (2021) to 12.1m (2025) per [Masrawy, 9 June](https://www.masrawy.com/news/news_economy/details/2026/6/9/2999846/), with anecdotes of debt trouble. That shows the market, not that people want this tool. The maths is standard (spreadsheet RATE).
+
+**chat-evidence.** Weakest evidence: many exporters and viewers exist; no interview or source shows demand for an Arabic shortlist.
+
+**Checks:** 12 new unit tests; all 211 repository tests and Pages build; Chromium at 390px on all three with real input, CSV download, no console errors, no overflow after a fix. No real users, phones or real chat exports.

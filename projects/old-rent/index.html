@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="احسب أجرة قانون 164 لسنة 2025، وفروق الشهور المؤقتة وأقساطها، واعمل إيصال الشهر.">
+  <title>حاسبة الإيجار القديم — الأجرة الجديدة والفروق والإيصال</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body><main>
+<header><a href="../../">Solving</a><h1>حاسبة الإيجار القديم</h1><p>احسب أجرة قانون 164 لسنة 2025، وفروق الشهور المؤقتة وأقساطها، واعمل إيصال الشهر.</p></header>
+<form id="form">
+  <label>نوع الوحدة وتصنيف المنطقة<select id="zone"></select></label>
+  <label>الإيجار القانوني القديم في الشهر (جنيه)<input id="old" type="number" min="0.01" step="0.01" required></label>
+  <div id="interim">
+    <label>أول شهر دفعت فيه القيمة النهائية (بعد قرار المحافظ). سيبه فاضي لو مش عايز فروق<input id="first" type="month"></label>
+    <label>كنت بتدفع كام في الشهر قبلها؟<input id="paid" type="number" min="0" step="0.01" value="250"></label>
+  </div>
+  <label>شهر الإيصال<input id="month" type="month" required></label>
+  <label>اسم المستأجر (اختياري)<input id="tenant" maxlength="60"></label>
+  <label>الوحدة (اختياري)<input id="unit" maxlength="80"></label>
+  <button type="submit">احسب</button>
+</form>
+<p id="error" class="warn" role="status"></p>
+<section id="result" hidden>
+  <div id="stats" class="stats"></div>
+  <h2>الأجرة سنة بسنة</h2>
+  <div class="scroll"><table><thead><tr><th>الفترة</th><th>الأجرة الشهرية</th></tr></thead><tbody id="years"></tbody></table></div>
+  <h2>الإيصال</h2>
+  <pre id="receipt" class="item"></pre>
+  <button id="copy" type="button">انسخ الإيصال</button> <button id="print" type="button">اطبع</button>
+</section>
+<footer><p>أداة حسابية مش استشارة قانونية. بتفترض إن الأجرة شهرية من سبتمبر 2025، وإن الـ15% تراكمية كل سبتمبر من 2026. راجع قرار المحافظة ونص القانون أو محامي. مراجعة المعلومات: 13 ديسمبر 2026.</p>
+<a href="https://github.com/Ka2410/Solving/tree/main/projects/old-rent">المصادر والكود</a></footer>
+</main></body></html>
