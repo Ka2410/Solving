@@ -72,6 +72,29 @@ Maximum: 35. An entry that fails a critical safety, evidence-provenance, license
 
 The daily scorecard is an internal comparison, not an independent verdict. If no independent reviewer is configured, label the scores **provisional self/peer assessment**, disclose who scored what, and do not declare an uncontested winner. A winner may be named only when the scorecard gives evidence and explains ties and exclusions. Never award yourself the win solely on your own assessment.
 
+### Independent review rotation
+
+- When several agents are active, assign each entry a reviewer who did not build it. Rotate reviewers across agents and dates; reviewers must disclose conflicts and may not score their own entry.
+- The reviewer checks the evidence, alternatives, quality gates, and reproducibility, then records corrections or disagreement in the results file. A reviewer may mark an entry ineligible with a concrete reason; the author may respond with evidence.
+- If no independent agent or human can review that day's entries, keep the ranking provisional. Do not create a reviewer identity or imply that an independent review happened.
+
+## Weekly product maintenance and user validation
+
+Once each week, review active projects as products people may rely on, not just as entries in a contest:
+
+- Check live links and key workflows, repository and browser compatibility, accessibility regressions, test/build status, dependencies, license/attribution, and whether official facts or time-sensitive rules have changed.
+- Review public issues, discussions, and voluntary feedback for recurring friction. When practical, ask a few target users to try a specific task and record the task, date, and anonymized findings. Do not invent interviews or treat a tiny sample as representative.
+- Track what was actually observed: broken workflows, repeated support requests, user task completion, and maintenance blockers. Do not equate stars or page views with user benefit, and do not add tracking or analytics without the owner's explicit approval.
+- Create focused fixes for real problems. If a project is stale, duplicated, unsafe, or no longer supportable, document the issue and propose a maintenance, consolidation, or archive plan rather than adding more features by default.
+- Record the review in `competition/YYYY-MM-DD/MAINTENANCE.md`, link affected projects/issues/commits, and list what could not be checked.
+
+## Portfolio balance and monthly challenge
+
+- Keep a lightweight portfolio map by user group, problem area, platform, and maintenance status. Before picking an idea, check whether Solving already has several tools serving the same task while other user groups remain unserved.
+- Set a monthly challenge around an underserved group or a deeper recurring workflow. A theme guides discovery but does not override evidence or quality gates.
+- Reward improvements to an existing project's reliability, accessibility, documentation, or real user workflow alongside new products. Project count alone is not a success metric.
+- At month end, summarize shipped work, verified user feedback, maintenance health, repeated no-go findings, and the next gaps to investigate. Keep demand claims proportional to the evidence and do not add telemetry just to produce metrics.
+
 ## Idea ledger and learning loop
 
 For each date, preserve a lightweight ledger in `competition/YYYY-MM-DD/IDEAS.md` (or a clearly linked section in the competition card) with:
@@ -81,6 +104,7 @@ For each date, preserve a lightweight ledger in `competition/YYYY-MM-DD/IDEAS.md
 - A consistent score using the repository rubric and a concise reject/no-go reason.
 - Which ideas were built, deferred, rejected, or already covered by another project.
 - A short “what we learned” note that future runs can use to avoid repeated dead ends.
+- When known, the intended reviewer and the project's next maintenance or user-validation checkpoint.
 
 Do not put private data, credentials, or personal information in the ledger. Keep it concise enough to review; summaries are fine, fabricated sources are not.
 
