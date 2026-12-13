@@ -177,6 +177,8 @@ Scores are **provisional self-assessment by the author**; no independent reviewe
 - Screenshot `projects/dishcost/docs/desktop.jpeg` was captured from the local page, but **this model cannot view images**, so it is not a sighted review.
 - Not checked: 390 px phone width, real printer, screen reader, Safari/Firefox, real restaurant owners.
 
+**Live verification after push `ddc0505`.** The "Quality checks" and "Deploy project gallery to GitHub Pages" workflows both completed successfully. The live route `https://ka2410.github.io/Solving/projects/dishcost/` returned the expected Arabic title with no console errors and no horizontal overflow; sample data loaded two dishes, and the saved state survived a reload on the stable live origin. The live gallery lists DishCost. On the live BugPack page, a preview containing `{"password": "hunter2"}` and `https://admin:s3cr3t@example.com/x` showed both secrets redacted. On the live FixDesk page, `FixDesk.csv` prefixed leading `=` and `+` cells with an apostrophe.
+
 **Limitations and what could disprove it.** The calculation is an estimate from user-entered prices; yield varies by ingredient and preparation. It excludes rent, labour and tax unless entered as extra cost, and is not accounting advice. Suggested pricing is a mechanical target, not a market recommendation. The idea would be weakened by a maintained Arabic, Egypt-specific costing tool that already handles yield, portions and print; or by a task test showing owners cannot supply usable purchase weights/yields, making the flow too heavy. The strongest next test is to ask 3–5 owners to cost one real dish from an actual invoice and observe whether they trust the suggested price.
 
 ### Maintenance: BugPack redaction
