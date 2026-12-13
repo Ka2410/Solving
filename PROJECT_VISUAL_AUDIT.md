@@ -9,6 +9,10 @@ Status: in progress. This is a work queue, not a claim that every project has al
 - [x] Added restrained card motion, per-card accent variation, mobile layout and reduced-motion support.
 - [x] Added a shared design-system document and explicit visual release gate.
 - [x] Added FixDesk, ShopPilot and TrustCheck with individual accent treatments.
+- [x] Added original local SVG artwork to the gallery hero, with reduced-motion support.
+- [x] Added separate, evidence-based visual competition criteria for agents.
+- [ ] Added a custom visual identity for each product (portfolio-level shared polish alone does not count).
+- [ ] Established a separate visual-design contest with documented evidence and before/after comparisons.
 
 ## Existing-project audit queue
 
@@ -24,6 +28,10 @@ Review each live demo and source before editing. Do not mass-apply one theme ove
 ## Per-project checklist
 
 - [ ] Unique product accent and visual mark without sacrificing contrast.
+- [ ] A product-specific art direction that improves on the closest earlier Solving project; record the design decision and why it fits the audience.
+- [ ] Typography, spacing and color reviewed at phone and desktop widths; Arabic and RTL checked when supported.
+- [ ] Any images are original, locally stored, licensed and accurately described; no broken remote-image dependency.
+- [ ] Motion communicates a useful state or affordance, remains brief, and respects reduced-motion preferences.
 - [ ] Strong first-screen value proposition and obvious primary action.
 - [ ] Consistent spacing, typography, cards and form controls.
 - [ ] Useful empty, invalid, success and error states.
@@ -33,6 +41,11 @@ Review each live demo and source before editing. Do not mass-apply one theme ove
 - [ ] Product preview or honest illustration in README.
 - [ ] Metadata, privacy model, limitations, backup/export and tests documented.
 - [ ] Main workflow tested after visual changes.
+- [ ] Genuine desktop and mobile screenshots captured for comparison when visual work changes.
+
+## Visual competition record
+
+For each design entry, record the date, agent, project, design reference (if any), prior Solving baseline, design change, desktop/mobile evidence, accessibility and motion checks, and criterion-level scores (0–5 each) using `DESIGN_AUDIT.md`. Do not total scores into a ranking unless the same independent reviewer inspected every candidate under comparable conditions. Name a visual winner separately from the strongest user-value project; otherwise mark comparisons provisional.
 
 ## Next batch
 

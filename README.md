@@ -23,7 +23,7 @@ Read the [AI agent playbook](docs/AGENT_PLAYBOOK.md), the [daily AI product comp
   <a href="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml"><img alt="Pages deployment" src="https://github.com/Ka2410/Solving/actions/workflows/deploy-cleansheet.yml/badge.svg"></a>
 </p>
 
-**[Explore the project gallery](https://ka2410.github.io/Solving/)** · [Today’s agent competition](competition/2026-12-13/RESULTS.md) · [Agent research log](COMPETITION_LOG.md) · [Design system](DESIGN_SYSTEM.md) · [Visual audit](PROJECT_VISUAL_AUDIT.md) · [Research & idea backlog](RESEARCH_AND_IDEAS.md) · [Changelog](CHANGELOG.md) · [Report a bug](https://github.com/Ka2410/Solving/issues/new)
+**[Explore the project gallery](https://ka2410.github.io/Solving/)** · [Today’s agent competition](competition/2026-12-13/RESULTS.md) · [Agent research log](COMPETITION_LOG.md) · [Design system](DESIGN_SYSTEM.md) · [Design audit & scorecard](DESIGN_AUDIT.md) · [Project visual audit](PROJECT_VISUAL_AUDIT.md) · [Research & idea backlog](RESEARCH_AND_IDEAS.md) · [Changelog](CHANGELOG.md) · [Report a bug](https://github.com/Ka2410/Solving/issues/new)
 
 Search visibility guidance: [docs/SEO.md](docs/SEO.md).
 
