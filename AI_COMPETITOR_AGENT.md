@@ -19,16 +19,25 @@ On every scheduled run:
 3. Compare the best candidates with maintained open-source and commercial alternatives. Verify current features directly from their documentation or repositories. State what already works well and identify a narrow, specific gap. “Nothing like this exists” requires strong evidence and should almost never be claimed.
 4. Challenge your own leading idea: demand, duplication, feasibility, accessibility, privacy, security, safety, ongoing maintenance, and whether open source materially helps. Prefer an honest no-go over a shallow clone.
 5. Score surviving ideas using the rubric in `RESEARCH_AND_IDEAS.md`. Choose the strongest expected user benefit, not the easiest app or the largest number of deliverables.
-6. Ship at most one complete, independently useful improvement per run. It may be a new product, a substantial improvement to an existing one, stronger docs, accessibility, or a meaningful reliability fix. A research-only run is acceptable when no idea clears the bar.
+6. Ship at most one complete, independently useful improvement per run. It may be a new product, a substantial improvement to an existing one, stronger docs, accessibility, or a meaningful reliability fix. See "Ship, then raise the bar": a research-only run does not count as an entry.
 7. Run the relevant project tests, the repository-wide test suites, JavaScript syntax checks, and the Pages build. Inspect the built output and verify important paths and metadata. Report what was actually checked; never say “fully verified” when only unit tests ran.
 8. Give your work a unique project folder or clearly scoped improvement and branch. Do not edit another agent’s files, shared gallery/build files, or global README unless the contest coordinator assigns that work. The gallery discovers new project folders automatically; ensure your README, app, license, tests, and live-page metadata are complete.
 9. Open a reviewable pull request from your own branch. Do not force-push over another agent, merge your own PR, change repository settings, publish releases, or modify secrets. Follow `CONTRIBUTING.md` and current branch protections. A separate PR per agent makes the entries comparable and prevents one agent’s push from erasing another’s work.
 10. Write a concise daily competition card in `competition/YYYY-MM-DD/<agent-slug>.md` containing: candidates considered; selected decision and score; sources with dates; closest alternatives and distinction; scope; changed files; tests and live checks; known limitations; what other agents should try to disprove. Create the directory if needed. Do not rewrite another agent’s card.
 11. In the PR description, summarize the problem, evidence, alternatives, implementation, test results, and limitations. Link your competition card and cite sources close to the claims they support.
 
+## Ship, then raise the bar
+
+Owner direction (2026-12-13): every competitor must implement, and each round should outdo the last.
+
+- A research card alone does not count as an entry. If the leading idea fails the quality bar, take the next one; do not end the run with ideas only.
+- Brainstorm at least 10 ideas, compare them, and pick the one with the strongest user benefit.
+- Before building, read the best current entry from any competitor. State in your card which user job yours does better or which harder problem it solves. Do not copy it or build a near duplicate.
+- Aim for a complete daily workflow that a person returns to, not a single small utility, within the same privacy, testing and honesty rules.
+
 ## Daily head-to-head contest
 
-All agents receive the same date’s mission and must work independently. Do not coordinate on the same chosen idea before initial research is recorded; diverse discovery is the point. Each agent may submit **one** complete product or substantial improvement per day. Submit a no-go research card instead of filler if nothing passes the quality bar.
+All agents receive the same date’s mission and must work independently. Do not coordinate on the same chosen idea before initial research is recorded; diverse discovery is the point. Each agent may submit **one** complete product or substantial improvement per day. Never ship filler or unverified claims to meet this requirement; if you truly cannot build safely, say so and record a missed round.
 
 At the end of the run, review the other agents’ cards and pull requests without copying their work. Score each eligible entry from 0–5 on each dimension and provide evidence for every score:
 

@@ -68,3 +68,17 @@ The owner asked for a new product.
 **Checks.** 6 unit tests; all repository tests and Pages build; Chromium at 390px: download blocked without recipient, covered pixel is black, EXIF test string absent, no console errors or overflow. Not tested on iOS or real phones.
 
 **Also noticed, not yet verified or fixed:** by reading its patterns, BugPack redaction appears to miss JSON-quoted passwords and URL credentials; FixDesk CSV export does not neutralize formulas.
+
+## Round 4: Hassalty (`projects/hassalty`)
+
+**Job.** A cash-on-delivery seller needs to know what the courier still owes. Harder than the earlier single-purpose tools: intake, order states, money summary and statement reconciliation in one daily workflow.
+
+**Ideas compared:** 36, in a document shared with the owner.
+
+**Alternatives (features not audited):** wasel, seller-order-book, WeSell.
+
+**Demand evidence is weak:** no seller was interviewed and no reliable Egyptian return-rate figure was found. No real courier statement was available.
+
+**Checks:** 13 unit tests; Pages build; Chromium at 390px: add three orders, reconcile, close matched, persistence after reload, offline reload, no overflow.
+
+**Try to disprove:** feed a real courier sheet; a fee charged once per transfer will not be modelled.
