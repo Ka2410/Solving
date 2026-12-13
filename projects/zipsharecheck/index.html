@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Review filenames and paths inside a ZIP before sharing it. Private, browser-only inspection without extraction or upload.">
+  <meta name="theme-color" content="#101827">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ZipShareCheck — Review ZIP contents before sharing</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header><a href="../../" class="brand"><span aria-hidden="true">S</span> Solving</a><span class="local">● Local inspection · no upload</span></header>
+    <section class="hero"><p class="eyebrow">A PRIVATE ZIP PREFLIGHT</p><h1>Check what’s<br><em>inside the archive.</em></h1><p class="lead">See filenames and paths before sending a ZIP. Spot hidden files, system clutter, credential-like names, nested archives, duplicate paths, and suspicious traversal paths.</p>
+      <div class="trust"><span>Runs in this browser</span><span>Does not extract files</span><span>No malware verdict</span></div></section>
+    <section class="panel picker" aria-labelledby="pick-title"><div><p class="eyebrow">01 / SELECT</p><h2 id="pick-title">Choose a ZIP file</h2><p>Only the archive directory and its filenames are reviewed; file contents are never decompressed.</p></div><label class="drop" id="drop"><input id="file" type="file" accept=".zip,application/zip,application/x-zip-compressed"><span class="drop-icon" aria-hidden="true">↑</span><strong>Choose a ZIP archive</strong><span>or drop it here · up to 100 MB</span></label><p id="status" class="status" role="status" aria-live="polite">Your archive is processed locally and discarded when you leave or reset this page.</p></section>
+    <section id="results" hidden aria-labelledby="results-title"><div class="results-head"><div><p class="eyebrow">02 / REVIEW</p><h2 id="results-title">Archive checklist</h2><p id="file-name" class="muted"></p></div><button id="reset" class="secondary" type="button">Check another file</button></div><div id="summary" class="summary"></div><div class="filters"><label>Filter entries <input id="filter" type="search" placeholder="Search filenames…"></label><label>Show <select id="level"><option value="all">All entries</option><option value="findings">Entries with findings</option><option value="high">High attention</option></select></label></div><div id="list" class="entry-list"></div><p id="empty" class="empty" hidden>No entries match this filter.</p></section>
+    <aside class="limits"><strong>Limits:</strong> This is a filename and ZIP metadata review, not antivirus scanning or a safety guarantee. Filenames can miss private data inside documents, images, or file contents. Do not use it to decide whether an unknown archive is safe to open. ZIP64 and split archives are not supported yet.</aside>
+    <footer><span>Nothing is saved or sent by this page.</span><a href="https://github.com/Ka2410/Solving/tree/main/projects/zipsharecheck">Source, tests &amp; research ↗</a></footer>
+  </main>
+</body>
+</html>

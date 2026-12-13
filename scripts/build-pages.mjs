@@ -16,11 +16,10 @@ const decodeHtml = value => String(value).replace(/&amp;/g, "&").replace(/&quot;
 const jsonForHtml = value => JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 const categoryFor = slug => {
   if (["accessmap", "contrastlab", "uploadready"].includes(slug)) return "Design & accessibility";
-  if (["arabic-rescue", "stamp-my-copy"].includes(slug)) return "Everyday life";
-  if (["billsplit", "claimflow", "date-label-guide", "packvalue", "quotekit", "receiptvault-lite"].includes(slug)) return "Everyday life";
+  if (["arabic-rescue", "bankstep", "billsplit", "claimflow", "date-label-guide", "networktrail", "packvalue", "quotekit", "receiptvault-lite", "stamp-my-copy"].includes(slug)) return "Everyday life";
   if (["qafla", "hassalty", "shoppilot", "fixdesk"].includes(slug)) return "Small business";
   if (["cleansheet", "csv-sentinel", "dataport", "json-lens", "policydiff", "tableforge", "textdiff"].includes(slug)) return "Files & information";
-  if (["bugpack", "commitsmith", "cronpilot", "envdoctor", "envshield", "launchcheck", "opsrunbook", "queryguard", "restoreproof", "schemasentry", "tokenlens"].includes(slug)) return "Developer tools";
+  if (["bugpack", "commitsmith", "cronpilot", "envdoctor", "envshield", "launchcheck", "opsrunbook", "queryguard", "restoreproof", "schemasentry", "tokenlens", "zipsharecheck"].includes(slug)) return "Developer tools";
   return "Useful tools";
 };
 

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="نظّم تواريخ شكوى البنك ورقمها والرد والخطوة التالية في مذكرة خاصة قابلة للطباعة، دون رفع بياناتك أو حساب مواعيد قانونية.">
+  <meta name="theme-color" content="#eef4f1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>BankStep — تنظيم شكوى البنك في مصر</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="top"><a class="brand" href="./"><b aria-hidden="true">B</b>BankStep</a><a href="https://github.com/Ka2410/Solving">من أدوات Solving ↗</a></header>
+    <main>
+      <section class="hero"><span class="eyebrow">مصر · ترتيب خطواتك بهدوء</span><h1>خلي متابعة شكوى البنك<br>واضحة من أول يوم.</h1><p>دوّن تاريخ الشكوى والمرجع والرد والخطوة اللي ناوي تعملها. BankStep يرتبهم في مذكرة تقدر تنسخها أو تطبعها.</p><div class="trust"><span>🔒 المعالجة في جهازك</span><span>بدون حساب</span><span>لا يرسل شكوى نيابة عنك</span></div></section>
+      <section class="layout" aria-label="تجهيز مذكرة شكوى البنك">
+        <form class="panel" id="timeline-form"><h2>سجّل اللي حصل</h2><p class="intro">اكتب أقل قدر تحتاجه للتذكّر. لا تدخل أي بيانات حساب أو بطاقة.</p><div class="grid">
+          <div class="field"><label for="complaintDate">تاريخ تقديم الشكوى للبنك</label><input id="complaintDate" name="complaintDate" type="date"></div>
+          <div class="field"><label for="reference">مرجع الشكوى لدى البنك</label><input id="reference" name="reference" maxlength="80" autocomplete="off"><span class="hint">المرجع معلومة خاصة؛ احتفظ بالمذكرة في مكان آمن.</span></div>
+          <div class="field"><label for="responseDate">تاريخ رد البنك، إن وُجد</label><input id="responseDate" name="responseDate" type="date"></div>
+          <div class="field"><label for="status">ملخص حالة الشكوى</label><input id="status" name="status" maxlength="120" placeholder="مثال: في انتظار الرد"></div>
+          <div class="field wide"><label for="nextAction">الخطوة التي تريد تذكّرها</label><input id="nextAction" name="nextAction" maxlength="240" placeholder="مثال: مراجعة تعليمات البنك المركزي"></div>
+          <div class="field wide"><label for="notes">ملاحظات قصيرة</label><textarea id="notes" name="notes" maxlength="600" placeholder="تاريخ مكالمة أو مستند أرسلته — بدون أرقام حسابات أو بيانات سرية"></textarea></div>
+        </div><div class="notice">البنك هو أول جهة تتقدم لها بالشكوى. راجع أحدث تعليمات البنك المركزي والبنك؛ المدد تختلف في بعض الحالات. الأداة لا تحسب موعدًا رسميًا ولا تقدم نصيحة مالية أو قانونية.</div></form>
+        <aside class="panel preview" aria-labelledby="preview-title"><h2 id="preview-title">معاينة مذكرتك</h2><pre id="output" aria-live="polite">أضف تاريخ الشكوى أو المرجع أو خطوة المتابعة لعرض الخط الزمني.</pre><div class="actions"><button class="primary" id="copy" type="button" disabled>انسخ المذكرة</button><button id="download" type="button" disabled>نزّل TXT</button><button id="clear" type="button">امسح الحقول</button></div><p class="status" id="message" role="status"></p></aside>
+      </section>
+      <section class="sources"><strong>مصادر رسمية — راجعها قبل اتخاذ خطوة:</strong><ul><li><a href="https://www.cbe.org.eg/en/consumer-protection/submit-a-complaint">خطوات تقديم الشكوى — البنك المركزي المصري</a></li><li><a href="https://www.cbe.org.eg/en/consumer-protection/know-your-rights">حقوق العملاء وإجراءات الشكوى — البنك المركزي المصري</a></li></ul></section>
+    </main>
+  </div><script type="module" src="./app.js"></script>
+</body>
+</html>

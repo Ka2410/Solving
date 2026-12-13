@@ -4,9 +4,15 @@
 
 ### Added
 - **Qafla:** an Arabic-first Egyptian Pound cashier closeout worksheet with denomination counting, cash-only reconciliation, variance reporting, print output, JSON export, and pure-logic tests. It is a manual companion, not a POS or accounting system.
-
+- **BankStep:** local Arabic notes for organizing the CBE bank complaint process; it does not submit a complaint or calculate official deadlines.
+- **NetworkTrail:** local Arabic telecom complaint chronology and preparation checklist based on current NTRA sources.
+- **ZipShareCheck:** browser-only ZIP filename and central-directory review, with an explicit comparison against stronger existing archive tools and a narrow, unvalidated use case.
 
 Notable repository changes are recorded here. Individual project behavior and limitations are documented in each project's README.
+
+### Improved
+- Corrected the NTRA complaint figure to 123,857 escalations for the first half of 2025, rather than attributing the figure to all of 2024.
+- Hardened ZipShareCheck's traversal detection for Windows-style absolute archive paths.
 
 ## 2026-12-12
 
