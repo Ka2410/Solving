@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://ka2410.github.io/Solving/"><strong>🚀 Explore the live product gallery</strong></a> &nbsp;·&nbsp;
-  <a href="#featured-products">✨ See featured products</a> &nbsp;·&nbsp;
+  <a href="#the-complete-project-gallery">✨ Browse all products</a> &nbsp;·&nbsp;
   <a href="https://github.com/Ka2410/Solving/issues/new?template=feature_request.yml">💡 Suggest a problem</a>
 </p>
 
