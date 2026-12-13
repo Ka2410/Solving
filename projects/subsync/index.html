@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="أصلح توقيت ملفات الترجمة SRT محليًا: إزاحة ثابتة أو تمديد بين نقطتين، مع معاينة وتنزيل الملف المصحح، من متصفحك بدون رفع.">
+<meta name="theme-color" content="#101713">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>مزامنة الترجمة | إزاحة وتمديد توقيت ملفات SRT محليًا</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">م</span><span>مزامنة الترجمة <small>SUBSYNC</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">الترجمة سبقت الفيلم أو تأخرت عنه؟</p>
+    <h1>إزاحة أو تمديد.<br><span>والملف ينزل عندك.</span></h1>
+    <p class="lead">اسحب ملف SRT أو الصقه، واكتب مقدار الإزاحة بالثواني (أو استخدم نقطتين معروفتين لتمديد كل التوقيتات)، وشاهد المعاينة ونزّل الملف المصحح — كله محليًا.</p>
+    <div class="hero-points"><span><i aria-hidden="true">✓</i> إزاحة ثابتة</span><span><i aria-hidden="true">✓</i> تمديد بين نقطتين</span><span><i aria-hidden="true">✓</i> بدون رفع الملف</span></div>
+  </section>
+
+  <section class="workspace" aria-labelledby="form-title">
+    <div class="panel">
+      <div class="section-head"><div><span class="step">01 / الملف</span><h2 id="form-title">حمّل الترجمة</h2></div><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+      <p><label>ملف SRT <input id="file" type="file" accept=".srt,.txt,text/plain"></label></p>
+      <p><label for="paste">أو الصق محتوى الترجمة</label></p>
+      <textarea id="paste" rows="6" placeholder="1&#10;00:00:01,500 --> 00:00:03,000&#10;مرحبًا"></textarea>
+      <p class="form-error" id="formError" hidden></p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">02 / التصحيح</span><h2>كيف تريد ضبط التوقيت؟</h2></div></div>
+      <div class="grid">
+        <label>الوضع <select id="mode"><option value="shift">إزاحة ثابتة لكل الأسطر</option><option value="scale">تمديد بين نقطتين</option></select></label>
+        <label id="offsetWrap">الإزاحة بالثواني (سالب للتأخير، موجب للتقديم) <input id="offset" type="number" step="0.1" placeholder="مثال: -3.5"></label>
+        <label id="anchorAWrap" hidden>السطر الأول يجب أن يظهر عند (00:00:00,000) <input id="anchorA" type="text" placeholder="00:00:01,000"></label>
+        <label id="anchorBWrap" hidden>والسطر الأخير عند <input id="anchorB" type="text" placeholder="00:20:00,000"></label>
+      </div>
+      <p class="actions">
+        <button id="applyBtn" type="button" class="primary">تطبيق</button>
+        <button id="downloadBtn" type="button">تنزيل الملف المصحح</button>
+      </p>
+      <p id="offsetNote" class="hint" hidden></p>
+    </div>
+
+    <div class="panel" id="previewPanel" hidden>
+      <div class="section-head"><div><span class="step">03 / المعاينة</span><h2>أول السطور بعد التعديل</h2></div></div>
+      <pre id="preview" class="draft" tabindex="0"></pre>
+    </div>
+
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">حدود الأداة</h2>
+      <ul>
+        <li>تدعم صيغة SRT فقط (وقد تقبل فاصلة عشرية بدل الفاصلة في التوقيت)؛ لا تدعم ASS/VTT حاليًا.</li>
+        <li>التمديد بين نقطتين يفترض أنك تعرف وقت ظهور السطر الأول والأخير الفعلي في الفيلم.</li>
+        <li>الملف لا يُرفع لأي مكان؛ كل المعالجة في المتصفح.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot"><p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p></footer>
+</body>
+</html>

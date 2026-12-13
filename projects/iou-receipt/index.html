@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="أنشئ سند قبض أو دفع عربي بالتفقيط: المبلغ أرقامًا وكتابةً، الأطراف، التاريخ، والغرض — جاهز للطباعة والتوقيع، من متصفحك.">
+<meta name="theme-color" content="#101713">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>إيصالي | سند قبض ودفع عربي بالتفقيط جاهز للطباعة</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">إ</span><span>إيصالي <small>IOU-RECEIPT</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">فلوس بين أهل أو أصدقاء أو عملاء؟ وثّقها</p>
+    <h1>سند مكتوب.<br><span>والمبلغ مكتوب بالحروف.</span></h1>
+    <p class="lead">اكتب نوع السند والمبلغ والأطراف والتاريخ والغرض، والأداة تفقيط المبلغ بالحروف العربية تلقائيًا وتجهز سندًا واضحًا جاهزًا للطباعة والتوقيع.</p>
+    <div class="hero-points"><span><i aria-hidden="true">✓</i> تفقيط تلقائي</span><span><i aria-hidden="true">✓</i> سند قبض أو دفع</span><span><i aria-hidden="true">✓</i> جاهز للطباعة</span></div>
+  </section>
+
+  <section class="workspace" aria-labelledby="form-title">
+    <div class="panel">
+      <div class="section-head"><div><span class="step">01 / بيانات السند</span><h2 id="form-title">المبلغ والأطراف</h2></div><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+      <div class="grid">
+        <label>نوع السند <select id="kind"><option value="قبض">سند قبض</option><option value="دفع">سند دفع</option></select></label>
+        <label>المبلغ (ج.م) <input id="amount" type="text" inputmode="decimal" placeholder="مثال: ١٬٢٥٠٫٧٥"></label>
+        <label id="payerLabel">الدافع / المسلّم <input id="payer" type="text" maxlength="80"></label>
+        <label>المستفيد / الطرف الثاني <input id="receiver" type="text" maxlength="80"></label>
+        <label>التاريخ <input id="date" type="date"></label>
+        <label>عن / الباب <input id="purpose" type="text" maxlength="120" placeholder="مثال: دفعة أولى لتوريد أثاث"></label>
+        <label>مرجع (اختياري) <input id="reference" type="text" maxlength="40" placeholder="رقم فاتورة أو عقد"></label>
+      </div>
+      <p class="actions">
+        <button id="buildBtn" type="button" class="primary">توليد السند</button>
+        <button id="copyBtn" type="button">نسخ النص</button>
+        <button id="printBtn" type="button">طباعة</button>
+        <button id="resetBtn" type="button">تفريغ</button>
+      </p>
+      <p class="form-error" id="formError" hidden></p>
+    </div>
+
+    <div class="panel" id="resultPanel" hidden>
+      <div class="section-head"><div><span class="step">02 / السند</span><h2>النص الجاهز</h2></div></div>
+      <pre id="output" class="draft" tabindex="0"></pre>
+    </div>
+
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">حدود الأداة</h2>
+      <ul>
+        <li>السند قالب تنظيمي واضح للمبلغ كتابةً وتاريخه؛ لا يغني عن الاستشارة القانونية في المعاملات الجسيمة أو عن الأوراق الرسمية المطلوبة قانونًا.</li>
+        <li>التفقيط يتبع الصياغة العربية الشائعة للإيصالات، وقد تختلف صياغة المحاسبين في التفاصيل.</li>
+        <li>لا يوجد تخزين دائم؛ انسخ أو اطبع السند قبل إغلاق الصفحة.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot"><p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="احسب أجر ساعات العمل الإضافي بنسب قانون العمل المصري المعلنة (35% نهاري، 70% ليلي، 135% استثنائي) وسجّل وردياتك شهريًا، محليًا.">
+<meta name="theme-color" content="#101713">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>دوّامي | حساب أجر العمل الإضافي وسجل الورديات</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">د</span><span>دوّامي <small>SHIFTLOG</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">فضيت ساعات زيادة؟ اعرف حقك بالأرقام</p>
+    <h1>كل ساعة إضافية<br><span>لها سعر مكتوب.</span></h1>
+    <p class="lead">اكتب راتبك الشهري ومواعيد دوامك، واحسب أجر الساعة الإضافية بالنسب المنشورة في قانون العمل المصري الجديد، وسجّل وردياتك الإضافية واحصل على ملخص شهري جاهز للمراجعة مع صاحب العمل.</p>
+    <div class="hero-points"><span><i aria-hidden="true">✓</i> 3 نسب محسوبة</span><span><i aria-hidden="true">✓</i> ملخص شهري</span><span><i aria-hidden="true">✓</i> يعمل محليًا</span></div>
+  </section>
+
+  <section class="workspace" aria-labelledby="calc-title">
+    <div class="panel">
+      <div class="section-head"><div><span class="step">01 / بياناتك</span><h2 id="calc-title">الراتب والدوام</h2></div><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+      <div class="grid">
+        <label>الراتب الشهري (ج.م) <input id="monthlySalary" type="text" inputmode="decimal" placeholder="مثال: 6,000"></label>
+        <label>أيام العمل في الشهر <input id="workingDays" type="number" min="1" max="31" value="26"></label>
+        <label>ساعات اليوم <input id="hoursPerDay" type="number" min="1" max="16" value="8"></label>
+      </div>
+      <p class="actions"><button id="rateBtn" type="button" class="primary">احسب أجر الساعة</button></p>
+      <ul id="rates" class="flags"></ul>
+      <p class="form-error" id="rateError" hidden></p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">02 / سجل وردية إضافية</span><h2>الساعات اللي فضيتها</h2></div></div>
+      <div class="grid">
+        <label>التاريخ <input id="shiftDate" type="date"></label>
+        <label>عدد الساعات <input id="shiftHours" type="number" min="0.5" max="24" step="0.5"></label>
+        <label>نوع الساعات <select id="shiftRate"><option value="day">نهاري</option><option value="night">ليلي</option><option value="exceptional">استثنائي (إجازة/راحة)</option></select></label>
+        <label>ملاحظة <input id="shiftNote" type="text" maxlength="80"></label>
+      </div>
+      <p class="actions"><button id="addShiftBtn" type="button" class="primary">سجّل الوردية</button><button id="wipeBtn" type="button">حذف السجل</button></p>
+      <p class="form-error" id="shiftError" hidden></p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">03 / الملخص</span><h2>سجل الورديات</h2></div><span id="totalBadge" class="verdict"></span></div>
+      <ul id="summary" class="flags"></ul>
+    </div>
+
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">حدود الأداة</h2>
+      <ul>
+        <li><strong>ليست استشارة قانونية:</strong> النسب (35% نهاري و70% ليلي و135% استثنائي) هي الحدود الدنيا المنشورة في تقارير متعددة عن قانون العمل رقم 14 لسنة 2025، لكن التطبيق الفعلي يعتمد على عقدك واتفاق عملك وقرارات الجهات المختصة.</li>
+        <li>أجر الساعة يُشتق من راتبك الشهري على أساس الأيام والساعات التي تحددها؛ عقدك قد يحسبها بطريقة مختلفة.</li>
+        <li>الحفظ في متصفحك فقط؛ لا ترسل بيانات راتبك لأي جهة.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot"><p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p></footer>
+</body>
+</html>

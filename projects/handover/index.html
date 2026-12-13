@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="محضر تسليم واستلام عقار: مفروشات كل غرفة وحالتها، قراءات العدادات، المفاتيح، ومقارنة التسليم بالاستلام لاكتشاف ما اتغير، من متصفحك.">
+<meta name="theme-color" content="#101713">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>محضر التسليم | توثيق تسليم واستلام العقار ومقارنة الحالتين</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">م</span><span>محضر التسليم <small>HANDOVER</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">قبل ما تُسلّم أو تُستلم الشقة</p>
+    <h1>سجّل الحالة.<br><span>والمقارنة هتحمي الطرفين.</span></h1>
+    <p class="lead">اعمل محضر تسليم موثق: مفروشات كل غرفة وحالتها، قراءات العدادات، المفاتيح، وملاحظات. وعند الاستلام، اعمل محضر استلام وخلي الأداة تقارن الاتنين وتكشف ما تغير.</p>
+    <div class="hero-points"><span><i aria-hidden="true">✓</i> قالب جاهز للغرف</span><span><i aria-hidden="true">✓</i> قراءات العدادات</span><span><i aria-hidden="true">✓</i> مقارنة تلقائية</span></div>
+  </section>
+
+  <section class="workspace" aria-labelledby="form-title">
+    <div class="panel">
+      <div class="section-head"><div><span class="step">01 / بيانات المحضر</span><h2 id="form-title">الطرفان والوحدة</h2></div><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+      <div class="grid">
+        <label>نوع المحضر <select id="type"><option value="delivery">تسليم (بداية الإيجار)</option><option value="return">استلام (نهاية الإيجار)</option></select></label>
+        <label>الطرف الأول (المسلّم) <input id="partyA" type="text" maxlength="80" placeholder="المالك: …"></label>
+        <label>الطرف الثاني (المستلم) <input id="partyB" type="text" maxlength="80" placeholder="المستأجر: …"></label>
+        <label>عنوان الوحدة <input id="address" type="text" maxlength="120"></label>
+        <label>التاريخ <input id="date" type="date"></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">02 / العدادات والمفاتيح</span><h2>الأرقام المهمة</h2></div></div>
+      <div class="grid">
+        <label>عداد الكهرباء <input id="meterElectricity" type="text" inputmode="decimal"></label>
+        <label>عداد المياه <input id="meterWater" type="text" inputmode="decimal"></label>
+        <label>عداد الغاز <input id="meterGas" type="text" inputmode="decimal"></label>
+        <label>المفاتيح (افصل بفاصلة) <input id="keys" type="text" maxlength="120" placeholder="رئيسي، مصعد، جرانج"></label>
+      </div>
+      <label>ملاحظات عامة <input id="notes" type="text" maxlength="200"></label>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">03 / المفروشات</span><h2>أضف أصناف كل غرفة وحالتها</h2></div></div>
+      <div class="grid">
+        <label>الغرفة <select id="roomSelect"></select></label>
+        <label>الصنف <input id="itemName" type="text" maxlength="60" placeholder="مثال: تكييف"></label>
+        <label>الحالة <select id="itemCondition"><option value="good">سليم</option><option value="damaged">به ضرر</option><option value="missing">غير موجود</option></select></label>
+        <label>ملاحظة <input id="itemNote" type="text" maxlength="80"></label>
+      </div>
+      <p class="actions"><button id="addItemBtn" type="button" class="primary">إضافة الصنف</button><button id="buildBtn" type="button">توليد المحضر</button><button id="printBtn" type="button">طباعة</button></p>
+      <p class="form-error" id="formError" hidden></p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">04 / المقارنة</span><h2>قارن التسليم بالاستلام</h2></div></div>
+      <p><label>الصق محضر التسليم المحفوظ (JSON) <textarea id="compareInput" rows="4" placeholder='{"type":"delivery", ...}'></textarea></label></p>
+      <p class="actions"><button id="compareBtn" type="button" class="primary">مقارنة</button><button id="copyBtn" type="button">نسخ المحضر الحالي</button></p>
+      <ul id="diff" class="flags"></ul>
+    </div>
+
+    <div class="panel" id="resultPanel" hidden>
+      <div class="section-head"><div><span class="step">05 / المحضر</span><h2>النص الجاهز</h2></div></div>
+      <pre id="output" class="draft" tabindex="0"></pre>
+    </div>
+
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">حدود الأداة</h2>
+      <ul>
+        <li>القالب تنظيمي وليس استشارة قانونية؛ صيغ المحاضر الرسمية قد تختلف وتحتاج توقيعين وشهود.</li>
+        <li>المقارنة تعتمد على تطابق أسماء الأصناف بين المحضرين؛ اكتب الأسماء بنفس الصياغة.</li>
+        <li>الحفظ يدوي: انسخ محضر التسليم JSON واحفظه؛ لا يستخدم التطبيق تخزينًا دائمًا.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot"><p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p></footer>
+</body>
+</html>

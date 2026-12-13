@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="دفتر صندوق العمارة: سجّل اشتراكات الشقق ومصروفات المبنى، واعرف رصيد كل وحدة والمتأخرات والنقد المتبقي، واطبع كشفًا واضحًا، من متصفحك.">
+<meta name="theme-color" content="#101713">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>صندوق العمارة | دفتر اشتراكات ومصروفات المبنى محليًا</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">ص</span><span>صندوق العمارة <small>BUILDINGFUND</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">أمين صندوق العمارة؟ خلي الحساب واضح</p>
+    <h1>مين دفع؟<br><span>والمصروف راح فين؟</span></h1>
+    <p class="lead">سجّل اشتراك كل شقة شهريًا ومصروفات المبنى، واعرف رصيد كل وحدة والمتأخرات والنقد المتبقي، ونسبة كل بند من المصروف، واطبع كشفًا تعلقه في أطياف المبنى.</p>
+    <div class="hero-points"><span><i aria-hidden="true">✓</i> رصيد كل وحدة</span><span><i aria-hidden="true">✓</i> توزيع المصروفات</span><span><i aria-hidden="true">✓</i> حفظ محلي</span></div>
+  </section>
+
+  <section class="workspace" aria-labelledby="form-title">
+    <div class="panel">
+      <div class="section-head"><div><span class="step">01 / الإعدادات</span><h2 id="form-title">الاشتراك الشهري</h2></div><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+      <div class="grid">
+        <label>الاشتراك الشهري للوحدة (ج.م) <input id="monthlyDue" type="text" inputmode="decimal" placeholder="مثال: 300"></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">02 / تسجيل دفعة</span><h2>اشتراك وحدة</h2></div></div>
+      <div class="grid">
+        <label>رقم الوحدة/الشقة <input id="unit" type="text" maxlength="20" placeholder="مثال: ٥ أو 102"></label>
+        <label>المبلغ (ج.م) <input id="payAmount" type="text" inputmode="decimal" placeholder="مثال: 300"></label>
+        <label>الشهر <input id="payMonth" type="month"></label>
+      </div>
+      <p class="actions"><button id="addPayBtn" type="button" class="primary">تسجيل الدفعة</button></p>
+      <p class="form-error" id="payError" hidden></p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">03 / تسجيل مصروف</span><h2>مصروف المبنى</h2></div></div>
+      <div class="grid">
+        <label>البند <input id="expDescription" type="text" maxlength="80" placeholder="مثال: فاتورة كهرباء النور"></label>
+        <label>المبلغ (ج.م) <input id="expAmount" type="text" inputmode="decimal"></label>
+        <label>الشهر <input id="expMonth" type="month"></label>
+      </div>
+      <p class="actions">
+        <button id="addExpBtn" type="button" class="primary">تسجيل المصروف</button>
+        <button id="printBtn" type="button">طباعة الكشف</button>
+        <button id="wipeBtn" type="button">حذف كل السجل</button>
+      </p>
+      <p class="form-error" id="expError" hidden></p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">04 / الوضع الحالي</span><h2>الملخص</h2></div><span id="cashBadge" class="verdict"></span></div>
+      <ul id="summary" class="flags"></ul>
+      <div class="divider"></div>
+      <pre id="statement" class="draft" tabindex="0" aria-label="كشف حساب الصندوق"></pre>
+    </div>
+
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">حدود الأداة</h2>
+      <ul>
+        <li>دفتر تنظيم للأمامي: لا يستبدل قرارات جمعية العمارة ولا الفواتير الرسمية ولا أي التزام قانوني.</li>
+        <li>التوزيع الافتراضي اشتراك ثابت للوحدة؛ لو العمارة تقسم بالحصص سجّل الحصص كاشتراكات مختلفة يدويًا.</li>
+        <li>الحفظ في متصفحك فقط؛ صدّر الكشف أو اطبعه دوريًا لأن مسح بيانات المتصفح يمسح السجل.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot"><p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p></footer>
+</body>
+</html>

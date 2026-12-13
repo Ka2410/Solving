@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="افصل قيمة الذهب عن المصنعية قبل الشراء: وزن وعيار وسعر الجرام والمصنعية والأحجار في تحليل واحد، مع قائمة حقوقك في المحل، من متصفحك.">
+<meta name="theme-color" content="#101713">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ميزان الذهب | تحليل سعر الذهب وفصل المصنعية قبل الشراء</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">ذ</span><span>ميزان الذهب <small>GOLDSCALE</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">قبل ما تدفع، اعرف اللي بتدفع فيه</p>
+    <h1>فصل الذهب عن المصنعية.<br><span>ومقارنة العروض ببعضها.</span></h1>
+    <p class="lead">اكتب الوزن والعيار وسعر الجرام والمصنعية، والأداة تفصل قيمة الذهب الخام عن رسوم التصنيع والأحجار، وتحسب نسبة المصنعية من الإجمالي، وتقارن عروض أكثر من محل، وتذكّرك بحقوقك قبل الدفع.</p>
+    <div class="hero-points"><span><i aria-hidden="true">✓</i> تحليل مكونات السعر</span><span><i aria-hidden="true">✓</i> مقارنة عروض</span><span><i aria-hidden="true">✓</i> يعمل محليًا</span></div>
+  </section>
+
+  <section class="workspace" aria-labelledby="form-title">
+    <div class="panel">
+      <div class="section-head"><div><span class="step">01 / بيانات القطعة</span><h2 id="form-title">الوزن والعيار والأسعار</h2></div><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+      <div class="grid">
+        <label>الوزن (جرام) <input id="weight" type="text" inputmode="decimal" placeholder="مثال: ١٢٫٥"></label>
+        <label>العيار <select id="karat"><option value="24">24</option><option value="22">22</option><option value="21" selected>21</option><option value="18">18</option><option value="14">14</option><option value="12">12</option></select></label>
+        <label>سعر جرام هذا العيار (ج.م) <input id="gramPrice" type="text" inputmode="decimal" placeholder="مثال: 3,600"></label>
+        <label>المصنعية لكل جرام (ج.م) <input id="workmanship" type="text" inputmode="decimal" placeholder="مثال: 150"></label>
+        <label>قيمة الأحجار أو الإضافات (ج.م) <input id="stonesFee" type="text" inputmode="decimal" placeholder="0 إن لم توجد"></label>
+      </div>
+      <p class="actions">
+        <button id="analyzeBtn" type="button" class="primary">تحليل السعر</button>
+        <button id="addQuoteBtn" type="button">أضف للمقارنة</button>
+        <button id="clearQuotesBtn" type="button">مسح المقارنة</button>
+      </p>
+      <p class="form-error" id="formError" hidden></p>
+    </div>
+
+    <div class="panel" id="resultPanel" hidden>
+      <div class="section-head"><div><span class="step">02 / التحليل</span><h2>مكونات السعر</h2></div><span id="shareBadge" class="verdict"></span></div>
+      <ul id="breakdown" class="flags"></ul>
+      <div class="divider"></div>
+      <div class="section-head compact"><div><span class="step">03 / المقارنة</span><h2>العروض المسجلة</h2></div></div>
+      <ul id="quotes" class="flags"></ul>
+      <div class="divider"></div>
+      <p class="actions"><button id="checklistBtn" type="button" class="primary">قائمة حقوقك قبل الدفع</button><button id="copyBtn" type="button">نسخ التحليل</button><button id="printBtn" type="button">طباعة</button></p>
+      <pre id="draft" class="draft" tabindex="0" aria-label="تحليل السعر وحقوق المشتري"></pre>
+    </div>
+
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">حدود الأداة</h2>
+      <ul>
+        <li>سعر الجرام تُدخله يدويًا من المحل أو المصادر التي تتابعها؛ الأداة لا تجلب أسعارًا من الإنترنت.</li>
+        <li>الحساب يفكك مكونات السعر فقط ولا يحكم على عدالة التسعير ولا يقيّم السوق اليومي.</li>
+        <li>لا تحل محل الفحص أو الدمغة الرسمية؛ احتفظ بالفاتورة المفصلة بعد الشراء.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot"><p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p></footer>
+</body>
+</html>

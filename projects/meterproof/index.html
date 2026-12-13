@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="تحقق من قراءة عداد الكهرباء أو المياه مقابل الفاتورة، اكتشف قراءات تقديرية أو استهلاكًا غير منطقي، وجهّز حزمة اعتراض موثقة، مجانًا ومن متصفحك.">
+<meta name="theme-color" content="#101713">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>عدّاد وتأكيد | التحقق من قراءة عداد الكهرباء والمياه مقابل الفاتورة</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">ع</span><span>عدّاد وتأكيد <small>METERPROOF</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">قبل ما تدفع فاتورة مش مقتنع بيها</p>
+    <h1>قارن القراءات.<br><span>واعرف لو الفاتورة فيها شك.</span></h1>
+    <p class="lead">اكتب القراءتين المكتوبتين في الفاتورة والاستهلاك المسجل، وأضف قراءة العداد الفعلية، والأداة تحسب الاستهلاك بنفسها وتنبّهك للقراءات التقديرية والأرقام غير المنطقية، وتجهز لك نص اعتراض جاهز.</p>
+    <div class="hero-points"><span><i aria-hidden="true">✓</i> كهرباء ومياه</span><span><i aria-hidden="true">✓</i> يعمل محليًا</span><span><i aria-hidden="true">✓</i> نص اعتراض جاهز</span></div>
+  </section>
+
+  <section class="workspace" aria-labelledby="form-title">
+    <div class="panel">
+      <div class="section-head"><div><span class="step">01 / بيانات الفاتورة</span><h2 id="form-title">القراءات المكتوبة في الفاتورة</h2></div><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+      <div class="grid">
+        <label>نوع الخدمة <select id="utility"><option value="الكهرباء">الكهرباء</option><option value="المياه">المياه</option><option value="الغاز الطبيعي">الغاز الطبيعي</option></select></label>
+        <label>عدد خانات العداد <select id="meterDigits"><option value="4">4 خانات</option><option value="5" selected>5 خانات</option><option value="6">6 خانات</option><option value="7">7 خانات</option></select></label>
+        <label>القراءة السابقة (في الفاتورة) <input id="prevReading" type="text" inputmode="numeric" placeholder="مثال: ٠٤٢١٠"></label>
+        <label>القراءة الحالية (في الفاتورة) <input id="currReading" type="text" inputmode="numeric" placeholder="مثال: 04735"></label>
+        <label>الاستهلاك المسجل في الفاتورة (ك.و.س / م³) <input id="invoiceConsumption" type="text" inputmode="numeric" placeholder="مثال: 525"></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">02 / العداد الفعلي</span><h2>قراءتك اليوم</h2></div></div>
+      <div class="grid">
+        <label>قراءة العداد الآن <input id="meterNow" type="text" inputmode="numeric" placeholder="اقرأ الأرقام من اليسار لليمين"></label>
+        <label>عدد الأيام منذ قراءة الفاتورة <input id="periodDays" type="number" min="1" max="200" step="1" placeholder="مثال: 12"></label>
+        <label>متوسط استهلاكك الشهري المعتاد <input id="priorAverage" type="number" min="0" step="1" placeholder="اختياري"></label>
+      </div>
+      <p class="check-row"><label><input id="estimated" type="checkbox"> الفاتورة صدرت بقراءة تقديرية (مكتوب عليها تقديرية)</label></p>
+      <p class="actions">
+        <button id="verifyBtn" type="button" class="primary">فحص الفاتورة</button>
+        <button id="resetBtn" type="button">تفريغ</button>
+      </p>
+    </div>
+
+    <div class="panel" id="resultPanel" hidden>
+      <div class="section-head"><div><span class="step">03 / النتيجة</span><h2>ماذا وجدنا؟</h2></div><span id="verdict" class="verdict"></span></div>
+      <ul id="flags" class="flags"></ul>
+      <div class="divider"></div>
+      <div class="section-head compact"><div><span class="step">04 / حزمة الاعتراض</span><h2>بيانات للشكوى</h2></div></div>
+      <div class="grid">
+        <label>رقم العميل/الحساب <input id="accountNumber" type="text" maxlength="30"></label>
+        <label>رقم الفاتورة <input id="invoiceNumber" type="text" maxlength="30"></label>
+        <label>تاريخ الفاتورة <input id="invoiceDate" type="date"></label>
+        <label>ملاحظات <input id="notes" type="text" maxlength="200" placeholder="مثال: العداد داخل وحدة سكنية مغلق"></label>
+      </div>
+      <p class="actions">
+        <button id="draftBtn" type="button" class="primary">توليد نص الاعتراض</button>
+        <button id="copyBtn" type="button">نسخ النص</button>
+        <button id="printBtn" type="button">طباعة</button>
+      </p>
+      <pre id="draft" class="draft" tabindex="0" aria-label="نص الاعتراض المولد"></pre>
+    </div>
+
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">حدود الأداة</h2>
+      <ul>
+        <li>الأداة تتحقق من <strong>حساب الاستهلاك من القراءات</strong> فقط، ولا تحسب قيمة الفاتورة بالجنيه ولا تحتاج جداول الأسعار.</li>
+        <li>لا تقرأ العداد عن بُعد ولا تتصل بأي خدمة؛ كل الحساب في المتصفح.</li>
+        <li>التنبيهات مؤشرات مراجعة وليست حكمًا: بعض الفواتير المقارنة منطقية بسبب تغيّر الاستهلاك الفعلي.</li>
+        <li>الاعتراض الرسمي يمر عبر شركة التوزيع أو المنصات الرسمية، وهذه الأداة تجهز لك الأدلة فقط ولا تقدم الشكوى.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot"><p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p></footer>
+</body>
+</html>

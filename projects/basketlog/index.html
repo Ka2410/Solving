@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="سجّل أسعار سلة بقالتك الثابتة أسبوعًا بأسبوع: تغيّر سعر كل صنف، أرخص محل لكل صنف، وتغير السلة ككل، محليًا ومن متصفحك.">
+<meta name="theme-color" content="#101713">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>سلة الشهر | تتبع أسعار سلة البقالة الثابتة محليًا</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">س</span><span>سلة الشهر <small>BASKETLOG</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">الفلوس مش كفاية؟ خلي الأسعار قدامك بالأرقام</p>
+    <h1>سلتك ثابتة.<br><span>والأسعار تتكلم.</span></h1>
+    <p class="lead">حدد سلة بقالتك الثابتة (الزيت والأرز والسكر…)، وسجّل سعر كل صنف من كل محل بتاريخه، وتابع تغيّر سعر كل صنف وأرخص محل، وتغيّر السلة ككل من أول تسجيل — بدون حساب ولا إنترنت.</p>
+    <div class="hero-points"><span><i aria-hidden="true">✓</i> تغيّر كل صنف</span><span><i aria-hidden="true">✓</i> أرخص محل</span><span><i aria-hidden="true">✓</i> حفظ محلي</span></div>
+  </section>
+
+  <section class="workspace" aria-labelledby="form-title">
+    <div class="panel">
+      <div class="section-head"><div><span class="step">01 / السلة</span><h2 id="form-title">أصناف السلة الثابتة</h2></div><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+      <div class="grid">
+        <label>اسم الصنف <input id="itemName" type="text" maxlength="60" placeholder="مثال: زيت طعام"></label>
+        <label>الوحدة <input id="itemUnit" type="text" maxlength="20" placeholder="لتر / كيلو / قطعة"></label>
+      </div>
+      <p class="actions"><button id="addItemBtn" type="button" class="primary">إضافة للسلة</button></p>
+      <p class="form-error" id="itemError" hidden></p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">02 / تسجيل سعر</span><h2>شفت السعر في محل؟ سجّله</h2></div></div>
+      <div class="grid">
+        <label>الصنف <select id="priceItem"></select></label>
+        <label>التاريخ <input id="priceDate" type="date"></label>
+        <label>المحل <input id="priceShop" type="text" maxlength="60" placeholder="مثال: بقالة الحي"></label>
+        <label>السعر (ج.م) <input id="priceValue" type="text" inputmode="decimal" placeholder="مثال: ٧٧٫٥٠"></label>
+      </div>
+      <p class="actions"><button id="recordBtn" type="button" class="primary">تسجيل السعر</button><button id="wipeBtn" type="button">حذف كل السجل</button></p>
+      <p class="form-error" id="priceError" hidden></p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">03 / النتيجة</span><h2>تغيّر السلة</h2></div><span id="totalBadge" class="verdict"></span></div>
+      <ul id="summary" class="flags"></ul>
+      <div class="divider"></div>
+      <div class="section-head compact"><div><span class="step">04 / أرخص محل</span><h2>لكل صنف</h2></div></div>
+      <ul id="cheapest" class="flags"></ul>
+    </div>
+
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">حدود الأداة</h2>
+      <ul>
+        <li>الأرقام هي ملاحظتك الشخصية لسلتك أنت؛ لا تمثل تضخمًا رسميًا ولا مؤشرًا وطنيًا.</li>
+        <li>مقارنة «أرخص محل» تساوي دقة ما سجلته؛ لا تراعي فروق الجودة أو الوزن الفعلي.</li>
+        <li>الحفظ في متصفحك فقط؛ مسح بيانات المتصفح يمسح السجل.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot"><p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p></footer>
+</body>
+</html>

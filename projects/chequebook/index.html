@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="دفتر محلي لمتابعة الشيكات المؤجلة: تواريخ الاستحقاق، حالات المحفظة والإيداع والتحصيل والمرتجع، وملخص شهري وتصدير CSV، من متصفحك.">
+<meta name="theme-color" content="#101713">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>شيكاتي | متابعة الشيكات المؤجلة وتواريخ استحقاقها محليًا</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">ش</span><span>شيكاتي <small>CHEQUEBOOK</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">شيكات مؤجلة في الدرج وميعاد كل واحدة مختلف؟</p>
+    <h1>كل شيك في مكانه.<br><span>وكل استحقاق واضح.</span></h1>
+    <p class="lead">سجّل كل شيك بالبنك والرقم والساحب والمبلغ وتاريخ الاستحقاق، وتابعه من المحفظة للإيداع للتحصيل أو المرتجع، مع ملخص شهري وتنبيه للمتأخر وتصدير CSV.</p>
+    <div class="hero-points"><span><i aria-hidden="true">✓</i> ترتيب بالاستحقاق</span><span><i aria-hidden="true">✓</i> حفظ محلي</span><span><i aria-hidden="true">✓</i> تصدير CSV</span></div>
+  </section>
+
+  <section class="workspace" aria-labelledby="form-title">
+    <div class="panel">
+      <div class="section-head"><div><span class="step">01 / تسجيل شيك</span><h2 id="form-title">بيانات الشيك</h2></div><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+      <div class="grid">
+        <label>البنك <input id="bank" type="text" maxlength="60" placeholder="مثال: بنك مصر"></label>
+        <label>رقم الشيك <input id="number" type="text" maxlength="20"></label>
+        <label>الساحب (العميل) <input id="drawer" type="text" maxlength="80"></label>
+        <label>المبلغ (ج.م) <input id="amount" type="text" inputmode="decimal" placeholder="مثال: 12,500.50"></label>
+        <label>تاريخ الاستحقاق <input id="dueDate" type="date"></label>
+      </div>
+      <p class="actions">
+        <button id="addBtn" type="button" class="primary">إضافة الشيك</button>
+        <button id="csvBtn" type="button">تصدير CSV</button>
+        <button id="wipeBtn" type="button">حذف كل السجل</button>
+      </p>
+      <p class="form-error" id="formError" hidden></p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head"><div><span class="step">02 / الملخص</span><h2>أين يقف السجل؟</h2></div><span id="totalBadge" class="verdict"></span></div>
+      <ul id="summary" class="flags"></ul>
+      <div class="divider"></div>
+      <div class="section-head compact"><div><span class="step">03 / السجل</span><h2>الشيكات مرتبة بالاستحقاق</h2></div></div>
+      <ul id="ledger" class="flags"></ul>
+    </div>
+
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">حدود الأداة</h2>
+      <ul>
+        <li>دفتر تنظيم شخصي: لا تودع ولا تحصّل ولا تراجع بنكًا عبر الأداة؛ حالات الشيك تتغير يدويًا.</li>
+        <li>لا تحسب فوائد تأخير ولا رسوم مرتجع ولا تصدر تنبيهات مفعّلة في الخلفية.</li>
+        <li>التخزين في متصفحك فقط (localStorage)؛ مسح بيانات المتصفح يمسح السجل، صدّر CSV دوريًا كنسخة احتياطية.</li>
+        <li>أمور التحصيل القانوني للشيكات المرتجعة تمر عبر البنك والقنوات القانونية.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot"><p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p></footer>
+</body>
+</html>
