@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="أنشئ بطاقات أسعار عربية جاهزة للطباعة لمحلك، مع حساب سعر الكيلو واللتر والقطعة، وقائمة أسعار قابلة للمشاركة. يعمل محليًا دون حساب أو رفع بيانات.">
+<meta name="theme-color" content="#f6efe0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>سعر على الرف | بطاقات أسعار عربية جاهزة للطباعة</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving">
+    <span class="brand-mark" aria-hidden="true">ر.ف</span>
+    <span class="brand-text">سعر على الرف <small>SHELFPRICE</small></span>
+  </a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">بطاقة سعر واضحة = التزام + ثقة</p>
+    <h1>السعر على الرف.<br><span>والوحدة محسوبة.</span></h1>
+    <p class="lead">أضف منتجاتك مرة واحدة، واطبع بطاقات أسعار عربية نظيفة لمحلك. الأداة تحسب سعر الكيلو أو اللتر أو القطعة من حجم العبوة، وتجمع لك قائمة أسعار جاهزة للمشاركة — كل ذلك داخل المتصفح.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> طباعة A4</span>
+      <span><i aria-hidden="true">✓</i> سعر الوحدة</span>
+      <span><i aria-hidden="true">✓</i> بدون حساب</span>
+    </div>
+  </section>
+
+  <section class="workspace" aria-label="مولّد بطاقات الأسعار">
+    <div class="panel">
+      <div class="section-head">
+        <div><span class="step">01 / بيانات المحل</span><h2>الاسم والتاريخ</h2></div>
+        <span class="local-badge"><i aria-hidden="true"></i> على جهازك</span>
+      </div>
+      <div class="grid two">
+        <label>اسم المحل (اختياري)
+          <input id="shopName" type="text" maxlength="40" placeholder="مثال: بقالة النور" autocomplete="organization">
+        </label>
+        <label>تاريخ آخر تحديث
+          <input id="priceDate" type="date">
+        </label>
+      </div>
+      <p class="hint">اسم المحل يظهر أعلى البطاقة ويساعد العميل يعرف مكان السعر المعلن.</p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head">
+        <div><span class="step">02 / منتج واحد</span><h2>أضف بطاقة سعر</h2></div>
+        <span class="pill" id="editPill" hidden>وضع التعديل</span>
+      </div>
+      <form id="itemForm" novalidate>
+        <div class="grid">
+          <label class="wide">اسم المنتج
+            <input id="itemName" type="text" maxlength="60" required placeholder="مثال: أرز مصري فاخر" autocomplete="off">
+          </label>
+          <label>السعر (ج.م)
+            <input id="itemPrice" type="text" inputmode="decimal" required placeholder="35.50">
+          </label>
+          <label>وحدة البيع
+            <select id="itemUnit">
+              <option value="كجم">كجم</option>
+              <option value="لتر">لتر</option>
+              <option value="قطعة">قطعة</option>
+            </select>
+          </label>
+          <label>حجم العبوة (اختياري)
+            <input id="packSize" type="text" inputmode="decimal" placeholder="مثال: 500">
+          </label>
+          <label>وحدة الحجم
+            <select id="sizeUnit">
+              <option value="جم">جم</option>
+              <option value="كجم">كجم</option>
+            </select>
+          </label>
+        </div>
+        <p class="actions">
+          <button class="primary" id="addBtn" type="submit">إضافة المنتج</button>
+          <button id="cancelEdit" type="button" hidden>إلغاء التعديل</button>
+        </p>
+        <p id="formStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="hint">مثال: عبوة 500 جم بسعر 45 ج.م تعني أن سعر الكيلو 90 ج.م، وتُطبع هذه المعلومة على البطاقة.</p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head">
+        <div><span class="step">03 / دفعة واحدة</span><h2>لصق قائمة منتجات</h2></div>
+      </div>
+      <label class="field-label" for="bulkText">سطر لكل منتج، والبيانات بينها علامة |</label>
+      <textarea id="bulkText" rows="5" placeholder="أرز مصري | 35.5 | كجم&#10;زيت عباد الشمس | 90 | لتر | 750 | مل&#10;مكرونة | 18 | قطعة | 12 | قطعة"></textarea>
+      <p class="hint">الصيغة: الاسم | السعر | الوحدة | حجم العبوة | وحدة الحجم. حجم العبوة اختياري، ويمكن تجاهل الأسطر التي تبدأ بـ #.</p>
+      <p class="actions">
+        <button id="bulkBtn" class="primary" type="button">إضافة الأسطر الصالحة</button>
+        <button id="bulkDemo" type="button">املأ مثالًا</button>
+      </p>
+      <ul id="bulkErrors" class="errors" aria-live="polite"></ul>
+      <p id="bulkStatus" class="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="panel">
+      <div class="section-head">
+        <div><span class="step">04 / الإعدادات</span><h2>شكل البطاقة</h2></div>
+      </div>
+      <div class="grid settings-grid">
+        <label>مقاس البطاقة
+          <select id="labelSize">
+            <option value="50x30">رف صغير 5 × 3 سم</option>
+            <option value="60x40" selected>رف متوسط 6 × 4 سم</option>
+            <option value="70x40">رف عريض 7 × 4 سم</option>
+            <option value="90x50">بطاقة كبيرة 9 × 5 سم</option>
+          </select>
+        </label>
+        <label>نسخ لكل منتج
+          <input id="copies" type="number" min="1" max="6" step="1" value="1">
+        </label>
+        <label class="check"><input id="showShop" type="checkbox" checked> إظهار اسم المحل</label>
+        <label class="check"><input id="showUnitPrice" type="checkbox" checked> إظهار سعر الوحدة</label>
+        <label class="check"><input id="showDate" type="checkbox" checked> إظهار التاريخ</label>
+        <label class="check"><input id="arabicDigits" type="checkbox"> أرقام عربية على البطاقة</label>
+      </div>
+      <p class="capacity" id="capacityNote"></p>
+    </div>
+
+    <div class="panel list-panel">
+      <div class="section-head">
+        <div><span class="step">05 / القائمة</span><h2>المنتجات المضافة</h2></div>
+        <span id="itemCount" class="pill">0 منتج</span>
+      </div>
+      <p id="emptyState" class="empty">لا توجد منتجات بعد. أضف منتجًا أو الصق قائمة كاملة لتبدأ.</p>
+      <ul id="itemList" class="item-list" aria-label="المنتجات المضافة"></ul>
+      <p class="actions">
+        <button id="priceListBtn" type="button">نسخ قائمة الأسعار</button>
+        <button id="clearBtn" type="button" class="danger">مسح الكل</button>
+      </p>
+      <p id="listStatus" class="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <section class="preview-panel" aria-labelledby="previewTitle">
+      <div class="section-head">
+        <div><span class="step">06 / المعاينة</span><h2 id="previewTitle">الورقة الجاهزة للطباعة</h2></div>
+        <button id="printBtn" class="primary" type="button">طباعة البطاقات</button>
+      </div>
+      <p class="preview-note">المعاينة التالية هي ما سيُطبع على ورق A4. على الهاتف يمكنك سحب المعاينة أفقيًا. اطبع على ورق عادي أو لاصق، واقطع عند الإطار المتقطع.</p>
+      <div class="preview-scroll" id="previewScroll" tabindex="0" aria-label="معاينة أوراق الطباعة">
+        <div id="preview" class="preview"></div>
+      </div>
+      <p id="previewStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="limits" aria-labelledby="limitsTitle">
+      <h2 id="limitsTitle">حدود الأداة</h2>
+      <ul>
+        <li>هذه أداة إعداد وطباعة بطاقات، وليست نظام محاسبة أو مخزون. لا تحسب الضرائب ولا تراجع التزامك القانوني.</li>
+        <li>المقاسات محسوبة لورق A4 بهامش 8 مم؛ قد تحتاج ضبط الطباعة إلى «الحجم الفعلي 100%» وتعطيل «ملاءمة الصفحة».</li>
+        <li>سعر الوحدة حسابي فقط عندما تدخل حجم العبوة؛ الأداة لا تتحقق من بيانات المنتج أو من صحة السعر.</li>
+        <li>البيانات تُحفظ في متصفحك فقط (localStorage) ويمكن مسحها بزر «مسح الكل». لا يُرسل أي شيء إلى خادم.</li>
+        <li>الالتزام بالإعلان عن الأسعار يختلف حسب النشاط والجهة؛ راجع قنوات جهاز حماية المستهلك الرسمية عند الشك.</li>
+      </ul>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p>
+  <p>المصادر والحدود موثقة في <a href="./README.md">README</a>.</p>
+</footer>
+</body>
+</html>

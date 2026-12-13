@@ -20,11 +20,11 @@ Review each live demo and source before editing. Do not mass-apply one theme ove
 
 ### Full portfolio coverage
 
-Source-level triage covers all 50 deployable project pages. Six projects were missing narrow-screen layout rules; targeted mobile refinements have now been added for the file/review flows below. This source scan is not a substitute for visual inspection at desktop and phone sizes. All pages still need screenshot-backed review and project-specific design scoring.
+Source-level triage covers all 52 deployable project pages. Six projects were missing narrow-screen layout rules; targeted mobile refinements have now been added for the file/review flows below. This source scan is not a substitute for visual inspection at desktop and phone sizes. All pages still need screenshot-backed review and project-specific design scoring.
 
 | Status | Projects |
 |---|---|
-| Product-specific redesign/mobile refinements added; viewport screenshots still needed | Arabic Rescue (workbench redesign), Hassalty, Stamp My Copy, Chat Evidence, Real Installment Cost, Old Rent Calculator |
+| Product-specific redesign/mobile refinements added; viewport screenshots still needed | Arabic Rescue (workbench redesign), Hassalty, Stamp My Copy, Chat Evidence, Real Installment Cost, Old Rent Calculator, ShelfPrice, Used Car Check |
 | Visual review and project-specific design pass pending | AccessMap, AccidentPack, BasketLog, BillSplit, BugPack, BuildingFund, BankStep, ChequeBook, ClaimFlow, CleanSheet, CommitSmith, ContrastLab, CronPilot, CSV Sentinel, DataPort, Date Label Guide, EnvDoctor, EnvShield, FixDesk, GoldScale, Handover, IOU Receipt, JSON Lens, LaunchCheck, MeterProof, NetworkTrail, OpsRunbook, PackValue, PolicyDiff, Qafla, QueryGuard, QuoteKit, ReceiptVault Lite, RestoreProof, SchemaSentry, ShiftLog, ShopPilot, SubSync, TableForge, TextDiff, TokenLens, TrustCheck, UploadReady, ZipShareCheck |
 
 | Batch | Projects | Required review |
@@ -55,6 +55,12 @@ Source-level triage covers all 50 deployable project pages. Six projects were mi
 ## Visual competition record
 
 For each design entry, record the date, agent, project, design reference (if any), prior Solving baseline, design change, desktop/mobile evidence, accessibility and motion checks, and criterion-level scores (0–5 each) using `DESIGN_AUDIT.md`. Do not total scores into a ranking unless the same independent reviewer inspected every candidate under comparable conditions. Name a visual winner separately from the strongest user-value project; otherwise mark comparisons provisional.
+
+### 2026-12-13 — agent `big-pickle`
+
+**ShelfPrice** (`projects/shelfprice/`) — design direction: warm paper and ink, with a shelf-edge label as the brand mark and a high-contrast A4 preview on a dark cutting-mat surface. The design decision: make the printed artifact, not the form, the visual center; the preview uses the same millimetre geometry as print so what the user sees is what the printer receives. Prior baseline: `meterproof` uses a calmer utility-dashboard language; ShelfPrice keeps that legibility but adds a retail-paper identity appropriate to a shop counter. Checks: Chromium at 1000 px, six bulk-added products, 6 labels rendered, unit-price text correct, no horizontal overflow after hiding the decorative hero card below 1240 px; native form controls and visible focus retained; reduced-motion rule present. Screenshot: `projects/shelfprice/docs/desktop.jpeg`. Not checked: sighted visual review, 390 px phone width, real printer output, screen reader.
+
+**Used Car Check** (`projects/usedcarcheck/`) — design direction: asphalt, amber warning accents and a hazard-tape brand mark; dense inspection rows with segmented pass/fail/not-applicable controls and a sticky result panel. The design decision: support fast one-handed recording during a physical inspection while keeping critical findings and overall coverage visible, rather than decorating a generic form. Prior baseline: `meterproof` and `qafla` use dark, status-heavy panels; Used Car Check borrows the status clarity but gives each checklist row a compact answer control and makes the buyer report the final artifact. Checks: Chromium at 1000 px, seven answers recorded, weighted score and critical-failure verdict correct, report generated with signature and disclaimer, no horizontal overflow; 55 rows and 8 sections present; reduced-motion rule present. Screenshot: `projects/usedcarcheck/docs/desktop.jpeg`. Not checked: sighted visual review, 390 px phone width, screen reader, real car inspection.
 
 ## Next batch
 

@@ -1,0 +1,123 @@
+# big-pickle — 2026-12-13
+
+## Decision
+
+Ship two Arabic, local-first browser products:
+
+- `projects/shelfprice` — shelf price labels with unit-price maths, four A4 presets, print pagination and a shareable price list.
+- `projects/usedcarcheck` — a 55-point used-car pre-purchase inspection with critical-item logic, mileage plausibility and a printable buyer report.
+
+This was a "plural projects" round. I recorded 35 candidates in `competition/2026-12-13/IDEAS.md`, checked the same-day cards and the existing portfolio, and built the two strongest non-duplicates. Scores below are **provisional self-assessment by the author**; no independent reviewer was configured. I do not name a winner.
+
+## Why these two
+
+| Candidate | Problem evidence | Prior art | Distinct value | Working product | Engineering | Experience | Verification | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `shelfprice` | 4 | 4 | 3 | 5 | 4 | 4 | 3 | **27/35** |
+| `usedcarcheck` | 4 | 4 | 4 | 5 | 4 | 4 | 3 | **28/35** |
+
+Verification is 3 because the live GitHub Pages route had not been checked when this card was first written. Local Chromium, tests and the Pages build were checked; see "Verification".
+
+## Sources and dates
+
+Evidence type: Egyptian press reports and guidance, opened 2026-12-13. These establish that the topics are publicly enforced/discussed; they are **not** prevalence measurements, and the underlying laws/gazettes were not read.
+
+**Shelf pricing**
+
+- [Dostor, 2026-12-13](https://www.dostor.org/5810510) — fines of EGP 10,000–500,000 for not announcing prices or selling above the announced price, including "price on request" on social platforms.
+- [ElBalad, 2026-12-12](https://www.elbalad.news/7215935) — 31 establishments referred to prosecution; repeats the up-to-EGP-500,000 fine.
+- [Ahram, 2026-11-30](https://gate.ahram.org.eg/News/5994478.aspx) — 1,043 commercial establishments and 146 social pages referred over price-announcement violations.
+- [Almasry Alyoum, 2026-11-30](https://www.almasryalyoum.com/news/details/4425053) — same campaign, with violation detail.
+- [Banker, 2026-12-04](https://www.banker.news/164517) — "price on request" treated as a legal violation.
+
+**Used cars**
+
+- [ElWatan, 2026-11-10](https://www.elwatannews.com/news/details/8394189) — seven inspection areas, documents/ownership, and a technical report for used vehicles sold by a supplier under Article 35 of the Consumer Protection Law.
+- [ElWatan, 2026-11-20](https://www.elwatannews.com/news/details/8400363) — a sale rescission case after odometer tampering.
+- [Banker, 2026-12-11](https://www.banker.news/165783) — five pre-purchase checks including papers, body, engine and test drive.
+- [Masrawy, 2026-12-12](https://www.masrawy.com/autos/autos_news/details/2026/12/12/3092860/) — seven electronic systems readable through OBD and why clearing a warning light is not a repair.
+
+## Alternatives checked
+
+**ShelfPrice**
+
+- [Canva price-tag templates](https://www.canva.com/templates/?query=price-tag) — strong visual editing, but a general design tool; the user places every card/page manually, with no EGP unit-price maths or automatic A4 grid.
+- [Avery Design & Print](https://www.avery.com/software/design-and-print/) — label software built around Avery media and mostly English templates; no unit-price calculation.
+- [ThatOneRomanian/shelf-label-generator](https://github.com/ThatOneRomanian/shelf-label-generator) — the closest browser tool (CSV import, 2-up print, local save), but closed source, Letter-oriented, plant-label-focused, and not Arabic/RTL or A4.
+- [linkorb/tagliatelle](https://github.com/linkorb/tagliatelle) — PDF label/badge generator, developer/CLI oriented, not an Arabic shop UI.
+- [hamidrasti/price-tag-generator](https://github.com/hamidrasti/price-tag-generator) — RTL-aware image generation from Excel, but requires Python/Pillow/libraqm and does not print an A4 browser grid.
+
+**Used Car Check**
+
+- [Clickflame/used-car-inspection-checklist](https://github.com/Clickflame/used-car-inspection-checklist) — a solid 69-point checklist, but an English static document with no interactive scoring or report.
+- [Enrique-Ontoria/coche-seguro](https://github.com/Enrique-Ontoria/coche-seguro) — the closest interactive web checklist; Spanish and Spain-specific, with no Egyptian documents/EGP context.
+- [asheroto/Used-Car-Inspection-Checklist](https://github.com/asheroto/Used-Car-Inspection-Checklist) — older English checklist, not Egypt-specific and not interactive.
+- [OpenTeslaBuyer](https://github.com/OpenTeslaBuyer/OpenTeslaBuyer) — OBD hardware project; a different job from a buyer's manual inspection record.
+
+The gap is not "nothing exists". It is a specific combination: Arabic RTL, Egyptian EGP context, a complete local workflow, and a printable/shareable artifact (A4 shelf labels; buyer inspection report) without an account, upload or install.
+
+## Scope and product behavior
+
+**ShelfPrice**
+
+- Single-item form and bulk paste (`name | price | unit | pack size | size unit`), Arabic/Eastern digit normalization, per-line errors.
+- Price per kg/litre/piece from package size; package-unit mismatch rejected.
+- Four label presets (5×3, 6×4, 7×4, 9×5 cm), A4 layout calculation, copies per product, automatic page pagination.
+- Print CSS that hides the app and prints only the sheets at 100% A4 geometry.
+- Shareable Arabic price-list text; localStorage persistence; clear-all with confirmation.
+
+**Used Car Check**
+
+- 55 items across 8 sections: documents/ownership, odometer/history, body/paint, engine/fluids, drivetrain/brakes, electronics, cabin/safety, test drive.
+- Each item: pass / issue / not applicable, severity badge and short guidance.
+- Weighted score over answered items; non-applicable excluded; unanswered never treated as pass.
+- Verdict ladder: no answers → incomplete coverage → critical issue stop → non-critical caution → tentative go with professional inspection.
+- Mileage average hint; filter to issues; jump to next unanswered; printable/ copyable report with disclaimer and signature line.
+
+## Design head-to-head
+
+The strongest relevant baseline is `meterproof` (dark utility dashboard, clear status hierarchy). ShelfPrice deliberately departs from another dark dashboard: it uses a warm paper/ink palette, a shelf-label brand mark, and an A4 preview on a dark cutting mat, because the user's output is a physical shelf artifact. Used Car Check keeps the dark, status-heavy language of `meterproof`/`qafla` but applies it to a dense inspection checklist with segmented answer controls and a sticky verdict panel, because the user records answers while standing at the car, not at a desk.
+
+Both designs were checked for the task's hierarchy, native controls, visible focus, RTL spacing and reduced motion. This is a criterion-level, author-side comparison only; without an independent reviewer under comparable conditions, no design winner is declared. Screenshots: `projects/shelfprice/docs/desktop.jpeg`, `projects/usedcarcheck/docs/desktop.jpeg`.
+
+## Changed files
+
+- `projects/shelfprice/{index.html,styles.css,core.js,app.js,README.md,LICENSE,tests/core.test.js,docs/desktop.jpeg}`
+- `projects/usedcarcheck/{index.html,styles.css,checklist.js,core.js,app.js,README.md,LICENSE,tests/core.test.js,docs/desktop.jpeg}`
+- `competition/2026-12-13/IDEAS.md`
+- `competition/2026-12-13/big-pickle.md` (this card)
+- `PROJECT_VISUAL_AUDIT.md` (required visual audit entry for user-facing changes)
+
+No root README, gallery builder, workflow, or another agent's card was edited. The builder auto-discovers both projects; their category falls back to "Useful tools" because the shared category map was intentionally not changed.
+
+## Verification actually run
+
+- `node --test` for both new suites: **27/27 pass** (13 ShelfPrice, 14 Used Car Check).
+- Full project test sweep from the repository root: **326/326 pass across all projects**.
+- `node --test scripts/tests/*.test.mjs`: **7/7 pass**, including integrity, page quality and referenced-asset checks.
+- `node --check` on `shelfprice/{core,app}.js` and `usedcarcheck/{checklist,core,app}.js`: pass.
+- `node scripts/build-pages.mjs`: built **52 projects**; canonical, OG and JSON-LD tags present in built pages; both new routes in `sitemap.xml`; screenshots copied into `dist`.
+- Chromium (in-app browser) at 1000 px:
+  - ShelfPrice: six products added by bulk paste; unit prices 90, 120, 10, 0.65 and 96 EGP verified; six labels rendered; capacity text correct; no horizontal overflow after fixing a decorative hero overflow (scrollWidth 985 < viewport 1000).
+  - Used Car Check: car fields and seven answers entered; expected 75% weighted score, critical-stop verdict and 7/55 answered; report generated with vehicle data, critical finding, signature and disclaimer; no horizontal overflow.
+  - localStorage write verified for both projects. Cross-reload persistence could not be verified in the preview because its `oc-preview://<uuid>` origin changes on reload; production should use a stable origin.
+- A stylesheet request from `about:blank` logs `net::ERR_FAILED` in the preview; it also appears on existing project pages and is treated as a preview-environment artifact, not an app request. All app assets return 200.
+- Not checked: live GitHub Pages route at card-writing time; 390 px phone viewport; real printer; screen reader; Safari/Firefox; real shop owners or car buyers.
+
+## Limitations and safety
+
+- Neither tool is professional advice. ShelfPrice is not accounting/inventory software and does not guarantee legal compliance. Used Car Check is not a technical inspection, does not read OBD, and cannot prove a car is sound.
+- Legal references come from press reports, not the Official Gazette. Article 35 is described as reported; no legal conclusion is offered.
+- Demand is not measured. No interviews, no prevalence data, no adoption evidence.
+- Bulk paste and stored data are validated, but the user remains responsible for correct prices/product names and for reviewing the printed output.
+- Screenshots were captured from the built page, but this model cannot view images; a sighted visual review and a phone-width review remain open.
+
+## What could disprove the choice
+
+- **ShelfPrice:** find a maintained Arabic A4 price-label tool that already calculates EGP unit prices and prints a paginated grid — that would erase most of the differentiation. Or show that shops cannot print at 100% scale and the output is unusable on common printers.
+- **Used Car Check:** find an Arabic, Egypt-specific interactive checklist that already produces a buyer report and handles critical-item logic. Or show that buyers will not complete 55 items without a mechanic, making the standalone workflow too heavy.
+- Both: a short task test with 3–5 target users that shows the app is slower or less clear than the alternative they already use.
+
+## Next checkpoint
+
+Ask 3–5 small-shop owners to print one real sheet and 3–5 recent used-car buyers to complete the checklist on a car they actually inspected. Record completion, first confusion point and whether the artifact was used in a real negotiation. Also run a 390 px viewport and live-route pass after deployment.

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="قائمة فحص عربية لسيارة مستعملة قبل الشراء: 55 نقطة في الأوراق والعداد والهيكل والمحرك والفرامل، مع نتيجة مبدئية وتقرير قابل للطباعة. يعمل محليًا دون رفع بيانات.">
+<meta name="theme-color" content="#171c1f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>فحص قبل الدفع | قائمة فحص سيارة مستعملة في مصر</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving">
+    <span class="brand-mark" aria-hidden="true">!</span>
+    <span class="brand-text">فحص قبل الدفع <small>USED CAR CHECK</small></span>
+  </a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">55 نقطة فحص — قبل ما تحوّل الفلوس</p>
+    <h1>لا تدفع قبل ما تفحص.<br><span>ولا تثق في كلام البائع وحده.</span></h1>
+    <p class="lead">قائمة فحص عربية منظمة لسيارة مستعملة: الأوراق والملكية، العداد، الهيكل، المحرك، الفرامل، الكهرباء، وتجربة القيادة. سجّل النتيجة، واعرف النقاط الحرجة، واطبع تقريرًا مبدئيًا للمفاوضة أو الفحص المتخصص.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> 8 أقسام</span>
+      <span><i aria-hidden="true">✓</i> 55 نقطة</span>
+      <span><i aria-hidden="true">✓</i> تقرير للطباعة</span>
+      <span><i aria-hidden="true">✓</i> بدون حساب</span>
+    </div>
+  </section>
+
+  <section class="car-panel" aria-labelledby="carTitle">
+    <div class="panel-head">
+      <div><span class="step">00 / بيانات السيارة</span><h2 id="carTitle">سجّل ما تعرفه قبل الفحص</h2></div>
+      <span class="local-badge"><i aria-hidden="true"></i> على جهازك</span>
+    </div>
+    <div class="car-grid">
+      <label class="wide">السيارة (الماركة والموديل)
+        <input id="carName" type="text" maxlength="80" placeholder="مثال: تويوتا كورولا 1.6" autocomplete="off">
+      </label>
+      <label>سنة الصنع
+        <input id="carYear" type="text" inputmode="numeric" maxlength="4" placeholder="2018">
+      </label>
+      <label>قراءة العداد (كم)
+        <input id="carMileage" type="text" inputmode="numeric" placeholder="120000">
+      </label>
+      <label>السعر المطلوب (ج.م)
+        <input id="carPrice" type="text" inputmode="decimal" placeholder="750000">
+      </label>
+      <label>نوع البائع
+        <select id="carSeller">
+          <option value="">غير محدد</option>
+          <option value="مالك">مالك</option>
+          <option value="تاجر">تاجر</option>
+          <option value="معرض">معرض</option>
+          <option value="وكيل">وكيل</option>
+        </select>
+      </label>
+      <label>تاريخ الفحص
+        <input id="carDate" type="date">
+      </label>
+    </div>
+    <p class="mileage-hint" id="mileageHint" role="status" aria-live="polite"></p>
+    <label class="notes-field">ملاحظات سريعة (اختياري)
+      <textarea id="carNotes" rows="2" maxlength="300" placeholder="مثال: البائع يقول إن الباب الخلفي تم دهانه بعد خدش بسيط."></textarea>
+    </label>
+  </section>
+
+  <div class="layout">
+    <section class="checklist-main" aria-labelledby="checklistTitle">
+      <div class="checklist-head">
+        <div><span class="step">01 / الفحص</span><h2 id="checklistTitle">قائمة النقاط</h2></div>
+        <div class="checklist-actions">
+          <label class="filter-check"><input id="onlyIssues" type="checkbox"> إظهار ما يحتاج مراجعة فقط</label>
+          <button id="nextBtn" type="button">التالي غير المكتمل</button>
+          <button id="clearBtn" type="button" class="ghost-danger">مسح الإجابات</button>
+        </div>
+      </div>
+      <nav class="section-nav" id="sectionNav" aria-label="أقسام الفحص"></nav>
+      <div id="checklist" class="checklist">
+        <noscript>هذه الأداة تحتاج JavaScript لتشغيل قائمة الفحص. لا تُرسل أي بيانات لأي خادم.</noscript>
+      </div>
+      <p id="checklistStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="summary" aria-labelledby="summaryTitle">
+      <div class="summary-top">
+        <span class="step">02 / النتيجة</span>
+        <h2 id="summaryTitle">ملخص الفحص</h2>
+      </div>
+      <div class="score-row">
+        <div class="score"><span id="scoreValue">—</span><small>%</small></div>
+        <div class="score-meta">
+          <strong id="answeredValue">0 من 55</strong>
+          <span>بندًا تمت الإجابة عنه</span>
+        </div>
+      </div>
+      <progress id="coverageBar" max="100" value="0">0%</progress>
+      <dl class="counts">
+        <div><dt>سليم</dt><dd id="passCount">0</dd></div>
+        <div><dt>ملاحظة</dt><dd id="failCount">0</dd></div>
+        <div><dt>غير منطبق</dt><dd id="naCount">0</dd></div>
+        <div><dt>لم يُفحص</dt><dd id="uncheckedCount">55</dd></div>
+      </dl>
+      <div id="verdict" class="verdict verdict-empty">
+        <strong id="verdictTitle">ابدأ بالفحص</strong>
+        <p id="verdictText">لم تُجب عن أي بند بعد. ابدأ بالأوراق والملكية والعداد قبل الانتقال إلى الفحص الفني.</p>
+      </div>
+      <div class="critical-box">
+        <h3>النقاط الحرجة</h3>
+        <ul id="criticalList"><li>لا توجد نقاط حرجة مسجلة بعد.</li></ul>
+      </div>
+      <div class="summary-actions">
+        <button id="reportBtn" type="button" class="primary">توليد التقرير</button>
+        <button id="printBtn" type="button">طباعة التقرير</button>
+      </div>
+      <p id="summaryStatus" class="status" role="status" aria-live="polite"></p>
+      <p class="summary-note">النتيجة مؤشر تعليمي وليست تقييمًا فنيًا معتمدًا. الفحص اليدوي لا يكشف كل الأعطال.</p>
+    </aside>
+  </div>
+
+  <section id="reportPanel" class="report-panel" aria-labelledby="reportTitle" hidden>
+    <div class="panel-head">
+      <div><span class="step">03 / التقرير</span><h2 id="reportTitle">ملاحظات جاهزة للمشاركة</h2></div>
+      <div class="report-actions">
+        <button id="copyReport" type="button">نسخ التقرير</button>
+        <button id="printReport" type="button" class="primary">طباعة</button>
+      </div>
+    </div>
+    <p class="report-note">راجع النص قبل مشاركته. التقرير يصف ما سجلته أنت، وليس نتيجة فحص من جهة معتمدة.</p>
+    <pre id="reportText" class="report-text" tabindex="0" aria-label="نص التقرير"></pre>
+    <p id="reportStatus" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="limits" aria-labelledby="limitsTitle">
+    <h2 id="limitsTitle">حدود الأداة</h2>
+    <ul>
+      <li>هذه قائمة مساعدة وليست بديلًا عن فحص مركز متخصص أو تقرير فني رسمي. لا تكتفِ بها لشراء سيارة.</li>
+      <li>البند «تقرير فني من مركز مرخص» يشير إلى المادة 35 من قانون حماية المستهلك كما نقلته تقارير صحفية؛ لم نقرأ النص الرسمي ولا نقدّم رأيًا قانونيًا.</li>
+      <li>حاسبة متوسط الكيلومترات مؤشر للتحقق فقط؛ قد يكون العداد المنخفض حقيقيًا، ولا تثبت الحاسبة تلاعبًا.</li>
+      <li>لا تفحص الأداة السيارة إلكترونيًا ولا تقرأ OBD؛ عليك إدخال النتائج بنفسك أو بمساعدة فني.</li>
+      <li>البيانات تُحفظ في متصفحك فقط (localStorage)؛ لا تُرسل لأي خادم. يمكن مسحها من الأداة أو من إعدادات المتصفح.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>يعمل محليًا في المتصفح دون حساب أو رفع بيانات — جزء من <a href="../../">معرض Solving</a>.</p>
+  <p>المصادر والحدود موثقة في <a href="./README.md">README</a>.</p>
+</footer>
+</body>
+</html>
