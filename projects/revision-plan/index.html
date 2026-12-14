@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="خطّط مراجعتك للامتحان بتوزيع المذاكرة على أيام متباعدة (التكرار المتباعد) بدل السحب ليلة الامتحان. جدول يومي قابل للطباعة يعمل محليًا.">
+<meta name="theme-color" content="#171310">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>خطة مراجعة | جدول مذاكرة موزعة قبل الامتحان — يعمل محليًا</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المخطط</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">م</span><span>خطة مراجعة <small>REVISION PLAN</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">للطلبة وطالبي الاختبارات</p>
+    <h1>وزّع مراجعتك على الأيام،<br><span>وابطل السحب ليلة الامتحان.</span></h1>
+    <p class="lead">أدخل موادك وعدد دروسها وتاريخ الامتحان، واحصل على جدول يومي يوزع الدروس الأولى ثم يعيد مراجعتها على فترات متباعدة (بعد يومين ثم بعد أسبوع) — طريقة مدعومة بعشرات الدراسات.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> تكرار متباعد 2 ثم 7 أيام</span>
+      <span><i aria-hidden="true">✓</i> جدول يومي قابل للطباعة</span>
+      <span><i aria-hidden="true">✓</i> يعمل محليًا بلا حساب</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="setup-title">
+    <div class="section-head"><h2 id="setup-title">1) المواد والتوقيت</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form id="planForm" class="grid">
+      <label>بداية التحضير <input id="startDate" type="date" required></label>
+      <label>يوم الامتحان <input id="examDate" type="date" required></label>
+      <label>دقائق المذاكرة يوميًا <input id="dailyMinutes" type="number" min="15" max="720" step="15" value="120" required></label>
+      <label>مدة الجلسة (دقيقة) <input id="sessionMinutes" type="number" min="15" max="120" step="5" value="45" required></label>
+    </form>
+    <div class="section-head" style="margin-top:16px">
+      <h2>المواد</h2><button id="addSubject" type="button" class="btn">+ إضافة مادة</button>
+    </div>
+    <div id="subjects" class="rows"></div>
+    <p id="planError" class="error" role="alert" hidden></p>
+    <button id="buildBtn" type="button" class="btn big">ابنِ الخطة</button>
+  </section>
+
+  <section class="panel" aria-labelledby="plan-title">
+    <div class="section-head">
+      <h2 id="plan-title">2) جدولك اليومي</h2>
+      <div class="actions">
+        <button id="printBtn" type="button" class="btn ghost">طباعة</button>
+        <button id="exportBtn" type="button" class="btn ghost">تصدير JSON</button>
+      </div>
+    </div>
+    <div id="warnings" class="warnings" aria-live="polite"></div>
+    <div id="plan" aria-live="polite"></div>
+  </section>
+
+  <section class="panel note-panel">
+    <h2>لماذا التوزيع وليس السحب؟</h2>
+    <ul class="facts">
+      <li>[صفحة الممارسة الموزعة — جامعة كاليفورنيا سان دييغو](https://psychology.ucsd.edu/undergraduate-program/undergraduate-resources/academic-writing-resources/effective-studying/spaced-practice.html): أثر التباعد مثبت في أكثر من 200 دراسة عبر أكثر من قرن، والطلبة يميلون للسحب في آخر يومين فقط بنتائج أسوأ.</li>
+      <li>[مراجعة علمية في PMC (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8759977/): السحب (التركيز المكثف) يرفع الأداء اللحظي لكنه يضعف التذكر طويل الأمد مقارنة بالجلسات المتباعدة.</li>
+      <li>[دراسة طلبة الفيزياء (2020)](https://files.eric.ed.gov/fulltext/EJ1241511.pdf): ارتباط استخدام التكرار المتباعد بحجم أثر إيجابي 0.54 بينما السحب لم يظهر أثرًا دالًا.</li>
+    </ul>
+    <p class="hint">الخطة مساعد تنظيم؛ ليست دليلًا تعليميًا للمحتوى ولا بديلًا عن نصائح معلمك.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>خطة مراجعة — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. لا تُرسل أي بيانات ولا تحفظ شيئًا بعد إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>
