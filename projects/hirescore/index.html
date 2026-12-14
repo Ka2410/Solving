@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="بطاقة تقييم مقابلات مهيكلة: عرّف الكفاءات وأوزانها، ودع كل مُقابِل يسجل مستقلًا، واعرض المتوسطات والخلافات ودرجة القرار. أداة محلية للفرق الصغيرة.">
+<meta name="theme-color" content="#0f1410">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>بطاقة تقييم | مقابلات مهيكلة بتقييم مستقل — للفرق الصغيرة</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">ت</span><span>بطاقة تقييم <small>HIRESCORE</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">للفرق الصغيرة التي توظف</p>
+    <h1>قارن المرشحين بالمعايير نفسها،<br><span>وليس بالانطباع الأول.</span></h1>
+    <p class="lead">عرّف كفاءات الوظيفة وأوزانها، ودع كل مُقابِل يسجل مستقلًا قبل أي نقاش جماعي. الأداة تحسب المتوسطات وتكشف الخلافات الكبيرة وتعطي نطاق قرار مبدئي.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> تقييم مستقل قبل الجلسة الجماعية</span>
+      <span><i aria-hidden="true">✓</i> كشف الخلاف بين المُقابِلين</span>
+      <span><i aria-hidden="true">✓</i> بلا حساب ولا رفع بيانات</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="setup-title">
+    <div class="section-head"><h2 id="setup-title">1) الوظيفة والكفاءات</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <label>اسم الوظيفة <input id="roleName" type="text" maxlength="80" placeholder="مثال: مطوّر واجهات"></label>
+    <div class="section-head" style="margin-top:14px"><h3>الكفاءات وأوزانها</h3><button id="addComp" type="button" class="btn">+ إضافة كفاءة</button></div>
+    <div id="comps" class="rows"></div>
+    <p id="setupError" class="error" role="alert" hidden></p>
+    <button id="lockBtn" type="button" class="btn big">اعتمد البطاقة وابدأ التقييم</button>
+  </section>
+
+  <section class="panel" aria-labelledby="score-title" hidden id="scorePanel">
+    <div class="section-head">
+      <h2 id="score-title">2) تقييم مُقابِل</h2>
+      <div class="actions">
+        <label class="inline-label">اسم المُقابِل <input id="interviewer" type="text" maxlength="60" placeholder="مثال: سارة"></label>
+        <button id="submitScore" type="button" class="btn">احفظ التقييم</button>
+      </div>
+    </div>
+    <div id="scoreRows" class="rows"></div>
+    <label>ملاحظات (أدلة من الإجابات) <textarea id="notes" rows="3" maxlength="600" placeholder="سجّل دليلًا لكل درجة — الدرجة بلا دليل أضعف فائدة."></textarea></label>
+    <p id="scoreError" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="panel" aria-labelledby="result-title" hidden id="resultPanel">
+    <div class="section-head">
+      <h2 id="result-title">3) النتيجة المجمعة</h2>
+      <div class="actions">
+        <button id="printBtn" type="button" class="btn ghost">طباعة</button>
+        <button id="exportBtn" type="button" class="btn ghost">تصدير JSON</button>
+      </div>
+    </div>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <section class="panel note-panel">
+    <h2>لماذا التقييم المستقل والمعايير الثابتة؟</h2>
+    <ul class="facts">
+      <li>تحليل تجميعي منشور (Levashina وآخرون، في [ResearchGate](https://www.researchgate.net/profile/Michael-Aamodt-2/publication/308753199_Do_structured_interviews_eliminate_bias_A_meta-analytic_comparison_of_structured_and_unstructured_interviews)): أثر التحيّز في المقابلات المهيكلة (d = 0.23) أقل بوضوح من غير المهيكلة (d = 0.59)، وفترتا الثقة لا تتقاطعان.</li>
+      <li>[مراجعة الأدلة في hirewithpace](https://hirewithpace.com/blog/structured-interviews-the-evidence/): «الانخفاض الأكبر في التحيّز يحدث عندما يسجّل المُقابِلون باستقلال قبل نقاشهم» — البطاقة وحدها لا تكفي، الاستقلالية هي الحماية.</li>
+      <li>[ملخص Campion وآخرين (1997) في cogn-iq](https://www.cogn-iq.org/blog/reduce-hiring-bias-evidence/): سلالم التقييم بمراسِلات سلوكية من أهم مكونات البنية التي ترفع الصدق والعدالة.</li>
+    </ul>
+    <p class="hint">الأداة تنظم التسجيل والجمع؛ القرار النهائي مسؤولية الفريق، والدرجات ليست ضمانة أداء.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>بطاقة تقييم — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. البيانات في ذاكرة التبويب فقط؛ صدّر JSON قبل إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>
