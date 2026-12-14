@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="جدول صيانة منزلية وقائية: تواريخ الاستحقاق لكل مهمة (فلاتر، سخان، خزان، مصارف) مع تعديل حسب المناخ، وتصنيف متأخر/قريب/سليم. يعمل محليًا.">
+<meta name="theme-color" content="#141a12">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>بيت مصلّح | جدول الصيانة المنزلية الوقائية قبل ما تتحول أعطال</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">ص</span><span>بيت مصلّح <small>HOMECARE</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لأصحاب المنازل والمسؤول عن الصيانة</p>
+    <h1>مهام صغيرة كل فترة،<br><span>أرخص من عطل كبير يوم أسوأ.</span></h1>
+    <p class="lead">حدد مناخك وتاريخ آخر صيانة لكل مهمة، واحصل على جدول استحقاق واضح: ما هو متأخر الآن، وما يقترب خلال 30 يومًا، وما زال سليمًا — مع خطة صيانة لكل مهمة.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> 12 مهمة وقائية شائعة</span>
+      <span><i aria-hidden="true">✓</i> تعديل فترات حسب المناخ</span>
+      <span><i aria-hidden="true">✓</i> جدول قابل للطباعة</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="setup-title">
+    <div class="section-head"><h2 id="setup-title">1) إعداد المنزل</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <div class="grid">
+      <label>المناخ
+        <select id="climate">
+          <option value="temperate">معتدل</option>
+          <option value="coastal">ساحلي (رطوبة/ملوحة أعلى)</option>
+          <option value="desert">صحراوي (غبار أعلى)</option>
+        </select>
+      </label>
+      <label>تاريخ اليوم (مرجع الاستحقاق) <input id="asOf" type="date" required></label>
+    </div>
+    <div class="section-head" style="margin-top:14px"><h3>آخر مرة عملت فيها كل مهمة</h3></div>
+    <div id="tasks" class="tasks"></div>
+    <p id="planError" class="error" role="alert" hidden></p>
+    <button id="buildBtn" type="button" class="btn big">ابنِ جدول الصيانة</button>
+  </section>
+
+  <section class="panel" aria-labelledby="plan-title">
+    <div class="section-head">
+      <h2 id="plan-title">2) جدول الاستحقاق</h2>
+      <div class="actions">
+        <button id="printBtn" type="button" class="btn ghost">طباعة</button>
+        <button id="exportBtn" type="button" class="btn ghost">تصدير JSON</button>
+      </div>
+    </div>
+    <div id="summary" aria-live="polite"></div>
+    <div id="plan" aria-live="polite"></div>
+  </section>
+
+  <section class="panel note-panel">
+    <h2>تكلفة التأجيل موثقة</h2>
+    <ul class="facts">
+      <li>[تقرير Housecall Pro للخدمات المنزلية 2026](https://mastersguild.io/news/cost-of-delaying-repairs/): 71% من أصحاب المنازل أجّلوا إصلاحًا واحدًا على الأقل خلال السنة، و41% منهم قالوا إن التأخير رفع التكلفة؛ القاعدة المهنية: كل دولار صيانة مؤجلة يصبح 4 دولارات أو أكثر لاحقًا.</li>
+      <li>[دراسة أُذيعت عبر KJRH (2025)](https://www.kjrh.com/money/consumer/consumer-reports/study-reveals-delayed-maintenance-and-repairs-cost-homeowners-thousands): متوسط الإصلاح المؤجل تجاوز 5,600 دولار، و4 من كل 10 دفعوا إصلاحات كبرى كان يمكن منعها بصيانة منتظمة، ورقعة سقف بـ 200 دولار تتحول لاستبدال بـ 20,000 في موسم واحد.</li>
+      <li>[استطلاع Clever Offers (2026)](https://www.prohousemaintenance.com/guides/home-maintenance-statistics-2026/): 65% من الملاك أجّلوا أو أهملوا مهمة صيانة خلال 5 سنوات، و29% احتاجوا إصلاحًا كان يمكن منعه بسبب التأجيل.</li>
+    </ul>
+    <p class="hint">الأداة تنظم الجدول الزمني فقط؛ لا تحدد سلامة منشأتك ولا تغني عن فني مختص عند الشك.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>بيت مصلّح — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. البيانات في ذاكرة التبويب فقط.</p>
+</footer>
+</body>
+</html>
