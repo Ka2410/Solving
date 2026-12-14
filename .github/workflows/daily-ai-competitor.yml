@@ -1,0 +1,58 @@
+name: Daily AI competitor reminder
+
+on:
+  schedule:
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  open-daily-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or reuse today's manual run
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const now = new Date();
+            const cairo = new Intl.DateTimeFormat("en-CA", {
+              timeZone: "Africa/Cairo",
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit"
+            }).format(now);
+            const date = cairo.replace(/\//g, "-");
+            const title = `Daily AI competitor run: ${date}`;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100
+            });
+            if (issues.some((issue) => issue.title === title)) {
+              core.info(`Today's run already exists: ${title}`);
+              return;
+            }
+
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body: [
+                "## Manual AI competitor run",
+                "",
+                "Run the instructions in `AI_COMPETITOR_AGENT.md` for this date.",
+                "",
+                "Read the repository live before starting; do not assume this issue is the latest project state.",
+                "Do not claim that a model run happened until a branch, pull request, and competition card exist.",
+                "",
+                "- [Competition prompt](https://github.com/Ka2410/Solving/blob/main/AI_COMPETITOR_AGENT.md)",
+                "- [Agent playbook](https://github.com/Ka2410/Solving/blob/main/docs/AGENT_PLAYBOOK.md)",
+                "- [Contributing guide](https://github.com/Ka2410/Solving/blob/main/CONTRIBUTING.md)",
+                "- [Research backlog](https://github.com/Ka2410/Solving/blob/main/RESEARCH_AND_IDEAS.md)",
+                "",
+                "A GitHub Actions workflow can create this reminder, but it cannot itself operate an external AI model."
+              ].join("\n")
+            });

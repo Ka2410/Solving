@@ -43,3 +43,5 @@ GitHub's practices for [secure Actions usage](https://docs.github.com/en/actions
 ## What runs today
 
 This playbook defines a repeatable collaboration method. Discovery and implementation are currently orchestrated by Codex sessions and the scheduled daily task; the repository's GitHub Actions run tests and publish the static gallery. There is not yet a continuously running AI agent swarm inside GitHub Actions. Any future agent automation should be introduced as code with explicit permissions, an auditable proposal/review flow, and its own tests.
+
+The `daily-ai-competitor.yml` workflow opens one reminder issue per Cairo date at 10:30 AM. It schedules a manual AI run; it does not itself run a model or make repository changes.
