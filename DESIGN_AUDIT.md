@@ -59,3 +59,34 @@ Every cycle's report must state:
 - the next concrete visual challenger.
 
 Never say a project is "better than all others" without comparable evidence. Never invent user research, usability results, ratings, or design test outcomes.
+
+## 2026-12-14 — DishCost visual challenger (source-inspected)
+
+**Pages reviewed:** gallery source (gallery.css and scripts/build-pages.mjs); DishCost (index, styles, README and existing desktop capture); Qafla (index and styles); Arabic Rescue (index and styles). The live GitHub Pages URLs were not retrievable from the available browser/network in this run. These are source-based reviews, not live-render claims.
+
+**Observable competitor additions:** open PR #15 documents the 2026-12-14 batch and references projects in PRs #5–#14. PR #5 visibly adds Extra Hour; PR #6 visibly adds LatePay. These are PR artifacts, not main at inspected SHA. No PR was modified or merged.
+
+### Comparable source-based scorecards (0–5; provisional, not a ranking)
+
+| Dimension | DishCost before | Qafla | Arabic Rescue |
+|---|---:|---:|---:|
+| Identity / art direction | 3 | 4 | 4 |
+| Typography | 3 | 3 | 4 |
+| Color / contrast | 3 | 4 | 4 |
+| Composition / grid | 3 | 4 | 4 |
+| Original imagery | 1 | 1 | 3 |
+| Motion / reduced motion | 2 | 3 | 3 |
+| Interaction states | 3 | 3 | 3 |
+| Responsive source rules | 3 | 4 | 4 |
+| Accessibility source evidence | 3 | 3 | 3 |
+| Landing / app coherence | 4 | 4 | 4 |
+
+Evidence: DishCost has a green/tomato/cream kitchen-ledger palette, Arabic serif display type and a dense two-column calculator, but its hero relied on a large outlined 30% watermark and had no original product illustration. Qafla uses a dark mint shift-close dashboard and denomination grid. Arabic Rescue uses a dark teal encoding-repair workspace and a before/after text motif. Scores are source/documentation judgments only; no browser audit was possible. No winner is declared.
+
+**Strongest visual challenger:** Qafla's distinct, high-contrast tool-first composition. DishCost's weakness was a text-heavy hero without a visual explanation of the costing sequence.
+
+**Shipped improvement:** added a locally stored original recipe-cost illustration and a responsive editorial figure to DishCost. Palette: warm paper #f7f2e7, forest #123b32, tomato #c2452e, herb #8ca88b, ingredient gold #e8b45d. Existing Arabic display serif + system UI pairing retained. Grid shifts from two columns to one at 760px. Motion is a one-time paper-sheet entrance, disabled for reduced motion. SVG is local, labeled, and has descriptive HTML alt text.
+
+**Checks and limitations:** source guards verified the insertion anchor and local illustration path; SVG is self-contained and the page CSP allows same-origin images. Existing focus-visible styling is retained and strengthened; panel focus-within is visible. No local Node/browser runtime, real 320/390px/desktop rendering, keyboard traversal, zoom, computed contrast, or console audit was available. Existing desktop JPEG is pre-change, not an after screenshot. The existing CI workflow must provide runtime verification.
+
+**Next challenger:** inspect new competitor PR pages after safe review, then challenge a weaker older project with a product-specific illustration and a real narrow-screen browser audit.

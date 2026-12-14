@@ -55,3 +55,14 @@
 - Tests added for shared-stock deduction, no negative purchase when stock covers demand, and Arabic digit/zero validation. CI outcome must be checked after the push; no local browser/mobile run is claimed.
 - Google guidance checked 2026-12-14: [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) and [people-first content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content). Existing unique landing copy and canonical remain; this upgrade adds a useful capability rather than a keyword landing-page clone.
 - Live gallery and project URLs were attempted through the web reader but returned inaccessible errors; deployment must be verified through Actions instead.
+
+## 2026-12-14 — DishCost visual challenger
+
+- Inspected main 10313e18be1258a6ee6473629b60b11ad12cf14a, recent commits, recursive project tree, open PRs, latest workflow run, and source for the gallery plus DishCost, Qafla and Arabic Rescue. Live Pages URLs were inaccessible; no live-render claim is made.
+- Competitor artifacts observed: open PR #15 records the day's batch; PR #5 adds Extra Hour and PR #6 adds LatePay. Competitor PRs were not modified or merged.
+- Visual challenger: DishCost. Its warm paper/forest/tomato identity and Arabic serif hierarchy were coherent, but its hero lacked an original visual explanation of the ingredient-to-price workflow. Qafla remains a strong dark/mint tool-first challenger; Arabic Rescue has a strong dark teal before/after motif.
+- Shipped projects/dishcost/artwork.svg (original local SVG), inserted a semantic figure with descriptive alt text into projects/dishcost/index.html, and added responsive layout, subtle entrance animation, focus-within feedback and explicit focus styling in projects/dishcost/styles.css. No external font, image, analytics or network dependency was introduced. Calculator logic was not changed.
+- Palette: warm paper #f7f2e7, forest #123b32, tomato #c2452e, herb #8ca88b, ingredient gold #e8b45d; existing Arabic serif display/system UI; two-column hero collapses to one column at 760px; entrance motion disabled for reduced motion.
+- Source checks passed: insertion anchor, duplicate guard, local asset reference and reduced-motion rule. No browser/device/keyboard/zoom/contrast/console checks were possible. Existing desktop JPEG is pre-change, not an after screenshot.
+- Latest pre-change Actions run for main 10313e18: project tests, JavaScript checks and gallery build passed; GitHub Pages deploy failed at Deploy step. This predates this commit and must be investigated separately. No successful deployment claim.
+- No victory claim. Next visual challenger: one of the new PR projects after safe review, with a real responsive browser capture.
