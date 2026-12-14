@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="الأجر الفعلي للمستقل بالجنيه: كم أرباح لكل ساعة عمل حقيقية بعد الاجتماعات والتعديلات والإدارة؟ وما هو أرضيتك الدنيا لتغطية الدخل المستهدف والمصروفات؟ يعمل محليًا.">
+<meta name="theme-color" content="#141018">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ساعتك كم؟ | الأجر الفعلي للمستقل بعد الساعات المخفية — يعمل محليًا</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">س</span><span>ساعتك كم؟ <small>TRUE-RATE</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">للمستقلين المصريين والعرب</p>
+    <h1>أنت تسأل: كم الأجر؟<br><span>الصواب: كم ساعة تُحسب؟</span></h1>
+    <p class="lead">ادخل أتعاب مشروعك، الساعات القابلة للفوترة، والساعات المخفية (اجتماعات، مراسلات، مراجعات، إدارة)، ومصروفاتك ودخلك المستهدف؛ فتحسب الأجر الفعلي لكل ساعة حقيقية، وأرضيتك الدنيا، والفجوة بينهما. معظم المستقلين يسعّرون أجورًا أقل من أرضيتهم الخاصة دون أن يشعروا.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> أجر فعلي بعد الساعات المخفية</span>
+      <span><i aria-hidden="true">✓</i> أرضية دنيا من دخلك المستهدف</span>
+      <span><i aria-hidden="true">✓</i> بلا حساب ولا رفع بيانات</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">1) بيانات مشروعك وشهر عملك</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form id="rateForm" class="grid">
+      <label>أتعاب المشروع (جنيه) <input id="tFee" type="number" min="1" step="1" inputmode="numeric" required placeholder="15000"></label>
+      <label>ساعات العمل القابلة للفوترة <input id="tBillable" type="number" min="0.5" step="0.5" inputmode="decimal" required placeholder="60"></label>
+      <label>ساعات مخفية شهريًا (اجتماعات/مراسلات/إدارة) <input id="tHidden" type="number" min="0" step="0.5" inputmode="decimal" required placeholder="25"></label>
+      <label>مصروفات شهرية (اشتراكات/إنترنت/برامج) <input id="tExpenses" type="number" min="0" step="1" inputmode="numeric" required placeholder="1500"></label>
+      <label>دخل صافٍ مستهدف شهريًا <input id="tTarget" type="number" min="0" step="1" inputmode="numeric" required placeholder="12000"></label>
+      <label>أيام عمل فعلية شهريًا <input id="tDays" type="number" min="1" max="31" step="1" inputmode="numeric" required placeholder="22"></label>
+      <label>ساعات العمل/اليوم <input id="tHoursDay" type="number" min="1" max="16" step="0.5" inputmode="decimal" required placeholder="8"></label>
+      <button class="btn" type="submit">احسب</button>
+    </form>
+    <p id="rateError" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="panel" aria-labelledby="stats-title">
+    <div class="section-head">
+      <h2 id="stats-title">2) أجرك الحقيقي</h2>
+      <div class="actions">
+        <button id="printBtn" type="button" class="btn ghost">طباعة</button>
+        <button id="exportBtn" type="button" class="btn ghost">تصدير JSON</button>
+      </div>
+    </div>
+    <div id="stats" aria-live="polite"></div>
+  </section>
+
+  <section class="panel note-panel">
+    <h2>لماذا الآن؟</h2>
+    <ul class="facts">
+      <li>مؤشر أجور المستقلين (الربع الثالث 2026): 68% من المستقلين يسعّرون أجورًا **أقل من أرضيتهم الدنيا** التي حددوها لأنفسهم، والوسيط الفعلي 78 دولارًا/ساعة مقابل أرضية معلنة 105 دولارًا ([WhatShouldICharge.io](https://whatshouldicharge.io/research/freelance-rate-index-q3-2026)) — الفجوة ليست عن جشع المنصات وحدها، بل عن أسعار تحسب الساعات القابلة للفوترة فقط.</li>
+      <li>استبيان freelancermap (2024، أكثر من 3400 مستقل): معظمهم يربط السعر بمجال التخصص وتجارب زملاء لا بحساب تكلفة حقيقية لساعاتهم ([PDF الاستبيان](https://www.freelancermap.com/files/survey/freelancer-study-2024.pdf)) — الأداة هنا تعكس الاتجاه: تحسب من أرقامك أنت.</li>
+    </ul>
+    <p class="hint">الأداة تقديرية ولا تقدم نصيحة تسعير أو مالية؛ القرار لك.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>ساعتك كم؟ — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. البيانات في ذاكرة التبويب فقط؛ صدّر JSON قبل إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>
