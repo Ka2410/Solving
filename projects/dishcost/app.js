@@ -109,7 +109,7 @@ function renderIngredients() {
       "span",
       "ingredient-buy",
       "شراء " + formatQty(ingredient.buyQty) + " " + ingredient.unit + " بـ " + formatEGP(ingredient.buyPrice) +
-        " · تصافي " + formatNumber(ingredient.yieldPct) + "%",
+        " · تصافي " + formatNumber(ingredient.yieldPct) + "% · متاح صالح " + formatQty(ingredient.availableQty || 0) + " " + ingredient.unit,
     );
     let baseCost;
     try {
@@ -363,10 +363,10 @@ function renderProductionPlan() {
     const result = computeProductionList(selected, state.ingredients, productionTargets);
     for (const row of result.rows) {
       const item = el("li", "production-row");
-      item.append(el("strong", "", row.name), el("span", "", formatQty(row.qty) + " " + row.unit), el("span", "", formatEGP(row.cost)));
+      item.append(el("strong", "", row.name), el("span", "", "مطلوب " + formatQty(row.requiredUsableQty) + " " + row.unit + " · متاح " + formatQty(row.availableQty) + " · شراء " + formatQty(row.buyQty) + " " + row.unit), el("span", "", formatEGP(row.buyCost)));
       list.append(item);
     }
-    $("productionTotal").textContent = formatEGP(result.totalCost);
+    $("productionTotal").textContent = formatEGP(result.buyTotalCost);
     $("productionStatus").textContent = "الكميات تشمل فاقد التصافي المسجل. لا تخصم الأداة المخزون المتاح.";
     $("productionStatus").dataset.type = "ok";
   } catch (error) {
@@ -390,16 +390,16 @@ function printProductionPlan() {
   const table = el("table", "sheet-table");
   const caption = el("caption", "", "المكونات المجمعة");
   const head = el("thead"), row = el("tr");
-  for (const value of ["المكوّن", "كمية الشراء", "التكلفة التقديرية"]) row.append(el("th", "", value));
+  for (const value of ["المكوّن", "الاحتياج الصالح", "المتاح الصالح", "كمية الشراء", "تكلفة الشراء"]) row.append(el("th", "", value));
   head.append(row);
   const body = el("tbody");
   for (const item of result.rows) {
     const tr = el("tr");
-    tr.append(el("td", "", item.name), el("td", "", formatQty(item.qty) + " " + item.unit), el("td", "", formatEGP(item.cost)));
+    tr.append(el("td", "", item.name), el("td", "", formatQty(item.requiredUsableQty) + " " + item.unit), el("td", "", formatQty(item.availableQty) + " " + item.unit), el("td", "", formatQty(item.buyQty) + " " + item.unit), el("td", "", formatEGP(item.buyCost)));
     body.append(tr);
   }
   table.append(caption, head, body);
-  sheet.append(table, el("p", "sheet-disclaimer", "تقدير مبني على الأسعار والتصافي المدخلين. لا يشمل المخزون المتاح أو حد أمان أو أحجام عبوات المورد."));
+  sheet.append(table, el("p", "sheet-disclaimer", "تم خصم المخزون الصالح المدخل مرة واحدة من إجمالي احتياج الأطباق. لا يشمل حد أمان أو أحجام عبوات المورد؛ راجع الكميات الفعلية قبل الشراء."));
   $("printRoot").replaceChildren(sheet);
   window.print();
 }
@@ -408,7 +408,7 @@ function downloadProductionCsv() {
   const { dishes, result } = getProductionResult();
   if (!dishes.length) return;
   const quote = value => '"' + String(value).replace(/"/g, '""') + '"';
-  const rows = [["المكوّن", "كمية الشراء", "الوحدة", "التكلفة التقديرية (ج.م)"], ...result.rows.map(item => [item.name, item.qty, item.unit, item.cost])];
+  const rows = [["المكوّن", "الاحتياج الصالح", "المتاح الصالح", "كمية الشراء", "الوحدة", "تكلفة الشراء (ج.م)"], ...result.rows.map(item => [item.name, item.requiredUsableQty, item.availableQty, item.buyQty, item.unit, item.buyCost])];
   const csv = "\uFEFF" + rows.map(row => row.map(quote).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   const link = el("a");
@@ -451,6 +451,7 @@ function resetIngredientForm() {
   editingIngredientId = null;
   $("ingredientForm").reset();
   $("ingYield").value = "100";
+  $("ingAvailable").value = "0";
   $("ingSubmit").textContent = "إضافة المكوّن";
   $("ingCancel").hidden = true;
 }
@@ -475,6 +476,7 @@ function startEditIngredient(id) {
   $("ingQty").value = String(ingredient.buyQty);
   $("ingUnit").value = ingredient.unit;
   $("ingYield").value = String(ingredient.yieldPct);
+  $("ingAvailable").value = String(ingredient.availableQty || 0);
   $("ingNote").value = ingredient.note;
   $("ingSubmit").textContent = "حفظ التعديل";
   $("ingCancel").hidden = false;
@@ -628,6 +630,7 @@ $("ingredientForm").addEventListener("submit", (event) => {
       buyQty: $("ingQty").value,
       unit: $("ingUnit").value,
       yieldPct: $("ingYield").value,
+      availableQty: $("ingAvailable").value,
       note: $("ingNote").value,
     });
     if (editingIngredientId) {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14
+
+### Improved
+- **DishCost:** production planning now subtracts manually entered usable stock once from aggregated recipe demand, then estimates the remaining purchase quantity and spend. Consumption cost remains separately available in the calculation engine; stock is not synced with a POS or inventory system.
+
+
 ## 2026-12-13
 
 ### Added

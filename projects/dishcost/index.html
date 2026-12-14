@@ -23,7 +23,7 @@
   <section class="hero">
     <p class="eyebrow">اعرف التكلفة قبل ما تحدّد السعر</p>
     <h1>الطبق بيتحسب.<br><span>والسعر بيبان.</span></h1>
-    <p class="lead">أدخل أسعار شراء المكونات مرة واحدة، وحدّد التصافي وعدد الحصص، لتعرف تكلفة الحصة الحقيقية والسعر المقترح عند هدف تكلفة الطعام. احفظ أطباقك واطبع بطاقة تكلفة عربية للمطبخ أو الشريك — كل ذلك داخل المتصفح.</p>
+    <p class="lead">أدخل أسعار شراء المكونات والمخزون الصالح المتاح، وحدّد التصافي وعدد الحصص، لتعرف تكلفة الحصة الحقيقية والسعر المقترح عند هدف تكلفة الطعام. احفظ أطباقك واطبع بطاقة تكلفة عربية للمطبخ أو الشريك — كل ذلك داخل المتصفح.</p>
     <div class="hero-points">
       <span><i aria-hidden="true">✓</i> تصافي ووحدات</span>
       <span><i aria-hidden="true">✓</i> هامش وسعر مقترح</span>
@@ -77,6 +77,9 @@
           </label>
           <label>التصافي بعد التنظيف (%)
             <input id="ingYield" type="number" min="1" max="100" step="1" value="100" inputmode="numeric">
+          </label>
+          <label>المخزون الصالح المتاح (اختياري)
+            <input id="ingAvailable" type="text" inputmode="decimal" value="0" placeholder="0">
           </label>
           <label class="wide">ملاحظة (اختياري)
             <input id="ingNote" type="text" maxlength="120" placeholder="مثال: من فاتورة 13 ديسمبر">
@@ -171,11 +174,11 @@
         <div><span class="step">05 / يوم التشغيل</span><h2 id="productionTitle">قائمة شراء مجمّعة</h2></div>
         <span id="productionCount" class="pill">0 أطباق مختارة</span>
       </div>
-      <p class="hint">اختَر الأطباق وحدد الحصص المطلوبة. نجمع المكونات المتكررة ونضيف فاقد التصافي المسجل، لتخرج بقائمة شراء واحدة.</p>
+      <p class="hint">اختَر الأطباق وحدد الحصص المطلوبة. نجمع المكونات المتكررة، ونخصم المخزون الصالح المتاح مرة واحدة، ثم نحسب كمية الشراء بعد فاقد التصافي.</p>
       <p id="productionEmpty" class="empty">احفظ طبقًا واحدًا على الأقل لتجهيز قائمة شراء.</p>
       <div id="productionChoices" class="production-choices"></div>
       <ul id="productionList" class="production-list" aria-live="polite"></ul>
-      <div class="production-total"><span>إجمالي تكلفة المكونات التقديري</span><strong id="productionTotal">—</strong></div>
+      <div class="production-total"><span>تكلفة الشراء بعد خصم المخزون المتاح</span><strong id="productionTotal">—</strong></div>
       <p id="productionStatus" class="status" role="status" aria-live="polite"></p>
       <p class="actions">
         <button id="productionPrintBtn" type="button">طباعة القائمة</button>
@@ -204,7 +207,7 @@
       <details><summary>هل الحاسبة بتحسب التصافي بعد التنظيف؟</summary><p>نعم. أدخل نسبة الكمية الصالحة من المشتراة. تكلفة الوحدة الصالحة ترتفع كلما قلت نسبة التصافي، لذلك استخدم قياسًا فعليًا متكررًا للمكوّن.</p></details>
       <details><summary>هل السعر المقترح هو السعر المناسب لكل مطعم؟</summary><p>لا. هو ناتج حسابي لهدف تكلفة الطعام الذي أدخلته، ويُقرّب لأعلى لأقرب خمسة جنيهات. راجع العمالة والإيجار والضرائب والسوق والمنافسين قبل اعتماد السعر.</p></details>
       <details><summary>هل أسعار المكونات أو الوصفات بتترفع على الإنترنت؟</summary><p>لا. الحفظ يتم في localStorage داخل المتصفح، والصفحة لا تحتاج حسابًا أو اتصالًا بخادم لتشغيل الحاسبة. مسح بيانات الموقع من المتصفح قد يمسح البيانات المحفوظة.</p></details>
-      <details><summary>هل أقدر أستخدمها كبرنامج مخزون أو محاسبة؟</summary><p>لا. الأداة تحسب تكلفة وصفات وتقدير قائمة شراء فقط. لا تخصم مخزونًا فعليًا، ولا تستورد فواتير، ولا تدير الموردين أو الضرائب أو الحسابات.</p></details>
+      <details><summary>هل أقدر أستخدمها كبرنامج مخزون أو محاسبة؟</summary><p>لا. الأداة تحسب تكلفة وصفات وتقدير قائمة شراء فقط. لا تتصل بمخزون فعلي أو نظام نقاط بيع، ولا تستورد فواتير، ولا تدير الموردين أو الضرائب أو الحسابات.</p></details>
     </section>
 
     <section class="limits" aria-labelledby="limitsTitle">

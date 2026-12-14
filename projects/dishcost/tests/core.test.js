@@ -241,3 +241,30 @@ test("production planning rejects invalid portions and missing ingredients", () 
   assert.throws(() => computeProductionList([dish()], [], {}), /مكوّن مفقود/);
   assert.deepEqual(computeProductionList([], []).rows, []);
 });
+
+test("subtracts usable stock once from aggregated production demand", () => {
+  const stocked = ingredient({ availableQty: 0.5 });
+  const first = dish({ id: "stock-a", portions: 4, lines: [{ ingredientId: "ing-1", qty: 600, unit: "جم" }] });
+  const second = dish({ id: "stock-b", portions: 2, lines: [{ ingredientId: "ing-1", qty: 200, unit: "جم" }] });
+  const result = computeProductionList([first, second], [stocked], { "stock-a": 4, "stock-b": 2 });
+  const row = result.rows[0];
+  close(row.requiredUsableQty, 0.8);
+  close(row.availableQty, 0.5);
+  close(row.buyQty, 0.4);
+  close(row.buyCost, 48);
+  close(result.totalCost, 128);
+  close(result.buyTotalCost, 48);
+});
+
+test("does not create negative purchases when stock covers production", () => {
+  const stocked = ingredient({ availableQty: 2 });
+  const result = computeProductionList([dish()], [stocked], { "dish-1": 4 });
+  assert.equal(result.rows[0].buyQty, 0);
+  assert.equal(result.rows[0].buyCost, 0);
+  assert.equal(result.buyTotalCost, 0);
+});
+
+test("validates optional usable stock as non-negative", () => {
+  assert.equal(validateIngredient({ name: "أرز", buyPrice: 40, buyQty: 1, unit: "كجم", availableQty: "٠٫٥" }).availableQty, 0.5);
+  assert.throws(() => validateIngredient({ name: "أرز", buyPrice: 40, buyQty: 1, unit: "كجم", availableQty: "-1" }), /رقمًا موجبًا/);
+});

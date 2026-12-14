@@ -78,6 +78,7 @@ export function validateIngredient(input = {}) {
     buyQty: parseNumber(input.buyQty, "كمية الشراء", { max: 100000 }),
     unit,
     yieldPct: parsePercent(input.yieldPct ?? 100),
+    availableQty: input.availableQty === "" || input.availableQty === null || input.availableQty === undefined ? 0 : parseNumber(input.availableQty, "المخزون الصالح المتاح", { allowZero: true, max: 100000 }),
     note: String(input.note ?? "").trim().slice(0, 120),
   };
 }
@@ -382,12 +383,33 @@ export function computeProductionList(dishes, ingredients = [], portionsByDish =
       const usableQty = toBaseQty(line.qty, line.unit, ingredient.unit) * factor;
       const purchaseQty = usableQty / (Number(ingredient.yieldPct) / 100);
       const cost = usableQty * ingredientBaseCost(ingredient).baseCost;
-      const row = totals.get(ingredient.id) || { ingredientId: ingredient.id, name: ingredient.name, unit: ingredient.unit, qty: 0, cost: 0 };
+      const row = totals.get(ingredient.id) || { ingredientId: ingredient.id, name: ingredient.name, unit: ingredient.unit, requiredUsableQty: 0, qty: 0, cost: 0, buyQty: 0, buyCost: 0 };
+      row.requiredUsableQty += usableQty;
       row.qty += purchaseQty;
       row.cost += cost;
       totals.set(ingredient.id, row);
     }
   }
+  for (const row of totals.values()) {
+    const ingredient = byId.get(row.ingredientId);
+    row.availableQty = Number(ingredient.availableQty) || 0;
+    const shortageUsable = Math.max(0, row.requiredUsableQty - row.availableQty);
+    row.buyQty = shortageUsable / (Number(ingredient.yieldPct) / 100);
+    row.buyCost = row.buyQty * (Number(ingredient.buyPrice) / Number(ingredient.buyQty));
+  }
   const rows = [...totals.values()].sort((a,b) => a.name.localeCompare(b.name, "ar"));
-  return { rows: rows.map(row => ({ ...row, qty: Math.round(row.qty * 10000) / 10000, cost: Math.round(row.cost * 100) / 100 })), totalCost: rows.reduce((sum,row) => sum + row.cost, 0), dishCount: dishes.length };
+  return {
+    rows: rows.map(row => ({
+      ...row,
+      qty: Math.round(row.qty * 10000) / 10000,
+      requiredUsableQty: Math.round(row.requiredUsableQty * 10000) / 10000,
+      availableQty: Math.round(row.availableQty * 10000) / 10000,
+      buyQty: Math.round(row.buyQty * 10000) / 10000,
+      cost: Math.round(row.cost * 100) / 100,
+      buyCost: Math.round(row.buyCost * 100) / 100,
+    })),
+    totalCost: rows.reduce((sum,row) => sum + row.cost, 0),
+    buyTotalCost: rows.reduce((sum,row) => sum + row.buyCost, 0),
+    dishCount: dishes.length,
+  };
 }
