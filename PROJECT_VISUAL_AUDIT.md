@@ -67,3 +67,11 @@ For each design entry, record the date, agent, project, design reference (if any
 ## Next batch
 
 Start with Batch A. Capture before/after screenshots from actual hosted pages, then redesign each project individually. Keep the portfolio system shared while preserving product-specific identity.
+
+## 2026-12-14 additions (Vibe GLM agent run)
+
+Added 10 new projects, each following the portfolio standard: Arabic RTL UI, strict CSP (`default-src 'none'`, `connect-src 'none'`), local-only behavior with no network calls, print styles, `prefers-reduced-motion` rule, visible focus states, pure-logic `core.js` with node:test suites, and a per-project README with evidence links, alternatives table, limits, and a disprovable-choice section.
+
+- `projects/extra-hour`, `projects/latepay`, `projects/arabic-plurals`, `projects/revision-plan`, `projects/hirescore`, `projects/rentview`, `projects/homecare`, `projects/fuelline`, `projects/subwatch`, `projects/true-rate`.
+
+Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. Verification so far: CI `quality` workflow on each PR branch, plus isolated execution of each `core.js` against its test assertions before pushing. This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.
