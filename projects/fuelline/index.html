@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="سجل استهلاك بنزين محلي: كم لتر في الـ100 كم وكم جنيه في الكيلومتر؟ احسب من فواتير التعبئة-tank-to-tank، مع إجماليات شهرية بالجنيه. بلا حساب.">
+<meta name="theme-color" content="#191410">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>لتر وكيلو | سجل استهلاك البنزين وكلفة الكيلومتر — يعمل محليًا</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">ل</span><span>لتر وكيلو <small>FUELLINE</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لسائقي السيارات في مصر</p>
+    <h1>اعرف سيارتك بالأرقام:<br><span>كم اللتر وكم الكيلومتر؟</span></h1>
+    <p class="lead">أدخل فواتير تعبئة الوقود (عداد + لترات + سعر اللتر)، واحسب الاستهلاك من خزان إلى خزان وكلفة الكيلومتر بالجنيه، مع إجماليات شهرية. الأسعار تتغير — آخر رفع رسمي كان ديسمبر 2026.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> خزان-إلى-خزان بدقة</span>
+      <span><i aria-hidden="true">✓</i> جنيه/كم ولتر/100كم</span>
+      <span><i aria-hidden="true">✓</i> بلا حساب ولا رفع بيانات</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="add-title">
+    <div class="section-head"><h2 id="add-title">1) أضف تعبئة</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form id="fillForm" class="grid">
+      <label>التاريخ <input id="fDate" type="date" required></label>
+      <label>قراءة العداد (كم) <input id="fOdo" type="number" min="0" step="1" inputmode="numeric" required placeholder="125000"></label>
+      <label>اللترات المضافة <input id="fLiters" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="30"></label>
+      <label>سعر اللتر (جنيه) <input id="fPrice" type="number" min="0" step="0.25" inputmode="decimal" required placeholder="22.50"></label>
+      <label class="chk"><input id="fFull" type="checkbox" checked><span>تعبئة كاملة للخزان</span></label>
+      <button class="btn" type="submit">إضافة</button>
+    </form>
+    <p id="fillError" class="error" role="alert" hidden></p>
+    <p class="hint">أول تسجيل يجب أن يكون تعبئة كاملة. القياس الدقيق يكون بين تعبئتين كاملتين؛ التعبئات الجزئية تُجمع في الفترة.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="stats-title">
+    <div class="section-head">
+      <h2 id="stats-title">2) الاستهلاك والتكلفة</h2>
+      <div class="actions">
+        <button id="printBtn" type="button" class="btn ghost">طباعة</button>
+        <button id="exportBtn" type="button" class="btn ghost">تصدير JSON</button>
+      </div>
+    </div>
+    <div id="stats" aria-live="polite"></div>
+  </section>
+
+  <section class="panel note-panel">
+    <h2>لماذا الآن؟</h2>
+    <ul class="facts">
+      <li>[وزارة البترول رفعت الأسعار حوالي 10% في 9 ديسمبر 2026](https://english.aawsat.com/business/5351098-egypt-raises-fuel-prices-around-10): السولار +2 جنيه إلى 22.50 جنيهًا/لتر، والبنزين 92 إلى 24.50 — ثاني زيارة في 2026 بعد زيادة تصل 17% في مارس.</li>
+      <li>لجنة التسعير التلقائي أكدت استمرار آلية المراجعة الفصلية [(Egypt Oil & Gas)](https://egyptoil-gas.com/news/egypt-raises-fuel-prices-as-oil-currency-pressures-mount/) — أي أن كلفة الكيلومتر ستظل تتحرك، ومتابعتها تحتاج سجلًا.</li>
+    </ul>
+    <p class="hint">الأسعار في الأداة هي ما تدخله أنت من فواتيرك؛ لا تسعّر الأداة شيئًا ولا تقدم نصيحة تشغيل.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>لتر وكيلو — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. البيانات في ذاكرة التبويب فقط؛ صدّر JSON قبل إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>
