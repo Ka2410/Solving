@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="احسب أجر الساعات الإضافية وفق قانون العمل المصري 14 لسنة 2025: 135% نهارًا و170% ليلًا، مع التنبيهات والحدود القانونية. تعمل محليًا من متصفحك.">
+<meta name="theme-color" content="#141018">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ساعة زيادة | حاسبة أجر العمل الإضافي — قانون العمل المصري 14/2025</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الحاسبة</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">س</span><span>ساعة زيادة <small>EXTRA HOUR</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">حاسبة أجر للعمالة والموظفين في مصر</p>
+    <h1>اعرف حق ساعاتك الإضافية<br><span>قبل نهاية الشهر.</span></h1>
+    <p class="lead">قانون العمل الجديد 14 لسنة 2025 يحدد أجر الساعة الإضافية بـ 135% نهارًا و170% ليلًا. أدخل أجرك وساعاتك، واحسب المستحق تقديريًا، من غير حساب ولا رفع بيانات.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> نسب القانون الجديد</span>
+      <span><i aria-hidden="true">✓</i> يعمل على جهازك</span>
+      <span><i aria-hidden="true">✓</i> تقرير قابل للطباعة</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="wage-title">
+    <div class="section-head"><h2 id="wage-title">1) أجرك الأساسي</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <div class="grid">
+      <label>الأجر الشهري الشامل (جنيه/شهر)
+        <input id="monthlyWage" type="number" min="0" step="0.01" inputmode="decimal" placeholder="مثال: 8000">
+      </label>
+      <label>طريقة اشتقاق أجر الساعة
+        <select id="hourlyScheme">
+          <option value="208">÷ 208 ساعة (48 ساعة/أسبوع سنويًا)</option>
+          <option value="240">÷ 240 ساعة (30 يوم × 8 ساعات)</option>
+          <option value="manual">أدخل أجر الساعة يدويًا</option>
+        </select>
+      </label>
+      <label id="manualWageWrap" hidden>أجر الساعة (جنيه)
+        <input id="manualHourly" type="number" min="0" step="0.01" inputmode="decimal" placeholder="مثال: 50">
+      </label>
+    </div>
+    <p class="hint">«الأجر» في القانون يشمل الأجر الأساسي والعلاوات الدورية وغيرها؛ راجع عقدك. الحساب هنا تقديري وليس قرارًا قانونيًا.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="entries-title">
+    <div class="section-head"><h2 id="entries-title">2) ساعاتك الإضافية</h2>
+      <button id="addRow" type="button" class="btn">+ إضافة يوم</button>
+    </div>
+    <p id="entriesError" class="error" role="alert" hidden></p>
+    <div id="rows" class="rows"></div>
+    <p class="hint">حدّد «يوم راحة/عطلة» إذا كانت الساعات في يوم الراحة الأسبوعي أو العطل الرسمية؛ يُحسب لهذا النوع مضاعف قابل للتعديل (الافتراضي 200%) حسب عقد العمل والقانون.</p>
+  </section>
+
+  <section class="panel result-panel" aria-labelledby="result-title">
+    <div class="section-head"><h2 id="result-title">3) النتيجة</h2>
+      <div class="actions">
+        <button id="printBtn" type="button" class="btn ghost">طباعة</button>
+        <button id="exportBtn" type="button" class="btn ghost">تصدير JSON</button>
+      </div>
+    </div>
+    <div id="result" class="result" aria-live="polite"></div>
+    <div id="warnings" class="warnings" aria-live="polite"></div>
+  </section>
+
+  <section class="panel note-panel">
+    <h2>ماذا يقول القانون؟</h2>
+    <ul class="facts">
+      <li>حد العمل الفعلي: 8 ساعات يوميًا و48 أسبوعيًا (المادة 117).</li>
+      <li>أجر الساعة الإضافية: 35% زيادة على أجر الساعة نهارًا، و70% زيادة ليلًا (المادة 121). الليل بين الغروب والشروق.</li>
+      <li>العمل في يوم الراحة الأسبوعي والعطل له قواعد تعويض خاصة؛ تأكد من نص عقدك والقانون قبل الاعتماد على أي رقم.</li>
+    </ul>
+    <p class="hint">هذه الأداة حاسبة تعليمية مفتوحة، وليست استشارة قانونية ولا برنامج رواتب. القرار النهائي يرجع للقانون وعقد العمل والمختصين.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>ساعة زيادة — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. لا تُرسل أي بيانات ولا تحفظ شيئًا بعد إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>
