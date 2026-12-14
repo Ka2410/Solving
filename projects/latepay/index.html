@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="تتبّع فواتيرك المتأخرة واحسب أعمارها وأجمالي المتأخر، واحصل على رسالة تذكير جاهزة لكل مرحلة. أداة محلية للمستقلين وrial الأعمال الصغيرة.">
+<meta name="theme-color" content="#0d1b1e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>فاتورة متأخرة | متابعة المستحقات ورسائل التذكير للمستقلين</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">ف</span><span>فاتورة متأخرة <small>LATEPAY</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">للمستقلين والأعمال الصغيرة</p>
+    <h1>اعرف مين لسه ما دفعش،<br><span>وابعت له الرسالة الصح.</span></h1>
+    <p class="lead">أضف فواتيرك وتواريخ استحقاقها، وشاهد أعمارها في خانات زمنية واضحة، مع رسالة تذكير جاهزة تناسب درجة التأخير. كل شيء على جهازك.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> خانات تقادم 0-15/16-30/31-60/60+</span>
+      <span><i aria-hidden="true">✓</i> رسائل جاهزة بالعربية</span>
+      <span><i aria-hidden="true">✓</i> بلا حساب ولا رفع بيانات</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="add-title">
+    <div class="section-head"><h2 id="add-title">1) أضف فاتورة</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form id="invoiceForm" class="grid">
+      <label>اسم العميل <input id="client" type="text" maxlength="80" required placeholder="مثال: وكالة نور"></label>
+      <label>المبلغ (جنيه) <input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="0.00"></label>
+      <label>تاريخ الإصدار <input id="issueDate" type="date" required></label>
+      <label>تاريخ الاستحقاق <input id="dueDate" type="date" required></label>
+      <label>تاريخ السداد (اختياري) <input id="paidDate" type="date"></label>
+      <button class="btn" type="submit">إضافة الفاتورة</button>
+    </form>
+    <p id="formError" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="panel" aria-labelledby="summary-title">
+    <div class="section-head">
+      <h2 id="summary-title">2) الوضع الحالي</h2>
+      <div class="actions">
+        <label class="inline-label">حتى تاريخ <input id="asOf" type="date"></label>
+        <button id="printBtn" type="button" class="btn ghost">طباعة</button>
+        <button id="exportBtn" type="button" class="btn ghost">تصدير JSON</button>
+      </div>
+    </div>
+    <div id="aging" class="aging" aria-live="polite"></div>
+    <div id="list" class="list" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="template-title">
+    <div class="section-head"><h2 id="template-title">3) رسالة التذكير الجاهزة</h2></div>
+    <p class="hint">اختر فاتورة من القائمة، وستظهر رسالة تناسب مرحلة التأخير. عدّلها قبل الإرسال.</p>
+    <textarea id="template" rows="7" readonly aria-label="نص رسالة التذكير"></textarea>
+    <button id="copyBtn" type="button" class="btn ghost">نسخ النص</button>
+    <span id="copyState" role="status"></span>
+  </section>
+
+  <section class="panel note-panel">
+    <h2>لماذا هذا مهم؟</h2>
+    <ul class="facts">
+      <li>تقرير QuickBooks 2025 على 2,487 عملًا صغيرًا في أمريكا: 56% لهم مستحقات لم تُحصّل، بمتوسط 17,500 دولار لكل عمل.</li>
+      <li>دراسة Bonsai على أكثر من 100,000 مستقل: 29% من الفواتير تُدفع متأخرة ولو بيوم واحد.</li>
+      <li>تقرير GoCardless 2025 (استطلاع YouGov على 500 عمل أسترالي): 63% يقضون وقتًا في مطاردة المتأخر بمعدل ساعة ونصف أسبوعيًا.</li>
+    </ul>
+    <p class="hint">الأداة تنظم المتابعة فقط؛ لا تحسب فوائد قانونية ولا تقدم استشارة تحصيل.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>فاتورة متأخرة — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. البيانات في ذاكرة التبويب فقط؛ صدّر JSON قبل إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>
