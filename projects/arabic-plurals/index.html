@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="اختبر فئات الجمع العربية الست في CLDR (صفر، واحد، اثنان، قلة، كثرة، أخرى) على أي رقم، وشاهد الحدود والجمل النموذجية ومقاطع كود i18n. أداة محلية للمطورين.">
+<meta name="theme-color" content="#101418">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>جمع عربي | مختبر فئات الجمع الست لقواعد CLDR — أداة للمطورين</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">ج</span><span>جمع عربي <small>AR-PLURALS</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">أداة للمطورين ومحلي صِرف النصوص</p>
+    <h1>«3 ملف» ليست لغة عربية.<br><span>اختبر الفئات الست قبل الإطلاق.</span></h1>
+    <p class="lead">العربية تستخدم كل فئات الجمع الست في معيار CLDR: صفر، واحد، اثنان، قلة، كثرة، وأخرى. أدخل رقمًا وشاهد فئته وحدوده والجمل النموذجية ومقاطع كود جاهزة.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> قواعد CLDR كاملة</span>
+      <span><i aria-hidden="true">✓</i> مقارنة مع Intl.PluralRules</span>
+      <span><i aria-hidden="true">✓</i> مقاطع كود i18next وICU</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="probe-title">
+    <div class="section-head"><h2 id="probe-title">1) اختبر رقمًا</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form id="probeForm" class="grid">
+      <label>الرقم (يقبل الأرقام العربية ٠-٩)
+        <input id="count" type="text" inputmode="numeric" placeholder="مثال: 11 أو ١١" required>
+      </label>
+      <label>اسم العنصر (اختياري)
+        <input id="noun" type="text" maxlength="30" placeholder="ملف" value="ملف">
+      </label>
+      <button class="btn" type="submit">حدد الفئة</button>
+    </form>
+    <p id="probeError" class="error" role="alert" hidden></p>
+    <div id="probeResult" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="table-title">
+    <div class="section-head"><h2 id="table-title">2) جدول الحدود 0-120</h2></div>
+    <p class="hint">تغير الفئة عند الحدود: 0، 1، 2، 3، 10، 11، 99، 100، 101، 102، 103، 110. جدول صغير يلخص كل فئة وأرقامها النموذجية:</p>
+    <div id="catTable" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="code-title">
+    <div class="section-head">
+      <h2 id="code-title">3) مقاطع كود جاهزة</h2>
+      <button id="copyBtn" type="button" class="btn ghost">نسخ المقطع</button>
+    </div>
+    <p class="hint">المفاتيح الست التي يجب أن تترجمها لكل رسالة، بأسلوب i18next ثم ICU MessageFormat:</p>
+    <pre id="snippet" tabindex="0" aria-label="مقطع كود الفئات الست"></pre>
+  </section>
+
+  <section class="panel note-panel">
+    <h2>لماذا تهم الفئات الست؟</h2>
+    <ul class="facts">
+      <li>معيار <a href="https://cldr.unicode.org/index/cldr-spec/plural-rules">Unicode CLDR Plural Rules</a> يحدد ست فئات، والعربية تستخدمها كلها؛ الجمل الثنائية (if n==1) تنتج نصًا مكسورًا دون أي خطأ برمجي.</li>
+      <li>أدلة التوطين الحديثة (مثل [better-i18n (2026)](https://better-i18n.com/en/blog/pluralization-rules-across-languages/) و[locize (2026)](https://www.locize.com/blog/i18n-pluralization)) تصف «اختبار 1 و3 فقط» كأشهر سبب لبقاء خطأ الجمع حتى الإنتاج، ويوصين باختبار قيم مثل 5 و11 و12.</li>
+      <li>المتصفحات توفر CLDR كاملًا عبر Intl.PluralRules؛ الأداة تقارن نتيجته بقواعد الحساب الثابتة هنا.</li>
+    </ul>
+    <p class="hint">الأداة تختبر فئات الأعداد الصحيحة (بطاقات العد). الأعداد العشرية لها قواعد فرعية؛ استخدم Intl.PluralRules مع خيار minimumFractionDigits عند الحاجة.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>جمع عربي — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. لا تُرسل أي بيانات.</p>
+</footer>
+</body>
+</html>
