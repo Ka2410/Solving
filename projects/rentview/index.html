@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="قبل استئجار شقة: قائمة فحص للجولة الميدانية، كاشف مؤشرات الإعلانات النصبة، ومقارنة مرجحة بين الشقق التي رأيتها. أداة محلية للمستأجرين.">
+<meta name="theme-color" content="#101722">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>جولة الإيجار | قائمة فحص الشقة ومقارنة الخيارات قبل التوقيع</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="العودة إلى معرض Solving"><span class="brand-mark" aria-hidden="true">إ</span><span>جولة الإيجار <small>RENTVIEW</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">للمستأجرين قبل الدفع</p>
+    <h1>افحص قبل ما تدفع،<br><span>وقارن قبل ما توقع.</span></h1>
+    <p class="lead">قائمة فحص للجولة الميدانية، وكاشف مؤشرات الإعلانات المشبوهة، ومقارنة مرجحة بين الشقق التي رأيتها — كل ذلك على جهازك.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> مؤشرات نصب موثقة من FTC</span>
+      <span><i aria-hidden="true">✓</i> مقارنة مرجحة شفافة</span>
+      <span><i aria-hidden="true">✓</i> بلا حساب ولا رفع بيانات</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="flags-title">
+    <div class="section-head"><h2 id="flags-title">1) مؤشرات تحذير في الإعلان أو المالك</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <p class="hint">علّم ما ينطبق على الوحدة التي تفحصها. الأداة تجمع الأوزان ولا تصدر حكمًا نهائيًا؛ القرار لك.</p>
+    <div id="flags" class="flags"></div>
+    <div id="flagsResult" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="walk-title">
+    <div class="section-head"><h2 id="walk-title">2) قائمة فحص الجولة الميدانية</h2></div>
+    <div id="walk" class="walk"></div>
+    <button id="printWalk" type="button" class="btn ghost">طباعة قائمة الفحص</button>
+  </section>
+
+  <section class="panel" aria-labelledby="compare-title">
+    <div class="section-head"><h2 id="compare-title">3) قارن الشقق التي رأيتها</h2></div>
+    <form id="unitForm" class="grid">
+      <label>اسم/عنوان مختصر <input id="unitName" type="text" maxlength="60" required placeholder="مثال: شقة المعادي"></label>
+      <label>الإيجار الشهري (جنيه) <input id="unitRent" type="number" min="1" step="1" inputmode="numeric" required placeholder="6000"></label>
+      <label>التأمين/العربون (جنيه) <input id="unitDeposit" type="number" min="0" step="1" inputmode="numeric" placeholder="12000"></label>
+      <label>زمن الوصول للعمل/الدراسة (دقيقة) <input id="unitCommute" type="number" min="0" max="600" step="1" inputmode="numeric" required placeholder="35"></label>
+      <label>الحالة عند المعاينة (1-5) <input id="unitCondition" type="number" min="1" max="5" step="1" inputmode="numeric" required placeholder="4"></label>
+      <button class="btn" type="submit">أضف للمقارنة</button>
+    </form>
+    <p id="unitError" class="error" role="alert" hidden></p>
+    <div id="compare" aria-live="polite"></div>
+  </section>
+
+  <section class="panel note-panel">
+    <h2>من أين جاءت المؤشرات؟</h2>
+    <ul class="facts">
+      <li>[FTC — Rental Listing Scams](https://consumer.ftc.gov/articles/rental-listing-scams): محذوفات رسمية عن الإعلانات المزيفة وطلب الدفع قبل المعاينة، وتحذير «لا تدفع عربونًا قبل أن ترى الوحدة وتتأكد أن الإعلان حقيقي».</li>
+      <li>[تقرير FTC المحدث (ديسمبر 2025)](https://apartmentone.co/2026/10/24/rental-scams/): نحو 65,000 بلاغ نصب إيجاري منذ 2020 بخسائر تقارب 65 مليون دولار، ونحو نصف البلاغات في السنة المنتهية في يونيو 2025 بدأت من إعلان مزيف على فيسبوك.</li>
+      <li>[Zillow — Rental Scams](https://www.zillow.com/learn/how-to-spot-rental-scams/): مؤشرات مثل سعر أقل من السوق بوضوح، والاستعجال، وطلب الدفع قبل المعاينة؛ وتوصي بقائمة فحص معاينة كاملة قبل الالتزام.</li>
+    </ul>
+    <p class="hint">الأداة تعليمية تنظيمية؛ لا تتحقق من ملكية الوحدة ولا تستبدل مراجعة العقد من مختص.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>جولة الإيجار — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. البيانات في ذاكرة التبويب فقط؛ صدّر JSON قبل إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>
