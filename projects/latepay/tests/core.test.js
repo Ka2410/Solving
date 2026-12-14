@@ -14,7 +14,7 @@ test("يحوّل المبالغ إلى قروش ويرفض غير الصالح",
 });
 
 test("يحلل التواريخ بلا انزياح منطقة زمنية", () => {
-  assert.equal(parseISODate("2026-02-29") instanceof Date, false === false);
+  assert.equal(parseISODate("2024-02-29") instanceof Date, true); // سنة كبيسة: 29 فبراير صالح
   assert.throws(() => parseISODate("2026-02-30"));
   assert.throws(() => parseISODate("2026-13-01"));
   assert.throws(() => parseISODate("2026-1-1"));
