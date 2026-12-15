@@ -1,9 +1,6 @@
 # Changelog
 
 ## 2026-12-15
-- **BillSplit:** added optional proportional share weights with exact minor-unit allocation using largest remainders; equal splitting remains the default. Added validation and regression tests.
-
-## 2026-12-15
 - LatePay: future-dated payment entries no longer mark an invoice as paid before the selected report date; the upcoming payment date remains visible and is covered by regression tests.
 ## 2026-12-14
 

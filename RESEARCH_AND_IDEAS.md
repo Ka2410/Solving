@@ -313,17 +313,3 @@ These are hypotheses, not measured demand. The pool spans household/admin, small
 **Limitations:** no stock deduction, supplier pack rounding, safety stock, vendor pricing, invoice parsing, POS integration or multi-device sync. Prices and yield are manual assumptions. Demand still needs interviews with small-kitchen operators.
 
 **SEO:** use one descriptive Arabic page and honest initial HTML copy, not doorway pages. Google Search Central recommends helpful people-first content, descriptive titles/headings and crawlable links, and gives no ranking guarantee: [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [Search Essentials](https://developers.google.com/search/docs/essentials).
-
-
-## 2026-12-15 — BillSplit weighted shares research
-
-Reviewed 30 problem themes across household, consumer finance organization, small business, education, accessibility, privacy/data portability and local administration against the existing project tree. Most were excluded as duplicates of current products (including DishCost, Qafla, DebtPlan AR, SubWatch, AccessMap, DataPort, CSV Sentinel, QueryGuard, HomeCare, Paycheck Egypt and the newer contributor batch). The selected BillSplit improvement addresses unequal participation in a one-off shared receipt without requiring a group account.
-
-Competitor evidence checked 2026-12-15:
-- Splitwise: established group expense tracking and multiple split methods; broad group workflow is beyond this tool's scope. Comparison: https://evenround.com/blog/every-expense-splitter-compared-2026
-- Tricount: its feature page explicitly lists custom expense splits, multi-currency tracking and payment requests: https://www.tricount.com/features
-- Settle Up: supports expense sharing and settlement suggestions; comparison: https://www.cashinator.net/expense-splitting-app-comparison/
-
-Differentiation hypothesis: fast local weighted allocation for one receipt, exact minor-unit conservation, no account, and no upload. Audience hypothesis: diners or small groups who need a quick proportional split. Search intent hypothesis: “split bill by shares/weights”. Feasibility is low; maintenance is low; privacy risk is low because all computation remains in-browser. Main limitation: weights are proportional shares, not item-by-item receipt assignment. No user interviews or search-volume data were available, so demand remains unvalidated.
-
-SEO review follows Google Search Central's people-first and technical essentials guidance: https://developers.google.com/search/docs/fundamentals/creating-helpful-content and https://developers.google.com/search/docs/essentials. No new thin landing page or keyword doorway was created.
