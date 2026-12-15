@@ -45,10 +45,11 @@ export function invoiceStatus(invoice, asOf) {
   if (amountPia <= 0) throw new RangeError("مبلغ الفاتورة يجب أن يكون أكبر من صفر.");
   const client = String(invoice.client ?? "").trim().slice(0, 80);
   if (!client) throw new TypeError("اسم العميل مطلوب.");
-  if (paidDate) return { client, amountPia, dueDate: due, paidDate, paid: true, overdueDays: null, bucketId: "paid" };
+  const futurePaymentDate = paidDate && daysBetween(asOf, paidDate) > 0 ? paidDate : null;
+  if (paidDate && !futurePaymentDate) return { client, amountPia, dueDate: due, paidDate, futurePaymentDate: null, paid: true, overdueDays: null, bucketId: "paid" };
   const overdueDays = daysBetween(due, asOf);
   const bucket = BUCKETS.find(b => overdueDays >= b.min && overdueDays <= b.max) ?? BUCKETS[0];
-  return { client, amountPia, dueDate: due, paidDate: null, paid: false, overdueDays, bucketId: bucket.id };
+  return { client, amountPia, dueDate: due, paidDate: null, futurePaymentDate, paid: false, overdueDays, bucketId: bucket.id };
 }
 
 export function dunningStage(overdueDays) {

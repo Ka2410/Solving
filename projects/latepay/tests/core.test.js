@@ -36,6 +36,16 @@ test("الفاتورة المسددة تخرج من التأخير", () => {
   assert.equal(s.bucketId, "paid");
 });
 
+test("تاريخ سداد مستقبلي لا يغلق الفاتورة قبل تاريخ التقرير", () => {
+  const invoice = { client: "عميل", amount: "250", issueDate: "2026-11-01", dueDate: "2026-12-01", paidDate: "2026-12-20" };
+  const before = invoiceStatus(invoice, asOf);
+  assert.equal(before.paid, false);
+  assert.equal(before.overdueDays, 13);
+  assert.equal(before.bucketId, "d1-15");
+  assert.equal(before.futurePaymentDate.toISOString().slice(0, 10), "2026-12-20");
+  assert.equal(invoiceStatus(invoice, parseISODate("2026-12-20")).paid, true);
+});
+
 test("الخانات الزمنية عند الحدود", () => {
   const mk = (due) => invoiceStatus({ client: "x", amount: "10", issueDate: "2026-01-01", dueDate: due }, asOf);
   assert.equal(mk("2026-12-14").bucketId, "current");

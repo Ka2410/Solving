@@ -70,7 +70,7 @@ function render() {
     const stageLabel = { grace: "مستحق اليوم", gentle: "تذكير لطيف", firm: "متابعة حازمة", serious: "موقف جاد", final: "إخطار نهائي", paid: "مسددة" }[stage];
     return `<div class="inv">
       <div><b>${escapeHtml(s.client)}</b><br><span class="hint">${s.dueDate.toISOString().slice(0, 10)} — ${formatEGP(s.amountPia)}</span></div>
-      <div>${s.paid ? "—" : "متأخر " + s.overdueDays + " يومًا"}</div>
+      <div>${s.paid ? "—" : "متأخر " + s.overdueDays + " يومًا"}${s.futurePaymentDate ? '<br><span class="hint">سداد مسجل لاحقًا: ' + s.futurePaymentDate.toISOString().slice(0, 10) + '</span>' : ""}</div>
       <button class="stage" data-stage="${stage}" data-i="${i}" type="button">${stageLabel}</button>
       <button class="del" data-i="${i}" type="button" aria-label="حذف فاتورة ${escapeHtml(s.client)}">حذف</button>
     </div>`;

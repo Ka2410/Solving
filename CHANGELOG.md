@@ -1,5 +1,7 @@
 # Changelog
 
+## 2026-12-15
+- LatePay: future-dated payment entries no longer mark an invoice as paid before the selected report date; the upcoming payment date remains visible and is covered by regression tests.
 ## 2026-12-14
 
 ### Improved
