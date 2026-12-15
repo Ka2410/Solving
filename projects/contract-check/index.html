@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="افحص عقد عملك مقابل البنود الأساسية في قانون العمل المصري الجديد 14/2025: عقد مكتوب، فترة التجربة، العلاوة السنوية، ساعات العمل، الرخص السنوية. يعمل محليًا بلا حساب.">
+<meta name="theme-color" content="#3949ab">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>فاحص عقد العمل | قائمة تحقق لحقوقك في قانون العمل المصري 14/2025</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الفحص</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">📋</span><span>فاحص عقد العمل <small>CONTRACT CHECK</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">قانون العمل الجديد 14/2025 نافذ منذ سبتمبر 2025</p>
+    <h1>وقّعت عقدًا؟ <span>افحصه قبل أن تكتشف حقوقك متأخرًا.</span></h1>
+    <p class="lead">أجب عن أسئلة واقعية عن عقدك (مكتوب؟ نسخه؟ فترة التجربة؟ العلاوة؟ الساعات؟ الرخص؟) فيعطيك الفاحص لكل بند: سليم، تنبيه، أو مخالفة محتملة — مع السند القانوني لكل بند، ونسبة اكتمال العقد. كل الفحص داخل متصفحك.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> 8 بنود أساسية بسند قانوني</span>
+      <span><i aria-hidden="true">✓</i> يفرّق بين التنبيه والمخالفة</span>
+      <span><i aria-hidden="true">✓</i> يعمل محليًا بلا حساب</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <p class="disclaimer"><strong>تنبيه مهم:</strong> هذه الأداة قائمة تحقق تعليمية وليست استشارة قانونية. «مخالفة محتملة» تعني وجود ما يستدعي مراجعة تخصصية، لا حكمًا قضائيًا.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">أجب عن عقدك</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form class="grid" onsubmit="return false">
+      <label>هل يوجد عقد مكتوب بالعربية؟ <select id="written"><option value="">اختر</option><option value="yes">نعم</option><option value="no">لا</option><option value="oral">اتفاق شفهي فقط</option></select></label>
+      <label>عدد نسخ العقد الموقعة <select id="copies"><option value="">اختر</option><option value="0">صفر</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select></label>
+      <label>مدة فترة التجربة بالأشهر (اتركه فارغًا إن لا توجد) <input id="probationMonths" type="number" min="0" max="12" step="1"></label>
+      <label>سبق اشتراط تجربة معك في نفس الجهة؟ <select id="probationUsedBefore"><option value="na">اختر</option><option value="yes">نعم</option><option value="no">لا</option></select></label>
+      <label>نسبة العلاوة السنوية المذكورة % (اتركه فارغًا إن لم تُذكر) <input id="raisePercent" type="number" min="0" max="100" step="0.5"></label>
+      <label>ساعات العمل اليومية في العقد <input id="dailyHours" type="number" min="0" max="24" step="1"></label>
+      <label>ساعات العمل الأسبوعية في العقد <input id="weeklyHours" type="number" min="0" max="84" step="1"></label>
+      <label>هل توجد راحة أسبوعية بأجر؟ <select id="paidWeeklyRest"><option value="na">اختر</option><option value="yes">نعم</option><option value="no">لا</option></select></label>
+      <label>هل الأجر محدد كتابةً بالعقد؟ <select id="wageDefined"><option value="na">اختر</option><option value="yes">نعم</option><option value="no">لا</option></select></label>
+      <label>هل الأجر بعملة غير المصرية؟ <select id="wageInForeignCurrency"><option value="na">اختر</option><option value="yes">نعم</option><option value="no">لا</option></select></label>
+      <label>هل الرخصة السنوية بدوام أجر منصوص عليها؟ <select id="annualLeaveGranted"><option value="na">اختر</option><option value="yes">نعم</option><option value="no">لا</option></select></label>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="calc" type="button" class="btn big">افحص العقد</button>
+  </section>
+
+  <section class="panel" id="result" aria-live="polite" hidden></section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li>[نص قانون العمل رقم 14 لسنة 2025](https://dostor.org/5716445): الجريدة الرسمية — نطاق القانون، العقد الفردي، فترة التجربة، ساعات العمل، الرخص.</li>
+      <li>[دستور الهرم — يقرر قانون العمل الجديد نسخة العقد وتحريره](https://dostor-herm.com/labor-law-contract-copies): تحرير العقد بعدة نسخ بينها نسخة للعامل ومكتب العمل.</li>
+      <li>[نيدهام HR — فترة التجربة والعلاوة السنوية في القانون 14/2025](https://nidhamhr.com): التجربة 3 أشهر كحد أقصى لمرة واحدة، والعلاوة السنوية لا تقل عن 3% من أجر التأمينات.</li>
+      <li>[كايرو مباشر — حدود الرخص السنوية بمادة 124](https://cairomubasher.com/257154): الرخص بدوام أجر وزيادتها بالخدمة الطويلة وكبر السن.</li>
+    </ul>
+    <p class="hint">تنبيه: الأداة لا تستبدل مراجعة محامٍ أو مكتب العمل، ولا تغطي كل أحكام القانون (الفصل التعسفي، العمل الإضافي بالتفصيل، القواعد الخاصة بالوافدين وغيرها). الإجابات تبقى على جهازك ولا تُرسل لأي جهة.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>فاحص عقد العمل — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. ليست استشارة قانونية.</p>
+</footer>
+</body>
+</html>
