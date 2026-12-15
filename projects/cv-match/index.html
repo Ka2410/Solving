@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="قارن سيرتك الذاتية مع وصف وظيفي محليًا: درجة تطابق الكلمات المفتاحية، المصطلحات المفقودة التي تبحث عنها أنظمة التوظيف، وتحذير الحشو. لا رفع ملفات ولا حساب.">
+<meta name="theme-color" content="#4f46e5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>طابق سيرتك | مقارنة السيرة الذاتية مع الوصف الوظيفي محليًا</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">ط</span><span>طابق سيرتك <small>CV MATCH</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لباحثين عن عمل يُرسلون عشرات الطلبات</p>
+    <h1>سيرتك قد لا تصل لعين بشر أصلًا — <span>افحصها ضد الوصف الوظيفي.</span></h1>
+    <p class="lead">الصق سيرتك الذاتية والوصف الوظيفي معًا: تحصل على درجة تطابق المصطلحات، وقائمة المصطلحات المفقودة مرتبة بأهميتها في الوصف، وتحذيرًا من الحشو، مع اقتراحات صياغة داخل إنجازات حقيقية. كل شيء يُعالج في متصفحك — لا يُرفع أي نص إلى أي خادم.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> عربي وإنجليزي</span>
+      <span><i aria-hidden="true">✓</i> معالجة محلية 100%</span>
+      <span><i aria-hidden="true">✓</i> بلا حساب ولا رفع ملفات</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">النصوص</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form onsubmit="return false">
+      <label for="cv">سيرتك الذاتية <textarea id="cv" placeholder="الصق نص سيرتك الذاتية هنا..."></textarea></label>
+      <label for="job" style="margin-top:14px">الوصف الوظيفي <textarea id="job" placeholder="الصق نص الإعلان الوظيفي هنا..."></textarea></label>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="run" type="button" class="btn big">قارن الآن</button>
+  </section>
+
+  <section class="panel" id="result" aria-live="polite" hidden></section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2><button id="printBtn" type="button" class="btn ghost">طباعة</button></div>
+    <ul class="facts">
+      <li>[ResumeAdapter — إحصاءات ATS 2026](https://www.resumeadapter.com/ats-statistics): متوسط درجة أول تقديم 46/100، وأسباب الرفض الأعلى تكرارًا تشمل «المهارات المطلوبة غير موجودة» بنسبة 94%.</li>
+      <li>[Tailor My Resume — بيانات استخدام ATS 2026](https://tailormyresume.app/research/how-recruiters-use-ats/): Jobscan رصدت ATS في 97.4% من شركات Fortune 500، و99.7% من المسؤولين يستخدمون فلاتر كلمات مفتاحية.</li>
+      <li>[AIATSChecker — دراسة 2026](https://aiatschecker.com/research/ats-resume-study-2026): الإعلانات الشركة تستقطب 180–300+ متقدم لكل توظيف، وتضاعف حجم التقديمات ~3 مرات منذ 2021.</li>
+    </ul>
+    <p class="hint">تنبيه: هذه مقارنة مصطلحات مساعدة، ليست درجة ATS حقيقية — كل نظام توظيف يستخدم قواعده وأوزانه الخاصة ولا تنشرها. لا تدرج مصطلحًا لا تجيده؛ التأهيل الكاذب يُكتشف في المقابلة.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>طابق سيرتك — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. نصوصك لا تخرج من متصفحك إطلاقًا (CSP تمنع أي اتصال خارجي).</p>
+</footer>
+</body>
+</html>
