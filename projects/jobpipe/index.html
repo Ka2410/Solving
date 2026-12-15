@@ -1,0 +1,73 @@
+successfully downloaded text file (SHA: 79af359a73b14c5a8b1a05dc6abbd6415d488762)<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="متتبع طلبات عمل عربي محلي: سجل كل طلب ومرحلته، معدل الاستجابة والمقابلات، متوسط أيام الرد، وتذكير بالمتابعة لمن تأخر. بياناتك في متصفحك فقط.">
+<meta name="theme-color" content="#1d6fd8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>خط وظائفي | متتبع طلبات العمل المحلي بمعدلات الاستجابة</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الجدول</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">و</span><span>خط وظائفي <small>JOB PIPE</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لباحثين عن عمل يرسلون عشرات الطلبات</p>
+    <h1>التقديم العشوائي لا يُقاس منه شيء — <span>قِس خطك الوظيفي بالأرقام.</span></h1>
+    <p class="lead">سجّل كل طلب ومرحلته (محفوظ، مُرسل، فرز، مقابلة، عرض، رفض، لا رد)، وشاهد معدل استجابتك ونسبة ما وصل مقابلة ومتوسط أيام الرد، مع اقتراح متابعة لكل طلب بلا حركة 14 يومًا. بياناتك تُحفظ في متصفحك فقط — بلا حساب وبلا رفع.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> 7 مراحل بالعربية</span>
+      <span><i aria-hidden="true">✓</i> مؤشرات استجابة فورية</span>
+      <span><i aria-hidden="true">✓</i> تُحفظ محليًا وتُصدَّر JSON</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">إضافة طلب</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form class="grid">
+      <label>الشركة <input id="company" type="text" maxlength="80" required></label>
+      <label>المسمى الوظيفي <input id="role" type="text" maxlength="80" required></label>
+      <label>تاريخ التقديم <input id="appliedDate" type="date" required></label>
+      <label>المرحلة الحالية <select id="stage"></select></label>
+      <label>ملاحظات (اختياري) <input id="notes" type="text" maxlength="500" placeholder="جهة الاتصال، راتب معلن..."></label>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="add" type="button" class="btn big">أضف الطلب</button>
+  </section>
+
+  <section class="panel" aria-labelledby="stats-title">
+    <div class="section-head"><h2 id="stats-title">مؤشراتك</h2>
+      <span class="actions">
+        <button id="exportBtn" type="button" class="btn ghost">تصدير JSON</button>
+        <label class="btn ghost" style="display:inline-flex">استيراد <input id="importFile" type="file" accept=".json" hidden></label>
+      </span>
+    </div>
+    <div id="kpis" class="kpis" aria-live="polite"></div>
+    <div id="followups" aria-live="polite"></div>
+    <table>
+      <thead><tr><th>الشركة والمسمى</th><th>تاريخ التقديم</th><th>المرحلة</th><th>إجراء</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li>[CareerPlug 2025 عبر TurboResume](https://turboresume.ai/en/blog/how-many-applications-to-get-hired/): تحليل 10 ملايين طلب و60 ألف شركة — منافسة قياسية لكل وظيفة.</li>
+      <li>[ResuTrack — مؤشرات 2026](https://resutrack.com/blog/how-many-job-applications-to-get-interview-2026): نحو 42 طلبًا لكل مقابلة و~3% فقط يصلون مقابلة؛ تتبع الطلبات هو الطريقة لمعرفة موقعك من المتوسط.</li>
+      <li>[Nox — بيانات 2026](https://noxjobs.com/blog/how-many-applications-to-get-hired-2026): وسيط 32 طلبًا لكل 4 مقابلات وعرض واحد (Career.io)، و64% من الناجحين ضمن 25 طلبًا أو أقل (Aerotek/Allegis Q1 2025).</li>
+    </ul>
+    <p class="hint">تنبيه: هذه أداة تنظيم وتتبع، لا وعد بتوظيف. مؤشراتك الشخصية هي المقارنة الأصح؛ المتوسطات المذكورة أمريكية وقد تختلف محليًا.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>خط وظائفي — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. بياناتك في متصفحك فقط؛ صدّرها JSON للاحتفاظ بنسخة احتياطية.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+successfully downloaded text file (SHA: a5a5fd3651c673a5b43095a44fb1d2d88d035339)<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="احسب رصيد إجازاتك السنوية وفق م.124 من قانون العمل 14/2025: الاستحقاق 15/21/30/45 يومًا، التراكم التناسبي، الرصيد المتبقي، وقيمته كتعويض بديل. يعمل محليًا.">
+<meta name="theme-color" content="#0f766e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>رصيدي | حاسبة الإجازات السنوية وفق قانون العمل 14/2025</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الحاسبة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">إ</span><span>رصيدي <small>LEAVE LEDGER</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لموظفي القطاع الخاص في مصر</p>
+    <h1>كم يوم إجازة <span>لديك فعلًا اليوم؟</span></h1>
+    <p class="lead">أدخل تاريخ تعيينك وما استخدمت وما قالت لك الموارد البشرية، واحصل على استحقاقك السنوي وفق المادة 124 من قانون العمل 14/2025، والتراكم التناسبي حتى اليوم، والرصيد الصافي وقيمته كتعويض بديل وفق المادة 125.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> شرائح 15/21/30/45 يومًا</span>
+      <span><i aria-hidden="true">✓</i> تراكم تناسبي باليوم</span>
+      <span><i aria-hidden="true">✓</i> تحذير عند الرصيد السالب</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">بيانات الخدمة</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form class="grid">
+      <label>تاريخ التعيين <input id="hireDate" type="date" required></label>
+      <label>تاريخ المرجع <input id="refDate" type="date" required></label>
+      <label>العمر (اختياري) <input id="age" type="number" min="16" max="100" placeholder="مثال: 52"></label>
+      <label>أيام استخدمتها هذا العام <input id="usedDays" type="number" min="0" max="400" value="0"></label>
+      <label>مرحَّل من العام السابق (يوم) <input id="carriedOver" type="number" min="0" max="400" value="0"></label>
+      <label>الراتب الشهري (اختياري، لتقدير التعويض) <input id="monthlyWage" type="number" min="1" step="50" placeholder="مثال: 9000"></label>
+    </form>
+    <div class="grid2 checks">
+      <label><input id="isDisabled" type="checkbox"> ذو إعاقة (استحقاق 45 يومًا)</label>
+      <label><input id="isRemote" type="checkbox"> عامل في منطقة نائية (+7 أيام)</label>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="calc" type="button" class="btn big">احسب رصيدي</button>
+  </section>
+
+  <section class="panel" id="result" aria-live="polite" hidden></section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2><button id="printBtn" type="button" class="btn ghost">طباعة</button></div>
+    <ul class="facts">
+      <li>[القاهرة مباشر (28 نوفمبر 2026)](https://www.cairomubasher.com/257154): المادة 124 — 15 يومًا في السنة الأولى، 21 من السنة الثانية، 30 لمن أمضى 10 سنوات أو تجاوز 50 عامًا، 45 لذوي الإعاقة، و+7 للمناطق النائية.</li>
+      <li>[نِظام HR — نهاية الخدمة](https://www.nidhamhr.com/blog/end-of-service-calculator-egypt): المادة 125 — أي موظف يخرج ورصيده إجازات يأخذ الأجر المقابل للرصيد.</li>
+      <li>[الدستور (قانون 14/2025)](https://www.dostor.org/5716445): القانون نافذ منذ سبتمبر 2025 محللًا قانون 12/2003.</li>
+    </ul>
+    <p class="hint">تنبيه: تقدير تنظيمي لا قرار إجازات. سياسة شركتك أو لائحتها قد تعطي أكثر من القانون (تُطبَّق الأحسن)، وترحيل الأرصدة يخضع للائحة الداخلية. الخلاف يُعرض على المحكمة العمالية.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>رصيدي — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. لا تُرسل أي بيانات ولا تُخزَّن بعد إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>

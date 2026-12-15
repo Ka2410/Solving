@@ -1,0 +1,61 @@
+successfully downloaded text file (SHA: 9798153bcee92c4e3c06471d4ccc1d8880d8474d)<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="من الراتب الإجمالي إلى الصافي في مصر: تأمينات 2026 (11%، أرضية 2,700 وسقف 16,700) وضريبة الكسب بشرائح قانون 7/2024 مع إعفاءات قابلة للتحديث. تقدير محلي شفاف.">
+<meta name="theme-color" content="#047857">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>مرتبي الصافي | من الإجمالي إلى الصافي بتأمينات وضرائب 2026</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الحاسبة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">ص</span><span>مرتبي الصافي <small>PAYCHECK EGYPT</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لموظفي القطاع الخاص في مصر</p>
+    <h1>الراتب المعلن ليس ما يستلمه <span>— اعرف الفرق بالتفصيل.</span></h1>
+    <p class="lead">أدخل راتبك الإجمالي واعرض شفافًا: حصة العامل في التأمينات (11% داخل أرضية 2,700 وسقف 16,700 لعام 2026)، ثم ضريبة الكسب بشرائحها السنوية التراكمية، وصولًا إلى الصافي الشهري التقديري مع تفصيل كل شريحة.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> تأمينات 2026 بحدودها</span>
+      <span><i aria-hidden="true">✓</i> تفصيل شرائح الضريبة</span>
+      <span><i aria-hidden="true">✓</i> يعمل محليًا بلا حساب</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">بيانات الراتب</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form class="grid">
+      <label>الراتب الإجمالي الشهري (ج.م) <input id="gross" type="number" min="1" step="100" value="12000" required></label>
+      <label>الأجر التأميني المعلن (اختياري) <input id="declaredWage" type="number" min="0" step="100" placeholder="افتراضي: الراتب الإجمالي"></label>
+      <label>الإعفاء الشخصي السنوي <input id="exemption" type="number" min="0" value="20000"></label>
+      <label>الشريحة المعفاة سنويًا (0%) <input id="exemptBand" type="number" min="0" value="40000"></label>
+      <label>خصومات شهرية أخرى <input id="others" type="number" min="0" value="0"></label>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="calc" type="button" class="btn big">احسب الصافي</button>
+  </section>
+
+  <section class="panel" id="result" aria-live="polite" hidden></section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2><button id="printBtn" type="button" class="btn ghost">طباعة</button></div>
+    <ul class="facts">
+      <li>[SalaryEG — نسب التأمينات 2026](https://www.salaryeg.com/en/guides/social-insurance-rates-2026): حصة العامل 11% والأجر التأميني بين 2,700 و16,700 من يناير 2026، أُعلنت الحدود في 30 نوفمبر 2025.</li>
+      <li>[Mercans — حدود الأجر التأميني 2026](https://mercans.com/resources/statutory-alerts/egypt-minimum-and-maximum-insurable-wage-limits-increase-for-social-insurance-from-2026/): رفع الأرضية من 2,300 إلى 2,700 والسقف من 14,500 إلى 16,700 نافذ 1 يناير 2026.</li>
+      <li>[TaxAtlas — شرائح مصر (مراجعة 1 ديسمبر 2026)](https://taxatlas.io/country/egypt/income-tax): الشرائح السنوية 0%/10%/15%/20%/22.5%/25%/27.5% بقانون 7/2024، والإعفاء الشخصي 20 ألفًا.</li>
+      <li>[المصري اليوم — تعديلات الإعفاء](https://www.almasryalyoum.com/news/details/3098296): موافقة مجلس النواب على رفع حد الإعفاء الضريبي إلى 60 ألف جنيه من مارس (تطبيقها يحتاج تأكدًا).</li>
+    </ul>
+    <p class="hint">تنبيه: تقدير تخطيطي وليس حكمًا ضريبيًا. الأجر التأميني الفعلي يتبع إعلان الشركة، وشرائح الضريبة والإعفاءات قابلة للتعديل بالقانون — كل الحقول قابلة للتغيير في النموذج أعلاه. الخلاف يُعرض على مصلحة الضرائب المصرية.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>مرتبي الصافي — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. لا تُرسل أي بيانات ولا تُخزَّن بعد إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>

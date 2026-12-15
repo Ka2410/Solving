@@ -1,0 +1,63 @@
+successfully downloaded text file (SHA: 3cab293e13d93e7e86063271a2822d3156031339)<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="كم يكلّفك كل جهاز كهربائي شهريًا؟ احسب كلفة تشغيل أجهزتك على شرائح الكهرباء المصرية المحدثة (أغسطس 2026، 0.68 حتى 2.74 ج/ك.و.ه) مع تنبيه تجاوز العتبة المسطحة.">
+<meta name="theme-color" content="#0f172a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>كيلوواط | كلفة تشغيل أجهزتك على شرائح الكهرباء 2026</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الحاسبة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">⚡</span><span>كيلوواط <small>KILOWATT LAB</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">للأسر المصرية بعد رفع الأسعار</p>
+    <h1>التكييف بيكلّفك قد إيه <span>على الشريحة اللي أنت فيها؟</span></h1>
+    <p class="lead">ادخل استهلاكك الحالي من الفاتورة، وأضف أجهزتك بقدرتها وساعات تشغيلها — احسب كلفة كل جهاز على الشريحة الحدية فوق استهلاكك، وليس على متوسط خاطئ، مع تنبيه صريح إن كان إجماليك سيتجاوز 1,000 ك.و.ه حيث يُحسب كامل الاستهلاك بالمعدل المسطح.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> شرائح أغسطس 2026 المحدثة</span>
+      <span><i aria-hidden="true">✓</i> كلفة حدية لا متوسط</span>
+      <span><i aria-hidden="true">✓</i> يعمل محليًا بلا حساب</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">أجهزتك</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form class="grid">
+      <label>استهلاكك الحالي شهريًا (ك.و.ه) <input id="baseline" type="number" min="0" max="100000" value="200" required></label>
+      <label>عدد أيام الشهر المرجعي <input id="days" type="number" min="1" max="62" value="30"></label>
+    </form>
+    <div class="section-head" style="margin-top:16px">
+      <h2>الأجهزة</h2>
+      <button id="addAppliance" type="button" class="btn ghost">+ إضافة جهاز</button>
+    </div>
+    <div id="appliances"></div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="calc" type="button" class="btn big">احسب الكلفة</button>
+  </section>
+
+  <section class="panel" id="result" aria-live="polite" hidden></section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2><button id="printBtn" type="button" class="btn ghost">طباعة</button></div>
+    <ul class="facts">
+      <li>[رويترز عبر MarketScreener (31 يوليو 2026)](https://www.marketscreener.com/news/egypt-raises-most-household-power-tariffs-by-average-12-ce7f50d8da88f326): وزارة الكهرباء ترفع أسعار المنازل بمعدل 12% مع تجميد الشريحة الأولى.</li>
+      <li>[EnterpriseAM (2 أغسطس 2026)](https://enterpriseam.com/egypt/2026/08/02/household-electricity-tariffs-hiked-by-an-average-of-12/): الزيادة نافذة على فاتورة أغسطس 2026 لشرائح 2 إلى 7.</li>
+      <li>[أسس كهربا — جدول الشرائح 2026](https://www.aseskahraba.com/en/blog/egypt-electricity-price-per-kwh-2026/): الشرائح السبع 0.68 حتى 2.74 ج/ك.و.ه، مع قاعدة المعدل المسطح فوق 1,000 ك.و.ه.</li>
+      <li>[Reslink Energy — تحليل الزيادة](https://www.reslink.org/blogs/electricity-tariffs-just-rose-again-solar-payback-is-now-under-5-years/): متوسط +12% مع تجميد شريحة 0-50 ك.و.ه.</li>
+    </ul>
+    <p class="hint">تنبيه: أرقام الشِرَائح مبنية على المصادر المنشورة أعلاه وقد تختلف عن فاتورتك الفعلية (رسوم خدمة، ضرائب، فروق قراءة العداد). قدرة الأجهزة المعلنة تقديرية — استخدم لوحة الجهاز إن وُجدت.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>كيلوواط — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. لا تُرسل أي بيانات ولا تُخزَّن بعد إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>

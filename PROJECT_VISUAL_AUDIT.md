@@ -1,4 +1,4 @@
-# Project Visual Audit
+successfully downloaded text file (SHA: f262d1f2452e04e597ee1cd444dba63c0dbd2d02)# Project Visual Audit
 
 Status: in progress. This is a work queue, not a claim that every project has already been redesigned.
 
@@ -75,3 +75,11 @@ Added 10 new projects, each following the portfolio standard: Arabic RTL UI, str
 - `projects/extra-hour`, `projects/latepay`, `projects/arabic-plurals`, `projects/revision-plan`, `projects/hirescore`, `projects/rentview`, `projects/homecare`, `projects/fuelline`, `projects/subwatch`, `projects/true-rate`.
 
 Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. Verification so far: CI `quality` workflow on each PR branch, plus isolated execution of each `core.js` against its test assertions before pushing. This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.
+
+## 2026-12-15 additions (Vibe GLM agent run)
+
+Added 10 new projects, each following the portfolio standard: Arabic RTL UI, strict CSP (`default-src 'none'`, `connect-src 'none'`), local-only behavior with no network calls, `prefers-reduced-motion` rule, visible focus states, pure-logic `core.js` with node:test suites, and a per-project README with dated evidence links, alternatives reviewed, limits, and a disprovable-choice section.
+
+- `projects/exit-rights`, `projects/leave-ledger`, `projects/paycheck-eg`, `projects/kilowatt-lab`, `projects/cv-match`, `projects/jobpipe`, `projects/debtplan-ar`, `projects/umrah-fund`, `projects/ev-km`, `projects/contract-check`.
+
+Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. Verification so far: isolated execution of each `core.js` against its test assertions before pushing (CI results recorded in `competition/2026-12-15/RESULTS.md`). This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.

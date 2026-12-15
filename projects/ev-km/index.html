@@ -1,0 +1,70 @@
+successfully downloaded text file (SHA: 5a2e06ae2e46b29352204f7594bc845c5e76f235)<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="قارن تكلفة الكيلومتر بين سيارة البنزين والسيارة الكهربائية بالأسعار المصرية، مع التوفير الشهري والسنوي وعدد الكيلومترات اللازمة لاسترداد فرق السعر. يعمل محليًا بلا حساب.">
+<meta name="theme-color" content="#0f766e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>كيلومتر الكهرباء | مقارنة تكلفة الكيلومتر بين البنزين والسيارة الكهربائية بالأسعار المصرية</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الحاسبة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">⚡</span><span>كيلومتر الكهرباء <small>EV PER KM</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">قبل أن تشتري سيارة كهربائية أو تظل على البنزين</p>
+    <h1>القرار ليس «الكهرباء أرخص» — <span>بل بكم أرخص، ومتى يُسترد الفرق.</span></h1>
+    <p class="lead">أدخل سعر البنزين الحالي واستهلاك سيارتك، وتعرفة الكهرباء المنزلية واستهلاك السيارة الكهربائية، وفرق السعر بينهما: تعرف تكلفة الكيلومتر في الحالتين، وتوفيرك الشهري والسنوي على مداك، وكم كيلومترًا تحتاج حتى يُسترد الفرق في السعر. كل الحساب داخل متصفحك.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> تكلفة لكل كم بالحالتين</span>
+      <span><i aria-hidden="true">✓</i> نقطة استرداد فرق السعر</span>
+      <span><i aria-hidden="true">✓</i> يعمل محليًا بلا حساب</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">المدخلات</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form>
+      <fieldset class="grid">
+        <legend>سيارة البنزين</legend>
+        <label>سعر اللتر (ج.م) <input id="fuelPrice" type="number" min="0.01" step="0.01" required></label>
+        <label>استهلاك لتر/100 كم <input id="lPer100" type="number" min="0.1" step="0.1" required></label>
+      </fieldset>
+      <fieldset class="grid" style="margin-top:14px">
+        <legend>السيارة الكهربائية (شحن منزلي)</legend>
+        <label>تعرفة الكهرباء (ج.م/ك.و.س) <input id="tariff" type="number" min="0.01" step="0.01" required></label>
+        <label>استهلاك ك.و.س/100 كم <input id="kwh100" type="number" min="0.1" step="0.5" required></label>
+      </fieldset>
+      <fieldset class="grid" style="margin-top:14px">
+        <legend>استخدامك</legend>
+        <label>كيلومترات شهريًا <input id="kmMonth" type="number" min="1" step="50" required></label>
+        <label>فرق السعر مع الكهربائية (ج.م) <input id="priceDiff" type="number" min="0" step="10000" required></label>
+      </fieldset>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button id="calc" type="button" class="btn big">احسب المقارنة</button>
+    </form>
+  </section>
+
+  <section class="panel" id="result" aria-live="polite" hidden></section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر والافتراضات</h2></div>
+    <ul class="facts">
+      <li>[أسعار الوقود في مصر — ديسمبر 2026](https://dailyfuels.com/egypt): البنزين نحو 24.41 جنيهًا للتر. القيمة قابلة للتعديل عند أي تحديث جديد للأسعار.</li>
+      <li>[تعريفات الكهرباء المنزلية — أغسطس 2026](https://www.aseskahraba.com): شرائح من نحو 0.68 إلى 2.74 جنيه/ك.و.س بعد الزيادة؛ قيمة الشحن المنزلي تعتمد على شريحتك.</li>
+      <li>[Mobility Rising — تكلفة شحن السيارات الكهربائية في مصر 2026](https://mobility-rising.com): ارتفاع تكلفة الشحن نحو 93% خلال 2026 يجعل حساب التعرفة الفعلية ضرورة لا رفاهية.</li>
+    </ul>
+    <p class="hint">تنبيه: الحاسبة تقارن تكلفة التشغيل فقط، ولا تشمل الصيانة أو التأمين أو الشحن السريع الخارجي (أغلى من المنزلي) أو انخفاض قيمة السيارة. الاستهلاكات الافتراضية (7 لتر/100 كم و16 ك.و.س/100 كم) تقديرية — عدّلها بقيم سيارتك الفعلية. ليست استشارة شراء.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>كيلومتر الكهرباء — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. لا تُرسل أي بيانات ولا تُخزَّن بعد إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>
