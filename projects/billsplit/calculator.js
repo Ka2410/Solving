@@ -20,12 +20,23 @@ export function calculateBill(input) {
   const service = percentage(discounted, input.service ?? 0, "Service charge");
   const tip = percentage(discounted, input.tip ?? 0, "Tip");
   const total = discounted + tax + service + tip;
+  let weights = input.weights == null ? Array(people).fill(1) : input.weights.map(Number);
+  if (!Array.isArray(input.weights) && input.weights != null) throw new RangeError("Weights must be a list.");
+  if (weights.length !== people || weights.some(weight => !Number.isFinite(weight) || weight <= 0 || weight > 1000000)) {
+    throw new RangeError("Enter exactly one positive weight (up to 1,000,000) for each person.");
+  }
+  const weightTotal = weights.reduce((sum, weight) => sum + weight, 0);
+  if (!Number.isFinite(weightTotal)) throw new RangeError("The combined weights are too large.");
+  const exactShares = weights.map(weight => total * weight / weightTotal);
+  const shares = exactShares.map(Math.floor);
+  let remainder = total - shares.reduce((sum, share) => sum + share, 0);
+  const priority = exactShares.map((exact, index) => ({ index, fraction: exact - shares[index] }))
+    .sort((a, b) => b.fraction - a.fraction || a.index - b.index);
+  for (let i = 0; i < remainder; i++) shares[priority[i].index]++;
   const baseShare = Math.floor(total / people);
-  const remainder = total % people;
-  const shares = Array.from({ length: people }, (_, index) => baseShare + (index < remainder ? 1 : 0));
   return {
     subtotal, discount, discounted, tax, service, tip, total,
-    baseShare, remainder, shares,
+    baseShare, remainder, shares, weights,
     sumShares: shares.reduce((sum, share) => sum + share, 0)
   };
 }

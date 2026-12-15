@@ -7,7 +7,8 @@ function render() {
     current = calculateBill({
       subtotal: $("#subtotal").value, people: $("#people").value,
       discount: $("#discount").value, tax: $("#tax").value,
-      service: $("#service").value, tip: $("#tip").value
+      service: $("#service").value, tip: $("#tip").value,
+      weights: $("#weights").value.trim() ? $("#weights").value.split(",").map(value => value.trim()) : undefined
     });
     const currency = $("#currency").value.trim().toUpperCase();
     $("#total").textContent = formatMoney(current.total, currency);
@@ -26,12 +27,12 @@ function render() {
     $("#shares").replaceChildren();
     current.shares.forEach((share, index) => {
       const item = document.createElement("div"); item.className = "share";
-      const name = document.createElement("small"); name.textContent = "Person " + (index + 1);
+      const name = document.createElement("small"); name.textContent = "Person " + (index + 1) + (current.weights ? " · weight " + current.weights[index] : "");
       const amount = document.createElement("strong"); amount.textContent = formatMoney(share, currency);
       item.append(name, amount); $("#shares").append(item);
     });
     $("#rounding").textContent = current.remainder
-      ? current.remainder + " extra minor unit(s) distributed one each to the first " + current.remainder + " participant(s)."
+      ? current.remainder + " extra minor unit(s) distributed by largest fractional remainder, with participant order breaking ties."
       : "No rounding remainder. Every share is equal.";
   } catch (error) { current = null; $("#error").textContent = error.message; $("#error").hidden = false; }
 }
