@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="احسب مستحقاتك عند انتهاء العمل وفق قانون العمل المصري 14/2025: تعويض الفصل، أجر المهلة، رصيد الإجازات، والإنهاء الاقتصادي. أداة محلية تعمل بلا حساب.">
+<meta name="theme-color" content="#b45309">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>حقوقي عند الخروج | مستحقات نهاية الخدمة وفق قانون العمل 14/2025</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الحاسبة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">خ</span><span>حقوقي عند الخروج <small>EXIT RIGHTS</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لموظفي القطاع الخاص في مصر</p>
+    <h1>جبت بيتشغل؟ <span>اعرف اللي يستحقه قبل ما يوقّع.</span></h1>
+    <p class="lead">اختر سبب انتهاء الخدمة، وآخر أجر، وسنوات الخدمة، ورصيد الإجازات — تحصل على بطاقة بالمستحقات التقديرية بنودها مسندة إلى مواد قانون العمل 14/2025 الساري من سبتمبر 2025.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> 7 حالات خروج بموادها</span>
+      <span><i aria-hidden="true">✓</i> بطاقة قابلة للطباعة</span>
+      <span><i aria-hidden="true">✓</i> يعمل محليًا بلا حساب</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">بيانات الحالة</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form class="grid" onsubmit="return false">
+      <label>سبب انتهاء الخدمة <select id="reason"></select></label>
+      <label>آخر أجر شهري (ج.م) <input id="wage" type="number" min="1" step="50" value="9000" required></label>
+      <label>سنوات الخدمة <input id="years" type="number" min="0" max="50" step="0.5" value="3" required></label>
+      <label>رصيد إجازات غير مصروف (يوم) <input id="leave" type="number" min="0" max="365" step="1" value="0"></label>
+      <label>أشهر المهلة غير المصروفة <input id="notice" type="number" min="0" max="3" step="1" value="0"></label>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="calc" type="button" class="btn big">احسب المستحقات</button>
+  </section>
+
+  <section class="panel result" id="result" aria-live="polite" hidden></section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2><button id="printBtn" type="button" class="btn ghost">طباعة البطاقة</button></div>
+    <ul class="facts">
+      <li>[القاهرة مباشر (28 نوفمبر 2026)](https://www.cairomubasher.com/257154): مواد قانون 14/2025 للإجازات والعلاوة والفصل التعسفي (م.165: شهران لكل سنة) والعقد المحدد والمكافأة.</li>
+      <li>[نِظام HR — حساب نهاية الخدمة بمصر](https://www.nidhamhr.com/blog/end-of-service-calculator-egypt): نص المادة 172 حرفيًا، وجدول المستحقات حسب سبب الخروج (م.125، م.154، م.164، م.165، م.169، م.241) مع ملاحظة أن المستقيل لا يأخذ المكافأة.</li>
+      <li>[الدستور (قانون 14/2025)](https://www.dostor.org/5716445): المادة 172 وآلية حساب المكافأة بحسب سبب انتهاء العلاقة ومدة الخدمة، نافذ من سبتمبر 2025.</li>
+    </ul>
+    <p class="hint">تنبيه: هذه أداة تقديرية للتخطيط وليست استشارة قانونية. تفسير الحالات الخاصة (كسور السنوات، «آخر أجر» مع العمولات، نزاعات صاحب العمل) سؤال لمحامي عمل أو المحكمة العمالية المتخصصة.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>حقوقي عند الخروج — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. لا تُرسل أي بيانات ولا تُخزَّن أرقامك بعد إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>
