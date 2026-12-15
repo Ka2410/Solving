@@ -65,13 +65,14 @@ export function stats(list, refDate) {
   const interviewRate = applied === 0 ? 0 : Math.round(((counts.interview + counts.offer) / applied) * 100);
   const responseDays = list.filter((a) => RESPONDED.has(a.stage)).map((a) => daysBetween(a.appliedDate, a.lastUpdate)).filter((d) => d >= 0);
   const avgDaysToResponse = responseDays.length === 0 ? null : Math.round(responseDays.reduce((s, d) => s + d, 0) / responseDays.length);
-  const activeAges = list.filter((a) => ACTIVE.has(a.stage)).map((a) => ({ id: a.id, days: daysBetween(a.lastUpdate, refIso) }));
+  // Deterministic: carries company and staleness, never generated ids.
+  const activeAges = list.filter((a) => ACTIVE.has(a.stage)).map((a) => ({ company: a.company, days: daysBetween(a.lastUpdate, refIso) }));
   return { counts, applied, responded, responseRate, interviewRate, avgDaysToResponse, activeAges, total: list.length };
 }
 
 // Active applications with no movement for at least "days" days: follow-up candidates.
 export function followUps(list, refDate, days = 14) {
   if (!Number.isInteger(days) || days <= 0 || days > 365) throw new RangeError("عدد الأيام يجب أن يكون عددًا صحيحًا موجبًا.");
-  const s = stats(list, refDate);
-  return s.activeAges.filter((a) => a.days >= days).map((a) => list.find((x) => x.id === a.id));
+  const refIso = parseISODate(refDate, "تاريخ المرجع").toISOString().slice(0, 10);
+  return list.filter((a) => ACTIVE.has(a.stage) && daysBetween(a.lastUpdate, refIso) >= days);
 }
