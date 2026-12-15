@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="خطط لعمرك: أدخل تكلفة الرحلة وموعدها وما ادخرته ومساهمتك الشهرية، وشاهد المطلوب شهريًا والفجوة وموسم 2027 الذي يقع ضمن وصولك. يعمل محليًا بلا حساب.">
+<meta name="theme-color" content="#0e7a4a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>حصالة العمرة | مخطط ادخار لموعد عمرة محدد بمواسم 2027</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الخطة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">🕋</span><span>حصالة العمرة <small>UMRAH FUND</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لمن يحلم بعمرة ويؤجل التخطيط</p>
+    <h1>العمرة قرار مالي قبل أن تكون رحلة — <span>خطط لها بالجنيه.</span></h1>
+    <p class="lead">أدخل تكلفة البرنامج المعلن وموعد رحلتك وما ادخرته ومساهمتك الشهرية: تعرف فورًا هل إيقاعك على الطريق الصحيح، والمطلوب شهريًا، والفجوة وإن وجدت، وأي مواسم 2027 (رجب، شعبان، رمضان) يقع ضمن وصولك المتوقع. كل الحساب داخل متصفحك.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> المطلوب شهريًا بالدقة</span>
+      <span><i aria-hidden="true">✓</i> مواسم 2027 كمرجع</span>
+      <span><i aria-hidden="true">✓</i> يعمل محليًا بلا حساب</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">خطتك</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <form class="grid" onsubmit="return false">
+      <label>تكلفة الرحلة المستهدفة (ج.م) <input id="target" type="number" min="1" step="500" value="60000" required></label>
+      <label>موعد الرحلة <input id="targetDate" type="date" required></label>
+      <label>ما ادخرته حتى الآن (ج.م) <input id="saved" type="number" min="0" step="100" value="0"></label>
+      <label>مساهمتك الشهرية (ج.م) <input id="monthly" type="number" min="0" step="100" value="3000"></label>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="calc" type="button" class="btn big">احسب خطتي</button>
+  </section>
+
+  <section class="panel" id="result" aria-live="polite" hidden></section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2><button id="printBtn" type="button" class="btn ghost">طباعة</button></div>
+    <ul class="facts">
+      <li>[الأسبوع — أسعار عمرة رجب وشعبان ورمضان 2027](https://www.elaosboa.com/3053909/): تبدأ من 35 ألف جنيه وتصل إلى أكثر من 100 ألف؛ رمضان يبدأ من 59,950 بمتوسط 84,350 جنيه.</li>
+      <li>[الوفد — أسعار العمرة 2027 في مصر](https://www.alwafd.news/6023272): تفاوت البرامج بحسب الإقامة والمدة والخدمات بين مواسم رجب وشعبان ورمضان.</li>
+      <li>[معلم تورز — أسعار العمرة من مصر](https://maalemtours.com/umrah/): جداول أسعار بالمدة (7/10/15 يومًا) كمثال على تباين البرامج.</li>
+    </ul>
+    <p class="hint">تنبيه: أسعار المواسم المذكورة معلنة من شركات السياحة وقابلة للتغير، ولا تشمل المصاريف الشخصية (طعام، تنقلات داخلية، مشتريات). الأداة مخطط ادخار فقط ولا تبيع تذاكر ولا تضمن أسعارًا.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>حصالة العمرة — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. لا تُرسل أي بيانات ولا تُخزَّن بعد إغلاق الصفحة.</p>
+</footer>
+</body>
+</html>
