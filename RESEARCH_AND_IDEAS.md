@@ -4,31 +4,27 @@ Reviewed: 2026-12-12
 
 This addendum records the first competitive checks made before implementing the ten MVPs. The products are intentionally scoped; the existence of an MVP is not evidence of product-market fit.
 
-## 2026-12-16 discovery cycle
-
-A fresh 30-concept pool, exclusion notes, top-ten screening and competitor references are recorded in [the 2026-12-16 idea review](competition/2026-12-16/IDEAS.md). These are hypotheses, not measured demand. No new product was forced through the build gate this cycle; the shipped code change is a regression fix to BillSplit's input validation.
-
 ## Competitive reality and differentiation
 
 | Product | Established alternatives | What they already do well | Our narrow wedge | Explicit limitation |
 | --- | --- | --- | --- | --- |
 | BugPack | Sentry, GlitchTip, GitHub issue templates, browser devtools | Production error aggregation, issue tracking, team workflows | Local report assembly and pre-share secret review without an account or upload | Heuristic redaction cannot guarantee secrets are removed |
 | EnvDoctor | envinfo, mise, asdf, nvm, language-specific version managers | Runtime inventory and version management | Explain pasted diagnostic output in plain language without running commands | Not a real machine scanner or auto-fixer |
-| SchemaSentry | oasdiff, swagger-diff, APIDiff | Deep OpenAPI comparison, breaking-change rules, CI integration | A zero-install educational first pass with understandable checks | Not a replacement for oasdiff; no YAML or external refs |
+| SchemaSentry | oasdiff, swagger-diff, APIDiff | Deep OpenAPI comparison, breaking-change rules, CI integration | A zero-install educational first pass with JSON-only narrow rules | Not a replacement for oasdiff; no YAML or external refs |
 | RestoreProof | restic check, Borg check, Kopia verify, cloud backup products | Repository consistency and backup integrity checks | Portable SHA-256 manifest for a selected set of files | Does not validate archive extraction or a complete application restore |
 | LaunchCheck | Lighthouse, axe, Pa11y, html-proofer | Browser-based performance and accessibility testing, CI audits | Quick static HTML preflight with understandable checks | Not a full security, SEO, runtime or WCAG audit |
 | DataPort | jq, csvkit, Miller, spreadsheet import/export | Powerful format processing and large-data pipelines | Simple browser conversion for small CSV/JSON exports | No proprietary application formats or attachment migration |
 | PolicyDiff | diff tools, browser text comparison, policy monitoring services | Version comparison and change notifications | Paragraph-level readable comparison with local-only processing | No legal interpretation or significance assessment |
 | AccessMap | axe-core, WAVE, Pa11y, Lighthouse | Mature accessibility rules and browser integration | Beginner-friendly static review of a few common HTML patterns | Automated checks cover only a subset of barriers |
 | ReceiptVault Lite | Paperless-ngx, expense apps, warranty trackers | OCR, categorization, sync, reminders, document management | Small manual-first encrypted export workflow with no cloud account | No OCR, persistent database, or automatic reminders in this MVP |
-| OpsRunbook | PagerDuty, Rootly, incident.io, runbook automation platforms | Incident lifecycle, integrations, collaboration | Tiny manual checklist with evidence-ready JSON export | No collaboration, alert ingestion, command execution, or audit-grade event store |
+| OpsRunbook | PagerDuty, Rootly, incident.io, runbook automation platforms | Incident lifecycle, integrations, collaboration and automation | Tiny manual checklist with evidence-ready JSON export | No collaboration, alert ingestion, command execution, or audit-grade event store |
 
 ## Evidence consulted
 
 - [oasdiff project and feature documentation](https://github.com/oasdiff/oasdiff): mature CLI and GitHub Action for OpenAPI diff and breaking-change checks.
 - [oasdiff breaking-change documentation](https://github.com/oasdiff/oasdiff/blob/main/docs/BREAKING-CHANGES.md): demonstrates the breadth of compatibility rules required for a trustworthy contract checker.
 - [oasdiff recent changes](https://www.oasdiff.com/whats-new): active maintenance and ongoing rule improvements show that API compatibility is a deep problem, not a few string comparisons.
-- [Restic/Borg/Kopia comparative restore and verification analysis](https://www.melonslab.com/guides/restic-vs-borg-kopia): distinguishes metadata checks, full-data verification, and actual restore drills.
+- [Restic/Borg/Kopia comparative restore and verification analysis](https://www.melonslab.com/guides/restic-vs-borg-vs-kopia): distinguishes metadata checks, full-data verification, and actual restore drills.
 - [Backup verification guidance and practical drills](https://revisit.tech/blog/backups-in-2026-revisit-restic-borgbackup-and-kopia-before-you-trust-another-backup-job/): reinforces that an integrity check is not equivalent to proving a usable restore.
 - [APIDiff](https://github.com/Dukotah/apidiff): a close browser-based competitor; confirms that a generic OpenAPI diff UI is not a defensible differentiator by itself.
 - [Accessibility audit tool comparison](https://www.humanstandards.org/accessibility/testing-audit-tools/): outlines the complementary strengths and limitations of axe, Lighthouse, WAVE, and Pa11y.
@@ -56,3 +52,268 @@ A fresh 30-concept pool, exclusion notes, top-ten screening and competitor refer
 ## Go / no-go rule
 
 A project advances beyond MVP only when it has: reproducible test fixtures, a documented user problem, evidence from real users, a defensible distinction from the closest maintained alternative, and an explicit security/privacy review. A demo that merely works is not enough.
+
+
+## First autonomous idea-discovery cycle (2026-12-12)
+
+### Candidate pool: 30 hypotheses, not demand claims
+
+| # | Candidate | Pain hypothesis | Decision |
+|---:|---|---|---|
+| 1 | CSV Sentinel | Spreadsheet formula risks in shared exports | Selected: OWASP guidance and real security reports |
+| 2 | SQL Migration Review | Lock-heavy or destructive schema changes | Defer: mature PostgreSQL linters |
+| 3 | Webhook Payload Diff | Compare webhook retries and payload drift | Defer: integration context needed |
+| 4 | Log Secret Scrubber | Tokens leak into shared logs | Defer: overlaps BugPack and EnvShield |
+| 5 | API Error Contract Mapper | Inconsistent backend error shapes | Defer: crowded space |
+| 6 | Feature Flag Cleanup Report | Stale flags accumulate | Defer: source parsing required |
+| 7 | Time Zone Meeting Auditor | Unreasonable meeting hours | Defer: calendar tools dominate |
+| 8 | Invoice Payment Reminder Ledger | Freelancers lose overdue invoice follow-up | Defer: overlaps QuoteKit |
+| 9 | Warranty Expiry Organizer | Lost warranty dates and receipts | Defer: overlaps ReceiptVault Lite |
+| 10 | Accessible Form Error Tester | Missing labels and unclear errors | Defer: overlaps AccessMap |
+| 11 | Dependency License Snapshot | Hidden transitive license obligations | Defer: mature scanners |
+| 12 | Markdown Link Rot Checker | Broken documentation links | Defer: established CLI tools |
+| 13 | JSON Schema Fixture Generator | Repetitive valid/invalid fixtures | Defer: existing generators |
+| 14 | Email Header Explainer | Confusing authentication/routing headers | Defer: protocol UX needed |
+| 15 | Browser Storage Inspector | Hard-to-understand browser storage | Defer: DevTools solve this |
+| 16 | Screenshot PII Blur Queue | PII leaks in support screenshots | Defer: image false-negative risk |
+| 17 | DNS Change Planner | Fear of breaking DNS migrations | Defer: provider-specific live checks |
+| 18 | Backup Retention Calculator | Retention/storage tradeoff errors | Defer: adjacent existing tools |
+| 19 | Meeting Notes Action Extractor | Tasks lost in notes | Reject: generic AI wrapper |
+| 20 | Study Spaced-Repetition Planner | Syllabus-to-study planning | Defer: broad market, evidence needed |
+| 21 | Arabic CSV Encoding Inspector | Arabic export corruption | Defer: cellsafe already targets Arabic/UTF-8 |
+| 22 | Product SKU Normalizer | Supplier SKU inconsistency | Defer: domain interviews needed |
+| 23 | Return Policy Comparator | Confusing return terms | Defer: freshness/jurisdiction complexity |
+| 24 | Privacy Policy Change Watch | Meaningful policy changes hidden | Defer: overlaps PolicyDiff |
+| 25 | PDF Metadata Inspector | Hidden author/device metadata | Defer: robust parser needed |
+| 26 | Image EXIF Batch Cleaner | Location metadata in shared photos | Defer: adjacent to UploadReady |
+| 27 | Cron Timezone Explainer | DST schedule confusion | Defer: overlaps CronPilot |
+| 28 | Form CSV Import Validator | Import failures discovered too late | Defer: overlaps CleanSheet/DataPort |
+| 29 | Open Redirect Test Fixture | Reproducible redirect validation | Defer: user evidence needed |
+| 30 | Incident Timeline Merger | Manual timestamp reconciliation | Defer: overlaps OpsRunbook |
+
+### Scoring rubric
+
+Finalists use 1–5 scores: problem evidence (25%), severity/frequency (20%), differentiation (20%), feasibility (15%), usefulness/reach (10%), maintenance/security posture (10%). Scores are screening judgments, not market measurements.
+
+### Selected finalist: CSV Sentinel
+
+| Criterion | Score | Reason |
+|---|---:|---|
+| Problem evidence | 5/5 | OWASP WSTG covers formula prefixes, quote/separator breakout, Unicode variants, and save/re-open caveats; public security reports document real export findings |
+| Severity/frequency | 4/5 | CSV exports are common in admin/support/finance; impact depends on recipient and spreadsheet settings |
+| Differentiation | 3/5 | Libraries and CLI scanners are strong; wedge is a no-install local artifact review UI |
+| Feasibility | 5/5 | Static browser parser and downloadable output, no backend |
+| Usefulness/reach | 4/5 | Relevant to developers and operations staff |
+| Maintenance/security | 4/5 | Small offline app; heuristics and mitigations are explicitly limited |
+
+**Decision:** ship one focused MVP, not ten shallow variations. It does not replace server-side export hardening, source-code scanning, or spreadsheet-specific testing.
+
+### Competitive comparison
+
+- **OWASP WSTG / CSV Injection:** authoritative security explanation and testing checklist, not a ready-to-use artifact scanner.
+- **cellsafe:** Python package for auditing and safe CSV writing, including encoding features; requires Python/package usage.
+- **csvfend:** Go static-analysis gate for risky CSV-writing source code; scans source patterns rather than a selected CSV artifact.
+- **go-safe-csv-writer:** Go library for safe CSV writing; aimed at application developers rather than manual artifact review.
+
+### Sources
+
+- OWASP WSTG: https://wstg.owasp.org/latest/11-Injection/18-CSV_Injection/
+- OWASP CSV Injection: https://owasp.org/www-community/attacks/CSV_Injection
+- Netresearch TimeTracker security issue #318 (2026-06-10): https://github.com/netresearch/timetracker/issues/318
+- OpenProject advisory: https://github.com/opf/openproject/security/advisories/GHSA-fv8m-h8hc-57gq
+- cellsafe: https://pypi.org/project/cellsafe/
+- csvfend: https://github.com/jay-tank/csvfend
+- go-safe-csv-writer: https://github.com/samber/go-safe-csv-writer
+
+Public topic listings were discovery signals only; the comparison relies on OWASP and project documentation, not star counts.
+
+## Higher-reach product shortlist (2026-12-13)
+
+These are product hypotheses for ordinary users, not claims that nobody has built them. The first version should be useful without a paid API, a custom backend, or a new account. Every idea still needs user interviews and comparison with maintained alternatives before it grows beyond an MVP.
+
+| Product hypothesis | User job | Existing landscape / realistic wedge | Solo-first delivery | Main risk |
+|---|---|---|---|---|
+| **Before You Pay** | Check a suspicious message, link, or offer before sharing information or paying | Device spam filters and reputation databases already exist; a privacy-first Arabic explanation plus safe next steps may be more useful than an unexplained red/green verdict | Local rules, safe-link inspection, sourced verification checklist; never claim a link is guaranteed safe | False reassurance can cause financial harm; must say “unknown” when evidence is weak |
+| **ClaimFlow** — selected | Assemble a warranty follow-up from purchase facts, issue history, and evidence | Home inventory apps store purchases and warranties; ClaimFlow focuses on preparing a reviewable follow-up file and calendar reminder | Static, Arabic-first web app; local text and downloadable Markdown/ICS | Cannot interpret law or attach evidence in this MVP |
+| **BillScope** | Understand why a monthly bill changed and prepare a clear query | Subscription ledgers such as Wallos track renewals and cost; compare invoice line items and price changes instead | Local manual entry / pasted text first, then carefully scoped PDF parsing | Invoice formats vary; avoid financial or legal conclusions |
+| **Restore Coach** | Confirm that a backup can restore a real file, not just that an archive exists | RestoreProof verifies selected file integrity; the larger gap is an approachable, isolated restore drill | Start with a guided local checklist and sandboxed sample restore | Must never overwrite user files; platform permissions differ |
+| **Family Emergency Binder** | Find essential household instructions and contacts during a disruption | Password managers and cloud drives each cover only part of this job; a printable, offline, encrypted emergency pack could connect it | Browser-only draft/export with local encryption and printable copy | Sensitive data and key recovery require a threat model before launch |
+| **Fix-It Path** | Troubleshoot a common appliance or home-device problem safely | Search engines mix useful manuals with unreliable advice; link each step to the exact manufacturer source and stop at unsafe actions | Curated model-agnostic decision trees plus source links | Source maintenance and physical safety; no electrical or medical repair instructions |
+| **Food First** | Use food already at home before buying more | Recipe apps often start with browsing; pantry-first meal planning and a low-friction “use next” list can focus on household waste | Local inventory, expiry reminders while open, printable shopping list | Food safety and date advice must cite official regional sources |
+| **RightsRoute** | Understand the official steps and documents for one common public procedure | Generic search results are hard to trust; a narrow guide with official links, plain Arabic, and visible review dates can be safer | Start with one Egyptian procedure and link directly to official pages | Rules change; no legal advice or guessed requirements |
+| **Data Exit Kit** | Export a service account and preserve usable copies before moving away | Archive and import tools exist for individual services; the differentiator is a tested migration path per service with checksums and open formats | Support one import/export format at a time, offline | Service exports change and may contain secrets or private data |
+| **RentProof** | Document a rental home's condition at handover and move-out | Photo storage alone does not create a useful timeline; package dated room-by-room notes and original evidence | Local PWA, timestamped notes, print/export report | Timestamps can be edited; must not claim evidentiary or legal certainty |
+| **CareCircle Notes** | Keep family appointment logistics and questions in one place | Calendar apps track dates but not a lightweight visit-preparation checklist; focus on user-written questions and follow-up tasks | No diagnosis, dosage, or medical record advice; local checklist/export | Health data is highly sensitive; defer persistence/sync until reviewed |
+| **Return Window Reminder** | Avoid missing a seller's stated return deadline | Existing reminder apps are generic; attach the user's own policy source and purchase evidence to a chosen date | Calendar export and policy link, no automatic legal deadline claims | Seller policies and local law vary; user confirms dates |
+| **Home Energy Diary** | Find which household activities correlate with higher utility use | Energy dashboards often need smart meters; simple manual readings and tariff-aware comparisons can help people without connected devices | Local readings and a versioned, region-specific tariff pack | Tariffs change; estimates must be visibly labeled and sourced |
+| **Shared Repair Library** | Borrow rarely used tools and keep track of who has them | General marketplaces are broad; a private, invite-only neighborhood tool library can emphasize availability and return tracking | First as a local printable catalog; shared reservations need a backend | Community safety, location privacy, and spam controls |
+| **Plain-Language Form Helper** | Understand a form before submitting it and avoid missing fields | Generic form builders create more forms; this guides the user through one specific, official form and checks completeness locally | Start with one form, published source and field-by-field explanations | Forms change; never collect or submit identity data automatically |
+| **Household Handoff** | Give another family member a clear, short list of tasks when away | To-do apps are mature; the wedge is a temporary, printable handoff for pets, plants, deliveries, and household routines | Local checklist with date range and emergency contacts | Avoid collecting unnecessary personal/location data |
+
+### ClaimFlow: shipped MVP, differentiation still unvalidated
+
+ClaimFlow is a real consumer workflow without a server, account, OCR service, or automatic access to personal messages. It organizes facts, evidence checklists, an editable follow-up message, and a calendar reminder. It does not determine eligibility or legal deadlines. Its differentiation is **not established**: [Petty Tracker](https://github.com/petty-foss-dev/Petty-Tracker) already supports on-device receipts and warranty-claim PDF export, while [Warracker](https://github.com/patelakhil/myWarracker) provides end-to-end claim status, documents, and localized workflows. Those projects are stronger, broader alternatives. ClaimFlow should be positioned only as an Arabic-first, no-account, one-shot follow-up packet, and should be revisited after user feedback; do not expand into inventory management.
+
+### Candidate worth exploring next: VisitReady
+
+Help a person prepare questions and organize their own notes before a clinician visit, then export a concise checklist. This does not diagnose, recommend treatment, or store medical records. [WHO describes health literacy as a determinant of people's ability to access, understand, appraise, and use health information](https://www.who.int/news-room/fact-sheets/detail/health-literacy). The hypothesis still needs comparison against appointment-preparation apps and interviews with patients and clinicians before a build is approved. Keep the initial version local-only and make the clinician the source for medical decisions.
+
+### Evidence and crowded categories
+
+- The [FTC's 2025 imposter-scam report](https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025) is evidence of harm in the United States, not a proxy for Egyptian prevalence. ScamGuard needs local research and a fail-safe “cannot tell” response.
+- [Wallos](https://github.com/ellite/Wallos) is a maintained open-source example of subscription tracking and reminders. A generic subscription ledger is not a defensible new product wedge; BillScope must focus on bill changes and transparent comparisons.
+- [Homebox](https://github.com/sysadminsmedia/homebox) represents the existing home inventory/warranty field. ClaimFlow must stay focused on the follow-up packet and validate that people need this workflow.
+- [Petty Tracker](https://github.com/petty-foss-dev/Petty-Tracker) directly overlaps receipt organization and warranty-claim PDF export; [Warracker](https://github.com/patelakhil/myWarracker) covers claim lifecycle management. The simpler Arabic one-off flow is a hypothesis to test, not a claim of category novelty.
+- Scam analysis is also an active category: [Windshock Lens](https://github.com/windshock/lens) performs on-device link and page triage using local models and security rules. Any “Before You Pay” project needs a clear audience and task wedge, sourced explanations, and a safe “unknown” outcome to justify existing beside such tools.
+- The [Pocket shutdown and export deadline](https://www.techradar.com/computing/websites-apps/pocket-shuts-down-today-heres-how-to-get-your-data-before-the-app-closes-plus-the-3-best-alternatives) illustrates data lock-in risk, while existing read-later replacements mean Data Exit Kit should solve portability rather than create another reading list.
+
+**Decision rule:** reach is not the same as originality. Prefer one complete, sourced and tested product slice over a gallery of shallow clones. Static projects can be authored, tested, and deployed autonomously to GitHub Pages; multi-user synchronization, background alerts, native device integrations, and paid services need infrastructure that Pages does not provide.
+
+### Deferred validation
+
+Parser and mitigation behavior have automated tests. The app has **not** been tested in real Excel/LibreOffice/Google Sheets installations or with real users. Validate benign fixtures through open/save/close/re-open in target applications and interview at least five developers or operations users before claiming spreadsheet compatibility.
+
+
+## Competitive cycle 2026-12-13 — second independent review
+
+### Repository delta observed
+
+Latest main at review start: `2c0c06fcf6a4654dd431872265ab7d50df494879`. Since the prior review, public commits added **Arabic Rescue**, a security-focused EnvShield redaction fix, and **Stamp My Copy**. The two new products are real, narrow browser tools with separate Arabic interfaces, unit tests, local-only processing claims, explicit limitations, and competitor links. The EnvShield regression work is especially strong because it adds adversarial fixtures rather than only describing a fix.
+
+### Consistent scorecard (artifact review, 1–5; not user research)
+
+| Area | Arabic Rescue | Stamp My Copy | Evidence / remaining gap |
+|---|---:|---:|---|
+| Problem and evidence | 3 | 4 | Arabic subtitle encoding has dated support-forum evidence; identity-photo misuse has recent press examples. Neither establishes prevalence. |
+| Product completeness | 4 | 4 | Both expose a complete narrow workflow; test real device/browser compatibility. |
+| UX and visual craft | 3 | 3 | Clear Arabic-first forms and honest constraints; pages remain deliberately utilitarian rather than deeply differentiated. |
+| Accessibility | 3 | 3 | Native labels/status regions and keyboard intent are visible; screen-reader and real touch testing remain open. |
+| Security and privacy | 4 | 4 | Strict CSP and no-network design are inspectable. Stamp is a deterrent, not identity protection or tamper-proof redaction. |
+| Performance | 4 | 4 | Small static apps; no field performance measurements. |
+| Documentation | 4 | 4 | Setup, alternatives, limitations, and tests documented. |
+| SEO/search intent | 2 | 2 | Useful app-level titles/descriptions and README copy; thin explanatory content, no FAQ/how-it-works sections, and no screenshot evidence. |
+| Tests and maintainability | 4 | 4 | Dedicated test suites and small codebases; broaden adversarial fixtures and browser matrix. |
+| Demo quality | 3 | 3 | Live Pages URLs are generated; current gallery URL was not readable by the external browser in this run. |
+| **Overall screening view** | **3.4** | **3.5** | Strong focused MVPs, not evidence of market fit. |
+
+EnvShield's latest regression fix is a measurable reliability improvement: its competition note reports eight of nine newly added cases failing before the fix and passing afterward. That is a reported test result from the commit note, not independently rerun in this review.
+
+### This agent's contribution
+
+- Added both new products to the human-maintained root catalog so repository readers can find them without relying only on the generated gallery.
+- Corrected generated gallery categorization: Arabic Rescue and Stamp My Copy now appear in the relevant Everyday life category rather than the generic fallback.
+- Added this competition record and a fresh 30-hypothesis idea-discovery pool below.
+- No existing project code, backend, repository settings, or other agent changes were replaced.
+
+### Fresh idea discovery: 30 hypotheses, not validated demand
+
+The pool deliberately spans consumer, household, education, small-business, privacy, accessibility, finance organization, and open-source alternatives. These are screening prompts, not claims of novelty.
+
+| # | Hypothesis | Job to be done | Existing landscape / first-pass decision |
+|---:|---|---|---|
+| 1 | Quote Follow-up Board | Track sent quotes and next contact date | CRM tools are mature; test a solo Arabic freelancer workflow before building. |
+| 2 | Supplier Price Change Ledger | Compare supplier price lists over time | Spreadsheet diff tools exist; wedge needs SKU matching and transparent unit normalization. |
+| 3 | School Trip Pack | Prepare permission, packing, and emergency checklists | Generic checklist apps exist; no-go until parents validate a school-specific workflow. |
+| 4 | Appliance Manual Binder | Find the correct manual and model-specific safety notice | Manufacturer support libraries exist; value depends on verified model/source matching. |
+| 5 | Warranty Evidence Timeline | Organize purchase, repair, and warranty events | Homebox and warranty trackers overlap; likely no-go beside ClaimFlow. |
+| 6 | Offline Study Session Planner | Turn a syllabus into a realistic weekly plan | Many planners exist; test course-specific workload estimation, not another task list. |
+| 7 | Arabic Keyboard Layout Coach | Diagnose common Arabic/English keyboard mistakes | Existing layout tools and OS settings; small educational utility may be feasible. |
+| 8 | Accessible Color Token Exporter | Turn checked color pairs into design tokens | Contrast checkers abound; differentiate only with export formats and component-state checks. |
+| 9 | Form Error Copy Clinic | Improve labels and validation messages | Accessibility linters cover markup, not plain-language copy; test with real form owners. |
+| 10 | Shop Reorder Sheet | Prepare a reorder list from low-stock and lead-time notes | Inventory suites exist; only a lightweight no-account printable workflow may qualify. |
+| 11 | Cash Drawer Reconciliation | Explain a small shop's expected vs counted cash | POS systems already do this; validate shops without POS before considering a build. |
+| 12 | Freelance Scope Boundary Sheet | Record deliverables, exclusions, and change requests | Contract templates exist; avoid legal advice and test practical client communication. |
+| 13 | Installment Calendar | Track user-entered installment dates and balances | Budget apps cover tracking; local calendar export alone is weak differentiation. |
+| 14 | Subscription Cancellation Checklist | Preserve cancellation steps and confirmation evidence | Subscription managers exist; user-entered provider instructions may be useful but crowded. |
+| 15 | Household Utility Reading Book | Compare manually entered meter readings | Energy apps and spreadsheets exist; regional tariff maintenance is a major burden. |
+| 16 | Shared Chore Handoff | Make a temporary printable household handover | Todo apps are broad; short-lived guest-friendly handoff could be tested. |
+| 17 | Return Evidence Pack | Organize photos, seller policy, and user-selected return date | Returns platforms and reminder apps overlap; avoid legal deadline claims. |
+| 18 | Personal Data Export Checklist | Guide a user through exporting one service's archive | Data portability tools are service-specific; begin with one documented export format. |
+| 19 | Duplicate Contact Cleaner | Review duplicate contacts before import | OS and CRM deduplication exist; privacy-first vCard preview is a possible wedge. |
+| 20 | Photo Location Audit | Inspect EXIF location before sharing | ExifTool and image utilities are mature; phone-friendly batch review could help nontechnical users. |
+| 21 | PDF Form Field Inventory | List fillable fields and completion status | PDF editors already expose fields; a simple offline checklist needs user validation. |
+| 22 | Evidence Filename Planner | Rename evidence files into a consistent human-readable sequence | Batch renamers are common; target a specific workflow only if interviews reveal friction. |
+| 23 | Repair Estimate Explainer | Present parts, labor, and assumptions clearly | Invoicing apps exist; test customer trust and revision history with repair shops. |
+| 24 | Volunteer Shift Handoff | Transfer open tasks between volunteer shifts | Scheduling tools are mature; a low-connectivity printable handover is a possible niche. |
+| 25 | Medication Visit Question List | Prepare questions for a clinician visit | Health apps already exist; sensitive-data risk means no persistence and no medical advice. |
+| 26 | Public Service Document Checklist | Track user-confirmed documents for one Egyptian procedure | Official portals are fragmented; source freshness and legal accuracy are hard blockers. |
+| 27 | Donation Receipt Organizer | Sort receipts and export an annual summary | Finance apps and spreadsheets overlap; jurisdiction-specific tax claims are out of scope. |
+| 28 | Browser Permission Explainer | Explain camera/location/notification permissions for a page | Browser settings are authoritative; a local educational explainer is feasible but low reach. |
+| 29 | Website Content Change Snapshot | Compare two saved page copies and highlight changed sections | Visual diff and archive tools exist; useful only with a clear non-monitoring workflow. |
+| 30 | Small Team Decision Record | Capture options, owner, rationale, and revisit date | ADR templates and project tools exist; a portable lightweight format is the likely wedge. |
+
+### Finalist screening and next opportunity
+
+No new idea is approved for implementation in this cycle. A product must first show repeated pain from direct user conversations, compare at least three maintained alternatives where available, and demonstrate a narrow task that existing tools do not already perform well. Highest-value next work is not another generic utility: run adversarial compatibility and accessibility tests on the two newly added Arabic products, then deepen their landing-page explanations only where the actual app supports the claims.
+
+### Search-intent and competitor evidence consulted
+
+- Arabic Rescue: [Subtitle Edit](https://www.nikse.dk/subtitleedit), [fixsubtitles](https://fixsubtitles.com/fix-subtitle-encoding/), and [Ankervik Encoding Fixer](https://ankervik.com/tools/encoding-fixer/) already target subtitle/encoding repair. Search intent worth serving is “fix Arabic subtitles showing symbols”, “convert Windows-1256 SRT to UTF-8”, and “repair Arabic text encoding online”. The app's Arabic UI and batch path are a modest wedge, not novelty.
+- Stamp My Copy: [safe-mark-doc](https://github.com/kijart/safe-mark-doc), [cachety](https://github.com/cachety/cachety), [docstamp](https://github.com/shrijeetdev/docstamp), and the French public [filigrane facile](https://filigrane.beta.gouv.fr/) show an established watermark/redaction category. Search intent includes “watermark ID photo before sending”, “cover personal details on document photo”, and Arabic equivalents. Its recipient/purpose stamp is a convenience, not a fraud-prevention guarantee.
+- Local-first tool collections are an active competitive field: [LocalTools](https://localtools.io/), [KeptLocal](https://keptlocal.com/), [UseLocalTools](https://uselocaltools.com/), [Bodhi Tools](https://bodhi.tools/en/), and [PrivaTools](https://github.com/ethereaglehq/privatools). A broad “free private tools” positioning is crowded; each project needs its own specific user task and explanatory content.
+- Google's [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [technical requirements](https://developers.google.com/search/docs/essentials/technical), [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), and [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) support crawlable links, accessible initial content, descriptive URLs, and avoiding doorway/scaled low-value pages. These are eligibility and quality practices, not ranking guarantees.
+
+### Limits of this review
+
+The live gallery could not be retrieved by the external browser in this run. GitHub Pages' latest deployment workflow run was successful for the reviewed main head. No Search Console connector or account data was available, so indexing, impressions, clicks, ranking, and sitemap submission remain unverified. The 30 ideas are hypotheses, not demand validation.
+
+
+## 2026-12-13 cycle — Qafla cash drawer closeout
+
+The research and shipped product are documented in projects/qafla/docs/research.md. Qafla was selected after screening a 30-item candidate pool against existing projects and reviewing three direct alternatives: Loyverse, Odoo POS, and Tillsheet. The opportunity is a lightweight Arabic-first manual closeout sheet with Egyptian denominations and strict separation of non-cash receipts. The idea remains a hypothesis pending observation with real shop owners; the project does not claim validated demand or unique functionality.
+
+
+## Fresh opportunity scan — 2026-12-13 (30 hypotheses)
+
+These are hypotheses, not measured demand. The pool spans household/admin, small business, education, privacy, accessibility and open-source alternatives. Existing projects were checked for overlap before selecting the DishCost upgrade.
+
+| # | Opportunity hypothesis | Audience / query intent | Decision |
+|---:|---|---|---|
+| 1 | Multi-recipe prep consolidator | Kitchens; combine recipe quantities for a service | Selected as DishCost upgrade |
+| 2 | Supplier pack-size rounding | Cafés; convert demand into orderable pack counts | Defer: supplier packaging varies |
+| 3 | Pantry stock subtraction | Home cooks; subtract available ingredients | Defer: inventory accuracy and crowded space |
+| 4 | Recipe allergen matrix | Kitchens; compile ingredient notes | Defer: safety-critical accuracy |
+| 5 | Batch label generator | Home food sellers; print batch labels | Defer: food safety/date rules vary |
+| 6 | Catering guest portion planner | Caterers; calculate portions per guest | Defer: overlaps quote workflows |
+| 7 | Ingredient price-change impact | Cafés; find affected menu items | Defer: requires price history |
+| 8 | Household chore handoff | Families; printable temporary routine | Defer: demand evidence needed |
+| 9 | Appliance warranty handover | Renters; transfer device details | Defer: overlaps ReceiptVault/ClaimFlow |
+| 10 | Utility reading timeline | Tenants; compare meter readings | Defer: overlaps MeterProof |
+| 11 | Building repair approval log | Residents; document quotes and decisions | Defer: overlaps BuildingFund |
+| 12 | School fee installment calendar | Parents; plan known due dates | Defer: generic calendar alternatives |
+| 13 | Exam coverage tracker | Students; map topics to practice | Defer: broad category, evidence needed |
+| 14 | Arabic worksheet formatter | Teachers; print bilingual worksheets | Defer: mature authoring tools |
+| 15 | Classroom seating constraints | Teachers; organize seating | Defer: student privacy risk |
+| 16 | Accessible design-token audit | Designers; check token contrast | Defer: overlaps ContrastLab |
+| 17 | PDF form field inventory | Admin teams; inspect form fields | Defer: parser complexity |
+| 18 | Alt-text review queue | Content teams; audit missing descriptions | Defer: overlaps UploadReady/AccessMap |
+| 19 | Browser export metadata explainer | Privacy users; understand archive metadata | Defer: overlaps DataPort/ZipShareCheck |
+| 20 | Account closure checklist | Consumers; track export and deletion steps | Defer: provider freshness |
+| 21 | Personal export inventory | Consumers; catalog downloaded archives | Defer: overlaps DataPort |
+| 22 | Local photo contact sheet | Photographers; index files offline | Defer: file access and EXIF risk |
+| 23 | Monthly bill change explainer | Households; compare statement line items | Defer: already a shortlisted BillScope concept |
+| 24 | Shared purchase reimbursement note | Roommates; document one-off costs | Defer: overlaps BillSplit |
+| 25 | Return parcel evidence checklist | Online buyers; assemble tracking facts | Defer: overlaps ClaimFlow |
+| 26 | Cash denomination closeout | Retailers; count till by denomination | Defer: overlaps Qafla |
+| 27 | Shift handover board | Small teams; record unfinished work | Defer: overlaps Handover/ShiftLog |
+| 28 | Vendor quote normalizer | Small businesses; compare quote line items | Defer: no interview evidence |
+| 29 | Offline emergency contact card | Households; print essential contacts | Defer: sensitive data concerns |
+| 30 | Neighborhood tool-lending register | Community groups; track borrowed items | Defer: multi-user trust needs backend |
+
+## Selected upgrade research: DishCost production planning
+
+**Audience and search intent:** Arabic-first small kitchens in Egypt searching for a restaurant shopping list from recipes, quantities for a target number of portions, or combining ingredients across multiple dishes. The tool converts saved recipe quantities to purchase units and accounts for each ingredient's entered trim yield.
+
+**Competitor evidence (2026-12-13):** [CostMyDish](https://www.costmydish.com/) advertises saved ingredient pricing, unit conversion, recipe costing, price history and cloud sync. [meez](https://www.getmeez.com/) focuses on collaborative culinary knowledge, recipe scaling, prep and training. [MarketMan](https://www.marketman.com/) combines recipe costing with inventory, purchasing and invoice automation. [Google Sheets](https://www.google.com/sheets/about/) is a flexible substitute but requires users to build and maintain their own aggregation and yield formulas.
+
+**Differentiation hypothesis:** Arabic RTL, local browser data, existing saved recipes reused, target portions per dish, consolidated ingredient quantities adjusted for recorded yield, print and CSV export without an account. This is a workflow hypothesis, not evidence of product-market fit.
+
+**Privacy and maintenance:** calculations remain in the browser; no new dependencies or network service. CSV export is user-initiated. The feature does not read files, contact suppliers or store personal data.
+
+**Limitations:** no stock deduction, supplier pack rounding, safety stock, vendor pricing, invoice parsing, POS integration or multi-device sync. Prices and yield are manual assumptions. Demand still needs interviews with small-kitchen operators.
+
+**SEO:** use one descriptive Arabic page and honest initial HTML copy, not doorway pages. Google Search Central recommends helpful people-first content, descriptive titles/headings and crawlable links, and gives no ranking guarantee: [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [Search Essentials](https://developers.google.com/search/docs/essentials).
+
+## 2026-12-16 discovery cycle
+
+A fresh 30-concept pool, exclusion notes, top-ten screening and competitor references are recorded in [the 2026-12-16 idea review](competition/2026-12-16/IDEAS.md). These are hypotheses, not measured demand. No new product was forced through the build gate this cycle; the shipped code change is a regression fix to BillSplit's input validation.
