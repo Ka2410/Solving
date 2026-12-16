@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="نسّاخ: نظّف النصوص العربية المنسوخة من PDF والويب — أسطر مكسورة، محارف خفية، تطويل، تشكيل، ترقيم لاتيني، وأرقام ١٢٣/123 بضغطة واحدة. محلي بالكامل.">
+<meta name="theme-color" content="#3d2b1f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>نسّاخ | تنظيف النصوص العربية المنسوخة — PDF والويب</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">🖋️</span><span>نسّاخ <small>COPYCLEAN</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لمن يلصق من PDF ثم يقضي ربع ساعة في التنسيق</p>
+    <h1>الصق النص <span>وارحل نظيفًا</span></h1>
+    <p class="lead">نسخ العربية من PDF والويب يحضر معه أسطرًا مقطوعة، محارف اتجاه خفية تفسد الحفظ والمشاركة، تطويلًا وشذذًا في التشكيل، فاصلة لاتينية بعد كلمة عربية، وأرقامًا مخلوطة. اختر عمليات التنظيف المطلوبة وشاهد ما تغيّر بالعدّ.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> سجل تغييرات بالعدّ</span>
+      <span><i aria-hidden="true">✓</i> تحويل الأرقام بالاتجاهين</span>
+      <span><i aria-hidden="true">✓</i> لا يُرسل نصك لأي مكان</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">النص</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <label for="input">الصق النص غير النظيف</label>
+    <textarea id="input" rows="7" spellcheck="false" placeholder="مثال: نص منسوخ من PDF فيه أسطر مقطوعة ومحارف خفية وأرقام ١٢٣ وفواصل , لاتينية"></textarea>
+
+    <fieldset class="options">
+      <legend>عمليات التنظيف</legend>
+      <label class="check"><input id="opt-tatweel" type="checkbox"> حذف التطويل (ـــ)</label>
+      <label class="check"><input id="opt-diacritics" type="checkbox"> حذف التشكيل (ًَُِّ)</label>
+      <label class="check"><input id="opt-punct" type="checkbox"> ترقيم لاتيني ← عربي (بعد حروف عربية فقط)</label>
+      <label class="check"><input id="opt-unwrap" type="checkbox"> دمج الأسطر المقطوعة</label>
+      <label>الأرقام
+        <select id="opt-digits">
+          <option value="keep">اتركها كما هي</option>
+          <option value="latin">حوّل إلى 123</option>
+          <option value="arabic">حوّل إلى ١٢٣</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <div class="actions">
+      <button id="run" type="button" class="btn big">نظّف النص</button>
+      <button id="copy" type="button" class="btn ghost" hidden>انسخ النتيجة</button>
+    </div>
+
+    <div id="out" aria-live="polite" hidden>
+      <div id="changes" class="chips" role="status"></div>
+      <label for="output">النتيجة</label>
+      <textarea id="output" rows="7" spellcheck="false" readonly></textarea>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر والحدود</h2></div>
+    <ul class="facts">
+      <li>[دليل ArabicFix — نص عربي مقلوب أو مشوه من PDF](https://arabicfix.com/en/guides/arabic-text-from-pdf/): تشخيص أنواع التلف الشائعة عند النسخ (كلمات تبدأ من آخر حرف، حروف لا تُبحث، محارف بلا معنى). نوع الدليل: دليل تقني متكرر.</li>
+      <li>[Adobe Community — حروف عربية متفرقة ومعكوسة من PDF](https://community.adobe.com/t5/acrobat/arabic-pdf-characters-are-disjointed-and-reversed/m-p/4546661): شكوى متكررة موثقة في منتدى رسمي من 2016 وما بعدها. نوع الدليل: تقارير مستخدمين (قصصية متكررة).</li>
+      <li>[Dev.to — لماذا يخرج النص العربي معكوسًا من PDF](https://dev.to/mypdfx/why-arabic-text-comes-out-reversed-when-you-copy-it-from-a-pdf-and-how-to-fix-it-in-javascript-1nn9): شرح تقني لسبب التلف: ترتيب الرسم البصري داخل ملف PDF.</li>
+    </ul>
+    <p class="hint">حدود صادقة: النسخ المعكوس حرفًا بحرف (بسبب ترتيب الرسم في PDF) يحتاج إعادة ترتيب ثنائية الاتجاه متقدمة لا توفرها هذه النسخة؛ الأداة تعالج الأسطر والمحارف الخفية والترقيم والأرقام والتطويل والتشكيل. دمج الأسطر يضيف مسافة عند الالتحام، فالكلمة المقطوعة داخل حروفها قد تحتاج تلمًا يدويًا.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>نسّاخ — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. نصوصك لا تغادر المتصفح أبدًا.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="شهاداتي: قارن صافي عائد شهادتي توفير — معدل ثابت أو متدرج، دفع شهري أو عند الاستحقاق، وضريبة قابلة للتعديل. أرقام حتمية داخل متصفحك، وليست استشارة مالية.">
+<meta name="theme-color" content="#1c2e4a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>شهاداتي | مقارنة صافي عائد شهادات التوفير</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المقارنة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">🪙</span><span>شهاداتي <small>SAVINGCERT</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">وقت التجديد أو فتح شهادة جديدة</p>
+    <h1>22% ولا 20%… <span>من يربح فعلًا بعد الضريبة؟</span></h1>
+    <p class="lead">عروض الشهادات تتنافس بالمعدل المعلن، لكن قرارك يُحسم بالصافي: المعدل المتدرج، دورية الصرف، ونسبة الضريبة على العائد. أدخل بيانات شهادتين وشاهد العائد الإجمالي والقسط الشهري الصافي والعائد السنوي الفعلي جنبًا إلى جنب.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> معدلات متدرجة حتى 3 سنوات</span>
+      <span><i aria-hidden="true">✓</i> صافي بعد الضريبة</span>
+      <span><i aria-hidden="true">✓</i> لا حساب ولا إرسال بيانات</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">الشهادتان</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <label for="tax">نسبة الضريبة على العائد (%) — عدّلها وفق شهادتك
+      <input id="tax" type="number" min="0" max="50" step="0.5" value="20">
+    </label>
+    <div class="certs">
+      <div id="cert-a"></div>
+      <div id="cert-b"></div>
+    </div>
+    <button id="compare" type="button" class="btn big">قارن صافي العائد</button>
+    <div id="out" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li>[القاهرة مباشر (11 ديسمبر 2026)](https://www.cairomubasher.com/267493): أعلى عوائد شهادات الادخار في البنوك المصرية تصل 22% سنويًا في السنة الأولى للشهادات متدرجة العائد، ومنها البلاتينية بالأهلي و«ابن مصر» ببنك مصر.</li>
+      <li>[بنوك 24 (ديسمبر 2026)](https://www.bnok24.com/2026/12/%D8%A3%D8%B9%D9%84%D9%89-%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AF%D8%AE%D8%A7%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9/): تنوع الشهادات بين ثابتة ومتغيرة ومتدرجة، ودوريات صرف شهرية ويومية وسنوية — وهي بالضبط المتغيرات التي تحسمها المقارنة.</li>
+      <li>[القاهرة مباشر — فوائد حسابات التوفير (ديسمبر 2026)](https://www.cairomubasher.com/259825): جداول الأوعية الادخارية تُنشر بتواريخ وتتغير شهريًا؛ لذلك تجعل هذه الأداة كل المعدلات قابلة للإدخال.</li>
+    </ul>
+    <p class="hint">تنبيه صادق: الأداة تحسب فائدة بسيطة معلنة (العائد الشهري لا يُعاد استثماره، كما هو سائد في شهادات الدفع الشهري)، ولا تشمل رسوم إصدار أو شروط كسر مبكر. المعدلات في المصادر أعلاه بتواريخها وقد تغيّرت — أدخل معدلات بنكك الحالية.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>شهاداتي — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. الحسابات داخل متصفحك ولا تُخزَّن.</p>
+</footer>
+</body>
+</html>

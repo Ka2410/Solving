@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: f262d1f2452e04e597ee1cd444dba63c0dbd2d02)# Project Visual Audit
+# Project Visual Audit
 
 Status: in progress. This is a work queue, not a claim that every project has already been redesigned.
 
@@ -83,3 +83,11 @@ Added 10 new projects, each following the portfolio standard: Arabic RTL UI, str
 - `projects/exit-rights`, `projects/leave-ledger`, `projects/paycheck-eg`, `projects/kilowatt-lab`, `projects/cv-match`, `projects/jobpipe`, `projects/debtplan-ar`, `projects/umrah-fund`, `projects/ev-km`, `projects/contract-check`.
 
 Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. Verification so far: isolated execution of each `core.js` against its test assertions before pushing (CI results recorded in `competition/2026-12-15/RESULTS.md`). This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.
+
+## 2026-12-16 additions (Vibe GLM agent run)
+
+Added 10 new projects, each following the portfolio standard: Arabic RTL UI, strict CSP (`default-src 'none'`, `connect-src 'none'`, no inline event handlers), local-only behavior with no network calls, visible focus states, pure-logic `core.js` with node:test suites, and a per-project README with dated evidence links, alternatives reviewed, honest limits, and a disprovable-choice section. Each project carries its own accent palette (datebridge deep blue, ibancheck green, copyclean brown, savingcert navy/gold, gameya leather brown, lendkeep olive, carkeep graphite, flatcompare teal-green, printcount letterpress black/red, examtime violet).
+
+- `projects/datebridge`, `projects/ibancheck`, `projects/copyclean`, `projects/savingcert`, `projects/gameya`, `projects/lendkeep`, `projects/carkeep`, `projects/flatcompare`, `projects/printcount`, `projects/examtime`.
+
+Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. Verification so far: isolated execution of all 84 `core.js` test blocks and all 10 `app.js` files against a stub DOM before pushing (CI results to be recorded in `competition/2026-12-16/RESULTS.md`). This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="المُعار: سجل محلي للأشياء التي أعرتَها أو استعرتَها — كتاب، شاحن، مبلغ. من عنده، منذ متى، ومتى يُرجَع؟ تتبع المتأخرات وحفظ محلي بحت.">
+<meta name="theme-color" content="#2f3a1f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>المُعار | سجل الأشياء المستعارة والمُعارة</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى السجل</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">📚</span><span>المُعار <small>LENDKEEP</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">«صاحبي معاه كتابي من سنة… وبقول إيه بالضبط؟»</p>
+    <h1>كل معار <span>له تاريخ واسم</span></h1>
+    <p class="lead">الكتب والشواحن والمظلات والمبالغ الصغيرة تسير على ثقة وذاكرة، والذاكرة تخون. سجّل كل شيء أعرتَه أو استعرتَه: من معه، منذ متى، ومتى المفروض يرجع — واحصل على حالة كل عنصر: سارٍ، قارب الاستحقاق، أو متأخر.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> إعارة واستعارة في سجل واحد</span>
+      <span><i aria-hidden="true">✓</i> تاريخ مرجعي قابل للتعديل</span>
+      <span><i aria-hidden="true">✓</i> حفظ محلي بحت</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="add-title">
+    <div class="section-head"><h2 id="add-title">إضافة معاملة</h2><span class="local-badge"><i aria-hidden="true"></i> تُحفظ محليًا</span></div>
+    <div class="grid">
+      <label>الشيء أو المبلغ <input id="i-name" type="text" maxlength="80" placeholder="كتاب التاريخ / 500 جنيه"></label>
+      <label>الشخص <input id="i-person" type="text" maxlength="60" placeholder="منى"></label>
+      <label>الاتجاه
+        <select id="i-direction">
+          <option value="lent">أعطيته له/لها</option>
+          <option value="borrowed">أخذته منه/منها</option>
+        </select>
+      </label>
+      <label>تاريخ المعاملة <input id="i-date" type="date"></label>
+      <label>تاريخ الاستحقاق (اختياري) <input id="i-due" type="date"></label>
+    </div>
+    <label>ملاحظة (اختياري) <input id="i-notes" type="text" maxlength="200" placeholder="طبعة 2019، غلافها أزرق"></label>
+    <div class="actions">
+      <button id="add" type="button" class="btn big">أضف للسجل</button>
+      <button id="clear" type="button" class="btn ghost">حذف كل السجل</button>
+    </div>
+    <p id="add-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="panel">
+    <label for="today">التاريخ المرجعي لتقييم الحالات (اتركه اليوم)</label>
+    <input id="today" type="date">
+    <div id="stats" aria-live="polite"></div>
+    <div id="list" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر والحدود</h2></div>
+    <ul class="facts">
+      <li>[استطلاع LendingTree](https://www.lendingtree.com/personal/friend-or-family-owes-money-survey/): نحو ثلث الأمريكيين (31%) يستحقون مالًا من أصدقاء أو أقارب، وكثير منهم أبلغ عن توتر وندم في العلاقات بسبب المبالغ المُعارة. نوع الدليل: استطلاع (ن=2000+، أمريكي).</li>
+      <li>[استطلاع Starling Bank](https://www.starlingbank.com/news/one-third-of-uk-adults-owed-money-by-friends-and-family/): ثلث البالغين في بريطانيا يستحقون مالًا من أصدقاء وأهل، و8% اضطروا للاستدانة لأنهم أعاروا وأخرجوا من جيبهم. نوع الدليل: استطلاع بنكي (بريطاني).</li>
+      <li>[استطلاع JG Wentworth (يونيو 2025)](https://www.jgwentworth.com/resources/shadow-debt-family-and-friends-debt-survey): «الدين الظل» بين الأهل والأصدقاء شائع؛ متوسط مبلغ الإعارة ومحادثات السداد تُدار بضعف. نوع الدليل: استطلاع (ن=1267، أمريكي، 2025).</li>
+    </ul>
+    <p class="hint">حدود صادقة: الاستطلاعات أعلاه أمريكية وبريطانية وليست مقايسة للسلوك في مصر؛ الدور المرجعي هو الأنماط المتكررة نفسها في علاقات الإعارة الشخصية. السجل محلي في هذا المتصفح فقط — تصدير/استيراد غير متوفر في هذه النسخة، ومسح بيانات المتصفح يمسحه. لا تدخل بيانات حساسة أو أرقام حسابات.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>المُعار — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. سجلك لا يغادر جهازك.</p>
+</footer>
+</body>
+</html>

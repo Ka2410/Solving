@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="كم قطعة تُطبَع من الورقة؟ حاسبة تقطيع (N-up) بالعربية: مقاسات A4/A3/SRA3 وغيرها، سماكة قص وفواصل وهامش، تجربة الاتجاهين واختيار الأنسب، وعدد الأوراق اللازمة — مع مخطط بصري.">
+<meta name="theme-color" content="#191512">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>طبّع | كم قطعة تُطبَع من الورقة؟ حاسبة التقطيع N-up</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الحاسبة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">🖨</span><span>طبّع <small>PRINTCOUNT</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">قبل أن تطلب العرض من المطبعة</p>
+    <h1>كم كارت اعتراف يسع <span>ورقة A4؟</span></h1>
+    <p class="lead">ادخل مقاس الورقة ومقاس القطعة، مع سماكة القص والفواصل والهامش، وستعرف عدد القطع في الورقة، والوضع الأفضل بين المستقيم والمدار 90°، وعدد الأوراق المطلوبة لأي كمية — بمخطط بصري يريك التوزيع قبل أن تدفع.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> مقاسات قياسية ومخصصة</span>
+      <span><i aria-hidden="true">✓</i> سماكة قص وفواصل وهامش</span>
+      <span><i aria-hidden="true">✓</i> مقارنة الاتجاهين تلقائيًا</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">الحاسبة</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <label>مقاس الورقة
+      <select id="sheet-preset"></select>
+    </label>
+    <div id="custom-sheet" hidden class="custom-sheet">
+      <label>عرض الورقة (مم) <input id="sheet-w" type="number" min="50" max="2000" step="1" placeholder="مثال: 330"></label>
+      <label>طول الورقة (مم) <input id="sheet-h" type="number" min="50" max="2000" step="1" placeholder="مثال: 640"></label>
+    </div>
+    <label>عرض القطعة (مم) <input id="item-w" type="number" min="5" max="1000" step="1" value="90"></label>
+    <label>طول القطعة (مم) <input id="item-h" type="number" min="5" max="1000" step="1" value="50"></label>
+    <label>سماكة القص bleed (مم لكل جهة) <input id="bleed" type="number" min="0" max="20" step="1" value="0"></label>
+    <label>المسافة بين القطع gutter (مم) <input id="gutter" type="number" min="0" max="50" step="1" value="0"></label>
+    <label>هامش الورقة (مم) <input id="margin" type="number" min="0" max="100" step="1" value="10"></label>
+    <label>عدد القطع المطلوب (اختياري) <input id="total-items" type="number" min="1" step="1" placeholder="مثال: 500"></label>
+    <button id="count" type="button" class="btn big">احسب عدد القطع والأوراق</button>
+    <div id="out" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li>[Print Imposition](https://printimposition.com): أدوات تقطيع عبر الإنترنت تحسب N-up للأوراق القياسية — لكنها إنجليزية ولا تعرض تفصيل الفواصل والهامش معًا بنفس الوضوح العربي.</li>
+      <li>[Business Card Imposition](https://businesscardimposition.com): أداة متخصصة في كروت الأعمال على A4/A3، تؤكد أن سؤال «كم كارت في الورقة» هو الاستخدام الأشيع للمبتدئين والمصممين.</li>
+      <li>[Printer Paper Sizes](https://printerpapersize.com): مرجع مقاسات A4/A3/SRA3 وغيرها؛ SRA3 (320 × 450 مم) هي ورقة المطابع الفعلية التي تسمح بسماكة قص — لذلك أدرجناها بين المقاسات.</li>
+    </ul>
+    <p class="hint">تنبيه صادق: الحساب شبكي تقريبي (صفوف وأعمدة كاملة) ولا يمثل التقطيع المختلط (أحجام مختلفة في الورقة الواحدة) ولا خيارات الطباعة المزدوجة أو أمر التشغيل عند المطبعة.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>طبّع — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. أرقامك لا تغادر متصفحك.</p>
+</footer>
+</body>
+</html>
