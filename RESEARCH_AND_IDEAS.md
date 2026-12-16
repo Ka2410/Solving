@@ -317,3 +317,56 @@ These are hypotheses, not measured demand. The pool spans household/admin, small
 ## 2026-12-16 discovery cycle
 
 A fresh 30-concept pool, exclusion notes, top-ten screening and competitor references are recorded in [the 2026-12-16 idea review](competition/2026-12-16/IDEAS.md). These are hypotheses, not measured demand. No new product was forced through the build gate this cycle; the shipped code change is a regression fix to BillSplit's input validation.
+
+
+## 2026-12-16 evening: 30 fresh opportunity hypotheses
+
+Screened against the live main project tree and the two open contributor PRs. These are hypotheses, not validated demand. New-product builds were rejected where an existing project or an open PR already covered the job.
+
+| # | Opportunity | Audience / intent | Screening decision |
+|---:|---|---|---|
+| 1 | Named bill settlement receipt | Diners; share exact named amounts | Upgrade selected in BillSplit |
+| 2 | Shared rent deposit ledger | Flatmates; reconcile deposits | Defer; legal and payment evidence needed |
+| 3 | Water delivery variance log | Buildings; compare ordered vs received tanker volume | Shortlist; validate locally |
+| 4 | Meter reading photo transcription | Tenants; turn readings into entries | Defer; OCR reliability and privacy |
+| 5 | Common-area cost allocator | Building managers; allocate lift/cleaning costs | Defer; overlaps building finance |
+| 6 | School activity cash reconciliation | Parent groups; reconcile collections | Shortlist; manual ledger is feasible |
+| 7 | Club membership renewal roster | Small clubs; track renewals | Defer; reminder and data lifecycle needed |
+| 8 | Freelancer reimbursable expense cover sheet | Freelancers; explain pass-through costs | Defer; invoicing products already cover much |
+| 9 | Purchase receipt line-item annotator | Consumers; mark shared items | Shortlist; direct camera/OCR competitors exist |
+| 10 | Shared internet bill allocator | Households; divide fixed and usage charges | Defer; overlap shared expenses |
+| 11 | Subscription price increase ledger | Consumers; compare renewal price history | Defer; SubWatch overlap |
+| 12 | Warranty serial-number index | Households; find device details | Defer; ReceiptVault/ClaimFlow overlap |
+| 13 | Tenant move-in utility baseline | Tenants; record opening readings | Defer; Handover/MeterProof overlap |
+| 14 | Group gift contribution receipt | Friends; document contributions | Defer; low differentiation |
+| 15 | Event vendor balance sheet | Event organizers; track deposits and balances | Shortlist; validate workflow |
+| 16 | Freelance payment allocation statement | Freelancers; map client payment to milestones | Defer; LatePay/QuoteKit overlap |
+| 17 | School exam seat label maker | Schools; print candidate labels | Shortlist; privacy and format constraints |
+| 18 | Course section comparison sheet | Students; compare schedule options | Defer; ExamTime PR overlap |
+| 19 | Assignment workload estimator | Students; estimate hours by rubric | Defer; evidence and false precision risk |
+| 20 | Arabic text direction test fixture | RTL developers; inspect mixed-direction strings | Shortlist; ContrastLab/Arabic Rescue adjacent but distinct |
+| 21 | Accessible form label audit | Web authors; detect missing labels | Defer; AccessMap overlap |
+| 22 | Keyboard shortcut reference builder | Teams; publish app shortcuts | Defer; generic documentation generator |
+| 23 | Browser download audit checklist | Privacy users; inspect exported files | Defer; DataPort/ZipShareCheck overlap |
+| 24 | Local JSON schema sample maker | Developers; generate valid fixture data | Shortlist; schema tools are mature |
+| 25 | Webhook retry timeline simulator | Developers; reason about retry schedules | Shortlist; CronPilot/Runbook boundary needs care |
+| 26 | Data retention cost worksheet | Small teams; estimate storage savings | Defer; assumptions are provider-specific |
+| 27 | Household appliance handover card | Renters; record condition and serials | Defer; Handover overlap |
+| 28 | Repair shop quote comparison sheet | Consumers; compare labor/parts assumptions | Defer; QuoteKit/FlatCompare PR overlap |
+| 29 | Small charity donation acknowledgment | Volunteer treasurers; create receipts | Defer; compliance and tax claims |
+| 30 | Plain-language cancellation evidence pack | Consumers; record provider, date and confirmation | Shortlist; provider instructions go stale |
+
+### Competitive validation for the selected BillSplit upgrade
+
+- [Splitwise](https://www.splitwise.com/) offers ongoing group balances and expense tracking. It is broader than a one-off named receipt.
+- [Tricount](https://www.tricount.com/features) supports shared group/trip expenses and settlement. Its group workflow is more comprehensive than a quick copyable result.
+- [Spliit](https://spliit.app/) is an open-source alternative for shared expenses. Its existence makes a generic splitter a poor opportunity.
+- The narrow upgrade selected is named, exact, copyable one-time settlement output inside the existing BillSplit calculator. Feasibility and maintenance are low; names are ephemeral page state and never sent or stored. No account, backend, payments or messaging integration is claimed.
+
+### Search and quality guidance
+
+Potential intents: “split restaurant bill with names”, “copy per-person bill breakdown”, and “share exact bill shares”. The landing page continues to explain the actual calculator; no keyword-only pages are added. Google Search Essentials recommends helpful, reliable, people-first pages and crawlable links: https://developers.google.com/search/docs/essentials. Sitemap guidance says to list preferred canonical URLs: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap.
+
+### Evidence and remaining work
+
+Competitor feature pages establish existing alternatives, not demand. No search-volume exports, Search Console data, user interviews or conversion data were available. Validate the named-receipt flow with at least five small groups before adding item-level custom splits. Technical SEO and live indexing are separate; indexing and ranking remain unverified.
