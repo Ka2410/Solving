@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="قارن شقتين بالتكلفة الإجمالية الحقيقية: السعر + التشطيب + عمولة السمسار + التسجيل + وديعة الصيانة + البنود الإضافية. سعر المتر المعلن يخدع؛ الإجمالي هو القرار.">
+<meta name="theme-color" content="#173a5e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>قارن شقتين | التكلفة الإجمالية الحقيقية قبل القرار</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المقارنة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">🏢</span><span>قارن شقتين <small>FLATCOMPARE</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">وقت الحسم بين شقتين معروضتين</p>
+    <h1>سعر المتر يخدع <span>والإجمالي يحسم</span></h1>
+    <p class="lead">شقة أرخص بالمتر قد تكون أغلى في النهاية: تشطيب أعلى، عمولة، تسجيل، وديعة صيانة، وجراج. أدخل بيانات الشقتين كما وردت في إعلانيهما، واعرف التكلفة الإجمالية لكل واحدة وأكبر سببين للفرق.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> إجمالي لا سعر إعلان</span>
+      <span><i aria-hidden="true">✓</i> تكلفة المتر الحقيقية</span>
+      <span><i aria-hidden="true">✓</i> بلا حساب ولا إرسال بيانات</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">الشقتان</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <div id="flat-a-slot"></div>
+    <div id="flat-b-slot"></div>
+    <button id="compare" type="button" class="btn big">قارن التكلفة الكلية</button>
+    <div id="out" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li>[Varnda — مؤشر أسعار الشقق في مصر 2026](https://varnda.com/map/price-index): متوسطات سعر المتر تختلف جذريًا بين المناطق (مثال: نحو 72 ألفًا بالقاهرة الجديدة ونحو 45 ألفًا بالعاصمة الإدارية) — ولهذا تعرض الأداة سعر المتر جنبًا إلى جنب مع الإجمالي.</li>
+      <li>[إيجي إن (2026)](https://www.egyin.com/article/164913/%D9%85%D9%86-14-%D8%A5%D9%84%D9%89-59-%D8%A3%D9%84%D9%81-%D8%AC%D9%86%D9%8A%D9%87-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84): سعر المتر داخل نفس المدينة يتراوح من 14 إلى 59 ألف جنيه بحسب الحي والمشروع؛ المقارنة بالأرقام المعلنة وحدها مضللة.</li>
+      <li>[عقار 24 — خريطة أسعار الشقق 2026](https://aqaar24.com/%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B4%D9%82%D9%82-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-2026-%D8%A8%D8%A7%D9%84%D8%AA%D9%81%D8%B5%D9%8A%D9%84/): أسعار 2026 ترتفع بوتيرة أقل مع تباين واضح بين المناطق — قرارات الشراء تحتاج مقارنة تفصيلية لا متوسطات.</li>
+    </ul>
+    <p class="hint">تنبيه صادق: الأداة حساب تكلفة شراء من أرقام تدخلها، وليست تقييمًا عقاريًا ولا مرجعًا لسعر السوق. لا تشمل تمويلًا ولا تقسيطًا ولا فرق الموقع والخدمات غير الملموسة.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>قارن شقتين — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. أرقامك لا تغادر متصفحك.</p>
+</footer>
+</body>
+</html>
