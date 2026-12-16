@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="تاريخي: حوّل بين الهجري (أم القرى) والميلادي، احسب عمرك بالسنين والأشهر والأيام، واستخرج كل التواريخ من نص عربي بضغطة واحدة — محليًا وبدون حساب.">
+<meta name="theme-color" content="#123c56">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>تاريخي | تحويل هجري-ميلادي وحساب العمر واستخراج التواريخ</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">🗓️</span><span>تاريخي <small>DATEBRIDGE</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لمن يملأ استمارات وتوثّق أحداثًا بتاريخين</p>
+    <h1>التاريخ الصحيح <span>من غير تخمين</span></h1>
+    <p class="lead">استمارة تطلب التاريخ الميلادي وأنت تعرف تاريخك هجريًا؟ مستند رسمي بتاريخين مختلفين بيوم أو يومين؟ اكتب التاريخ واحصل على المقابل بتقويم أم القرى الرسمي، واحسب عمرك بدقة، واسحب كل التواريخ المتناثرة من أي نص عربي دفعة واحدة.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> تقويم أم القرى الرسمي</span>
+      <span><i aria-hidden="true">✓</i> يعمل محليًا بلا حساب</span>
+      <span><i aria-hidden="true">✓</i> يقبل الأرقام العربية</span>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="أدوات التاريخ">
+    <button role="tab" id="tab-g2h" aria-controls="panel-g2h" aria-selected="true" type="button">ميلادي ← هجري</button>
+    <button role="tab" id="tab-h2g" aria-controls="panel-h2g" aria-selected="false" tabindex="-1" type="button">هجري ← ميلادي</button>
+    <button role="tab" id="tab-age" aria-controls="panel-age" aria-selected="false" tabindex="-1" type="button">حساب العمر</button>
+    <button role="tab" id="tab-ext" aria-controls="panel-ext" aria-selected="false" tabindex="-1" type="button">استخراج من نص</button>
+  </div>
+
+  <section class="panel" id="panel-g2h" role="tabpanel" aria-labelledby="tab-g2h">
+    <form class="row">
+      <label>التاريخ الميلادي <input id="g2h-date" type="date" required></label>
+      <button id="g2h-btn" type="button" class="btn big">حوّل هجريًا</button>
+    </form>
+    <div id="g2h-out" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel" id="panel-h2g" role="tabpanel" aria-labelledby="tab-h2g" hidden>
+    <form class="row">
+      <label>السنة هجريًا <input id="h2g-y" type="number" min="1345" max="1500" value="1448" required></label>
+      <label>الشهر (1-12) <input id="h2g-m" type="number" min="1" max="12" value="7" required></label>
+      <label>اليوم (1-30) <input id="h2g-d" type="number" min="1" max="30" value="7" required></label>
+      <button id="h2g-btn" type="button" class="btn big">حوّل ميلاديًا</button>
+    </form>
+    <div id="h2g-out" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel" id="panel-age" role="tabpanel" aria-labelledby="tab-age" hidden>
+    <form class="row">
+      <label>تاريخ الميلاد (ميلادي) <input id="age-birth" type="date" required></label>
+      <label>التاريخ المرجعي (اتركه فارغًا لليوم) <input id="age-on" type="date"></label>
+      <button id="age-btn" type="button" class="btn big">احسب العمر</button>
+    </form>
+    <div id="age-out" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel" id="panel-ext" role="tabpanel" aria-labelledby="tab-ext" hidden>
+    <label for="ext-text">الصق النص العربي (من واتساب أو محضر أو بريد)</label>
+    <textarea id="ext-text" rows="6" placeholder="مثال: التسليم يوم 15/1/2027 والفاتورة بتاريخ 2026-03-05 والاجتماع 5 مارس 2026"></textarea>
+    <button id="ext-btn" type="button" class="btn big">استخرج التواريخ</button>
+    <div id="ext-out" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر والحدود</h2></div>
+    <ul class="facts">
+      <li>[تقويم أم القرى — الموقع الرسمي (KACST)](https://ummulqura.org.sa/en): التقويم الهجري الرسمي في السعودية، محسوب فلكيًا وليس بالرؤية، وهو ما يستخدمه هذا المحوّل عبر ميزة Intl في متصفحك.</li>
+      <li>[شرح اختلاف المحوّلات بيوم واحد](https://ummalquracalendar.org/date-converter/): اختلاف يوم بين محوّلين أمر شائع وسببه اختلاف التقويم المحسوب عن الجدولي أو الرؤية — تحقق من الجهة المطلوبة لها قبل الاعتماد الرسمي.</li>
+    </ul>
+    <p class="hint">تنبيه: النتيجة مناسبة للاستعمال اليومي وتنظيم المستندات، وليست مرجعًا رسميًا للجهات التي تعتمد الرؤية أو جدولًا محليًا مختلفًا. لا يُرسل أي نص تكتبه إلى أي خادم.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>تاريخي — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. كل الحسابات تجري داخل متصفحك.</p>
+</footer>
+</body>
+</html>
