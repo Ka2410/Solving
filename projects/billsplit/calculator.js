@@ -1,12 +1,20 @@
-function toCents(value, name) {
+function numericValue(value, name) {
+  if (value === null || value === undefined || (typeof value === "string" && value.trim() === "")) {
+    throw new RangeError(name + " is required.");
+  }
   const number = Number(value);
-  if (!Number.isFinite(number) || number < 0) throw new RangeError(name + " must be a non-negative number.");
+  if (!Number.isFinite(number)) throw new RangeError(name + " must be a finite number.");
+  return number;
+}
+function toCents(value, name) {
+  const number = numericValue(value, name);
+  if (number < 0) throw new RangeError(name + " must be a non-negative number.");
   if (number > 1_000_000_000) throw new RangeError(name + " is too large.");
   return Math.round((number + Number.EPSILON) * 100);
 }
 function percentage(baseCents, rate, name) {
-  const value = Number(rate);
-  if (!Number.isFinite(value) || value < 0 || value > 100) throw new RangeError(name + " must be between 0 and 100.");
+  const value = numericValue(rate, name);
+  if (value < 0 || value > 100) throw new RangeError(name + " must be between 0 and 100.");
   return Math.round(baseCents * value / 100);
 }
 export function calculateBill(input) {

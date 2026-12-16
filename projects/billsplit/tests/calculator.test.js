@@ -27,6 +27,21 @@ test("rejects invalid amounts, rates, discounts and participant counts", () => {
     { subtotal: 10, people: 2, discount: 101 }, { subtotal: 10, people: 2, discount: 100.1 }
   ]) assert.throws(() => calculateBill(input));
 });
+test("rejects cleared or whitespace-only required numeric fields instead of treating them as zero", () => {
+  for (const value of ["", "   ", null, undefined]) {
+    assert.throws(() => calculateBill({ subtotal: value, people: 2 }), /Subtotal is required/);
+  }
+  for (const field of ["discount", "tax", "service", "tip"]) {
+    assert.throws(() => calculateBill({ subtotal: 10, people: 2, [field]: "" }), new RegExp(field === "service" ? "Service charge is required" : field[0].toUpperCase() + field.slice(1) + " is required"));
+  }
+});
+test("preserves omitted optional percentages as zero", () => {
+  const bill = calculateBill({ subtotal: 25, people: 1 });
+  assert.equal(bill.total, 2500);
+  assert.equal(bill.tax, 0);
+  assert.equal(bill.service, 0);
+  assert.equal(bill.tip, 0);
+});
 test("formats minor units with an ISO currency code", () => {
   assert.match(formatMoney(12345, "EGP"), /123\.45/);
   assert.throws(() => formatMoney(100, "EG"));

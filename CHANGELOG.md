@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-16
+- **BillSplit:** cleared or whitespace-only amount and percentage fields now produce validation errors instead of silently becoming zero. Added regression coverage; omitted optional rates remain zero.
+
 ## 2026-12-15
 - LatePay: future-dated payment entries no longer mark an invoice as paid before the selected report date; the upcoming payment date remains visible and is covered by regression tests.
 ## 2026-12-14
@@ -46,21 +49,18 @@ Notable repository changes are recorded here. Individual project behavior and li
 - Added repository checks that require every project to include an entry point, README, license, tests, and CSP.
 - Added a smoke test that verifies local JavaScript, stylesheet, and media references exist.
 - Updated Pages workflow path filters so repository documentation changes also rebuild the project gallery.
-- Expanded automated verification to 108 passing tests across project and repository test suites.
+- Expanded automated verification to 108 passing tests across 26 project and repository test suites.
 
 
-## 2026-12-12
+## 2026-12-12 · Product expansion
 
 - Added ten product MVPs: BugPack, EnvDoctor, SchemaSentry, RestoreProof, LaunchCheck, DataPort, PolicyDiff, AccessMap, ReceiptVault Lite, and OpsRunbook.
 - Added local-first interfaces, core logic, project documentation, MIT licenses, and Node test suites for each MVP.
 - Expanded the root project catalog and gallery discovery through the existing automatic project builder.
 - MVP limitations are documented explicitly. In particular, RestoreProof checks file integrity and does not claim to prove application-level restorability; SchemaSentry supports a deliberately narrow JSON-only subset.
-- Added research-backed competitor notes and a staged validation plan to RESEARCH_AND_IDEAS.md.
+- Added research-backed competitor notes and a staged validation plan in RESEARCH_AND_IDEAS.md.
 
 
 ## 2026-12-12 · Product expansion
 
-- Added **FixDesk**, a local-first repair work-order workflow.
-- Added **ShopPilot**, a local-first small-shop inventory and sale recorder.
-- Added **TrustCheck**, a local URL-structure heuristic with explicit non-verdict safety boundaries.
-- Added core tests, independent project documentation, and distinct product visual identities.
+- Added FixDesk, ShopPilot, and TrustCheck with local-first interfaces, core logic, individual documentation and tests.

@@ -11,6 +11,8 @@ Split a shared bill transparently. Enter the base amount, discount, tax, service
 4. Rounded components are added to produce the final total.
 5. Remaining minor currency units are distributed one at a time across the first participants, so allocated shares always add up exactly to the total.
 
+Cleared numeric fields are treated as incomplete input and show a validation message. An omitted optional percentage is zero; entering zero explicitly is also valid.
+
 This is a configurable estimate, not tax or accounting advice. Actual restaurant policies may calculate tax, service, or tip differently.
 
 ## Privacy
