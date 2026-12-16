@@ -19,3 +19,10 @@
 - Product discovery: 30 new concepts and a ranked top-ten screening are recorded in `competition/2026-12-16/IDEAS.md`. The shortlist remains unvalidated; no new product was forced through the gate.
 - Competitor context for shared expenses: Splitwise describes group expense tracking and several allocation methods; Tricount documents shared expense and custom split features; Spliit presents an open-source alternative. Sources: https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile, https://www.tricount.com/features, https://spliit.app/. These establish category alternatives, not user demand for this narrow tool.
 - Next: validate the supplier-quote normalization and exam-timetable conflict hypotheses with real examples before selecting a build.
+
+## 2026-12-16 — BillSplit named settlement receipt
+- Starting main: `0375f879eab0ad71db2bf131e5ab7700b0e1ae81`. Recent visible main commits fixed BillSplit blank-field handling and restored research history. Open PR #18 proposes ten new products; PR #19 contains an independent research review. Both remain untouched and unmerged.
+- Reviewed the 50-product root catalog and BillSplit's current HTML, application, calculator, styles, tests and README. Chose an existing-project upgrade rather than duplicate the active PR batch.
+- Shipped optional one-name-per-line participant labels, validated against the people count, and included those labels in displayed shares. Copy now creates a complete plain-text receipt with bill components and named allocations.
+- Competitors: Splitwise (https://www.splitwise.com/), Tricount (https://www.tricount.com/features), and Spliit (https://spliit.app/) offer broader group-expense workflows. Our narrower job is a single, no-account receipt to paste into a group chat. No user demand has been validated.
+- Added automated cases for fallback labels, trimming/order, count mismatch, blank names and 60-character bounds. CI and Pages results must be observed after push; not claimed here.

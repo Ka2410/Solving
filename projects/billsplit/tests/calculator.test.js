@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculateBill, formatMoney } from "../calculator.js";
+import { calculateBill, formatMoney, participantNames } from "../calculator.js";
 
 test("splits an even bill exactly", () => {
   const bill = calculateBill({ subtotal: 100, people: 4 });
@@ -46,3 +46,8 @@ test("formats minor units with an ISO currency code", () => {
   assert.match(formatMoney(12345, "EGP"), /123\.45/);
   assert.throws(() => formatMoney(100, "EG"));
 });
+
+test("participant names default to numbered labels when blank",()=>assert.deepEqual(participantNames("",3),["Person 1","Person 2","Person 3"]));
+test("participant names are trimmed and retain order",()=>assert.deepEqual(participantNames(" Mona \n Omar\nSara ",3),["Mona","Omar","Sara"]));
+test("participant name count must match people",()=>assert.throws(()=>participantNames("Mona\nOmar",3),/exactly 3 names/));
+test("participant names reject blanks and overlong values",()=>{assert.throws(()=>participantNames("Mona\n ",2),/cannot be blank/);assert.throws(()=>participantNames("M".repeat(61),1),/60 characters/);});

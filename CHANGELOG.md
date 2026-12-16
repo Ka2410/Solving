@@ -66,3 +66,7 @@ Notable repository changes are recorded here. Individual project behavior and li
 - Added **ShopPilot**, a local-first small-shop inventory and sale recorder.
 - Added **TrustCheck**, a local URL-structure heuristic with explicit non-verdict safety boundaries.
 - Added core tests, independent project documentation, and distinct product visual identities.
+
+## 2026-12-16 — BillSplit named receipt
+- Added optional participant names, strict count/blank/length validation, named per-person results, and a copied receipt with the full bill breakdown.
+- Names remain in page memory only; no persistence, account or network service was added.

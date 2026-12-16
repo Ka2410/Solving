@@ -43,3 +43,13 @@ export function formatMoney(cents, currency = "EGP") {
   if (!/^[A-Z]{3}$/.test(code)) throw new RangeError("Use a three-letter currency code.");
   return new Intl.NumberFormat("en", { style: "currency", currency: code }).format(cents / 100);
 }
+
+export function participantNames(raw, count) {
+  if (!Number.isInteger(count) || count < 1 || count > 1000) throw new RangeError("Participant count is invalid.");
+  if (raw === null || raw === undefined || String(raw).trim() === "") return Array.from({length:count},(_,i)=>"Person "+(i+1));
+  const names=String(raw).split(/\r?\n/).map(name=>name.trim());
+  if(names.length!==count) throw new RangeError("Enter exactly "+count+" names, one per line, or leave the field empty.");
+  if(names.some(name=>!name)) throw new RangeError("Participant names cannot be blank.");
+  if(names.some(name=>name.length>60)) throw new RangeError("Each participant name must be 60 characters or fewer.");
+  return names;
+}
