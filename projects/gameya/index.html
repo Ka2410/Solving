@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="جمعيتي: نظّم الجمعية الأهلية الشهرية — الأدوار والمستلمين، من دفع ومن تأخر، والإجماليات. تعمل محليًا وتُحفظ في متصفحك فقط، بلا حساب وبلا رفع بيانات.">
+<meta name="theme-color" content="#4a2c17">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>جمعيتي | متابعة الجمعية الأهلية الشهرية — الأدوار والدفعات</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">🤝</span><span>جمعيتي <small>GAMEYA</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لمسؤول الجمعية العائلية أو الشهرية بين الأصدقاء</p>
+    <h1>ورقة الجمعية <span>بس في متصفحك</span></h1>
+    <p class="lead">الجمعية الشهرية تُدار في مصر بورقة وذاكرة: من دفع؟ ليه متأخر؟ دور مين الجاي؟ أدخل الأعضاء وترتيب الأدوار ومبلغ الشهر، وسجّل الدفعات بدورة بدورة — مع ملخص المتوقع والمحصل والعجز وقائمة المتأخرات. البيانات تُحفظ في متصفحك فقط.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> أدوار ودفعات بدورة</span>
+      <span><i aria-hidden="true">✓</i> حفظ محلي في متصفحك</span>
+      <span><i aria-hidden="true">✓</i> لا حساب ولا مشاركة بيانات</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="setup-title">
+    <div class="section-head"><h2 id="setup-title">إعداد الجمعية</h2><span class="local-badge"><i aria-hidden="true"></i> تُحفظ محليًا</span></div>
+    <div class="grid">
+      <label>اسم الجمعية <input id="g-name" type="text" maxlength="60" value="جمعية العيلة"></label>
+      <label>مبلغ الشهر (جنيه) <input id="g-amount" type="number" min="1" max="10000000" value="1000"></label>
+      <label>شهر البدء <input id="g-start" type="month" value="2027-01"></label>
+    </div>
+    <label for="g-members">الأعضاء بترتيب الأدوار (اسم في كل سطر)</label>
+    <textarea id="g-members" rows="5" spellcheck="false"></textarea>
+    <div class="actions">
+      <button id="start" type="button" class="btn big">ابدأ/حدّث الجمعية</button>
+      <button id="reset" type="button" class="btn ghost">حذف البيانات المحلية</button>
+    </div>
+  </section>
+
+  <section id="board" aria-live="polite" hidden></section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر والحدود</h2></div>
+    <ul class="facts">
+      <li>[ويكيبيديا — Gam'eya](https://en.wikipedia.org/wiki/Gam%27eya): الجمعية الدائرة (ROSCA) منتشرة في أكثر من 89 دولة، وخاصة الشرق الأوسط: مبلغ ثابت شهريًا وكل عضو يأخذ «الوعاء» مرة وفق دور. نوع الدليل: توثيق موسوعي.</li>
+      <li>[دراسة حالة مصرية عن RoSCA «الجمعية» (2017)](https://behavioraldevelopmentblog.wordpress.com/2017/07/14/rotating-savings-and-credit-associations-rosca-is-it-only-for-poor-case-study-of-rosca-gamieya-in-egypt/): الجمعيات جزء من الحياة اليومية في مصر عبر كل الفئات، لا للفئات محدودة الدخل فقط. نوع الدليل: دراسة حالة (قصصي).</li>
+      <li>[تطبيق «جمعيتي» على Google Play](https://play.google.com/store/apps/details?id=com.app.fighteru&hl=ar): منافس مباشر يقدم ترتيب الأدوار ومتابعة الدفعات — تتطلب تحميل تطبيق وحساب جهاز، وتلتقط أذونات تطبيقات الجوال.</li>
+    </ul>
+    <p class="hint">حدود صادقة: الأداة سجل محلي لمتابعة الدفعات والأدوار، وليست وسيطًا ماليًا ولا إثبات سداد ملزمًا؛ الثقة بين الأعضاء تبقى خارجها. الحفظ في localStorage لهذا المتصفح فقط — تصدير/استيراد يدوي غير متوفر في هذه النسخة، ومسح بيانات المتصفح يمسح السجل.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>جمعيتي — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. بيانات أعضائك لا تغادر جهازك.</p>
+</footer>
+</body>
+</html>
