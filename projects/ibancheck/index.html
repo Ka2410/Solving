@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="آيبان: افحص صحة رقم IBAN قبل أي تحويل — فحص البنية والمجموع الاختباري mod-97 حسب ISO 13616، مع تفكيك البنية المصرية (بنك/فرع/حساب). محلي بالكامل وبلا رفع بيانات.">
+<meta name="theme-color" content="#0b3d2e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>آيبان | فحص صحة IBAN قبل التحويل — مصر والعالم</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الفاحص</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">🏦</span><span>آيبان <small>IBANCHECK</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">قبل أي تحويل بنكي أو استلام راتب</p>
+    <h1>رقم واحد خاطئ <span>والتحويل يضيع</span></h1>
+    <p class="lead">الـ IBAN المصري 29 محرفًا — رقم واحد ناقص أو مبادل يُفشل المجموع الاختباري. الصق الرقم هنا وافحص بنيته ومجموعه الاختباري (mod-97) وفق ISO 13616، وإن كان مصريًا فستحصل على تفكيكه: رمز البنك والفرع ورقم الحساب. الفحص داخل متصفحك تمامًا.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> فحص mod-97 القياسي</span>
+      <span><i aria-hidden="true">✓</i> يقبل الأرقام العربية والمسافات</span>
+      <span><i aria-hidden="true">✓</i> لا يُرفع أي رقم لأي خادم</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">افحص رقمًا</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <label for="iban">رقم الـ IBAN (بمسافات أو بدونها، بأرقام عربية أو لاتينية)</label>
+    <input id="iban" type="text" inputmode="text" autocomplete="off" spellcheck="false" dir="ltr" placeholder="EG38 0019 0005 0000 0000 2631 8000 2">
+    <div class="actions">
+      <button id="check" type="button" class="btn big">افحص الرقم</button>
+      <button id="copy" type="button" class="btn ghost" hidden>نسخ مجمعًا</button>
+    </div>
+    <div id="out" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li>[البنك المركزي المصري — أداة التحقق من IBAN](https://www.cbe.org.eg/en/financial-literacy/financial-tools/iban-validator): البنية الرسمية: 29 محرفًا، EG + رقما تحقق + 4 بنك + 4 فرع + 17 حساب.</li>
+      <li>[ديلي نيوز إيجيبت (4 يوليو 2020)](https://www.dailynewsegypt.com/2020/07/04/banks-in-egypt-switch-to-iban-standard-to-ease-cross-border-transactions/): مصر سجلت لدى SWIFT لتطبيق IBAN في مايو 2020 لتسهيل التحويلات العابرة للحدود.</li>
+      <li>[دليل صيغة IBAN المصري — ibanchecker.cash (تحديث يونيو 2026)](https://ibanchecker.cash/blog/country-iban-guides/egypt-iban-format): شرح mod-97 وقائمة رموز البنوك الكبرى (0019 الأهلي، 0002 مصر، 0010 CIB، 0007 القاهرة، 0009 QNB).</li>
+      <li>[دليل خطأ الـ IBAN قبل التحويل وبعده — iban-validator.com](https://iban-validator.com/en/guides/incorrect-iban-what-to-do): رقما التحقق يكشفان أخطاء الكتابة لكنهما لا يتحققان من هوية المستلم.</li>
+    </ul>
+    <p class="hint">تنبيه: هذه أداة فحص بنية، وليست أداة تحقق من ملكية الحساب أو اسم المستفيد. قائمة البنوك المصرية جزئية (أكبر 5 بنوك)؛ رمز بنك غير مدرج لا يعني خطأ الرقم. للتحويلات الحساسة اعتمد على بنكك.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>آيبان — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. لا تُرسل الأرقام التي تفحصها إلى أي مكان.</p>
+</footer>
+</body>
+</html>
