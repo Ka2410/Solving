@@ -26,3 +26,13 @@
 - Shipped optional one-name-per-line participant labels, validated against the people count, and included those labels in displayed shares. Copy now creates a complete plain-text receipt with bill components and named allocations.
 - Competitors: Splitwise (https://www.splitwise.com/), Tricount (https://www.tricount.com/features), and Spliit (https://spliit.app/) offer broader group-expense workflows. Our narrower job is a single, no-account receipt to paste into a group chat. No user demand has been validated.
 - Added automated cases for fallback labels, trimming/order, count mismatch, blank names and 60-character bounds. CI and Pages results must be observed after push; not claimed here.
+
+
+## 2026-12-16 — ContrastLab keyboard-path refinement
+
+- Start-of-run main: d9fb41837ffe3841aa6c8b304842e7216b604019. Latest visible main commits included BillSplit named participant receipts, blank numeric-input validation, and a 30-opportunity research screen. Tree response was complete. Open PR #18 proposes ten tools (including CopyClean, DateBridge, and PrintCount); PR #19 is a research challenger review. Both were left untouched.
+- Live gallery and several deployed project URLs were attempted but inaccessible from the available page reader and container network. Source review covered BillSplit, Qafla, Arabic Rescue, BankStep, ContrastLab, plus proposed CopyClean, DateBridge, and PrintCount artifacts from PR #18.
+- ContrastLab already had a distinct forest-green live-preview design and responsive layout, but no skip link and no explicit keyboard focus treatment. BankStep and proposed CopyClean demonstrate a clearer skip/focus path.
+- Shipped a focused accessibility design improvement: skip link to the main checker, warm amber visible focus rings across interactive controls, and a clear focused skip-link state. Preserved the palette, grid, calculator behavior, IDs, and reduced-motion rule. No image or external asset was appropriate for this data utility.
+- Source checks confirm the #main target exists and the focus selector covers anchors, buttons, inputs, selects, textareas, and tabindex elements. No browser-based keyboard, zoom, overflow, WCAG computed contrast, or console test is claimed.
+- No victory claim; live deployment and screenshots remain unverified. Next challenger: CopyClean Arabic editor and option layout, if merged.
