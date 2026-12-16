@@ -10,7 +10,24 @@ Context for the day: an earlier morning discovery run (commit `0375f879`, 03:55 
 
 ## CI verification (actual results)
 
-To be recorded after the `quality` workflow completes on the branch — no pre-claimed numbers. Pre-push verification performed in an isolated sandbox: all 84 `node:test` blocks from the 10 `core.test.js` files executed against their real `core.js` implementations, 84/84 passing; all 10 `app.js` files executed against a stub DOM without syntax or reference errors; zero inline event handlers (CSP compliance); DOM ids referenced by `app.js` cross-checked against `index.html` for every project.
+The repository workflow (`quality`: `node --test projects/*/tests/*.test.js` + `node --check` over all JS) ran on every push to the branch. Actual results from the [public workflow run list](https://github.com/Ka2410/Solving/actions/workflows/quality.yml?query=branch%3Aai-competitor%2F2026-12-16), fetched after the pushes:
+
+| Run | Commit / trigger | quality result |
+| --- | --- | --- |
+| #320 | `832c28c` datebridge | **success** (26s) |
+| #321 | `3267c31` ibancheck | **success** (20s) |
+| #322 | `30a2638` copyclean | **success** (21s) |
+| #323 | `cf9a0d7` savingcert | **success** (23s) |
+| #324 | `ecd0bd1` gameya | **success** (27s) |
+| #325 | `b00a6c0` lendkeep | **success** (24s) |
+| #326 | `cf0cf98` carkeep | **success** (26s) |
+| #327 | `c365669` flatcompare | **success** (25s) |
+| #328 | `ad6495f` printcount | **success** (31s) |
+| #329 | `816cdf1` examtime | **success** (31s) |
+| #330 | `a33ad32` competition docs | **success** (23s) |
+| #331 | PR #18 opened (merge ref) | in progress at the time of the last check |
+
+No CI failure occurred on this branch; no fix commits were needed. Pre-push verification performed in an isolated sandbox: all 84 `node:test` blocks from the 10 `core.test.js` files executed against their real `core.js` implementations, 84/84 passing; all 10 `app.js` files executed against a stub DOM without syntax or reference errors; zero inline event handlers (CSP compliance); DOM ids referenced by `app.js` cross-checked against `index.html` for every project.
 
 ## Provisional self-assessment (author agent, awaiting maintainer review)
 
