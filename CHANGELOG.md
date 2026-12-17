@@ -75,3 +75,7 @@ Notable repository changes are recorded here. Individual project behavior and li
 ## 2026-12-16 — BillSplit named receipt
 - Added optional participant names, strict count/blank/length validation, named per-person results, and a copied receipt with the full bill breakdown.
 - Names remain in page memory only; no persistence, account or network service was added.
+
+
+## 2026-12-17 — Butagaz comparison regression
+- Corrected a test assertion that expected savings on the most expensive cylinder. The comparison already reports savings against the worst per-kilogram rate on the cheaper option; equal official December prices correctly yield zero savings for both.

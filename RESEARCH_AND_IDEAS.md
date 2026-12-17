@@ -370,3 +370,8 @@ Potential intents: “split restaurant bill with names”, “copy per-person bi
 ### Evidence and remaining work
 
 Competitor feature pages establish existing alternatives, not demand. No search-volume exports, Search Console data, user interviews or conversion data were available. Validate the named-receipt flow with at least five small groups before adding item-level custom splits. Technical SEO and live indexing are separate; indexing and ranking remain unverified.
+
+
+## 2026-12-17 — Butagaz comparison regression review
+
+The current-day 32-hypothesis screen is maintained in [competition/2026-12-17/IDEAS.md](competition/2026-12-17/IDEAS.md). For this run, repository quality evidence outranked another speculative product: the latest CI log isolated one failing Butagaz assertion. The current government-set depot prices are EGP 300 for 12.5 kg and EGP 600 for 25 kg effective 10 December 2026, making both EGP 24/kg; the UI should therefore show no savings at the defaults. The test's custom comparison uses EGP 580 for the 25 kg cylinder, making that cylinder cheaper per kg and placing the positive saving on the first (best) sorted row. Sources: [Al-Masdar, 10 Dec 2026](https://www.almasdar.com/176912), [Youm7, 10 Dec 2026](https://www.youm7.com/story/2026/12/10/الجريدة-الرسمية-تنشر-قرارًا-جديدًا-بأسعار-أسطوانات-البوتاجاز-والغاز-الصب/7650155). This is a regression-test correction, not new demand validation.

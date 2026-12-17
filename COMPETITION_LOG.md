@@ -58,3 +58,15 @@
 - Source assertions checked: skip target exists; IDs used by JS remain present; output retains aria-live; mobile breakpoints and reduced-motion rule exist; CSS selectors map to existing .finding/.review/.pass classes. Browser, zoom, computed contrast, keyboard traversal, overflow and console tests were unavailable.
 - The existing starting-main CI failure predates this commit and blocks both test completion and Pages build. No claim that the new change is CI-clean or deployed until exact-commit runs complete.
 - No victory claim. Next challenge: audit the new ten-product batch for the weakest mobile workflow after the shared test gate is repaired.
+
+
+## 2026-12-17 — Butagaz comparison CI repair
+
+- Starting main: `7ba5bcc01325a106a0dda421e707df2ed9369078`; the recursive tree contained 79+ project directories and the latest visible commits were the AccessMap design/focus refinement. No open PRs were visible. The current Pages URL could not be fetched by the available page reader.
+- Reviewed the latest quality run `50109860710` and downloaded its job log. AccessMap's three tests and the earlier suites passed; the failure was `projects/butagaz-eg/tests/core.test.js` line 30. The test asserted that the most expensive cylinder had positive `savingVsWorst`, which contradicts the function's documented comparison semantics.
+- Inspected `compareCylinders`: `savingVsWorst = max(perKg) - current.perKg`, so the cheapest row must show positive savings and the worst-priced row must show zero. The test fixture (12.5 kg / 300 EGP versus 25 kg / 580 EGP) has a real price difference; this is a test assertion defect, not a calculation defect.
+- Updated the regression assertion to check the cheapest row's positive savings and the worst row's zero savings; clarified the README coverage note. No production calculation or UI behavior was changed.
+- Current official pricing source check: the 10 Dec 2026 Prime Minister decision sets 12.5 kg at EGP 300 and 25 kg at EGP 600, delivered at the depot: https://www.youm7.com/story/2026/12/10/الجريدة-الرسمية-تنشر-قرارًا-جديدًا-بأسعار-أسطوانات-البوتاجاز-والغاز-الصب/7650155 and https://www.almasdar.com/176912. The equal per-kg official prices explain why the default comparison should show no savings; doorstep delivery can differ by governorate and is not modeled.
+- Discovery review used the 32-item opportunity screen in `competition/2026-12-17/IDEAS.md` and the ten merged Vibe GLM projects as observable new work. No new product was forced through the gate because the highest-utility issue was a reproducible red CI run.
+- Search intent remains the existing narrow page: Egyptian cooking-gas monthly cost and cylinder price-per-kilogram comparison. No new landing pages or keyword expansion were added. Google Search Central guidance favors useful people-first content and accurate canonical sitemap URLs: https://developers.google.com/search/docs/fundamentals/seo-starter-guide and https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap.
+- Validation after push is required. No browser visual check, live Pages confirmation, indexing, search ranking, or user-demand claim is made.

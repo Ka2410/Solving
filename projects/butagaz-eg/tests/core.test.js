@@ -27,7 +27,8 @@ test("مقارنة الأسطوانات ترتب تصاعديًا وتحدد ا�
   const rows = compareCylinders([{ kg: 12.5, egp: 300 }, { kg: 25, egp: 580 }]);
   assert.equal(rows[0].kg, 25);
   assert.equal(rows[0].isBest, true);
-  assert.ok(rows[1].savingVsWorst > 0);
+  assert.ok(rows[0].savingVsWorst > 0);
+  assert.equal(rows[1].savingVsWorst, 0);
 });
 
 test("الوزن المتبقي يحسب بالأسابيع مع التقريب لأعلى", () => {
