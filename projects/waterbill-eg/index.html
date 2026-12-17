@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="مِياهي: افهم فاتورة المياه المنزلية في مصر — وزّع استهلاكك على الشرائح التصاعدية (0-10 = 2 ج، 11-20 = 3 ج، 21-30 = 4 ج، أكثر من 30 = 4.5 ج للتر المكعب) مع نسبة صرف صحي وضريبة قابلتين للتعديل. أداة محلية عربية.">
+<meta name="theme-color" content="#0b3a56">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>مِياهي | شرح وحساب فاتورة المياه بالشرائح</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الحاسبة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">💧</span><span>مِياهي <small>WATERBILL</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">لماذا الفاتورة أعلى من المتوقع؟</p>
+    <h1>المتر المكعب لا سعر واحد له: <span>افهم الشرائح</span></h1>
+    <p class="lead">الفاتورة المنزلية تُحسب بشرائح تصاعدية: كل جزء من استهلاكك يُسعّر بسعر شريحته، ثم تضاف نسبة الصرف الصحي والضريبة حسب محافظتك. ادخل قراءة استهلاكك واحصل على تفكيك كامل لفاتورتك.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> توزيع الشرائح بالجنيه</span>
+      <span><i aria-hidden="true">✓</i> نسبة صرف وضريبة قابلتان للتعديل</span>
+      <span><i aria-hidden="true">✓</i> تعرفة 2026 الافتراضية</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">فاتورتك</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <label>الاستهلاك الشهري (متر مكعب) <input id="m3" type="number" min="0" step="any" placeholder="مثال: 25"></label>
+    <h3 class="sub-head">شرائح التعرفة (جنيه/م³) — عدّلها لو اختلفت في محافظتك</h3>
+    <div class="tier-grid">
+      <div class="tier"><label>حتى 10 م³ <input id="price1" type="number" min="0.01" step="any" value="2"></label></div>
+      <div class="tier"><label>حتى 20 م³ <input id="price2" type="number" min="0.01" step="any" value="3"></label></div>
+      <div class="tier"><label>حتى 30 م³ <input id="price3" type="number" min="0.01" step="any" value="4"></label></div>
+      <div class="tier"><label>أكثر من 30 م³ <input id="price4" type="number" min="0.01" step="any" value="4.5"></label></div>
+    </div>
+    <input type="hidden" id="cap1" value="10"><input type="hidden" id="cap2" value="20"><input type="hidden" id="cap3" value="30"><input type="hidden" id="cap4" value="">
+    <label>نسبة الصرف الصحي % (من فاتورتك، اتركها 0 إن لم تُطبق) <input id="sewage" type="number" min="0" max="200" step="any" value="0"></label>
+    <label>نسبة ضريبة % <input id="vat" type="number" min="0" max="100" step="any" value="0"></label>
+    <button id="calc" type="button" class="btn big">احسب الفاتورة</button>
+    <div id="out" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li><a href="https://invest.albanknote.com/water-meter-price">بنكنوت — سعر متر المياه في مصر (تحديث يناير 2026)</a>: جدول الشرائح المنزلية 2026 (2 / 3 / 4 / 4.5 جنيه) وطريقة حساب كل جزء بسعر شريحته.</li>
+      <li><a href="https://jusor.net/archives/23080">جسور — قرار رفع تعريفة مياه الشرب</a>: تعديل سقف الشريحة الأولى وتبرير الحكومة لتحديث التعرفة.</li>
+    </ul>
+    <p class="hint">تنبيه صادق: التعرفة الافتراضية هنا من مصدر إخباري مالي بتاريخ يناير 2026 وليست نسخة رسمية منفردة؛ الأسعار قد تختلف بين محافظات الشركات القابضة. هذا تقدير تعليمي وليس مستندًا رسميًا للفوترة.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>مِياهي — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. أرقامك لا تغادر متصفحك.</p>
+</footer>
+</body>
+</html>
