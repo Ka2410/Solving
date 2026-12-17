@@ -74,7 +74,7 @@ button.secondary:hover{background:#e9eee9}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0 38px;color:var(--muted);font-size:10px}
 footer a{font-weight:700}
 :where(a,button,textarea):focus-visible{outline:3px solid var(--orange);outline-offset:3px;box-shadow:0 0 0 2px var(--paper)}
-#workspace:focus{outline:none}
+#workspace:focus{outline:3px solid var(--blue);outline-offset:4px}
 @keyframes note-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){
  .shell{width:min(100% - 30px,620px)}
