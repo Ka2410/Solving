@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="جدولي: حوّل جدولك الأسبوعي المتكرر إلى ملف تقويم ICS يعمل مع أي تطبيق تقويم.">
+  <title>جدولي — جدولك الأسبوعي في ملف تقويم</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>جدولي</h1>
+    <p class="lead">أدخل حصصك الأسبوعية المتكررة، نحوّلها إلى ملف <code>jadwali.ics</code> وفق RFC 5545 تستورده في أي تقويم (Google، Apple، Outlook) فتتكرر أسبوعيًا تلقائيًا.</p>
+    <div class="field">
+      <label for="startDate">تاريخ بداية الجدول</label>
+      <input type="date" id="startDate">
+    </div>
+    <table>
+      <thead>
+        <tr><th>الحصة</th><th>اليوم</th><th>البداية</th><th>النهاية</th><th>المكان</th><th></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="actions">
+      <button type="button" id="add" class="secondary">+ إضافة حصة</button>
+      <button type="button" id="make">توليد ملف التقويم</button>
+    </div>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    <p>كل الحسابات تتم في متصفحك، ولا يُرسل أي شيء إلى أي خادم.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
