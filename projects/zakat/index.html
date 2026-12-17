@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="زكاتي: احسب زكاة مالك 2.5% محليًا — نقود وذهب وفضة وعروض تجارة وديون، مع فحص بلوغ النصاب (85 جرام ذهب أو 595 جرام فضة) بأسعار يومك. أداة عربية بلا حساب ولا رفع بيانات.">
+<meta name="theme-color" content="#123524">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>زكاتي | حاسبة زكاة المال والنصاب</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الحاسبة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">☾</span><span>زكاتي <small>ZAKAT</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">فريضة المال، بحساب واضح</p>
+    <h1>زكاة مالك: <span>2.5% بعد بلوغ النصاب</span> بلا تخمين</h1>
+    <p class="lead">ادخل نقودك وذهبك وفضتك وعروض تجارتك وديونك، واختر معيار النصاب (ذهب أو فضة) بأسعار يومك. الأداة تجمع المزكاة، تخصم الديون الواقعة عليك، تفحص بلوغ النصاب، وتحسب 2.5% مع تفصيل لكل بند.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> نصاب ذهب أو فضة</span>
+      <span><i aria-hidden="true">✓</i> خصم الديون الواقعة عليك</span>
+      <span><i aria-hidden="true">✓</i> تفصيل بنود المزكاة</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">أموالك المزكاة</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <label>النقود والودائع (جنيه) <input id="cash" type="number" min="0" step="any" placeholder="0"></label>
+    <label>جرامات الذهب المملوك <input id="goldGrams" type="number" min="0" step="any" placeholder="0"></label>
+    <label>سعر جرام الذهب اليوم (جنيه) <input id="goldPrice" type="number" min="0" step="any" placeholder="0"></label>
+    <label>جرامات الفضة المملوكة <input id="silverGrams" type="number" min="0" step="any" placeholder="0"></label>
+    <label>سعر جرام الفضة اليوم (جنيه) <input id="silverPrice" type="number" min="0" step="any" placeholder="0"></label>
+    <label>عروض التجارة بقيمتها السوقية (جنيه) <input id="goods" type="number" min="0" step="any" placeholder="0"></label>
+    <label>ديون لك تتوقع تحصيلها (جنيه) <input id="owedToYou" type="number" min="0" step="any" placeholder="0"></label>
+    <label>ديون عليك مستحقة الآن (جنيه) <input id="owedByYou" type="number" min="0" step="any" placeholder="0"></label>
+    <label>معيار النصاب للنقود <select id="standard"><option value="gold">قيمة 85 جرام ذهب</option><option value="silver">قيمة 595 جرام فضة</option></select></label>
+    <button id="calc" type="button" class="btn big">احسب الزكاة</button>
+    <div id="out" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li><a href="https://www.islamweb.net/ar/fatwa/111487/%D9%85%D9%82%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D9%86%D8%B5%D8%A7%D8%A8-%D9%81%D9%8A-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%88%D8%A7%D9%84%D9%81%D8%B6%D8%A9">فتوى إسلام ويب رقم 111487</a>: النصاب من الذهب 85 جرامًا ومن الفضة 595 جرامًا، ويُقاس عليه المال الورقي بقيمته وقت حلول الحول.</li>
+      <li><a href="https://www.islamic-relief.me/%D9%86%D8%B5%D8%A7%D8%A8-%D8%A7%D9%84%D8%B2%D9%83%D8%A7%D8%A9/">هيئة الإغاثة الإسلامية عبر العالم</a>: شرح حساب النصاب بأسعار الذهب الحالية وتجديد القيمة كل عام هجري.</li>
+    </ul>
+    <p class="hint">تنبيه صادق: هذه حاسبة تقديرية وليست فتوى. خلاف أهل العلم في زكاة حلي الزينة وفي اعتبار معيار الذهب أو الفضة للنقود يُرجع فيه لأهل العلم؛ والأسعار هنا يدخلها المستخدم بتاريخ يومه ولا تُجلب من الإنترنت.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>زكاتي — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. أرقامك لا تغادر متصفحك.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="فدانك: حوّل بين الفدان والقيراط والسهم والمتر المربع والدونم والهكتار والأكر — مع تفكيك أي مساحة إلى فدان وقيراط وسهم (الفدان 4200 م²). أداة عربية محلية للمزارعين والوسطاء والمشترين.">
+<meta name="theme-color" content="#2f3d14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>فدانك | تحويل وحدات مساحة الأراضي</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحوّل</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">🌾</span><span>فدانك <small>LAND-UNITS</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">عقود الأراضي لا تتحدث بالمتر المربع فقط</p>
+    <h1>فدان وقيراط وسهم: <span>حوّلها بلا حسبة ذهنية</span></h1>
+    <p class="lead">عقود الأراضي الزراعية والمزادات في مصر تتحدث بالفدان والقيراط والسهم، بينما الشاق الصحي والمخططات تُسعّر بالمتر المربع. أدخل أي مساحة بأي وحدة واحصل على كل الوحدات دفعة واحدة، مع تفكيك دقيق إلى فدان وقيراط وسهم.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> الفدان 4200 م² = 24 قيراطًا</span>
+      <span><i aria-hidden="true">✓</i> تفكيك إلى سهم (1/576 فدان)</span>
+      <span><i aria-hidden="true">✓</i> دونم وهكتار وأكر</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">المحوّل</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <label>المساحة <input id="value" type="number" min="0" step="any" placeholder="مثال: 2.5"></label>
+    <label>الوحدة <select id="from">
+      <option value="feddan">فدان</option>
+      <option value="qirat">قيراط</option>
+      <option value="sahm">سهم</option>
+      <option value="m2">متر مربع</option>
+      <option value="dunam">دونم</option>
+      <option value="hectare">هكتار</option>
+      <option value="acre">أكر</option>
+      <option value="km2">كيلومتر مربع</option>
+    </select></label>
+    <button id="convert-btn" type="button" class="btn big">حوّل</button>
+    <div id="out" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li><a href="https://ar.wikipedia.org/wiki/%D9%81%D8%AF%D8%A7%D9%86">ويكيبيديا العربية — فدان</a>: الفدان المصري 4200 متر مربع، وينقسم إلى 24 قيراطًا (175 م²)، والقيراط إلى 24 سهمًا (576 سهمًا في الفدان).</li>
+      <li><a href="https://en.wikipedia.org/wiki/Feddan">Wikipedia — Feddan</a>: وحدة رسمية في مصر والسودان وسوريا وعُمان، مع تعريفاتها المكافئة بالأكر.</li>
+    </ul>
+    <p class="hint">تنبيه صادق: التعريفات هنا هي التعريف القياسي الشائع للفدان المصري؛ بعض العقود العرفية القديمة تذكر قياسات محلية تختلف قليلًا، وفي المعاملات الرسمية يُرجع للقياس الموثق في الشاق الصحي.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>فدانك — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. أرقامك لا تغادر متصفحك.</p>
+</footer>
+</body>
+</html>

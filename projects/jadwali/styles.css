@@ -1,0 +1,64 @@
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #1c2333;
+  --muted: #5b6474;
+  --line: #d9deea;
+  --brand: #0f6b5c;
+  --brand-soft: #e3f2ee;
+  --err: #b3261e;
+  --ok: #0f6b5c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.skip {
+  position: absolute;
+  inset-inline-start: -9999px;
+}
+.skip:focus {
+  position: static;
+  inset-inline-start: auto;
+  background: var(--brand);
+  color: #fff;
+  padding: 0.5rem 1rem;
+}
+main { max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+h1 { font-size: 1.5rem; margin: 1.25rem 0 0.25rem; }
+.lead { color: var(--muted); margin: 0 0 1.25rem; }
+.field { margin: 0.75rem 0; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+input, select {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  width: 100%;
+  max-width: 20rem;
+}
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+th, td { padding: 0.5rem; border-bottom: 1px solid var(--line); text-align: start; }
+th { background: var(--brand-soft); font-size: 0.9rem; }
+.actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1rem 0; }
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+}
+button.j-del { background: transparent; color: var(--err); border-color: var(--err); padding: 0.25rem 0.6rem; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+.msg { margin-top: 1rem; padding: 0.6rem 0.8rem; border-radius: 8px; display: none; }
+.msg.ok { display: block; background: var(--brand-soft); color: var(--ok); }
+.msg.err { display: block; background: #fbe9e7; color: var(--err); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

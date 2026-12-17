@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="نَمَط: مختبر تعبيرات نمطية محلي آمن — تحقق من الصيغة، فحص إرشادي للتراجع الكارثي (ReDoS)، تنفيذ مطابقة محدود بعدد التكرارات، مع عينات عربية جاهزة (موبايل ورقم قومي مصري).">
+<meta name="theme-color" content="#0f141f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>نَمَط | مختبر التعبيرات النمطية الآمن</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المختبر</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">.*</span><span>نَمَط <small>REGEXSAFE</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">اختبر النمط قبل أن يجمّد صفحتك</p>
+    <h1>تعبير نمطي واحد، <span>بلا تراجع كارثي</span></h1>
+    <p class="lead">اكتب تعبيرًا نمطيًا والصق نصك، ويعرض المختبر المطابقات ومجموعاتها ومواضعها، مع فحص إرشادي لأنماط التراجع الكارثي التي تجمد الصفحة، وحد أقصى لخطوات التنفيذ. عينات عربية جاهزة: موبايل مصري، رقم قومي، بريد.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> فحص إرشادي لـ ReDoS</span>
+      <span><i aria-hidden="true">✓</i> حد أقصى للمطابقات والخطوات</span>
+      <span><i aria-hidden="true">✓</i> عينات عربية جاهزة</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">المختبر</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <div id="samples" class="samples" role="group" aria-label="عينات جاهزة"></div>
+    <label>التعبير النمطي <input id="pattern" type="text" placeholder="مثال: 01[0125]\d{8}"></label>
+    <label>الرايات <input id="flags" type="text" placeholder="g" maxlength="6"></label>
+    <label>النص <textarea id="text" placeholder="الصق النص هنا"></textarea></label>
+    <button id="run" type="button" class="btn big">نفّذ الفحص</button>
+    <div id="out" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li><a href="https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS">OWASP — ReDoS</a>: شرح التراجع الكارثي وأنماطه الخطرة وسبل التخفيف.</li>
+      <li><a href="https://arxiv.org/html/2406.11618v1">SoK: مراجعة أدبيات وهندسة ReDoS (2024)</a>: مسح أكاديمي مؤرخ يوضح انتشار ثغرات ReDoS في المستودعات الحقيقية.</li>
+    </ul>
+    <p class="hint">تنبيه صادق: الفحص إرشادي بالكشف عن الأنماط الشائعة، وليس تحليلًا كاملًا ولا ضمانًا بعدم التعليق؛ حد الخطوات والأمثلة يقلل الضرر ولا يلغيه. النمط عالي الخطورة يُرفض التنفيذ إجمالًا.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>نَمَط — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. نصوصك وأنماطك لا تغادر متصفحك.</p>
+</footer>
+</body>
+</html>
