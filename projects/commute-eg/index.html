@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="تنقّلي: قارن تكلفة التنقل اليومي بين السيارة والمواصلات وتطبيقات التوصيل — وقود ومواقف وبلى مقابل تذاكر، يوميًا وشهرًا وسنة. أداة عربية محلية بأسعار مرجعية مصرية مؤرخة.">
+<meta name="theme-color" content="#26262e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>تنقّلي | مقارنة تكلفة المواصلات</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المقارنة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">🚌</span><span>تنقّلي <small>COMMUTE-EG</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">البنزين غلا مرتين هذا العام</p>
+    <h1>أي وسيلة أنسب لميزانيتك؟ <span>قارن بالجنيه لا بالإحساس</span></h1>
+    <p class="lead">أدخل طريقك اليومي مرة واحدة: كم كيلومتر، كم لتر، سعر اللتر، المواقف، أو عدد التذاكر اليومية — وقارن السيارة والمواصلات وتطبيقات التوصيل يوميًا وشهرًا وسنة، بترتيب من الأرخص للأغلى.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> وقود ومواقف وبلى</span>
+      <span><i aria-hidden="true">✓</i> تذاكر ورحلات</span>
+      <span><i aria-hidden="true">✓</i> تكلفة سنوية كاملة</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">مقارنتك</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <label>أيام التنقل شهريًا <input id="days" type="number" min="1" max="31" step="1" value="22"></label>
+    <fieldset class="mode">
+      <legend><input id="car-on" type="checkbox" checked> السيارة</legend>
+      <label>كم يوميًا ذهابًا وعودة <input id="car-km" type="number" min="0" step="any" value="20"></label>
+      <label>كم كيلومتر لكل لتر <input id="car-consumption" type="number" min="0.1" step="any" value="10"></label>
+      <label>سعر لتر البنزين (جنيه) <input id="car-fuel" type="number" min="0.01" step="any" value="24.5"></label>
+      <label>مواقف يوميًا (جنيه، اختياري) <input id="car-parking" type="number" min="0" step="any" value="0"></label>
+      <label>بلى وصيانة لكل كم (جنيه، اختياري) <input id="car-wear" type="number" min="0" step="any" value="0"></label>
+    </fieldset>
+    <fieldset class="mode">
+      <legend><input id="metro-on" type="checkbox" checked> المواصلات (مترو/أتوبيس/ميكروباص)</legend>
+      <label>رحلات يوميًا (ذهاب وعودة) <input id="pub-trips" type="number" min="1" max="50" step="1" value="2"></label>
+      <label>سعر التذكرة (جنيه) <input id="pub-price" type="number" min="0.01" step="any" value="10"></label>
+    </fieldset>
+    <fieldset class="mode">
+      <legend><input id="flat-on" type="checkbox"> توصيل/أخرى (تكلفة يومية ثابتة)</legend>
+      <label>تكلفة اليوم (جنيه) <input id="flat-price" type="number" min="0" step="any" value="100"></label>
+    </fieldset>
+    <button id="calc" type="button" class="btn big">قارن</button>
+    <div id="out" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li><a href="https://www.elbalad.news/7212478">البلاد — أسعار البنزين بعد قرار 10 ديسمبر 2026</a>: بنزين 92 = 24.5 ج للتر، والزيادة الثانية في 2026 بعد زيادة مارس.</li>
+      <li><a href="https://www.cairomubasher.com/259837">القاهرة مباشر — جدول تذاكر المترو (تحديث يونيو 2026)</a>: من 10 جنيهات حتى 9 محطات إلى 20 جنيهًا حتى 39 محطة.</li>
+    </ul>
+    <p class="hint">تنبيه صادق: الأسعار المعبأة مسبقًا مرجعية مؤرخة (ديسمبر 2026) وتتغير بقرارات التسعير؛ حدّثها من مصدر رسمي يوم المقارنة. الأداة مقارنة مالية ولا تشمل الوقت أو الازدحام.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>تنقّلي — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. أرقامك لا تغادر متصفحك.</p>
+</footer>
+</body>
+</html>
