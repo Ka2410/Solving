@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="طبقة: قدّر تكلفة الطباعة ثلاثية الأبعاد محليًا — خيط وكهرباء وأجرة عمل، مع مخصص الفشل وهامش الربح وسعر بيع مقترح. أداة عربية لمكتبات التصنيع الرقمي وصنّاع النماذج.">
+<meta name="theme-color" content="#2c2461">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>طبقة | تقدير تكلفة الطباعة ثلاثية الأبعاد</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الحاسبة</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">🖨</span><span>طبقة <small>PRINT3D-COST</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">الخيط ليس التكلفة الوحيدة</p>
+    <h1>كم تكلّف القطعة فعلًا؟ <span>خيط وكهرباء وفشل</span></h1>
+    <p class="lead">من يطبع للناس ينسخ الثلاثية نفسها في كل تسعير: وزن الخيط، سعر الكيلو، كهرباء ساعات الطباعة، ونسبة المطبعات التالفة. أدخل أرقامك واحصل على تكلفة القطعة وسعر بيع مقترح بهامشك.</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> مخصص نسبة الفشل</span>
+      <span><i aria-hidden="true">✓</i> سعر كهرباء منزلي مرجعي</span>
+      <span><i aria-hidden="true">✓</i> سعر بيع بهامش ربح</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">الحاسبة</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <label>وزن المطبوعة (جرام — من الشريحة أو التقدير) <input id="weight" type="number" min="0.01" step="any" placeholder="مثال: 50"></label>
+    <label>سعر كيلوجرام الخيط (جنيه) <input id="filamentPrice" type="number" min="0.01" step="any" value="600"></label>
+    <label>استطاعة الطابعة أثناء الطباعة (وات) <input id="power" type="number" min="1" step="any" value="150"></label>
+    <label>زمن الطباعة (ساعات) <input id="hours" type="number" min="0.01" step="any" value="3"></label>
+    <label>سعر الكيلووات/ساعة (جنيه — من فاتورتك) <input id="elecPrice" type="number" min="0.01" step="any" value="2.18"></label>
+    <label>نسبة الفشل المتوقعة % <input id="failure" type="number" min="0" max="90" step="any" value="5"></label>
+    <label>ساعات العمل اليدوي (تشطيب/تغليف) <input id="laborHours" type="number" min="0" step="any" value="0"></label>
+    <label>سعر ساعة العمل (جنيه) <input id="laborPrice" type="number" min="0" step="any" value="0"></label>
+    <label>هامش الربح % <input id="markup" type="number" min="0" max="500" step="any" value="0"></label>
+    <button id="calc" type="button" class="btn big">احسب التكلفة</button>
+    <div id="out" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li><a href="https://www.almasryalyoum.com/news/details/4327999">المصري اليوم — أسعار شرائح الكهرباء بعد زيادة أغسطس 2026</a>: شرائح منزلية مؤرخة (مثال: 0.87 ج للشريحة 51-100، و2.18 ج للشريحة 351-650) — أدخل سعر شريحتك من فاتورتك.</li>
+      <li><a href="https://printpal.io/tools/3d-print-cost-calculator">printpal — 3D Print Cost Calculator</a> و<a href="https://3dprintingcostcalculator.com/">3DPCC</a>: أدوات إنجليزية مماثلة تؤكد مكونات التكلفة (خيط، كهرباء، فشل).</li>
+    </ul>
+    <p class="hint">تنبيه صادق: النتيجة تقدير تسعيري وليست عرض سعر. استهلاك الطابعة الحقيقي يختلف بحسب الموديل والتسخين والإعدادات، وأسعار الخيط تختلف بالتغليف والعلامة.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>طبقة — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. أرقامك لا تغادر متصفحك.</p>
+</footer>
+</body>
+</html>
