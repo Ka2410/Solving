@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="طابع: حوّل الطوابع الزمنية والتواريخ محليًا — ثوانٍ وملي ثانية Unix، ISO 8601، اسم اليوم، رقم أسبوع ISO، ووقت نسبي بالعربية مع مفرد ومثنى وجمع. أداة عربية للمطورين والمستخدمين.">
+<meta name="theme-color" content="#232c3f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>طابع | تحويل الطوابع الزمنية والتواريخ</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحوّل</a>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">⌚</span><span>طابع <small>TIMEMARK</small></span></a>
+  <a class="back-link" href="../../">كل المشاريع <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell" id="main">
+  <section class="hero">
+    <p class="eyebrow">ثوانٍ أم ملي ثانية؟ ولا أي منهما؟</p>
+    <h1>طابع زمني واحد، <span>كل الصيغ دفعة واحدة</span></h1>
+    <p class="lead">الصق طابع Unix (بالثواني أو الملي ثانية — الأداة تميز بينهما تلقائيًا) أو تاريخ ISO 8601، واحصل على كل الصيغ: ثوانٍ، ملي ثانية، ISO UTC، اسم اليوم، ورقم أسبوع ISO، مع وصف نسبي عربي سليم («منذ 5 دقائق»، «بعد ساعة»).</p>
+    <div class="hero-points">
+      <span><i aria-hidden="true">✓</i> تمييز الثواني عن الملي ثانية</span>
+      <span><i aria-hidden="true">✓</i> رقم أسبوع ISO 8601</span>
+      <span><i aria-hidden="true">✓</i> وقت نسبي بالعربية</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-title">
+    <div class="section-head"><h2 id="form-title">المحوّل</h2><span class="local-badge"><i aria-hidden="true"></i> على جهازك</span></div>
+    <label>طابع Unix أو تاريخ ISO <input id="input" type="text" placeholder="1700000000 أو 2026-12-17T10:00:00Z"></label>
+    <button id="convert-btn" type="button" class="btn big">حوّل</button>
+    <div id="out" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>المصادر</h2></div>
+    <ul class="facts">
+      <li><a href="https://www.iso.org/iso-8601-date-and-time-format.html">ISO 8601 — معيار التاريخ والوقت</a>: التعريف الرسمي للصيغ التي تعرضها الأداة.</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc3339">RFC 3339</a>: صيغة التاريخ/الوقت المستخدمة في الإنترنت وواجهات البرمجة.</li>
+    </ul>
+    <p class="hint">تنبيه صادق: الخلط بين الثواني والملي ثانية إحباط متكرر في عمل المطورين (شهود استخدام، لا قياس مُوثق). الأداة تحلل بمعيار UTC دائمًا؛ والعرض بتوقيتك المحلي قد يختلف عن UTC.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>طابع — أداة محلية مفتوحة ضمن معرض <a href="../../">Solving</a>. أرقامك لا تغادر متصفحك.</p>
+</footer>
+</body>
+</html>
