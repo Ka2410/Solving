@@ -62,3 +62,38 @@ Evidence: ContrastLab already has a coherent forest palette, side-by-side contro
 **Limitations / screenshot inventory:** no live Pages URL was accessible to the reader or container network, so there is no genuine before/after screenshot. No actual keyboard traversal, 320px/1440px viewport, zoom, computed contrast measurement of the focus indicator, or console check is claimed. The focus ring is visually specified but still requires browser verification.
 
 **Next challenger:** CopyClean Arabic text-cleaning workflow from PR #18. Review how its large text inputs, option fieldset, and change-summary chips behave at narrow widths if and when that proposal becomes part of main; do not alter the open PR.
+
+
+## 2026-12-17 — AccessMap field-notebook redesign
+
+**Start-of-run main:** `1ee408997373aadcecd32a3c32e103661c08e892` (tree `825c9da7c0f0e08ec6c09d191c66ef425701764e`). Latest merge was PR #20, adding ten visible products: Zakat, WaterBill EG, Land Units, TimeMark, RegexSafe, Print3D Cost, Commute EG, Jadwali, Butagaz EG and CookPower. The merged commit's exact-SHA Quality run #372 and Pages run #186 both failed before project JavaScript checks/build; the failing step was `Run every project test suite`. No open PRs were returned. The project tree contains 80+ product directories. The deployed gallery and project URLs were attempted but inaccessible to the page reader.
+
+**Pages reviewed:** live gallery, AccessMap, Qafla, and ContrastLab URLs were attempted; all returned inaccessible. Source reviewed directly from `main`: AccessMap HTML/CSS/JS/tests, Qafla HTML/CSS, ContrastLab HTML/CSS, CopyClean HTML/CSS, WaterBill EG HTML/CSS, and RegexSafe HTML/CSS. No live-render or screenshot claim is made.
+
+### Source-based visual scorecard (0–5; provisional)
+| Dimension | AccessMap before | Qafla | CopyClean |
+|---|---:|---:|---:|
+| Identity / art direction | 2 | 4 | 4 |
+| Typography | 2 | 3 | 4 |
+| Color / contrast | 2 | 4 | 4 |
+| Composition / grid | 2 | 4 | 3 |
+| Responsive source rules | 3 | 4 | 3 |
+| Original/local imagery | 0 | 1 | 1 |
+| Motion / reduced motion | 1 | 3 | 2 |
+| Interaction states | 2 | 4 | 4 |
+| Accessibility source evidence | 2 | 3 | 4 |
+| Landing / app coherence | 2 | 4 | 4 |
+
+Evidence: AccessMap previously used a generic dark gradient, a single undifferentiated panel, and a large textarea followed by a plain result list. Qafla has a more task-specific operational hierarchy and a clear RTL cash-counting workflow. CopyClean has a stronger editor/result separation, a skip path and more explicit control states. Scores are source inspections, not browser measurements.
+
+**Strongest challenger:** CopyClean for editor/result hierarchy and accessible workflow framing. Qafla remains the stronger operational dashboard. AccessMap's selected weakness was the lack of a clear visual distinction between source input, inspection action, and actionable findings.
+
+**Shipped:** `projects/accessmap/index.html` and `projects/accessmap/styles.css`. The page now uses a warm technical field-notebook art direction: paper `#f5f1e7`, ink `#172b3b`, blueprint blue `#2157a6`, review orange `#c95f36`, and pass teal `#2e7168`. A local CSS grid stamp replaces stock imagery. The hero uses a restrained serif display face; code input and metadata use system monospace; the workspace has a strong top rule and the findings are individually tagged REVIEW/PASSED using their existing status classes. The source textarea and result area now read as separate stages. Added a skip link to the workspace, a focusable main workspace target, and explicit visible focus styling. No JavaScript, test logic, IDs, CSP policy, remote fonts, images, or dependencies changed.
+
+**Responsive and accessibility source checks:** CSS includes 700px and 480px layouts; the decorative stamp disappears on narrow screens; action buttons become full-width; findings collapse from two columns to one; textarea uses width:100% and min-width:0; focus-visible is defined for links, buttons and textarea; the workspace is the skip target; reduced-motion disables animations/transitions and smooth scrolling. Existing textarea label association, button types, and polite atomic live region remain. These are source-level checks only.
+
+**Tests and CI:** AccessMap's existing Node test file was inspected and left unchanged. Local execution was unavailable because the container could not resolve github.com. Before this change, the exact starting-main Quality and Pages runs failed at the all-project test step, before JavaScript checks or gallery build. Therefore the new design has not passed repository CI and deployment is not verified. Do not attribute the pre-existing failure to this CSS/HTML change without a failing-test log.
+
+**Screenshot inventory / limitations:** no genuine before/after screenshot exists. Live gallery and project pages were inaccessible. No browser-based 320px/1440px render, keyboard traversal, zoom, computed contrast, overflow, console, or network test is claimed. No screenshot was fabricated. The source change is limited to AccessMap and leaves all project logic untouched.
+
+**Next challenge:** inspect the ten new PR #20 products' actual UI states after the baseline test failure is resolved; prioritize the weakest dense mobile workflow rather than adding a new product or restyling the gallery globally.

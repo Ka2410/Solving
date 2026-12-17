@@ -4,10 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Find common accessible-name, image-alt, heading and form-label problems with actionable pointers.">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#f5f1e7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>AccessMap — HTML accessibility checker | Solving</title>
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 </head>
-<body><main class="shell"><header><a href="../../">← Solving</a><span>LOCAL-FIRST TOOL</span></header><section class="hero"><p class="eyebrow">SOLVING / PRODUCT LAB</p><h1>AccessMap</h1><p>A first-pass accessibility review for pasted HTML</p><p class="intro">Automated accessibility checks catch only a subset of barriers. AccessMap checks common structural issues in pasted HTML and gives a practical review list. It is not a WCAG conformance certification.</p></section><section class="panel"><h2>Workspace</h2><label>Paste page HTML<textarea id="html" rows="14" placeholder="<main>...</main>"></textarea></label><div class="actions"><button id="scan">Inspect accessibility</button><button id="sample" class="secondary">Load sample</button></div><div id="output" class="results" aria-live="polite">Paste HTML to inspect.</div></section><footer>Runs locally in this browser. No analytics, accounts, or network requests. <a href="https://github.com/Ka2410/Solving/tree/main/projects/accessmap">Source & documentation</a></footer></main></body></html>
+<body>
+<a class="skip-link" href="#workspace">Skip to inspection workspace</a>
+<main class="shell">
+  <header class="topbar">
+    <a class="back-link" href="../../"><span aria-hidden="true">←</span> Solving</a>
+    <span class="local-tag"><i aria-hidden="true"></i> LOCAL-FIRST / NO UPLOADS</span>
+  </header>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-copy">
+      <p class="eyebrow">FIELD NOTE 01 <span>·</span> PRODUCT ACCESSIBILITY</p>
+      <h1 id="page-title">Find the gaps<br><em>before they ship.</em></h1>
+      <p class="lead">A first-pass structural review for HTML. Paste a page, inspect common barriers, and leave with a practical list of things to verify.</p>
+      <p class="disclaimer">Automated checks cover only a small part of accessibility. This is not a WCAG conformance test or a substitute for keyboard, screen-reader, contrast, and human review.</p>
+    </div>
+    <div class="hero-stamp" aria-hidden="true">
+      <span class="stamp-cross">+</span>
+      <span class="stamp-number">A11Y</span>
+      <span class="stamp-rule"></span>
+      <span class="stamp-caption">STRUCTURE<br>CHECK / 05</span>
+    </div>
+  </section>
+  <section class="panel" id="workspace" tabindex="-1" aria-labelledby="workspace-title">
+    <div class="panel-head">
+      <div>
+        <p class="step-label">01 / INPUT</p>
+        <h2 id="workspace-title">Inspection workspace</h2>
+      </div>
+      <span class="panel-index">HTML → REVIEW</span>
+    </div>
+    <label for="html">Paste page HTML
+      <textarea id="html" rows="14" spellcheck="false" placeholder="<main>\n  <h1>Page title</h1>\n  ...\n</main>"></textarea>
+    </label>
+    <p class="field-hint">Tip: paste the rendered HTML structure, including labels, headings, buttons, and image elements.</p>
+    <div class="actions">
+      <button id="scan" type="button">Inspect accessibility <span aria-hidden="true">↗</span></button>
+      <button id="sample" class="secondary" type="button">Load sample</button>
+    </div>
+    <section class="results-wrap" aria-labelledby="results-title">
+      <div class="results-heading">
+        <div><p class="step-label">02 / FINDINGS</p><h3 id="results-title">Review notes</h3></div>
+        <span class="results-key"><i class="key-review"></i> Needs review <i class="key-pass"></i> Check passed</span>
+      </div>
+      <div id="output" class="results" aria-live="polite" aria-atomic="true">Paste HTML to inspect. Your review will appear here.</div>
+    </section>
+  </section>
+  <footer>
+    <span>AccessMap · Runs locally in this browser. No analytics, accounts, or network requests.</span>
+    <a href="https://github.com/Ka2410/Solving/tree/main/projects/accessmap">Source &amp; documentation <span aria-hidden="true">↗</span></a>
+  </footer>
+</main>
+</body>
+</html>

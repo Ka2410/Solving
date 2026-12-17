@@ -46,3 +46,15 @@
 - Search intent: Arabic text cleaner, تنظيف النص العربي المنسوخ من PDF, إزالة محارف الاتجاه الخفية, إصلاح الأسطر العربية من PDF. Content remains scoped to transformations actually implemented; no claim of reversing visually reordered PDF glyphs.
 - Google guidance checked: Search Essentials and helpful, crawlable content; sitemap absolute canonical URLs; JavaScript rendering and structured-data consistency. Sources: https://developers.google.com/search/docs/essentials, https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap, https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics. Search Console remains unavailable, so indexing and performance are unverified.
 - Next competitive opportunity: evaluate the new PrintCount and ExamTime flows against real input edge cases and accessible keyboard workflows before adding another adjacent utility.
+
+
+## 2026-12-17 — AccessMap field-notebook visual redesign
+
+- Start-of-run main: `1ee408997373aadcecd32a3c32e103661c08e892`; latest merge PR #20 added Zakat, WaterBill EG, Land Units, TimeMark, RegexSafe, Print3D Cost, Commute EG, Jadwali, Butagaz EG and CookPower. No open PRs were returned. The exact starting-main Quality run #372 and Pages run #186 both failed in the all-project test step; gallery build and deploy were skipped.
+- Attempted live gallery, AccessMap, Qafla and ContrastLab URLs; the page reader could not access them. Source-inspected AccessMap HTML/CSS/JS/tests, Qafla, ContrastLab, CopyClean, WaterBill EG and RegexSafe. No live screenshot or rendered comparison is claimed.
+- AccessMap's prior design was a generic dark gradient with a single panel and an undifferentiated result list. CopyClean is the strongest editor-workflow challenger; Qafla is the stronger operational dashboard reference.
+- Shipped a focused page-level redesign in `projects/accessmap/index.html` and `projects/accessmap/styles.css`: warm field-paper canvas, ink/blue/orange/teal palette, serif editorial heading, monospace code surface, CSS-only registration-stamp motif, distinct input/action/findings stages, per-finding REVIEW/PASSED labels using existing status classes, skip link, explicit focus-visible states, 700px/480px layouts and reduced-motion support.
+- Preserved `app.js`, tests, existing DOM IDs, label association, polite live region, CSP and local-only behavior. No remote assets, dependencies or external imagery.
+- Source assertions checked: skip target exists; IDs used by JS remain present; output retains aria-live; mobile breakpoints and reduced-motion rule exist; CSS selectors map to existing .finding/.review/.pass classes. Browser, zoom, computed contrast, keyboard traversal, overflow and console tests were unavailable.
+- The existing starting-main CI failure predates this commit and blocks both test completion and Pages build. No claim that the new change is CI-clean or deployed until exact-commit runs complete.
+- No victory claim. Next challenge: audit the new ten-product batch for the weakest mobile workflow after the shared test gate is repaired.
