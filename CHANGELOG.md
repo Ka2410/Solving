@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17
+- **CopyClean:** fixed the empty-input/retry flow so validation no longer removes the result controls; stale results are cleared, and clipboard fallback selects the result with instructions. Converted source references into crawlable HTML links and added canonical/social metadata.
+
+# Changelog
+
 ## 2026-12-16
 - **BillSplit:** cleared or whitespace-only amount and percentage fields now produce validation errors instead of silently becoming zero. Added regression coverage; omitted optional rates remain zero.
 ## 2026-12-15

@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#3d2b1f">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>نسّاخ | تنظيف النصوص العربية المنسوخة — PDF والويب</title>
+<link rel="canonical" href="https://ka2410.github.io/Solving/projects/copyclean/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نسّاخ | تنظيف النصوص العربية">
+<meta property="og:description" content="نظّف النص العربي المنسوخ من PDF والويب محليًا، مع سجل واضح للتغييرات.">
+<meta property="og:url" content="https://ka2410.github.io/Solving/projects/copyclean/">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="./styles.css">
 <script type="module" src="./app.js"></script>
 </head>
@@ -18,9 +24,9 @@
 </header>
 <main class="shell" id="main">
   <section class="hero">
-    <p class="eyebrow">لمن يلصق من PDF ثم يقضي ربع ساعة في التنسيق</p>
+    <p class="eyebrow">لمن يلصق من PDF ثم يقضي وقتًا في التنسيق</p>
     <h1>الصق النص <span>وارحل نظيفًا</span></h1>
-    <p class="lead">نسخ العربية من PDF والويب يحضر معه أسطرًا مقطوعة، محارف اتجاه خفية تفسد الحفظ والمشاركة، تطويلًا وشذذًا في التشكيل، فاصلة لاتينية بعد كلمة عربية، وأرقامًا مخلوطة. اختر عمليات التنظيف المطلوبة وشاهد ما تغيّر بالعدّ.</p>
+    <p class="lead">نسخ العربية من PDF والويب قد يضيف أسطرًا مقطوعة، ومحارف اتجاه خفية، وتطويلًا وتشكيلًا غير مرغوب، وفواصل لاتينية وأرقامًا مختلطة. اختر عمليات التنظيف المطلوبة وشاهد ما تغيّر بالعدّ.</p>
     <div class="hero-points">
       <span><i aria-hidden="true">✓</i> سجل تغييرات بالعدّ</span>
       <span><i aria-hidden="true">✓</i> تحويل الأرقام بالاتجاهين</span>
@@ -52,22 +58,23 @@
       <button id="run" type="button" class="btn big">نظّف النص</button>
       <button id="copy" type="button" class="btn ghost" hidden>انسخ النتيجة</button>
     </div>
-
+    <p id="input-error" class="error" role="alert" hidden>الصق نصًا أولًا، ثم ابدأ التنظيف.</p>
     <div id="out" aria-live="polite" hidden>
       <div id="changes" class="chips" role="status"></div>
       <label for="output">النتيجة</label>
       <textarea id="output" rows="7" spellcheck="false" readonly></textarea>
+      <p id="copy-status" class="hint" role="status" aria-live="polite"></p>
     </div>
   </section>
 
   <section class="panel">
     <div class="section-head"><h2>المصادر والحدود</h2></div>
     <ul class="facts">
-      <li>[دليل ArabicFix — نص عربي مقلوب أو مشوه من PDF](https://arabicfix.com/en/guides/arabic-text-from-pdf/): تشخيص أنواع التلف الشائعة عند النسخ (كلمات تبدأ من آخر حرف، حروف لا تُبحث، محارف بلا معنى). نوع الدليل: دليل تقني متكرر.</li>
-      <li>[Adobe Community — حروف عربية متفرقة ومعكوسة من PDF](https://community.adobe.com/t5/acrobat/arabic-pdf-characters-are-disjointed-and-reversed/m-p/4546661): شكوى متكررة موثقة في منتدى رسمي من 2016 وما بعدها. نوع الدليل: تقارير مستخدمين (قصصية متكررة).</li>
-      <li>[Dev.to — لماذا يخرج النص العربي معكوسًا من PDF](https://dev.to/mypdfx/why-arabic-text-comes-out-reversed-when-you-copy-it-from-a-pdf-and-how-to-fix-it-in-javascript-1nn9): شرح تقني لسبب التلف: ترتيب الرسم البصري داخل ملف PDF.</li>
+      <li><a href="https://arabicfix.com/en/guides/arabic-text-from-pdf/" rel="noopener noreferrer">دليل ArabicFix عن النص العربي المشوّه بعد النسخ من PDF</a>: يشرح أنماط التلف الشائعة وطرق التعامل معها.</li>
+      <li><a href="https://community.adobe.com/t5/acrobat/arabic-pdf-characters-are-disjointed-and-reversed/m-p/4546661" rel="noopener noreferrer">نقاش مجتمع Adobe حول الحروف العربية المتفرقة والمعكوسة</a>: أمثلة مستخدمين على مشكلات استخراج النص.</li>
+      <li><a href="https://dev.to/mypdfx/why-arabic-text-comes-out-reversed-when-you-copy-it-from-a-pdf-and-how-to-fix-it-in-javascript-1nn9" rel="noopener noreferrer">شرح تقني لترتيب النص العربي عند النسخ من PDF</a>: خلفية عن الفرق بين ترتيب الرسم والترتيب المنطقي.</li>
     </ul>
-    <p class="hint">حدود صادقة: النسخ المعكوس حرفًا بحرف (بسبب ترتيب الرسم في PDF) يحتاج إعادة ترتيب ثنائية الاتجاه متقدمة لا توفرها هذه النسخة؛ الأداة تعالج الأسطر والمحارف الخفية والترقيم والأرقام والتطويل والتشكيل. دمج الأسطر يضيف مسافة عند الالتحام، فالكلمة المقطوعة داخل حروفها قد تحتاج تلمًا يدويًا.</p>
+    <p class="hint">حدود صادقة: النسخ المعكوس حرفًا بحرف يحتاج إعادة ترتيب ثنائية الاتجاه متقدمة لا توفرها هذه النسخة. دمج الأسطر يضيف مسافة عند الالتحام؛ الكلمة المقطوعة داخل حروفها قد تحتاج إصلاحًا يدويًا.</p>
   </section>
 </main>
 <footer class="foot">
