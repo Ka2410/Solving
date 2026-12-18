@@ -37,6 +37,10 @@ test("الوزن المتبقي يحسب بالأسابيع مع التقريب 
 
 test("المدخلات الرديئة ترفض", () => {
   assert.throws(() => pricePerKg(-5, 12.5), /السعر/);
+  assert.throws(() => pricePerKg("", 12.5), /السعر/);
+  assert.throws(() => pricePerKg("   ", 12.5), /السعر/);
+  assert.throws(() => pricePerKg(300, ""), /الوزن/);
+  assert.throws(() => monthlyCost("", 24), /أسبوعي/);
   assert.throws(() => pricePerKg(300, 0), /الوزن/);
   assert.throws(() => monthlyCost(0, 24), /أسبوعي/);
   assert.throws(() => compareCylinders([]), /أسطوانة/);
