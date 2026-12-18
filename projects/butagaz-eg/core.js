@@ -18,7 +18,8 @@ function toLatinDigits(s) {
 }
 
 function num(v, label, min) {
-  const n = Number(toLatinDigits(v));
+  if (v === null || v === undefined || (typeof v === "string" && v.trim() === "")) throw new RangeError(label);
+  const n = Number(toLatinDigits(v).trim());
   if (!Number.isFinite(n) || n < min) throw new RangeError(label);
   return n;
 }
