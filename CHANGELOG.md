@@ -79,3 +79,8 @@ Notable repository changes are recorded here. Individual project behavior and li
 
 ## 2026-12-17 — Butagaz comparison regression
 - Corrected a test assertion that expected savings on the most expensive cylinder. The comparison already reports savings against the worst per-kilogram rate on the cheaper option; equal official December prices correctly yield zero savings for both.
+
+
+## 2026-12-18 — Butagaz blank-input validation
+- Required numeric fields now reject empty and whitespace-only strings instead of silently coercing them to zero. Explicit zero remains valid where the field permits it.
+- Added regression coverage for blank price, weight and weekly-consumption values.
