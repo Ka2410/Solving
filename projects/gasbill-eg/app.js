@@ -4,22 +4,31 @@ import { EGYPT_GAS_2026, gasBill, unitsToNextTier, monthlyFromDaily } from "./co
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 2 }).format(n);
 
+function customTiers() {
+  return [
+    { upTo: 30, egp: Number($("rate1").value) },
+    { upTo: 60, egp: Number($("rate2").value) },
+    { upTo: null, egp: Number($("rate3").value) },
+  ];
+}
+
 function render() {
   try {
     const m3 = $("m3").value;
-    const bill = gasBill(m3);
+    const tiers = customTiers();
+    const bill = gasBill(m3, tiers);
     $("out").innerHTML = bill.rows.map((r) =>
       "<tr><td>" + fmt(r.from) + (r.to ? " – " + fmt(r.to) : "+") + "</td>" +
       "<td>" + fmt(r.units) + " م³</td><td>" + fmt(r.rate) + " ج</td><td>" + fmt(r.amount) + " ج</td></tr>"
     ).join("");
     $("total").textContent = "قيمة الاستهلاك: " + fmt(bill.total) + " جنيه عن " + fmt(bill.consumption) + " م³";
-    const next = unitsToNextTier(m3);
+    const next = unitsToNextTier(m3, tiers);
     $("next").textContent = next
       ? "تبقى " + fmt(next.remaining) + " م³ قبل دخول الشريحة الأغلى (فوق " + fmt(next.nextLimit) + " م³)."
       : "أنت في الشريحة العليا (فوق 60 م³).";
     const daily = $("daily").value;
     $("dailyOut").textContent = daily !== ""
-      ? "لو استمر استهلاكك اليومي " + fmt(daily) + " م³: فاتورة شهر تقديرية " + fmt(monthlyFromDaily(daily).total) + " ج"
+      ? "لو استمر استهلاكك اليومي " + fmt(daily) + " م³: فاتورة شهر تقديرية " + fmt(monthlyFromDaily(daily, tiers).total) + " ج"
       : "";
     $("err").textContent = "";
   } catch (err) {
