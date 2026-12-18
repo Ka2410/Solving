@@ -1,0 +1,20 @@
+:root {
+  --bg: #f0f7f4; --card: #ffffff; --text: #17332b; --muted: #5f7a70; --line: #cfe0d8;
+  --brand: #0f7b6c; --brand-soft: #dff0ea; --err: #b3261e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+.skip { position: absolute; inset-inline-start: -9999px; }
+.skip:focus { position: static; inset-inline-start: auto; background: var(--brand); color: #fff; padding: 0.5rem 1rem; }
+main { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+h1 { font-size: 1.5rem; color: var(--brand); margin: 1.2rem 0 0.25rem; }
+.lead { color: var(--muted); margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-top: 1rem; }
+th, td { padding: 0.5rem; border-bottom: 1px solid var(--line); text-align: start; }
+th { background: var(--brand-soft); color: var(--brand); font-size: 0.9rem; }
+tr.passed td { color: var(--muted); }
+.out { margin-top: 1rem; font-weight: 700; color: var(--brand); }
+.err { color: var(--err); min-height: 1.4rem; }
+.note { color: var(--muted); font-size: 0.9rem; }
+a:focus-visible, input:focus-visible { outline: 3px solid #8a6d1f; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
