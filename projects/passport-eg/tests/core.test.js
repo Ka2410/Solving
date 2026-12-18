@@ -21,7 +21,7 @@ test("فروق الأيام: 90 يومًا بين ديسمبر ومارس", () =
 
 test("متابعة الصلاحية: متبقٍ بالأيام والشهور", () => {
   const info = expiryInfo("2027-09-01", "2026-12-18");
-  assert.equal(info.daysLeft, 258);
+  assert.equal(info.daysLeft, 257);
   assert.equal(info.monthsLeft, 8);
   assert.equal(info.expired, false);
 });
@@ -34,7 +34,7 @@ test("الانتهاء الماضي يُعلَّم منتهيًا", () => {
 
 test("قاعدة الستة أشهر تقبل الجواز الصالح", () => {
   assert.equal(sixMonthCheck("2027-09-01", "2026-12-18").ok, true);
-  assert.equal(sixMonthCheck("2027-09-01", "2026-12-18").validDaysAfterTravel, 258);
+  assert.equal(sixMonthCheck("2027-09-01", "2026-12-18").validDaysAfterTravel, 257);
 });
 
 test("قاعدة الستة أشهر ترفض الجواز القريب من الانتهاء", () => {
