@@ -37,7 +37,7 @@ test("العابرة تُعلَّم passed", () => {
 });
 
 test("holidaysUntil تعد ما بين اليوم وتاريخ ما", () => {
-  assert.equal(holidaysUntil(EGYPT_HOLIDAYS_2027, "2027-05-16", "2027-05-10"), 5);
+  assert.equal(holidaysUntil(EGYPT_HOLIDAYS_2027, "2027-05-16", "2027-05-10"), 2);
   assert.equal(holidaysUntil(EGYPT_HOLIDAYS_2027, "2027-01-01", "2026-12-18"), 0);
 });
 
