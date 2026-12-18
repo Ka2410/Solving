@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مولدي: احسب تكلفة الكيلووات من مولد الديزل الاحتياطي وقارنها بتعرفة كهرباء الشبكة من فاتورتك.">
+  <title>مولدي — تكلفة كهرباء المولد مقابل الشبكة</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>مولدي</h1>
+    <p class="lead">كم يكلف الكيلووات الواحد من مولدك فعليًا؟ أدخل استهلاكه وقدرته وسعر الوقود، وقارن بتعرفة الشبكة من فاتورتك.</p>
+    <p class="note" id="fuelDate"></p>
+    <div class="grid">
+      <div class="field"><label for="lph">استهلاك المولد (لتر/ساعة)</label><input type="number" id="lph" min="0" step="any" placeholder="مثال: 2"></div>
+      <div class="field"><label for="price">سعر اللتر (ج)</label><input type="number" id="price" min="0" step="any"></div>
+      <div class="field"><label for="kw">قدرة المولد (كيلووات)</label><input type="number" id="kw" min="0" step="any" placeholder="مثال: 5"></div>
+      <div class="field"><label for="load">نسبة الحمل (%، افتراضي 100)</label><input type="number" id="load" min="1" max="100" step="any"></div>
+      <div class="field"><label for="grid">تعرفة الشبكة (ج/ك.و.ه من فاتورتك)</label><input type="number" id="grid" min="0" step="any" placeholder="مثال: 2.18"></div>
+      <div class="field"><label for="hours">ساعات التشغيل المتوقعة (اختياري)</label><input type="number" id="hours" min="0" step="any" placeholder="مثال: 3"></div>
+    </div>
+    <p class="out big" id="per" aria-live="polite"></p>
+    <p class="out" id="cmp" aria-live="polite"></p>
+    <p class="out" id="hoursOut"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">الأرقام تقديرية: استهلاك الوقود يختلف بحسب الموديل ونسبة الحمل والصيانة. استخدم بيانات المولد من دفتره. كل الحسابات في متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
