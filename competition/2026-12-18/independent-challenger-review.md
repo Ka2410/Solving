@@ -113,3 +113,16 @@ Verified directly:
 ## Limits
 
 No interviews, field usage, HVAC load measurements, or local device testing were available. Source review and CI logs establish the specific test failure, not product demand or engineering accuracy. A passing CI run after the fix and a deployed Pages check remain outstanding.
+
+
+## Additional main-branch blocker discovered during this run
+
+A later push-triggered Quality run on the same starting main, [run #401](https://github.com/Ka2410/Solving/actions/runs/50256266509), also failed, but for a separate reason: repository-level `scripts/tests/project-integrity.test.mjs` reports that `projects/butagaz-eg` must define a restrictive Content Security Policy. The project-integrity suite had 6 passing tests and this one failing test. The all-project JavaScript syntax step was skipped after the test failure.
+
+This is distinct from PR #22's ACSize-EG assertion mismatch. It indicates a release-integrity issue already present on the reviewed main: the Butagaz page does not satisfy the repository's CSP requirement. The correct owner should add an appropriately restrictive page CSP consistent with the app's actual local assets and scripts, then rerun the complete suite. Do not copy a permissive policy merely to satisfy the integrity test.
+
+The two failures were independently observed:
+- PR #22 merge-ref run #400: ACSize-EG assertion mismatch.
+- Starting main push run #401: Butagaz missing restrictive CSP.
+
+The main combined commit-status endpoint returned no status records, so the workflow run results above are the direct evidence used here. No Pages deployment success for the latest main was verified.
