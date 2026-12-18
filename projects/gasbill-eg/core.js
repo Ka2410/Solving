@@ -23,9 +23,21 @@ function num(v, label, min) {
   return n;
 }
 
+function validateTiers(tiers) {
+  if (!Array.isArray(tiers) || tiers.length < 1) throw new RangeError("شرائح غير صالحة.");
+  let prev = 0;
+  for (const t of tiers) {
+    if (!Number.isFinite(t.egp) || t.egp < 0) throw new RangeError("سعر شريحة غير صالح.");
+    if (t.upTo !== null && (!Number.isFinite(t.upTo) || t.upTo <= prev)) throw new RangeError("حدود شرائح غير صالحة.");
+    prev = t.upTo === null ? prev : t.upTo;
+  }
+  return tiers;
+}
+
 // حساب تراكمي هامشي: كل شريحة تُحسب على وحداتها فقط (الاستهلاك فوق 30 لا يرفع سعر أول 30).
 export function gasBill(m3, tiers = EGYPT_GAS_2026.tiers) {
   const consumption = num(m3, "الاستهلاك: رقم غير سالب.", 0);
+  validateTiers(tiers);
   let remaining = consumption, prev = 0, total = 0;
   const rows = [];
   for (const t of tiers) {
@@ -53,7 +65,7 @@ export function unitsToNextTier(m3, tiers = EGYPT_GAS_2026.tiers) {
 }
 
 // تقدير شهري من متوسط الاستهلاك اليومي.
-export function monthlyFromDaily(dailyM3) {
+export function monthlyFromDaily(dailyM3, tiers = EGYPT_GAS_2026.tiers) {
   const d = num(dailyM3, "الاستهلاك اليومي: أكبر من صفر.", 0.0001);
-  return gasBill(d * 30);
+  return gasBill(d * 30, tiers);
 }
