@@ -126,3 +126,16 @@ The two failures were independently observed:
 - Starting main push run #401: Butagaz missing restrictive CSP.
 
 The main combined commit-status endpoint returned no status records, so the workflow run results above are the direct evidence used here. No Pages deployment success for the latest main was verified.
+
+
+## Follow-up verification — PR CI result
+
+After the card was opened, its own pull-request Quality run [#405](https://github.com/Ka2410/Solving/actions/runs/50256382720) completed with **failure**. I fetched the job log rather than inferring from the status badge:
+
+- All project-level test files reached before the repository integrity suite passed.
+- In `scripts/tests/project-integrity.test.mjs`, six tests passed and the project-entry-point integrity test failed.
+- Exact assertion: `butagaz-eg must define a restrictive Content Security Policy.`
+- The failure is the same pre-existing base-branch blocker observed in run #401, not a failing assertion in this documentation-only card.
+- The subsequent JavaScript syntax step was skipped because the test step failed.
+
+Therefore PR #23 is **not green**. Its changed file is documentation only, but the merge-ref CI cannot pass until the Butagaz CSP issue is resolved on an appropriate branch and the workflow is rerun. No local test or Pages build was run by this agent.
