@@ -97,3 +97,38 @@ Evidence: AccessMap previously used a generic dark gradient, a single undifferen
 **Screenshot inventory / limitations:** no genuine before/after screenshot exists. Live gallery and project pages were inaccessible. No browser-based 320px/1440px render, keyboard traversal, zoom, computed contrast, overflow, console, or network test is claimed. No screenshot was fabricated. The source change is limited to AccessMap and leaves all project logic untouched.
 
 **Next challenge:** inspect the ten new PR #20 products' actual UI states after the baseline test failure is resolved; prioritize the weakest dense mobile workflow rather than adding a new product or restyling the gallery globally.
+
+
+## 2026-12-18 — Butagaz-EG visual and integrity-gate refinement
+
+**Start-of-run main:** `af782704e51d971a61f4eb4b90e8657e5d207eac`. Recent main commits were three Butagaz input-integrity review notes; the latest commit changed only `COMPETITION_LOG.md`. The recursive tree contains 80+ project folders. Open PRs: #22 (ten proposed products including ACSize-EG, GasBill-EG, GemVisit, Generator-EG, HeatIndex-AR, Holidays-EG, Mokafa-EG, Mortgage-EG, Passport-EG and Train-EG) and #23 (independent review of ACSize-EG and the CI blocker). Both remain open and untouched. The latest Quality run on main (#50256266509) failed at the aggregate project-test step; no Pages run for the current main head was returned. The live gallery URL was attempted and is inaccessible to the available page reader.
+
+**Pages reviewed:** deployed gallery (inaccessible); source pages: Butagaz-EG, Qafla and CopyClean. Proposed competitor pages inspected at PR #22 head: ACSize-EG and GasBill-EG. No deployed visual state was available, so this is a source-only review.
+
+### Source-based scorecard (0–5; provisional)
+| Dimension | Butagaz before | Qafla | CopyClean |
+|---|---:|---:|---:|
+| Identity / art direction | 2 | 4 | 4 |
+| Typography | 2 | 3 | 4 |
+| Color / contrast | 3 | 4 | 4 |
+| Composition / grid | 2 | 4 | 4 |
+| Responsive source rules | 3 | 4 | 3 |
+| Original/local imagery | 0 | 1 | 1 |
+| Motion / reduced motion | 2 | 3 | 2 |
+| Interaction states | 2 | 4 | 4 |
+| Accessibility source evidence | 2 | 3 | 4 |
+| Landing / app coherence | 2 | 4 | 4 |
+
+Evidence: Butagaz previously used a narrow 44rem centered page, plain two-column fields, default-looking table and one shared visual weight for inputs and calculated outputs. Qafla has a more distinct RTL operational flow and stronger task-specific labels. CopyClean has a clearer hierarchy between editor, controls and output. PR #22's ACSize-EG uses a cool blue/white HVAC palette; GasBill-EG uses a dark navy/amber tariff palette. Those are visible source artifacts only, not deployed competitors.
+
+**Strongest challenger:** Qafla for task-specific hierarchy and operational composition. The selected weakness was Butagaz's generic calculator form, which did not make the comparison table and monthly household cost read as the primary decision artifacts.
+
+**Shipped:** `projects/butagaz-eg/styles.css` and `projects/butagaz-eg/index.html`. Butagaz now uses a kitchen-utility editorial direction: warm enamel/cream canvas `#f4eee4`, ink `#28231e`, burner-copper `#a94f24`, and restrained teal for household-energy information. Georgia is used for the display title and monthly-cost result; local system UI labels and monospace tabular numerals distinguish editable prices and quantities. The 62rem layout gives the input ledger a dark top rule and the comparison table a high-contrast header; monthly cost is visually promoted as the key result. At 680px the input grid stacks, and table cells tighten with overflow wrapping; 360px receives a further compact table rule. No decorative remote image was needed; the product is a numeric household utility. Reduced-motion disables transitions and smooth scrolling.
+
+**Integrity gate repair:** added a restrictive local-only CSP to Butagaz HTML: default deny; local scripts/styles only; local/data images; no network connections, objects, base URL changes or form submissions. Existing module script and stylesheet are local, and the page contains no inline script/style. This directly addresses the missing-CSP condition documented in PR #23 without weakening the policy. The PR itself was not changed.
+
+**Objective source checks:** confirmed the existing IDs `priceDate`, `egpS`, `kgS`, `egpL`, `kgL`, `weeklyKg`, `kgLeft`, `out`, `monthly`, `energy`, `left`, and `err` remain present; labels remain explicitly associated; the existing best-row class remains styled; the CSP permits only the referenced local module and stylesheet; 680px/360px rules and reduced-motion are present. This is static source inspection, not an executed browser test.
+
+**Limitations / screenshot inventory:** live gallery and project pages were inaccessible to the page reader. No genuine before/after screenshot is available. No actual 320px/1440px browser render, zoom, keyboard traversal, computed WCAG contrast, overflow measurement, console inspection, or network-policy browser test is claimed. The Quality run failure is pre-existing at the starting head; the precise failing test output was not exposed by the available Actions response. The new commit must be checked by exact-SHA CI and Pages before deployment is claimed.
+
+**Next challenge:** inspect the new PR #22 projects after merge; ACSize-EG's responsive calculation and GasBill-EG's tariff table are the strongest distinct visual directions to compare. Keep the open PRs untouched and do not duplicate their products.
