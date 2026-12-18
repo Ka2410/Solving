@@ -40,5 +40,5 @@ export function riskBand(hiC) {
   if (c < HI_F_THRESHOLDS_C.extremeCaution) return { band: "احتراس", advice: "مع التعرض الطويل والنشاط قد يحدث إجهاد حراري." };
   if (c < HI_F_THRESHOLDS_C.danger) return { band: "خطر كبير", advice: "احتمال إجهاد حراري وتشنجات وإنهاك مع التعرض المطول." };
   if (c < HI_F_THRESHOLDS_C.extremeDanger) return { band: "خطر", advice: "احتمال ضربة شمس مع التعرض المطول أو النشاط الشاق." };
-  return { band: "خطر بالغ", advice: "ضربة شمس وشwindow بليغ ممكن حتى مع تعرض قصير — تجنب التعرض." };
+  return { band: "خطر بالغ", advice: "ضربة شمس وشلل حراري بليغ ممكن حتى مع تعرض قصير — تجنب التعرض." };
 }

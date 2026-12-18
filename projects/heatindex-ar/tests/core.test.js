@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { heatIndexF, heatIndexC, riskBand, HI_F_THRESHOLDS_C } from "../core.js";
 
-test("قيمة مرجعية: 38°م (100.4°ف) ورطوبة 45%", () => {
+test("قيمة مرجعية: 38°م ورطوبة 45% ≈ 45.9°م (113.6°ف وفق Rothfusz)", () => {
   const hi = heatIndexC(38, 45);
-  assert.ok(hi > 51 && hi < 57, "المؤشر ≈ 54°م: " + hi.toFixed(1));
+  assert.ok(hi > 44 && hi < 48, "المؤشر ≈ 45.9°م: " + hi.toFixed(1));
 });
 
 test("الجو المعتدل يستخدم الصيغة المبسطة (أقل من 80°ف لا ينطلق الانحدار)", () => {
