@@ -33,8 +33,9 @@ test("الحكم: جديد وسليم قبل 5 سنوات", () => {
 });
 
 test("الحكم: حذر بين 5 و6 سنوات", () => {
-  const v = ageVerdict("2020", new Date("2026-06-01"));
+  const v = ageVerdict("2420", new Date("2026-01-01"));
   assert.equal(v.level, "warn");
+  assert.ok(v.years >= 5 && v.years < 6);
 });
 
 test("الحكم: استبدال بعد 6 سنوات وخطر بعد 10", () => {
