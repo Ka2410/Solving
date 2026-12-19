@@ -20,12 +20,14 @@ export function weeklyCost(packsPerDay, packPrice) {
   return p * pr * 7;
 }
 
-export function monthlyCost(packsPerDay, packPrice) {
-  return weeklyCost(packsPerDay, packPrice) * 52 / 12;
+export function yearlyCost(packsPerDay, packPrice) {
+  const p = num(packsPerDay, "عدد العبوات يوميًا: أكبر من صفر.", 0.0001);
+  const pr = num(packPrice, "سعر العبوة: أكبر من صفر.", 0.0001);
+  return p * pr * 365;
 }
 
-export function yearlyCost(packsPerDay, packPrice) {
-  return weeklyCost(packsPerDay, packPrice) * 52;
+export function monthlyCost(packsPerDay, packPrice) {
+  return yearlyCost(packsPerDay, packPrice) / 12;
 }
 
 export function multiYearCost(years, packsPerDay, packPrice) {
