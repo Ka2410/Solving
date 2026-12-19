@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="فاتورتي: أنشئ فاتورة عربية بسيطة ببنود وخصم وضريبة القيمة المضافة 14% واطبعها فورًا، كل الحسابات محلية في متصفحك.">
+  <meta name="theme-color" content="#f7f5f2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>فاتورتي — فاتورة عربية سريعة بضريبة 14%</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>فاتورتي</h1>
+    <p class="lead">فاتورة ورقية نظيفة لممول صغير أو خدمات فردية: بنود، خصم، ضريبة القيمة المضافة 14%، وإجمالي جاهز للطباعة.</p>
+    <p class="note">للمسجلين في منظومة الفاتورة الإلكترونية: استخدم بوابة مصلحة الضرائب الرسمية؛ هذه الورقة للفواتير الورقية والتباسات السريعة.</p>
+    <div class="editor">
+      <table>
+        <thead><tr><th>البند</th><th>الكمية</th><th>سعر الوحدة (ج)</th></tr></thead>
+        <tbody id="items">
+          <tr><td><input class="i-name" type="text" value="خدمة" aria-label="اسم البند"></td><td><input class="i-qty" type="number" min="0" step="any" value="1" aria-label="الكمية"></td><td><input class="i-price" type="number" min="0" step="any" aria-label="سعر الوحدة"></td></tr>
+        </tbody>
+      </table>
+      <div class="actions">
+        <button type="button" id="addRow">إضافة بند</button>
+        <div class="field"><label for="discount">خصم (%)</label><input type="number" id="discount" min="0" max="100" step="any" value="0"></div>
+      </div>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <section class="preview" id="preview" aria-label="معاينة الفاتورة">
+      <h2>فاتورة</h2>
+      <table class="invoice">
+        <thead><tr><th>البند</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <dl class="totals">
+        <div><dt>المجموع قبل الخصم</dt><dd id="subtotal"></dd></div>
+        <div id="discountRow"></div>
+        <div><dt>الصافي</dt><dd id="net"></dd></div>
+        <div><dt>ضريبة القيمة المضافة</dt><dd id="vat"></dd></div>
+        <div class="grand"><dt>الإجمالي المستحق</dt><dd id="total"></dd></div>
+      </dl>
+      <button type="button" id="print">طباعة الفاتورة</button>
+    </section>
+    <p>كل شيء يبقى في متصفحك ولا يُرسل لأي خادم؛ أعد تحميل الصفحة لمحو كل شيء.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
