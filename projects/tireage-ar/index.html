@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="عمر الإطار: اقرأ رمز DOT على جانب إطار سيارتك لمعرفة أسبوع وسنة تصنيعه وعمره، ومتى يُنصح باستبداله.">
+  <meta name="theme-color" content="#191b1e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>عمر الإطار — اقرأ رمز DOT قبل أن تشتري</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>عمر الإطار</h1>
+    <p class="lead">النقشة السليمة لا تعني إطارًا سليمًا: مادة الإطار تتقادم. أدخل رمز DOT المطبوع على جانب الإطار (ينتهي بأربعة أرقام: الأسبوع والسنة).</p>
+    <div class="grid">
+      <div class="field">
+        <label for="dot">رمز DOT (مثال: DOT B3CD ABC 3523)</label>
+        <input type="text" id="dot" inputmode="numeric" autocomplete="off" placeholder="3523">
+      </div>
+    </div>
+    <section class="results" id="card" aria-label="نتيجة العمر">
+      <p class="out big" id="age"></p>
+      <p class="out" id="made"></p>
+      <p class="out" id="verdict"></p>
+    </section>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note" id="limits"></p>
+    <p>هذا فحص عمر تقريبي مبني على إرشادات NHTSA وصانعي الإطارات، وليس فحصًا فنيًا للإطار؛ العيوب الميكانيكية تُكشف بالمعاينة. الحسابات محلية في متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
