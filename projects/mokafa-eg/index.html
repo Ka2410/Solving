@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="استحقاقي: حاسبة مكافأة نهاية الخدمة وفق قانون العمل المصري رقم 14 لسنة 2025 — نصف شهر عن كل سنة من الخمس الأولى وشهر كامل عن كل سنة تالية.">
+  <title>استحقاقي — مكافأة نهاية الخدمة (قانون 14/2025)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>استحقاقي</h1>
+    <p class="lead">كم تستحق عند نهاية خدمتك؟ أدخل آخر أجر شهري وعدد سنوات خدمتك، وستحصل على المكافأة التقديرية وفق قاعدة قانون العمل 14/2025: نصف شهر عن كل سنة من الخمس الأولى، وشهر كامل عن كل سنة تالية.</p>
+    <p class="note" id="effective"></p>
+    <div class="grid">
+      <div class="field"><label for="wage">آخر أجر شهري (ج)</label><input type="number" id="wage" min="0" step="any" placeholder="مثال: 9000"></div>
+      <div class="field"><label for="years">سنوات الخدمة (تُقبل الكسور)</label><input type="number" id="years" min="0" step="any" placeholder="مثال: 7.5"></div>
+    </div>
+    <p class="out big" id="total" aria-live="polite"></p>
+    <p class="out" id="months" aria-live="polite"></p>
+    <p class="out" id="first"></p>
+    <p class="out" id="second"></p>
+    <p class="err" role="alert" id="err"></p>
+    <div class="panel">
+      <h2>تنبيه مهم</h2>
+      <p class="note" id="note"></p>
+      <ul class="notes">
+        <li>الحساب تقديري على أساس قاعدة القانون المنشورة، ولا يُغني عن مراجعة عقدك أو استشارة مختص.</li>
+        <li>مستحقات التأمينات الاجتماعية (المعاش أو التعويض) تُصرف من الهيئة على حدة ولا تدخل هنا.</li>
+      </ul>
+    </div>
+    <p>كل الحسابات تتم في متصفحك، ولا يُرسل أي شيء إلى أي خادم.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سكني: احسب القسط الشهري للتمويل العقاري بفائدة 8% على 20 سنة كما في مبادرة الإسكان، وقارنه بإيجارك الشهري.">
+  <title>سكني — قسط التمويل العقاري مقابل الإيجار</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>سكني</h1>
+    <p class="lead">ادخل سعر الوحدة، واحصل على القسط الشهري التقديري ومبلغ التمويل وإجمالي الفوائد، وقارن القسط بإيجارك الحالي قبل اتخاذ قرار الشراء.</p>
+    <p class="note" id="note"></p>
+    <div class="grid">
+      <div class="field"><label for="price">سعر الوحدة (ج)</label><input type="number" id="price" min="0" step="any" placeholder="مثال: 1200000"></div>
+      <div class="field"><label for="down">المقدم (%)</label><input type="number" id="down" min="0" max="99" step="any"></div>
+      <div class="field"><label for="rate">الفائدة السنوية (%)</label><input type="number" id="rate" min="0" step="any"></div>
+      <div class="field"><label for="years">المدة (سنوات)</label><input type="number" id="years" min="1" step="1"></div>
+      <div class="field"><label for="rent">إيجارك الشهري الحالي (ج، اختياري)</label><input type="number" id="rent" min="0" step="any" placeholder="مثال: 5000"></div>
+    </div>
+    <p class="out big" id="monthly" aria-live="polite"></p>
+    <p class="out" id="loan" aria-live="polite"></p>
+    <p class="out" id="totals"></p>
+    <p class="out" id="rentOut"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">أرقام تقديرية بقاعدة القسط الثابت (Annuity) ولا تمثل عرضًا رسميًا؛ شروط البنك والتمويل النهائية والرسوم الإدارية والتأمينية هي الحاسم. كل الحسابات في متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

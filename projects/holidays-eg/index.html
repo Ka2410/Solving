@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="عطلتي: عدّاد العطلات الرسمية في مصر 2027 بالعد التنازلي، مع يوم الأسبوع لكل عطلة وتنبيه صريح لحالة التوقع الرسمي.">
+  <title>عطلتي — عدّاد العطلات الرسمية المصرية 2027</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>عطلتي</h1>
+    <p class="lead">كم يومًا على العطلة القادمة؟ قائمة العطلات الرسمية المصرية لعام 2027 مرتبة بالعد التنازلي، مع يوم الأسبوع لكل مناسبة.</p>
+    <p class="note" id="note"></p>
+    <p class="out" id="next" aria-live="polite"></p>
+    <p class="note" id="today"></p>
+    <table>
+      <thead><tr><th>المناسبة</th><th>التاريخ</th><th>اليوم</th><th>العدّ</th></tr></thead>
+      <tbody id="out"></tbody>
+    </table>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">الأداة تعرض التواريخ كما نُشرت في ديسمبر 2026 قبل صدور القرارات الرسمية النهائية؛ العطلات الرسمية المحسومة تصدر بقرار مجلس الوزراء. الحسابات في متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

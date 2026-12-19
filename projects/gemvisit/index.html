@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="زيارتك: احسب تكلفة زيارة المتحف المصري الكبير لكامل العائلة وفق أسعار نوفمبر 2026 قبل الحجز.">
+  <title>زيارتك — تكلفة زيارة المتحف المصري الكبير للعائلة</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>زيارتك</h1>
+    <p class="lead">كم ستكلف زيارة المتحف المصري الكبير لكامل العائلة؟ اختر عدد التذاكر في كل فئة واحصل على الإجمالي بنص جاهز للمشاركة.</p>
+    <p class="note" id="pricesDate"></p>
+    <div class="grid" id="fields"></div>
+    <table>
+      <thead><tr><th>الفئة</th><th>العدد</th><th>سعر التذكرة</th><th>الإجمالي</th></tr></thead>
+      <tbody id="out"></tbody>
+    </table>
+    <p class="out big" id="total" aria-live="polite"></p>
+    <p class="err" role="alert" id="err"></p>
+    <div class="panel">
+      <h2>نص جاهز للمشاركة</h2>
+      <p id="share" class="share"></p>
+    </div>
+    <p class="note">الأسعار للاستشارة فقط؛ أكد السعر النهائي عند الحجز الإلكتروني أو البوابة. الحسابات كلها في متصفحك بلا إرسال أي بيانات.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

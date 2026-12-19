@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="حرّي: احسب الحرارة المحسوسة (مؤشر الإجهاد الحراري) بمعادلة NOAA/NWS الرسمية واعرف تصنيف الخطر.">
+  <title>حرّي — مؤشر الإجهاد الحراري بمعادلة NOAA الرسمية</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>حرّي</h1>
+    <p class="lead">«38 درجة» قد تعني حرارة محسوسة أعلى بكتير. أدخل الحرارة والرطوبة النسبية، واعرف الحرارة المحسوسة وتصنيف الخطر بمعادلة NWS الرسمية.</p>
+    <p class="note" id="note"></p>
+    <div class="grid">
+      <div class="field"><label for="temp">درجة الحرارة (°م)</label><input type="number" id="temp" min="-60" max="70" step="any" placeholder="مثال: 38"></div>
+      <div class="field"><label for="rh">الرطوبة النسبية (%)</label><input type="number" id="rh" min="0" max="100" step="any" placeholder="مثال: 45"></div>
+    </div>
+    <p class="out big" id="hi" aria-live="polite"></p>
+    <p class="out" id="band" aria-live="polite"></p>
+    <p class="err" role="alert" id="err"></p>
+    <div class="table">
+      <h2>حدود التصنيف (بالمئوية، معتمدة من NWS)</h2>
+      <ul class="bands">
+        <li>أقل من 26.7 — عادية</li>
+        <li>26.7 إلى 32.2 — احتراس</li>
+        <li>32.2 إلى 39.4 — خطر كبير</li>
+        <li>39.4 إلى 51.1 — خطر</li>
+        <li>أكثر من 51.1 — خطر بالغ</li>
+      </ul>
+    </div>
+    <p class="note">أداة معلوماتية بلا استشارة طبية: عند أعراض ضربة شمس اطلب الرعاية الطبية فورًا. الحسابات كلها في متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
