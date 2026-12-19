@@ -132,3 +132,35 @@ Evidence: Butagaz previously used a narrow 44rem centered page, plain two-column
 **Limitations / screenshot inventory:** live gallery and project pages were inaccessible to the page reader. No genuine before/after screenshot is available. No actual 320px/1440px browser render, zoom, keyboard traversal, computed WCAG contrast, overflow measurement, console inspection, or network-policy browser test is claimed. The Quality run failure is pre-existing at the starting head; the precise failing test output was not exposed by the available Actions response. The new commit must be checked by exact-SHA CI and Pages before deployment is claimed.
 
 **Next challenge:** inspect the new PR #22 projects after merge; ACSize-EG's responsive calculation and GasBill-EG's tariff table are the strongest distinct visual directions to compare. Keep the open PRs untouched and do not duplicate their products.
+
+
+## 2026-12-19 — BankStep complaint-dossier redesign (source-inspected)
+
+Start-of-run main: 1317a36e9c99faaa9e97ad8107b437d7da8ad64d. The recursive tree contains 92 project directories. Open PRs #22, #23, #25 and #26 were observed and left untouched. PR #25 proposes ten projects; PR #26 is an independent review of the AppliancePayback test failure. Source-inspected the PR #25 Solar-EG and ExamNeed styles as challenger artifacts, not merged products.
+
+Pages attempted: the deployed gallery URL and project Pages URLs were inaccessible to the available reader. Source pages reviewed on main: BankStep, Qafla and CopyClean. PR #25 challenger styles reviewed: Solar-EG and ExamNeed. These are source inspections, not rendered browser captures.
+
+### Comparable source scorecard (0–5; provisional)
+
+| Dimension | BankStep before | BankStep after | Qafla | CopyClean |
+|---|---:|---:|---:|---:|
+| Identity / art direction | 3 | 4 | 4 | 4 |
+| Typography | 3 | 4 | 3 | 4 |
+| Color / contrast | 4 | 4 | 4 | 4 |
+| Composition / grid | 4 | 4 | 4 | 3 |
+| Responsive rules | 4 | 4 | 4 | 3 |
+| Original/local imagery | 1 | 1 | 1 | 1 |
+| Motion / reduced motion | 3 | 3 | 3 | 2 |
+| Interaction states | 3 | 4 | 4 | 4 |
+| Accessibility source evidence | 4 | 5 | 3 | 4 |
+| Landing / app coherence | 4 | 4 | 4 | 4 |
+
+Evidence: BankStep's previous mint radial-gradient, rounded green panels and generic two-column form did not visually distinguish a private complaint record from its live memo. Qafla is the strongest operational challenger for explicit task staging; CopyClean is strongest for editor/output separation. Solar-EG uses a warm contractor notebook palette and ExamNeed an exam-sheet palette; both are distinct proposals, not merged competitors. BankStep was selected because its product is a private case record and can use a legible paper-dossier language without changing the workflow.
+
+Shipped: projects/bankstep/index.html adds a keyboard skip link, main landmark target, explicit form/preview headings and panel sequence labels. projects/bankstep/styles.css replaces mint radial SaaS styling with a warm case-paper canvas, navy ink, restrained rust review accent, serif document heading, monospace memo preview, dossier stamp, clear form/preview separation, responsive single-column layout below 780px, one-column fields and full-width actions below 500px, focus-visible rings, reduced-motion support and print-only memo styling. Existing IDs, labels, app.js, engine logic, CSP and local-only processing are preserved. No image was added because the product is a text memo; a decorative illustration would add no information.
+
+Source checks: verified all six JavaScript selectors remain; #main and skip target exist; field IDs and labels are unchanged; focus-visible covers anchors, buttons and form controls; 780px/500px breakpoints and reduced-motion are present; print rules keep the memo while hiding editing controls; no remote assets or dependencies were added.
+
+Limitations / screenshot inventory: no genuine before/after screenshot is available. The deployed gallery and live Pages pages were inaccessible to the page reader. No browser test at 320px/390px/1440px, zoom, keyboard traversal, computed WCAG contrast, overflow measurement, CSP network test or console check was performed. Scores are source-level estimates only. Exact-commit CI and Pages remain required; main's latest Quality run #433 failed in the all-project test step before JavaScript checks. The specific failing assertion was not exposed by the connected job summary, so this visual-only change does not claim to repair that gate.
+
+Next visual challenger: compare PR #25 product pages after they reach main, especially Solar-EG's contractor ledger and ExamNeed's exam-sheet composition; prioritize real mobile behavior and state clarity over decorative similarity.

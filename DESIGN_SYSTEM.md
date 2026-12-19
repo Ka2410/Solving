@@ -18,3 +18,8 @@ AccessMap now uses a technical field-notebook language rather than a generic dar
 ## 2026-12-18 project identity note: Butagaz-EG
 
 Butagaz uses a household kitchen-utility editorial language, not a generic SaaS dashboard: warm enamel cream, dark stove-ink, burner copper, and a restrained energy-teal. A serif display face emphasizes the Arabic product name and monthly household-cost result; system UI remains for labels, while monospace tabular numerals clarify editable prices and weights. The input ledger is visually separated from the comparison table, and the monthly estimate is the primary output. No illustration or stock imagery is used because the task is numeric and trust-sensitive. Compact layouts stack fields below 680px and tighten the comparison table at 360px. Motion is limited to input feedback and is disabled for reduced-motion preferences. A strict local-only CSP permits only the page's local module and stylesheet; all network connections remain denied.
+
+
+## 2026-12-19 project identity note: BankStep
+
+BankStep now uses a private complaint-dossier direction: warm case-paper, navy ink, a restrained rust review marker, a serif document heading and a monospace memo preview. The form reads as the record-taking sheet while the preview reads as the exportable case note. A small CSS docket stamp supplies a product-specific mark without an image dependency. The responsive form-to-memo flow stacks below 780px, fields and actions become single-column below 500px, and print styles preserve the memo while removing editing chrome. Focus-visible and reduced-motion rules remain explicit. Local-only application logic, official-source links and CSP are preserved.
