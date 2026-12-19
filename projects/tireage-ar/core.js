@@ -15,13 +15,13 @@ function toLatinDigits(s) {
 }
 
 export function parseDot(raw) {
-  const cleaned = toLatinDigits(raw).replace(/[^0-9]/g, "");
-  if (cleaned.length === 0) return { valid: false, reason: "لم يُعثر على أرقام في الرمز." };
-  if (cleaned.length < 4) return { valid: false, reason: "الرمز أقصر من الأربعة أرقام المعيارية (أسبوع × سنة)." };
-  if (cleaned.length > 4 && cleaned.length % 2 !== 0 && cleaned.length < 7) {
-    return { valid: false, reason: "رمز غير قياسي." };
-  }
-  const tail = cleaned.slice(-4);
+  const text = toLatinDigits(raw);
+  const groups = text.match(/\d+/g);
+  if (!groups || groups.length === 0) return { valid: false, reason: "لم يُعثر على أرقام في الرمز." };
+  const last = groups[groups.length - 1];
+  if (last.length < 4) return { valid: false, reason: "المجموعة الرقمية الأخيرة أقصر من أربعة أرقام (أسبوع × سنة)." };
+  if (last.length === 5) return { valid: false, reason: "رمز غير قياسي: المجموعة الرقمية خمسة أرقام." };
+  const tail = last.slice(-4);
   const week = Number(tail.slice(0, 2));
   const year = 2000 + Number(tail.slice(2, 4));
   if (week < 1 || week > 53) return { valid: false, reason: "رقم الأسبوع خارج النطاق (1-53)." };
