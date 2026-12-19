@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نقطتي: كم أحتاج في الاختبار النهائي لأصل إلى المجموع المستهدف؟ حاسبة عربية فورية تعمل محليًا وتحسب مجموعك المتوقع أيضًا.">
+  <meta name="theme-color" content="#f6eee9">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>نقطتي — كم أحتاج في الاختبار النهائي؟</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>نقطتي</h1>
+    <p class="lead">قبل الاختبار النهائي: أدخل درجتك الحالية وهدفك ووزن النهائي، واعرف فورًا الدرجة التي تحتاجها، ومجموعك المتوقع لأي تقدير.</p>
+    <div class="grid">
+      <div class="field"><label for="current">درجتك الحالية (%)</label><input type="number" id="current" min="0" max="100" step="any"></div>
+      <div class="field"><label for="target">درجتك المستهدفة (%)</label><input type="number" id="target" min="0" max="100" step="any"></div>
+      <div class="field"><label for="weight">وزن النهائي (%)</label><input type="number" id="weight" min="0" max="100" step="any"></div>
+      <div class="field"><label for="expected">درجة النهائي المتوقعة (اختياري)</label><input type="number" id="expected" min="0" max="100" step="any"></div>
+    </div>
+    <section class="results ok" id="card" aria-label="النتيجة">
+      <p class="out big" id="required"></p>
+      <p class="out" id="message"></p>
+      <p class="out" id="projected"></p>
+    </section>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note" id="note"></p>
+    <p>كل الحسابات محلية في متصفحك دون أي اتصال.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
