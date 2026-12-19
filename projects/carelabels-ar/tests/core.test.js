@@ -9,7 +9,7 @@ test("ثوابت المعيار الموثقة", () => {
 });
 
 test("الغسيل: عادي ولطيف ولطف شديد", () => {
-  assert.match(washInstruction(40, 0).text, /عادي عند 40/);
+  assert.match(washInstruction(40, 0).text, /غسيل عادي في الآلة عند 40/);
   assert.match(washInstruction(40, 1).text, /لطيف في الآلة عند 40/);
   assert.match(washInstruction(40, 2).text, /شديد اللطف/);
 });
