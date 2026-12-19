@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="متى أبدّل؟ أدخل قدرة الجهاز القديم والجديد وساعات تشغيلهما وفرق السعر، واعرف فترة الاسترداد وقرار الاستبدال.">
+  <meta name="theme-color" content="#e8ecef">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>متى أبدّل — هل يستحق استبدال جهازك القديم؟</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>متى أبدّل</h1>
+    <p class="lead">البائع يقول "الجديد يوفر كهرباء". هنا تتحقق: أدخل القدرتين الاسميتين وساعات التشغيل وفرق السعر، واخذ القرار بالأرقام.</p>
+    <div class="grid">
+      <div class="field"><label for="oldW">قدرة الجهاز القديم (واط)</label><input type="number" id="oldW" min="0" step="any"></div>
+      <div class="field"><label for="newW">قدرة الجهاز الجديد (واط)</label><input type="number" id="newW" min="0" step="any"></div>
+      <div class="field"><label for="hours">ساعات التشغيل يوميًا</label><input type="number" id="hours" min="0" step="any"></div>
+      <div class="field"><label for="tariff">سعر الكيلووات عندك (ج)</label><input type="number" id="tariff" min="0" step="any"></div>
+      <div class="field"><label for="diff">فرق السعر بين الجهازين (ج)</label><input type="number" id="diff" min="0" step="any"></div>
+    </div>
+    <section class="results" id="card" aria-label="قرار الاستبدال">
+      <p class="out big" id="verdict"></p>
+      <p class="out" id="payback"></p>
+      <p class="out" id="oldCost"></p>
+      <p class="out" id="newCost"></p>
+      <p class="out" id="savings"></p>
+    </section>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note" id="note"></p>
+    <p>قرار تشغيلي تقديري لا يغني عن قياس الاستهلاك الفعلي، ولا يشمل تكاليف الصيانة والتبريد وتغير الأسعار مستقبلًا. كل الحسابات محلية في متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

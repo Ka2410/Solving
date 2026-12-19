@@ -1,0 +1,31 @@
+/* نقطتي — اتجاه بصري: ورقة امتحان ودفتر تصحيح؛ وردي ورقي، حبر أزرق تركوازي، أصفر تظليل. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2rem 1rem 3rem; background: #f6eee9; color: #2b3a42;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.7;
+}
+main { max-width: 40rem; margin: 0 auto; }
+h1 { font-size: 2.1rem; margin: 0 0 .3rem; color: #0f6a6a; }
+h1::after { content: ""; display: block; width: 4.5rem; height: 5px; background: #e2a33c; margin-top: .3rem; }
+.lead { color: #4f6270; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.2rem; margin: 1.2rem 0; border-top: 3px double #0f6a6a; padding-top: 1rem; }
+.field label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: .25rem; }
+.field input {
+  width: 100%; padding: .5rem .6rem; border: 1.5px solid #0f6a6a; border-radius: 4px;
+  background: #fdfaf7; color: #2b3a42; font-variant-numeric: tabular-nums;
+}
+.results { background: #fdfaf7; border: 2px solid #0f6a6a; border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
+.results.ok { border-color: #0f6a6a; }
+.results.bad { border-color: #b3402e; background: #fbeeea; }
+.out { margin: .35rem 0; }
+.out.big { font-family: Georgia, serif; font-size: 1.6rem; font-weight: 700; color: #0f6a6a; }
+.results.bad .out.big { color: #b3402e; }
+.err { color: #b3402e; font-weight: 600; min-height: 1.4em; }
+.note { color: #4f6270; font-size: .9rem; background: #fdf3d7; border-inline-start: 4px solid #e2a33c; padding: .4rem .8rem; }
+input:focus-visible, a:focus-visible { outline: 3px solid #e2a33c; outline-offset: 2px; }
+.skip { position: absolute; right: -999px; top: 0; background: #0f6a6a; color: #fff; padding: .5rem 1rem; }
+.skip:focus { right: 1rem; top: 1rem; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 1.6rem; } }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

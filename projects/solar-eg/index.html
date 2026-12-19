@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سطحي: خطة نظام طاقة شمسية منزلي بالقدرة وعدد الألواح والتكلفة التقديرية وفترة الاسترداد، تعمل محليًا في متصفحك.">
+  <meta name="theme-color" content="#f3ead8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>سطحي — خطة طاقتك الشمسية المنزلية</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>سطحي</h1>
+    <p class="lead">كم كيلووات تحتاج على السطح، وكم عدد الألواح والتكلفة التقديرية ومتى تسترد مصروفك؟ عدّل الأرقام لتناسب فاتورتك وعروض الموردين عندك.</p>
+    <div class="grid">
+      <div class="field"><label for="annualKwh">استهلاكك السنوي (ك.و.س)</label><input type="number" id="annualKwh" min="0" step="any"></div>
+      <div class="field"><label for="egpKwh">متوسط سعر الكيلووات في فاتورتك (ج)</label><input type="number" id="egpKwh" min="0" step="any"></div>
+      <div class="field"><label for="egpWatt">سعر الواط المركب (ج)</label><input type="number" id="egpWatt" min="0" step="any"></div>
+      <div class="field"><label for="yield">الإنتاج النوعي (ك.و.س/ك.و سنويًا)</label><input type="number" id="yield" min="0" step="any"></div>
+      <div class="field"><label for="panelWatts">قدرة اللوح الواحد (واط)</label><input type="number" id="panelWatts" min="1" step="any"></div>
+    </div>
+    <section class="results" aria-label="النتائج">
+      <p class="out big" id="size"></p>
+      <p class="out" id="panels"></p>
+      <p class="out" id="cost"></p>
+      <p class="out" id="prod"></p>
+      <p class="out" id="savings"></p>
+      <p class="out" id="payback"></p>
+    </section>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note" id="note"></p>
+    <p>الأرقام تقديرات للتخطيط الأولي فقط وليست عرض سعر. كل الحسابات تتم في متصفحك دون أي اتصال بالشبكة.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

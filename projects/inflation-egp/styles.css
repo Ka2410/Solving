@@ -1,0 +1,31 @@
+/* مقياس الجنيه — اتجاه بصري: ورقة نقدية عتيقة؛ كريمي، أخضر عميق، نحاسي للتحذير. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2rem 1rem 3rem; background: #f4efdf; color: #243b2c;
+  font-family: Georgia, "Times New Roman", serif; line-height: 1.8;
+}
+main { max-width: 46rem; margin: 0 auto; border: 2px solid #1e4d33; outline: 1px solid #1e4d33; outline-offset: 4px; padding: 1.5rem; }
+h1 { font-size: 2rem; margin: 0 0 .4rem; color: #1e4d33; letter-spacing: .5px; }
+.lead { color: #3f5a4a; font-style: italic; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
+.field label { display: block; font-family: "Segoe UI", Tahoma, sans-serif; font-size: .85rem; font-weight: 700; margin-bottom: .25rem; }
+.field input {
+  width: 100%; padding: .5rem .6rem; border: 1.5px solid #1e4d33; border-radius: 4px;
+  background: #fbf8ec; color: #243b2c; font-variant-numeric: tabular-nums;
+}
+.rates { border: 1.5px dashed #1e4d33; border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; }
+.rates legend { font-family: "Segoe UI", Tahoma, sans-serif; font-weight: 700; color: #1e4d33; padding: 0 .4rem; }
+.rate { display: flex; gap: .5rem; align-items: baseline; padding: .25rem 0; font-family: "Segoe UI", Tahoma, sans-serif; font-size: .85rem; }
+.rate input { accent-color: #b06a2c; }
+.results { background: #fbf8ec; border: 2px solid #1e4d33; border-radius: 6px; padding: 1rem 1.2rem; margin: 1rem 0; }
+.out { margin: .35rem 0; }
+.out.big { font-size: 1.4rem; font-weight: 700; color: #1e4d33; }
+.err { color: #8f2f1d; font-weight: 700; min-height: 1.4em; font-family: "Segoe UI", Tahoma, sans-serif; }
+.note { color: #5b6b58; font-size: .88rem; font-family: "Segoe UI", Tahoma, sans-serif; }
+input:focus-visible, a:focus-visible { outline: 3px solid #b06a2c; outline-offset: 2px; }
+.skip { position: absolute; right: -999px; top: 0; background: #1e4d33; color: #f4efdf; padding: .5rem 1rem; }
+.skip:focus { right: 1rem; top: 1rem; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } main { padding: 1rem; } }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

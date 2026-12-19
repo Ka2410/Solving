@@ -1,0 +1,30 @@
+/* كلفة الدخان — اتجاه بصري: دفتر مصاريف ورقي؛ زيتوني رمادي، أحمر طوابع، خطوط أرقام. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2rem 1rem 3rem; background: #eee8da; color: #33302a;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.7;
+}
+main { max-width: 40rem; margin: 0 auto; }
+h1 { font-size: 2rem; margin: 0 0 .3rem; color: #4a4a3a; }
+h1::after { content: ""; display: block; width: 4rem; height: 5px; background: #a33327; margin-top: .3rem; }
+.lead { color: #5b574c; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem 1rem; margin: 1.2rem 0; border-top: 3px solid #4a4a3a; padding-top: 1rem; }
+.field label { display: block; font-size: .82rem; font-weight: 700; margin-bottom: .25rem; }
+.field input {
+  width: 100%; padding: .5rem .6rem; border: 1.5px solid #8f8a7a; border-radius: 4px;
+  background: #f7f3e8; color: #33302a; font-variant-numeric: tabular-nums;
+}
+.results { background: #f7f3e8; border: 1.5px solid #8f8a7a; border-radius: 6px; padding: 1rem 1.2rem; margin: 1rem 0; position: relative; }
+.results::before { content: "دفتر المصاريف"; position: absolute; top: -0.8rem; inset-inline-start: 1rem; background: #a33327; color: #f7f3e8; font-size: .75rem; padding: .1rem .6rem; border-radius: 3px; }
+.out { margin: .35rem 0; }
+.out.big { font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700; color: #a33327; }
+.out.save { color: #3f5d3a; font-weight: 700; }
+.err { color: #a33327; font-weight: 600; min-height: 1.4em; }
+.note { color: #5b574c; font-size: .9rem; }
+input:focus-visible, a:focus-visible { outline: 3px solid #a33327; outline-offset: 2px; }
+.skip { position: absolute; right: -999px; top: 0; background: #4a4a3a; color: #eee8da; padding: .5rem 1rem; }
+.skip:focus { right: 1rem; top: 1rem; }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

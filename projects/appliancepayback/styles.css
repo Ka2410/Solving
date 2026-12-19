@@ -1,0 +1,31 @@
+/* متى أبدّل — اتجاه بصري: تقرير فني معدني؛ فولاذي رمادي، أخضر موافقة، برتقالي انتظار. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2rem 1rem 3rem; background: #e8ecef; color: #26313b;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.7;
+}
+main { max-width: 44rem; margin: 0 auto; }
+h1 { font-size: 2rem; margin: 0 0 .3rem; color: #37474f; }
+h1::after { content: ""; display: block; width: 4rem; height: 5px; background: #2e7d32; margin-top: .3rem; }
+.lead { color: #52616b; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem 1.2rem; margin: 1.2rem 0; border-top: 3px solid #37474f; padding-top: 1rem; }
+.field label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: .25rem; }
+.field input {
+  width: 100%; padding: .5rem .6rem; border: 1.5px solid #90a4ae; border-radius: 6px;
+  background: #f4f7f9; color: #26313b; font-variant-numeric: tabular-nums;
+}
+.results { background: #f4f7f9; border: 2px solid #90a4ae; border-radius: 10px; padding: 1rem 1.2rem; margin: 1rem 0; }
+.results.replace { border-color: #2e7d32; }
+.results.wait { border-color: #ef6c00; }
+.results.keep { border-color: #b0bec5; }
+.out { margin: .35rem 0; }
+.out.big { font-size: 1.35rem; font-weight: 800; color: #37474f; }
+.err { color: #a33; font-weight: 600; min-height: 1.4em; }
+.note { color: #52616b; font-size: .9rem; }
+input:focus-visible, a:focus-visible { outline: 3px solid #ef6c00; outline-offset: 2px; }
+.skip { position: absolute; right: -999px; top: 0; background: #37474f; color: #fff; padding: .5rem 1rem; }
+.skip:focus { right: 1rem; top: 1rem; }
+@media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

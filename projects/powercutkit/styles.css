@@ -1,0 +1,31 @@
+/* عزّم — اتجاه بصري: لوحة طوارئ ليلية؛ أردواز داكن، كهرمان إنذار، نص عالي التباين. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2rem 1rem 3rem; background: #14181d; color: #e8e4da;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.7;
+}
+main { max-width: 46rem; margin: 0 auto; }
+h1 { font-size: 2.1rem; margin: 0 0 .3rem; color: #f2a33c; letter-spacing: .5px; }
+h1::before { content: "⚠ "; }
+.lead { color: #c9c3b6; }
+.note { border-inline-start: 4px solid #f2a33c; padding: .4rem .8rem; background: #1d242b; font-size: .9rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1.2rem 0; }
+fieldset { border: 1.5px solid #3a4550; border-radius: 8px; padding: .6rem .8rem; margin: 0; }
+legend { color: #f2a33c; font-size: .85rem; font-weight: 700; padding: 0 .4rem; }
+.field label { display: block; font-size: .78rem; color: #b7b0a2; margin-bottom: .2rem; }
+.field input {
+  width: 100%; padding: .45rem .5rem; border: 1.5px solid #3a4550; border-radius: 6px;
+  background: #1d242b; color: #e8e4da; font-variant-numeric: tabular-nums;
+}
+.results { background: #1d242b; border: 1.5px solid #f2a33c; border-radius: 10px; padding: 1rem 1.2rem; margin: 1rem 0; }
+.out { margin: .35rem 0; }
+.out.big { font-size: 1.45rem; font-weight: 700; color: #f2a33c; }
+.err { color: #ff9d8a; font-weight: 600; min-height: 1.4em; }
+a, input:focus-visible { outline: 3px solid #f2a33c; outline-offset: 2px; }
+.skip { position: absolute; right: -999px; top: 0; background: #f2a33c; color: #14181d; padding: .5rem 1rem; }
+.skip:focus { right: 1rem; top: 1rem; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 460px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 1.6rem; } }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

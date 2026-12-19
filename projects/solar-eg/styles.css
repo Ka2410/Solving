@@ -1,0 +1,31 @@
+/* سطحي — اتجاه بصري: دفتر مقاول أسطح صحراوي؛ رمل دافئ، حبر بني، نحاس شمسي، زيتوني هادئ. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2rem 1rem 3rem; background: #f3ead8; color: #2b2118;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.7;
+}
+main { max-width: 44rem; margin: 0 auto; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2.2rem; margin: 0 0 .3rem; color: #7a4212; }
+h1::after { content: ""; display: block; width: 4.5rem; height: 4px; background: #b4651f; margin-top: .4rem; }
+.lead { color: #4a3c2c; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem 1.2rem; margin: 1.2rem 0; border-top: 3px solid #2b2118; padding-top: 1rem; }
+.field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .25rem; }
+.field input {
+  width: 100%; padding: .5rem .6rem; border: 1.5px solid #8a7355; border-radius: 6px;
+  background: #fbf6ea; color: #2b2118; font-variant-numeric: tabular-nums;
+}
+.results { background: #fbf6ea; border: 1.5px solid #b4651f; border-radius: 10px; padding: 1rem 1.2rem; margin: 1rem 0; }
+.out { margin: .35rem 0; }
+.out.big { font-family: Georgia, serif; font-size: 1.5rem; color: #7a4212; font-weight: 700; }
+.err { color: #9c2f1f; font-weight: 600; min-height: 1.4em; }
+.note { color: #5c6b3c; font-size: .9rem; }
+a, button, input:focus-visible, a:focus-visible { outline: 3px solid #b4651f; outline-offset: 2px; }
+.skip { position: absolute; right: -999px; top: 0; background: #2b2118; color: #f3ead8; padding: .5rem 1rem; }
+.skip:focus { right: 1rem; top: 1rem; }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="دليل العناية: وصف رموز العناية على ملابسك بالكلمات ونحوّلها لتعليمات عربية واضحة للغسيل والتبييض والتجفيف والكوي.">
+  <meta name="theme-color" content="#eef4f8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>دليل العناية — افهم رموز الغسيل قبل أن تفسد القطعة</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>دليل العناية</h1>
+    <p class="lead">الرموز على ملصق ملابسك صامتة. صِف ما تراه بالكلمات (حوض برقم 30، مثلث مشطوب، مربع بدائرة ونقطة…) واحصل على التعليمة العربية الصحيحة.</p>
+    <p class="note" id="example"></p>
+    <div class="grid">
+      <fieldset><legend>حوض الغسيل</legend>
+        <div class="field"><label for="washTemp">أعلى درجة مكتوبة (°م)</label>
+          <select id="washTemp"><option value="">— بدون —</option><option>30</option><option>40</option><option>50</option><option>60</option><option>70</option><option>95</option></select>
+        </div>
+        <div class="field"><label for="washBars">شرطات تحت الحوض</label>
+          <select id="washBars"><option value="0">بدون</option><option value="1">شرطة واحدة (لطيف)</option><option value="2">شرطتان (لطف شديد)</option></select>
+        </div>
+        <div class="field check"><input type="checkbox" id="handWash"><label for="handWash">الحوض يدويًا (بدون أصابع إشارة)</label></div>
+      </fieldset>
+      <fieldset><legend>المثلث (التبييض)</legend>
+        <div class="field"><label for="bleach">شكل المثلث</label>
+          <select id="bleach"><option value="">— بدون —</option><option value="allowed">مثلث فارغ</option><option value="nonChlorine">مثلث بخططين مائلين</option><option value="not">مثلث مشطوب</option></select>
+        </div>
+      </fieldset>
+      <fieldset><legend>المربع (التجفيف)</legend>
+        <div class="field"><label for="dry">داخل المربع</label>
+          <select id="dry"><option value="">— بدون —</option><option value="tumbleNormal">دائرة بنقطتين</option><option value="tumbleLow">دائرة بنقطة</option><option value="noTumble">دائرة مشطوبة</option><option value="drip">خطوط عمودية</option><option value="flat">خط أفقي</option></select>
+        </div>
+      </fieldset>
+      <fieldset><legend>المكواة</legend>
+        <div class="field"><label for="iron">عدد النقاط</label>
+          <select id="iron"><option value="">— بدون —</option><option value="0">مشطوبة (لا كي)</option><option value="1">نقطة</option><option value="2">نقطتان</option><option value="3">ثلاث نقاط</option></select>
+        </div>
+      </fieldset>
+      <fieldset><legend>الدائرة (التنظيف الجاف)</legend>
+        <div class="field"><label for="dryClean">شكل الدائرة</label>
+          <select id="dryClean"><option value="">— بدون —</option><option value="any">حرف P</option><option value="gentle">P بشرطة</option><option value="not">دائرة مشطوبة</option></select>
+        </div>
+      </fieldset>
+    </div>
+    <section class="results" aria-label="التعليمات">
+      <ul id="out"></ul>
+      <p class="out" id="warn"></p>
+      <p class="note" id="std"></p>
+    </section>
+    <p class="err" role="alert" id="err"></p>
+    <p>الأداة مرجع تعليمي مبسط لرموز ISO 3758 ولا تعيد إنتاج رموز Ginetex المرخصة؛ راجع دليل القطعة للرسوم الدقيقة. كل شيء محلي في متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
