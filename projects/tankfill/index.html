@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="خزّان: احسب سعة خزان المياه المناسب لعدد أفراد بيتك وأيام استقلالك، وكم يتبقى من المخزون وكلفة التعبئة بالتانكرة.">
+  <meta name="theme-color" content="#0f3a52">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>خزّان — خطط لمياه بيتك قبل انقطاعها</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>خزّان</h1>
+    <p class="lead">كم لترًا يحتاج بيتك يوميًا؟ وما سعة الخزان التي تكفيك يومَي انقطاع؟ وكم يتبقى في خزانك الآن؟ وكم تشفع على التانكرة سنويًا؟</p>
+    <div class="grid">
+      <div class="field"><label for="people">عدد أفراد الأسرة</label><input type="number" id="people" min="0" step="any"></div>
+      <div class="field"><label for="perPerson">نصيب الفرد (لتر/يوم)</label><input type="number" id="perPerson" min="0" step="any"></div>
+      <div class="field"><label for="autonomy">أيام الاستقلال المطلوبة</label><input type="number" id="autonomy" min="0" step="any"></div>
+      <div class="field"><label for="current">الموجود في الخزان الآن (لتر، اختياري)</label><input type="number" id="current" min="0" step="any"></div>
+      <div class="field"><label for="tanker">سعة التانكرة (لتر)</label><input type="number" id="tanker" min="0" step="any"></div>
+      <div class="field"><label for="price">سعر التعبئة الواحدة (ج، اختياري)</label><input type="number" id="price" min="0" step="any"></div>
+      <div class="field"><label for="fillsMonth">عدد التعبئات شهريًا (اختياري)</label><input type="number" id="fillsMonth" min="0" step="any"></div>
+    </div>
+    <section class="results" aria-label="النتائج">
+      <p class="out big" id="need"></p>
+      <p class="out" id="tank"></p>
+      <p class="out" id="days"></p>
+      <p class="out" id="cost"></p>
+    </section>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note" id="who"></p>
+    <p>هذا تخطيط استهلاك منزلي وليس توصية صحية لجودة مياه الشرب. كل الحسابات محلية في متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
