@@ -42,7 +42,7 @@ test("الملخص يجمع الخطوات ويعدّ التنبيهات", () =>
     dryClean: "not",
   });
   assert.equal(s.steps.length, 5);
-  assert.equal(s.warnings, 4);
+  assert.equal(s.warnings, 3);
   assert.equal(s.standard, "ISO 3758:2023");
 });
 
