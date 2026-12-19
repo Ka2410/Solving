@@ -5,11 +5,11 @@ import { requiredFinal, projectedFinal, weightedTotal } from "../core.js";
 test("الدرجة المطلوبة: 78% حاليًا وهدف 85% ووزن 40%", () => {
   const r = requiredFinal(78, 85, 40);
   assert.equal(r.feasible, true);
-  assert.ok(Math.abs(r.required - 94.5) < 1e-9);
+  assert.ok(Math.abs(r.required - 95.5) < 1e-9);
 });
 
 test("الهدف المضمون مسبقًا", () => {
-  const r = requiredFinal(90, 85, 40);
+  const r = requiredFinal(90, 50, 40);
   assert.equal(r.feasible, true);
   assert.equal(r.required, 0);
 });
@@ -49,5 +49,5 @@ test("المدخلات الرديئة ترفض", () => {
 
 test("الأرقام العربية تُقبل", () => {
   const r = requiredFinal("٧٨", "٨٥", "٤٠");
-  assert.ok(Math.abs(r.required - 94.5) < 1e-9);
+  assert.ok(Math.abs(r.required - 95.5) < 1e-9);
 });
