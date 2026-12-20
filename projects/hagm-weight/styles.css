@@ -1,0 +1,28 @@
+:root {
+  --bg: #f0f2f4; --card: #ffffff; --text: #1d2530; --muted: #566372;
+  --line: #d4dbe2; --brand: #c9541e; --slate: #37506b; --soft: #e9edf2; --err: #b3261e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+.skip { position: absolute; inset-inline-start: -9999px; }
+.skip:focus { position: static; inset-inline-start: auto; background: var(--brand); color: #fff; padding: 0.5rem 1rem; }
+main { max-width: 48rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+h1 { font-size: 1.6rem; margin: 1.25rem 0 0.25rem; border-bottom: 4px solid var(--brand); display: inline-block; padding-bottom: 0.2rem; }
+.lead { color: var(--muted); margin: 0.5rem 0 1.25rem; }
+.panel { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--slate); border-radius: 10px; padding: 1rem; }
+.grid3, .grid2 { display: grid; gap: 0.75rem; margin-bottom: 0.75rem; }
+.grid3 { grid-template-columns: 1fr 1fr 1fr; }
+.grid2 { grid-template-columns: 1fr 1fr; }
+.field label { display: block; font-weight: 600; font-size: 0.9rem; }
+input { font: inherit; width: 100%; margin-top: 0.25rem; padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; }
+.cbm { font-weight: 600; margin: 1rem 0 0.5rem; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-top: 0.5rem; }
+th, td { text-align: start; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); font-size: 0.9rem; }
+td { font-variant-numeric: tabular-nums; }
+tr.best td { background: #fdeee6; font-weight: 700; }
+.err { color: var(--err); min-height: 1.3rem; margin: 0.5rem 0; }
+.note { color: var(--muted); font-size: 0.88rem; }
+input:focus-visible, a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+@media (max-width: 700px) { .grid3 { grid-template-columns: 1fr 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } table { font-size: 0.85rem; } th, td { padding: 0.4rem 0.5rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
