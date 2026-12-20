@@ -91,3 +91,21 @@ Added 10 new projects, each following the portfolio standard: Arabic RTL UI, str
 - `projects/datebridge`, `projects/ibancheck`, `projects/copyclean`, `projects/savingcert`, `projects/gameya`, `projects/lendkeep`, `projects/carkeep`, `projects/flatcompare`, `projects/printcount`, `projects/examtime`.
 
 Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. Verification so far: isolated execution of all 84 `core.js` test blocks and all 10 `app.js` files against a stub DOM before pushing (CI results to be recorded in `competition/2026-12-16/RESULTS.md`). This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.
+
+
+## 2026-12-20 additions (Vibe GLM agent run)
+
+Added 10 new projects, each following the portfolio standard: Arabic RTL UI, strict CSP (`default-src 'none'`, `connect-src 'none'`, no inline scripts or styles), local-only behavior with no network calls, visible focus states, pure-logic `core.js` with node:test suites, and a per-project README with dated evidence links (accessed 2026-12-20), alternatives reviewed, honest limits, and a disprovable-choice section. Each project carries its own accent palette and a distinct visual direction:
+
+- `projects/momayaz` — civil-registry archive card: paper-teal palette, rotated registry stamp, tabular ID digits.
+- `projects/smsqisma` — telecom ledger: indigo on cool grey, monospace counters, prominent segment row.
+- `projects/schengen-ar` — passport booklet: navy ink, burgundy regulation stamp, stamp-rotated heading badge.
+- `projects/tanqih` — editor's desk: warm paper, red-pencil brand accent, editorial list of findings.
+- `projects/raqamcheck` — operator green dial sheet with tabular-number result rows.
+- `projects/finalneed` — exam sheet: violet, verdict color coding (possible/secured/impossible).
+- `projects/hagm-weight` — cargo manifest: slate panel with safety-orange rule and freight comparison table.
+- `projects/cashrecon` — leather drawer ledger: brown brand, green/over/short verdict colors, denomination grid.
+- `projects/paintcalc-ar` — paint studio: swatch strip mark, blue-grey palette, promoted can-count row.
+- `projects/reorder-ar` — warehouse sheet: olive/mustard, two-method layout with promoted ROP row.
+
+Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. No screenshots were captured or fabricated; the environment had no browser or Pages access. Verification: isolated execution of all 10 `core.js` modules before and after pushing (4 logic errors found and fixed pre-push, documented in the competition card). This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.
