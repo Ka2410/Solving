@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="شنجن: تحقق من قاعدة 90/180 لتصريح الإقامة القصيرة في منطقة شنجن، واحسب أقصى إقامة جديدة، محليًا وبدون حساب.">
+  <title>شنجن — قاعدة 90/180 بالعربية</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">لائحة (EU) 610/2013</p>
+    <h1>شنجن</h1>
+    <p class="lead">قاعدة الـ90/180 ليست «90 يومًا ثم عودة بعد نصف سنة»؛ إنها نافذة متحركة تنظر 180 يومًا إلى الوراء من كل يوم إقامة. أدخل رحلاتك السابقة وافهم ما تبقى لك.</p>
+    <div class="panel">
+      <label for="trips">رحلاتك السابقة (سطر لكل رحلة: تاريخ الدخول - تاريخ الخروج)</label>
+      <textarea id="trips" rows="4" placeholder="2026-03-01 - 2026-03-20&#10;2026-06-10 - 2026-07-05"></textarea>
+      <div class="grid2">
+        <div class="field">
+          <label for="check">تاريخ الفحص</label>
+          <input type="date" id="check">
+        </div>
+        <div class="field">
+          <label for="entry">تاريخ دخول مخطط (حساب أقصى إقامة)</label>
+          <input type="date" id="entry">
+        </div>
+      </div>
+    </div>
+    <table aria-label="نتيجة الحساب">
+      <tbody>
+        <tr><th scope="row">أيام مستخدمة في نافذة الـ180 يومًا</th><td id="used">—</td></tr>
+        <tr class="best"><th scope="row">أقصى إقامة جديدة من تاريخ الدخول المخطط</th><td id="plan">—</td></tr>
+        <tr><th scope="row">المتبقي اليوم (تقريبي لحظة الفحص)</th><td id="remaining">—</td></tr>
+      </tbody>
+    </table>
+    <p class="status" aria-live="polite" id="status"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المنهج: محاكاة يوماً بيوم للنافذة المتحركة (كل يوم إقامة يُفحص ضد آخر 180 يومًا) كما تعمل آلة المفوضية الأوروبية الرسمية. هذا ليس استشارة قانونية: راجع ملصق تأشيرتك، ولا تُدخل إقامات طويلة (تصاريح إقامة/تأشيرة D) فهي خارج القاعدة. المصادر: آلة المفوضية الرسمية ودليلها PDF — اطلاع 2026-12-20.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
