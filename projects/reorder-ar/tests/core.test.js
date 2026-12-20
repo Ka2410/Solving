@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { safetyAvgMax, safetyServiceLevel, daysOfCover } from "../core.js";
+
+test("المثال المرجعي: 15 يوميًا/10 أيام، أقصى 25/14 → أمان 200 وROP 350", () => {
+  const r = safetyAvgMax({ avgDaily: 15, avgLead: 10, maxDaily: 25, maxLead: 14 });
+  assert.equal(r.safety, 200);
+  assert.equal(r.rop, 350);
+});
+
+test("طريقة z: 15/10/σ3/σ2 بـz=1.65 → أمان ≈ 51.92 وROP ≈ 201.92", () => {
+  const r = safetyServiceLevel({ avgDaily: 15, leadDays: 10, sigmaDaily: 3, sigmaLead: 2, z: 1.65 });
+  assert.ok(Math.abs(r.safety - 51.92) < 0.01);
+  assert.ok(Math.abs(r.rop - 201.92) < 0.01);
+});
+
+test("بلا تشتت (σ=0) تطابق الطريقتان في الطلب المتوسط", () => {
+  const r = safetyServiceLevel({ avgDaily: 15, leadDays: 10, sigmaDaily: 0, sigmaLead: 0, z: 1.65 });
+  assert.equal(r.safety, 0);
+  assert.equal(r.rop, 150);
+});
+
+test("z خارج النطاق مرفوض", () => {
+  assert.throws(() => safetyServiceLevel({ avgDaily: 15, leadDays: 10, sigmaDaily: 1, sigmaLead: 1, z: 9 }), RangeError);
+  assert.throws(() => safetyServiceLevel({ avgDaily: 15, leadDays: 10, sigmaDaily: 1, sigmaLead: 1, z: -1 }), RangeError);
+});
+
+test("القيم السالبة مرفوضة", () => {
+  assert.throws(() => safetyAvgMax({ avgDaily: -1, avgLead: 10, maxDaily: 25, maxLead: 14 }), RangeError);
+  assert.throws(() => safetyServiceLevel({ avgDaily: 15, leadDays: 10, sigmaDaily: -1, sigmaLead: 0, z: 1 }), RangeError);
+});
+
+test("مخزون أمان سالب يُقص إلى صفر (طلب مستقر)", () => {
+  const r = safetyAvgMax({ avgDaily: 25, avgLead: 14, maxDaily: 15, maxLead: 10 });
+  assert.equal(r.safety, 0);
+  assert.equal(r.rop, 350);
+});
+
+test("daysOfCover يحسب أيام التغطية", () => {
+  assert.equal(daysOfCover(350, 15), 23.33);
+  assert.throws(() => daysOfCover(100, 0), RangeError);
+});
+
+test("z=2.33 (99%) يعطي أمانًا أكبر من z=1.65 (95%)", () => {
+  const a = safetyServiceLevel({ avgDaily: 15, leadDays: 10, sigmaDaily: 3, sigmaLead: 2, z: 1.65 });
+  const b = safetyServiceLevel({ avgDaily: 15, leadDays: 10, sigmaDaily: 3, sigmaLead: 2, z: 2.33 });
+  assert.ok(b.safety > a.safety);
+});
+
+test("مدة توريد صفرية تعطي ROP = مخزون الأمان فقط", () => {
+  const r = safetyAvgMax({ avgDaily: 15, avgLead: 0, maxDaily: 25, maxLead: 4 });
+  assert.equal(r.rop, 100);
+});
+
+test("قيم عشرية تُقبل وتُقرّب لخانتين", () => {
+  const r = safetyAvgMax({ avgDaily: 1.5, avgLead: 2.5, maxDaily: 3, maxLead: 4 });
+  assert.equal(r.rop, 8.25);
+});
