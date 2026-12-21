@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="شَنطة: هل حقيبة مدرسة طفلك أثقل من الحد الموصى به؟ قارن وزن الحقيبة بوزن الطفل وفق توصية 10-15٪ من الأكاديمية الأمريكية لطب الأطفال — محليًا.">
+  <title>شَنطة — وزن حقيبة المدرسة الآمن</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">شَنطة</p>
+    <h1>هل حقيبة طفلك فوق الحد الآمن؟</h1>
+    <p class="lead">زِن طفلك وزن حقيبته على الميزان وأدخل الرقمين، فتعرف النسبة من وزن الجسم والحد الموصى به بالكيلوجرام، وحكمًا واضحًا: ضمن الحد، حدّي، أو فوق التوصية.</p>
+    <div class="panel">
+      <div class="grid">
+        <div class="field"><label for="childKg">وزن الطفل (كجم)</label><input type="number" id="childKg" min="1" step="any" value="30"></div>
+        <div class="field"><label for="bagKg">وزن الحقيبة (كجم)</label><input type="number" id="bagKg" min="0.1" step="any" value="4"></div>
+        <div class="field"><label for="maxPct">الحد الآمن ٪</label><input type="number" id="maxPct" min="5" max="30" step="any" value="10"></div>
+        <div class="field"><label for="warnPct">حد التنبيه ٪</label><input type="number" id="warnPct" min="5" max="40" step="any" value="15"></div>
+      </div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr><th scope="row">نسبة الحقيبة من وزن الجسم</th><td id="ratio">—</td></tr>
+        <tr><th scope="row">الحد الموصى به (كجم)</th><td id="limit">—</td></tr>
+        <tr class="best"><th scope="row">الحكم</th><td id="verdict">—</td></tr>
+      </tbody>
+    </table>
+    <p class="verdict" aria-live="polite" id="msg"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المرجع: دراسة 531 طالبًا في [AAP Grand Rounds](https://publications.aap.org/aapgrandrounds/article-pdf/18/1/10/976346/10.pdf): من يشكون ألمًا متوسط نسبتهم 11.4٪، والخلاصة المنشورة ألا يتجاوز الوزن 10٪ من وزن الجسم؛ وتوصية الأكاديمية الأمريكية لطب الأطفال 10-15٪ كحد أقصى ([Children's Hospital Los Angeles](https://www.chla.org/blog/advice-experts/your-childs-backpack-too-heavy)) — اطلاع 2026-12-21. هذا إرشاد وقائي معروف وليس تشخيصًا طبيًا؛ مع شكوى ألم راجع الطبيب.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

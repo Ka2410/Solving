@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="غَياب: كم غيابًا مسموحًا؟ احسب حد الحضور لنسبة 75٪ أو ما تحدده لائحتك، وتعرف إن كنت آمنًا أو على حافة الحرمان من الامتحان — محليًا.">
+  <title>غَياب — كم غيابًا قبل الحرمان؟</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">غَياب</p>
+    <h1>كم غيابًا تبقّى لي؟</h1>
+    <p class="lead">أدخل إجمالي حصص المقرر وما حضرته من الحصص المنعقدة والمتبقية، فتعرف حد الغياب المسموح ونسبتك الحالية، وحكمًا صريحًا: آمن، أو أحضر عددًا محددًا، أو تحت الخطر.</p>
+    <div class="panel">
+      <div class="grid">
+        <div class="field"><label for="totalSessions">إجمالي حصص المقرر</label><input type="number" id="totalSessions" min="1" step="1" value="30"></div>
+        <div class="field"><label for="attended">حضرت (من المنعقدة)</label><input type="number" id="attended" min="0" step="1" value="17"></div>
+        <div class="field"><label for="remaining">حصص لم تنعقد بعد</label><input type="number" id="remaining" min="0" step="1" value="10"></div>
+        <div class="field"><label for="minPct">حد الحضور المطلوب ٪</label><input type="number" id="minPct" min="1" max="99" step="any" value="75"></div>
+      </div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr><th scope="row">نسبة حضورك الآن</th><td id="pct">—</td></tr>
+        <tr><th scope="row">حد الغياب المسموح في الفصل</th><td id="allowed">—</td></tr>
+        <tr class="best"><th scope="row">الحكم</th><td id="verdict">—</td></tr>
+      </tbody>
+    </table>
+    <p class="verdict" aria-live="polite" id="msg"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">القاعدة الشائعة في لوائح الجامعات العربية: حضور 75٪ على الأقل وإلا الحرم من الامتحان النهائي: <a href="https://dar.ksu.edu.sa/en/node/397">جامعة الملك سعود</a>، <a href="https://www.kfu.edu.sa/ar/Deans/E-Learning/Documents/RulesandRegulations/systems.html">جامعة الملك فيصل (المادة التاسعة)</a>، والشائع في الجامعات المصرية 75٪ و85٪ للثانوية العامة (<a href="https://varnda.com/eg/attendance-percentage-calculator-egypt">مراجعة اللوائح المصرية</a>) — اطلاع 2026-12-21. لائحة كليتك هي المرجع النهائي؛ النسبة قابلة للتعديل أعلاه، وبعض اللوائح تسمح برفع الحرمان استثناءً بعذر مقبول (حتى 50٪ في لائحة الملك سعود).</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
