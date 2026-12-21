@@ -1,0 +1,27 @@
+:root{--bg:#f6efe7;--card:#fffdf8;--text:#3d2c1e;--muted:#77604c;--line:#e3d3c0;--brand:#b4552d;--soft:#f4e3d2;--err:#b3261e;--ok:#1f7a3d;--warn:#8c2f39}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{position:static;inset-inline-start:auto;background:var(--brand);color:#fff;padding:.5rem 1rem}
+main{max-width:44rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+h1{font-size:1.65rem;margin:1.1rem 0 .2rem}
+h2{font-size:1.1rem;margin:.2rem 0 .6rem}
+.lead{color:var(--muted);margin:0 0 1.2rem}
+.stamp{display:inline-block;border:2px solid var(--brand);color:var(--brand);border-radius:999px;padding:.1rem .8rem;font-weight:700;margin:0 0 .6rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.6rem}
+.field label{display:block;font-weight:600;font-size:.9rem}
+input,select{font:inherit;width:100%;margin-top:.25rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+button{font:inherit;font-weight:600;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;cursor:pointer}
+button.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:.5rem}
+th,td{text-align:start;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+th{width:52%;color:var(--muted)}
+td{font-variant-numeric:tabular-nums;font-weight:600}
+tr.best td,tr.best th{background:var(--soft);font-size:1.08rem}
+.err{color:var(--err);min-height:1.2rem;margin:0}
+.note{color:var(--muted);font-size:.88rem}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

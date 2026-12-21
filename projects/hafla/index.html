@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="حَفلة: كميات الطبخ والمشروبات لعدد الضيوف (أرز، لحم، سلطة، خبز، حلويات، مشروبات) بمقادير للفرد قابلة للتعديل — محليًا في متصفحك.">
+  <title>حَفلة — كميات الطبخ لعدد الضيوف</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">حَفلة</p>
+    <h1>كم أطبخ لعدد الضيوف؟</h1>
+    <p class="lead">أدخل عدد الضيوف وعدّل مقادير الفرد إن أردت، فتحصل على جدول شراء بالكيلوجرامات واللترات، وتقدير وزن الأرز بعد الطبخ، وماء طهيه.</p>
+    <div class="panel">
+      <div class="grid2">
+        <div class="field"><label for="guests">عدد الضيوف</label><input type="number" id="guests" min="1" max="5000" step="1" value="50"></div>
+      </div>
+      <div id="items" class="grid"></div>
+    </div>
+    <table aria-label="كميات الشراء">
+      <thead><tr><th scope="col">الصنف</th><th scope="col">للفرد</th><th scope="col">الإجمالي للشراء</th></tr></thead>
+      <tbody id="out"></tbody>
+    </table>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">مقادير الفرد الافتراضية من أدلة تقديم الطعام المنشورة: أرز نحو 180 جم/شخص للوجبة الرئيسة (<a href="https://metermy.com/ar/tools/rice-per-person/">metermy</a>)، وجداول اللحوم والمقبلات والمشروبات لـ25/50/100 ضيف (<a href="https://www.almanac.com/party-planner-cooking-crowd">The Old Farmer's Almanac</a>، <a href="https://summerandcinnamon.com/how-much-food-for-25-50-75-100-guests/">summerandcinnamon</a>) — اطلاع 2026-12-21. تقديرات تخطيطية: الشهية ونوع المناسبة تغيّر الواقع، فعدّل المقادير قبل الشراء.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
