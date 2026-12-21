@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سِرّقوي: قِس قوة كلمة مرورك بالبتات محليًا في متصفحك — بلا أي إرسال أو تخزين — وفق توجيهات NIST SP 800-63B وقائمة الأنماط الضعيفة الشائعة.">
+  <title>سِرّقوي — قوة كلمة المرور محليًا بلا إرسال</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">سِرّقوي</p>
+    <h1>هل كلمة مرورك قوية فعلًا؟</h1>
+    <p class="lead">اكتب كلمة المرور وستُقاس محليًا في متصفحك: الإنتروبيا بالبتات، تجاوز الحد الأدنى 8 أحرف، والتوصية بـ15، والأنماط الضعيفة الشائعة. لا يُرسل شيء لأي خادم — تحقق من CSP في الكود.</p>
+    <div class="panel">
+      <div class="field">
+        <label for="pw">كلمة المرور (تبقى في صفحتك فقط)</label>
+        <input type="password" id="pw" autocomplete="off" spellcheck="false" placeholder="اكتب هنا…">
+      </div>
+      <div class="meter" aria-hidden="true"><span id="bar" style="width:0%"></span></div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">التقدير</th><td id="level">—</td></tr>
+        <tr><th scope="row">الإنتروبيا التقديرية</th><td id="bits">—</td></tr>
+        <tr><th scope="row">الطول / حجم المحارف</th><td id="len">—</td></tr>
+        <tr><th scope="row">الحد الأدنى 8 / الموصى 15</th><td id="pass">—</td></tr>
+      </tbody>
+    </table>
+    <div class="panel" style="margin-top:1rem">
+      <h2>ملاحظات</h2>
+      <ul id="issues"><li class="note">لا ملاحظات بعد.</li></ul>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المرجع: <a href="https://pages.nist.gov/800-63-3/sp800-63b.html">NIST SP 800-63B</a> (اطلاع 2026-12-21): الحد الأدنى إلزامي 8 أحرف، ويُستحسن قبول 64، ويُنصح برفض كلمات المرور الموجودة في قوائم المسرب. عتبات الإنتروبيا (28/36/60/128 بت) تقديرية شائعة وليست معيارًا رسميًا، والإنتروبيا تقدير لعدم يقين المهاجم لا مقياس أمان مطلقًا. الأداة لا تتحقق من قواعد الموقع الذي ستستخدم فيه الكلمة.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
