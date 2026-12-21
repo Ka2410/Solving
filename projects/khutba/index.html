@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="خُطبة: الصق نص كلامك واعرف مدته المتوقعة من عدد الكلمات وسرعة الإلقاء (120-160 كلمة/دقيقة) — محليًا في متصفحك بلا إرسال النص لأي خادم.">
+  <title>خُطبة — كم دقيقة يستغرق كلامك؟</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">خُطبة</p>
+    <h1>كم دقيقة يستغرق كلامك؟</h1>
+    <p class="lead">الصق نص خطابك أو عرضك أو مذكرة صوتك، واضبط سرعة إلقاءك، فتعرف المدة المتوقعة بدقة ثانية — قبل أن يقاطعك المنسق.</p>
+    <div class="panel">
+      <div class="field">
+        <label for="text">النص (يبقى في صفحتك فقط)</label>
+        <textarea id="text" placeholder="الصق النص هنا…"></textarea>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="wpm">سرعة الإلقاء (كلمة/دقيقة)</label><input type="number" id="wpm" min="60" max="220" step="1" value="140"></div>
+        <div class="field"><label for="budget">الحد المسموح (دقيقة، اختياري)</label><input type="number" id="budget" min="0" step="any" placeholder="مثال: 10"></div>
+      </div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr><th scope="row">عدد الكلمات</th><td id="words">—</td></tr>
+        <tr class="best"><th scope="row">المدة المتوقعة</th><td id="clock">—</td></tr>
+        <tr><th scope="row">بالثواني</th><td id="secs">—</td></tr>
+        <tr id="budgetRow" hidden><th scope="row">مقارنة بالحد المسموح</th><td id="budgetOut">—</td></tr>
+      </tbody>
+    </table>
+    <p class="verdict" aria-live="polite" id="verdict"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المعدلات المنشورة: المدى المريح للعروض نحو 120-160 كلمة/دقيقة (<a href="https://virtualspeech.com/blog/average-speaking-rate-words-per-minute">virtualspeech</a>)، و125-150 نقطة بداية (<a href="https://orai.com/blog/rate-of-speech-definition/">orai</a>)، ومثال موثق: 1050 كلمة بسرعة 140 = 7.5 دقائق (<a href="https://www.prezent.ai/blog/words-per-minute-speech">prezent</a>)؛ ودراسة Interspeech 2021 (<a href="https://www.isca-archive.org/interspeech_2021/aldholmi21_interspeech.pdf">aldholmi21</a>) تؤكد اختلاف إدراك سرعة الكلام بالعربية الفصحى — اطلاع 2026-12-21. تقدير تخطيطي: الوقفات والتفاعل مع الجمهور يضيفان وقتًا حقيقيًا.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

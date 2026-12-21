@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="دَوري: أدخل أسماء الفرق واحصل على جدول مباريات الدورة الكاملة (كل فريق يلاقي كل فريق مرة) بطريقة الدائرة، مع راحة عادلة للعدد الفردي — محليًا.">
+  <title>دَوري — جدول مباريات الدورة الكاملة</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">دَوري</p>
+    <h1>جدول دوري بين فريقك</h1>
+    <p class="lead">أدخل أسماء الفرق (سطر لكل فريق)، فتحصل على جولات الدورة الكاملة: كل فريق يلاقي كل فريق مرة واحدة، وبطاقة راحة عادلة للعدد الفردي.</p>
+    <div class="panel">
+      <div class="field">
+        <label for="teams">الفرق (اسم في كل سطر، من 2 إلى 24)</label>
+        <textarea id="teams" placeholder="الأهلي&#10;الزمالك&#10;المصري&#10;الاتحاد">الأهلي
+الزمالك
+المصري
+الاتحاد</textarea>
+      </div>
+    </div>
+    <p class="verdict" aria-live="polite" id="summary"></p>
+    <div id="rounds"></div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">الخوارزمية: طريقة الدائرة (Circle Method) الموثقة لجدولة <a href="https://en.wikipedia.org/wiki/Round-robin_tournament">دورة الكامل</a>: تثبيت فريق وتدوير البقية، وإضافة فريق وهمي للعدد الفردي (تنفيذ مرجعي في <a href="https://stackoverflow.com/questions/6648512/scheduling-algorithm-for-a-round-robin-tournament">Stack Overflow</a>) — اطلاع 2026-12-21. الأداة ترتب الجولات فقط: الأرض والتوقيت والملعب قراركم.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
