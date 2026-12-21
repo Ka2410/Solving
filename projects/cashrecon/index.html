@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="خزانتي: طابق درج النقدية نهاية الوردية (عهدة، مبيعات، منصرف، مودع، فئات) واعرف العجز أو الفائض فورًا، محليًا.">
+  <title>خزانتي — مطابقة درج النقدية</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>خزانتي</h1>
+    <p class="lead">عجز 15 جنيهًا كل وردية يصبح نحو 4000 جنيه في السنة الصامتة. طابق درجك الآن: أدخل رأس العهدة والمبيعات النقدية وما صُرف أو أودع خلال الوردية، ثم عدّ الفئات.</p>
+    <div class="panel">
+      <div class="grid4">
+        <div class="field"><label for="opening">رأس العهدة ج</label><input type="number" id="opening" min="0" step="any" placeholder="500"></div>
+        <div class="field"><label for="pos">نقدية المبيعات ج</label><input type="number" id="pos" min="0" step="any" placeholder="3200"></div>
+        <div class="field"><label for="payouts">منصرف من الدرج ج</label><input type="number" id="payouts" min="0" step="any" placeholder="0"></div>
+        <div class="field"><label for="dropped">مودع خلال الوردية ج</label><input type="number" id="dropped" min="0" step="any" placeholder="0"></div>
+      </div>
+      <h2>عدّ الفئات (عدد الورق/العملات)</h2>
+      <div id="denoms" class="denoms"></div>
+    </div>
+    <table aria-label="نتيجة المطابقة">
+      <tbody>
+        <tr><th scope="row">المعدود فعليًا</th><td id="counted">—</td></tr>
+        <tr><th scope="row">المتوقع</th><td id="expected">—</td></tr>
+        <tr class="best"><th scope="row">الفرق</th><td id="variance">—</td></tr>
+      </tbody>
+    </table>
+    <p class="verdict" aria-live="polite" id="verdict"></p>
+    <div class="actions">
+      <button type="button" id="export">صدّر JSON للسجل</button>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المنهج: المتوقع = العهدة + نقدية المبيعات − المنصرف − المودع، والفرق = المعدود − المتوقع. مطابقة الدرج اليومية هي العادة الموصى بها لالتقاط الفروق قبل أن تتكدس (nrsplus.com وaskbiz.com التي تنقل تقدير NRF لفقد النقد 1.6% — اطلاع 2026-12-20). الأداة لا تحل محل تقارير نقاط البيع، ولا ترسل أرقامك لأي مكان.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

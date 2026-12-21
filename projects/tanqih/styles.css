@@ -1,0 +1,28 @@
+:root {
+  --bg: #faf6ef; --card: #fffdf9; --text: #2b2118; --muted: #6b5d4d;
+  --line: #e3d9c8; --brand: #c23b22; --fixed: #1f7a5c; --soft: #f5ebdd; --err: #b3261e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
+.skip { position: absolute; inset-inline-start: -9999px; }
+.skip:focus { position: static; inset-inline-start: auto; background: var(--brand); color: #fff; padding: 0.5rem 1rem; }
+main { max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-size: 1.7rem; margin: 1.25rem 0 0.25rem; }
+h2 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+.lead { color: var(--muted); margin: 0 0 1.25rem; }
+.editor { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+label { font-weight: 600; }
+textarea { font: inherit; width: 100%; min-width: 0; margin-top: 0.35rem; padding: 0.6rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
+.actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+button { font: inherit; font-weight: 600; background: var(--brand); color: #fff; border: 0; border-radius: 8px; padding: 0.5rem 1.1rem; cursor: pointer; }
+button.ghost { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+button:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+.applied { color: var(--fixed); min-height: 1.4rem; margin: 0.5rem 0 0; font-size: 0.92rem; }
+ul { margin: 0; padding-inline-start: 1.25rem; }
+li { margin-bottom: 0.3rem; }
+li.clean { color: var(--fixed); list-style: none; margin-inline-start: -1.25rem; }
+.score { color: var(--muted); font-weight: 600; }
+.err { color: var(--err); min-height: 1.2rem; margin: 0.5rem 0; }
+.note { color: var(--muted); font-size: 0.88rem; }
+@media (max-width: 640px) { .actions button { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نهايتي: كم تحتاج في الامتحان النهائي؟ أدخل درجاتك وأوزانها وهدفك، واحصل على الدرجة المطلوبة بالمتوسط المرجح.">
+  <title>نهايتي — كم أحتاج في النهائي؟</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>نهايتي</h1>
+    <p class="lead">السؤال الذي يتكرر كل امتحان: «بكم أرضى في النهائي؟» أدخل درجاتك الحالية وأوزانها وهدفك، وستعرف الدرجة المطلوبة — أو أن الهدف مستحيل رياضيًا.</p>
+    <div class="panel">
+      <div id="items">
+        <div class="row">
+          <div class="field"><label>الدرجة ٪</label><input type="number" class="score" min="0" max="100" step="any" placeholder="75"></div>
+          <div class="field"><label>الوزن ٪</label><input type="number" class="weight" min="0" max="100" step="any" placeholder="30"></div>
+          <button type="button" class="remove" aria-label="حذف الصف">حذف</button>
+        </div>
+      </div>
+      <button type="button" id="add" class="ghost">+ أضف عنصرًا (كويز، مشروع، منتصف…)</button>
+      <div class="grid2">
+        <div class="field"><label for="finalWeight">وزن النهائي ٪</label><input type="number" id="finalWeight" min="1" max="99" step="any" value="40"></div>
+        <div class="field"><label for="target">هدفك في المقرر ٪</label><input type="number" id="target" min="0" max="100" step="any" value="80"></div>
+      </div>
+      <p class="hint">تذكير: مجموع أوزان عناصرك + وزن النهائي = 100.</p>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr><th scope="row">درجتك الحالية (مرجحة)</th><td id="current">—</td></tr>
+        <tr class="best"><th scope="row">المطلوب في النهائي</th><td id="need">—</td></tr>
+      </tbody>
+    </table>
+    <p class="verdict" aria-live="polite" id="verdict"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المعادلة: المطلوب = (الهدف − مجموع درجة×وزن) ÷ وزن النهائي، وهي المعادلة نفسها المستخدمة في حاسبات الدرجات القياسية (rapidtables، rogerhub — اطلاع 2026-12-20). الأداة لا تعرف نظام درجات جامعتك إن كان مختلفًا (منحنى، تقريب، حد أدنى للنجاح).</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

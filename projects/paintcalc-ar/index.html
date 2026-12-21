@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="دهاني: احسب لترات الدهان اللازمة لغرفتك (جدران وسقف، أبواب ونوافذ، طبقات وهدر) وعدد العبوات وتكلفتها، محليًا.">
+  <title>دهاني — كم لتر دهان تحتاج؟</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></p>
+    <h1>دهاني</h1>
+    <p class="lead">شراء الدهان بالتخمين يخسر مرتين: عبوات ناقصة توقف الشغل، أو فائض يتيّب في المخزن. أدخل مقاسات غرفتك واحصل على اللترات والعبوات والتكلفة.</p>
+    <div class="panel">
+      <div class="grid3">
+        <div class="field"><label for="len">الطول م</label><input type="number" id="len" min="0" step="any" placeholder="5"></div>
+        <div class="field"><label for="wid">العرض م</label><input type="number" id="wid" min="0" step="any" placeholder="4"></div>
+        <div class="field"><label for="hei">الارتفاع م</label><input type="number" id="hei" min="0" step="any" placeholder="3"></div>
+      </div>
+      <div class="grid3">
+        <div class="field"><label for="doors">أبواب (عدد)</label><input type="number" id="doors" min="0" step="1" placeholder="1"></div>
+        <div class="field"><label for="wins">نوافذ (عدد)</label><input type="number" id="wins" min="0" step="1" placeholder="2"></div>
+        <div class="field check"><label><input type="checkbox" id="ceil"> شمول السقف</label></div>
+      </div>
+      <div class="grid4">
+        <div class="field"><label for="coats">الطبقات</label><input type="number" id="coats" min="1" step="1" value="2"></div>
+        <div class="field"><label for="cov">التغطية م²/لتر</label><input type="number" id="cov" min="0" step="any" placeholder="10"></div>
+        <div class="field"><label for="waste">هدر ٪</label><input type="number" id="waste" min="0" max="100" step="any" value="10"></div>
+        <div class="field"><label for="can">حجم العبوة لتر</label><input type="number" id="can" min="0" step="any" value="5"></div>
+      </div>
+      <div class="field"><label for="price">سعر العبوة ج (اختياري)</label><input type="number" id="price" min="0" step="any" placeholder="0"></div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr><th scope="row">مساحة الجدران (بعد فتحات الأبواب والنوافذ)</th><td id="walls">—</td></tr>
+        <tr><th scope="row">مساحة العمل الكلية</th><td id="area">—</td></tr>
+        <tr><th scope="row">اللترات الصافية</th><td id="liters">—</td></tr>
+        <tr><th scope="row">مع الهدر</th><td id="waste">—</td></tr>
+        <tr class="best"><th scope="row">العبوات المطلوبة</th><td id="cans">—</td></tr>
+        <tr><th scope="row">التكلفة التقديرية</th><td id="cost">—</td></tr>
+      </tbody>
+    </table>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">التغطية المرجعية 10 م²/لتر للطبقة الواحدة (نطاق الأوراق الفنية للطلاء المائي الداخلي 9-12: edwardbulmerpaint.co.uk وcalcoi.com — اطلاع 2026-12-20). الافتراضات: الباب 1.6 م² والنافذة 1.8 م². الطبقة الأولى على معجون/أساس تستهلك أكثر؛ عدّل التغطية حسب الدهان الذي تشتريه فعلًا (الرقم على العبوة).</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

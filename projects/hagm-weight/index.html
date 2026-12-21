@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="وزنك الحجمي: احسب الوزن القابل للفوترة لشحنتك بمقامات الشحن الجوي (6000) والسريع (5000) والبري (3000) وقارنها محليًا.">
+  <title>وزنك الحجمي — مقارنة مقامات الشحن</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>وزنك الحجمي</h1>
+    <p class="lead">صندوق خفيف كبير يُفوتر كصندوق ثقيل: الشاحن يأخذ مساحته. أدخل أبعاد الكرتون ووزنه الفعلي، وقارن الوزن القابل للفوترة بين مقامات الشحن الجوي والسريع والبري قبل أن تتلقى فاتورة مفاجئة.</p>
+    <div class="panel">
+      <div class="grid3">
+        <div class="field"><label for="len">الطول سم</label><input type="number" id="len" min="0" step="any" placeholder="40"></div>
+        <div class="field"><label for="wid">العرض سم</label><input type="number" id="wid" min="0" step="any" placeholder="40"></div>
+        <div class="field"><label for="hei">الارتفاع سم</label><input type="number" id="hei" min="0" step="any" placeholder="40"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="qty">عدد القطع</label><input type="number" id="qty" min="1" step="1" value="1"></div>
+        <div class="field"><label for="act">الوزن الفعلي كجم (للكرتون الواحد)</label><input type="number" id="act" min="0" step="any" placeholder="5"></div>
+      </div>
+    </div>
+    <p class="cbm">حجم الشحنة: <strong id="cbm">—</strong></p>
+    <table aria-label="مقارنة المقامات">
+      <thead><tr><th scope="col">النوع</th><th scope="col">الحجمي كجم</th><th scope="col">القابل للفوترة</th><th scope="col">الأساس</th></tr></thead>
+      <tbody id="out"></tbody>
+    </table>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">الأرقام المرجعية: IATA 6000 للشحن الجوي العام (مكافئ 167 كجم/م³)، 5000 لشركات Express مثل DHL وFedEx وUPS، و3000-4000 شائعة للبري — حسب أدلة الشحن المحدثة 2026 (carraglobe، cargomath، gettransport — اطلاع 2026-12-20). المقام النهائي حسب عقدك مع الناقل؛ قِس أبعاد الكرتون الخارجي بعد التعبئة. التقريب لأعلى إلى أقرب نصف كيلو.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

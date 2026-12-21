@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="رسّمي: احسب مقاطع الرسائل النصية وتكلفتها. النص العربي (UCS-2) ينقص الحد إلى 70 حرفًا وتتقسم الرسالة إلى مقاطع 67 حرفًا.">
+  <title>رسّمي — عدّاد مقاطع الرسائل النصية</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>رسّمي</h1>
+    <p class="lead">لماذا رسالتك العربية «طويلة»؟ لأي حرف عربي واحد يحوّل الرسالة كاملة إلى ترميز UCS-2 فتنقص السعة من 160 إلى 70 حرفًا. احسب المقاطع والتكلفة قبل الإرسال.</p>
+    <div class="panel">
+      <label for="msg">نص الرسالة</label>
+      <textarea id="msg" rows="5" placeholder="اكتب رسالتك هنا…"></textarea>
+      <div class="field">
+        <label for="price">سعر المقطع (للتقدير، اختياري)</label>
+        <input type="number" id="price" min="0" step="any" placeholder="0">
+      </div>
+    </div>
+    <table aria-label="نتيجة التحليل">
+      <tbody>
+        <tr><th scope="row">الترميز</th><td id="enc">—</td></tr>
+        <tr><th scope="row">الوحدات المحسوبة</th><td id="units">—</td></tr>
+        <tr><th scope="row">سعة المقطع</th><td id="per">—</td></tr>
+        <tr class="best"><th scope="row">عدد المقاطع</th><td id="segs">—</td></tr>
+        <tr><th scope="row">حدود المقطع الواحد لهذا النص</th><td id="budget">—</td></tr>
+        <tr><th scope="row">التكلفة التقديرية</th><td id="cost">—</td></tr>
+      </tbody>
+    </table>
+    <p class="verdict" aria-live="polite" id="verdict"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">الأرقام من معايير GSM 03.38 وTS 23.040 كما تشرحها وثائق Twilio وarkesel (اطلاع 2026-12-20): رسالة واحدة 160 حرف GSM-7 أو 70 حرف UCS-2، وبعد التجميع 153 و67 لكل مقطع. الرموز الممتدة (€ ^ {} \ [~] |) تحسب حرفين، والإيموجي يحسب وحدتين. حسابك الفعلي يعتمد على مزوّدك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

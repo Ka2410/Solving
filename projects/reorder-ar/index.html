@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نقطة الطلب: احسب متى تعيد طلب الصنف (ROP) ومخزون الأمان بطريقتي المتوسط-الأقصى ومستوى الخدمة، محليًا وبدون حساب.">
+  <title>نقطة الطلب — متى تطلب من جديد؟</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>نقطة الطلب</h1>
+    <p class="lead">التخزين خطأان متقابلان: تطلب متأخرًا فيفقدك الزبون، أو مبكرًا فيتجمّد رأس مالك على رفوف. نقطة إعادة الطلب تجيب: «عند هذا المخزون، اطلب الآن».</p>
+    <div class="panel">
+      <h2>1) بطريقة المتوسط-الأقصى (الأبسط)</h2>
+      <div class="grid4">
+        <div class="field"><label for="avg">متوسط الطلب اليومي</label><input type="number" id="avg" min="0" step="any" placeholder="15"></div>
+        <div class="field"><label for="lead">متوسط مدة التوريد (يوم)</label><input type="number" id="lead" min="0" step="any" placeholder="10"></div>
+        <div class="field"><label for="maxDaily">أقصى طلب يومي</label><input type="number" id="maxDaily" min="0" step="any" placeholder="25"></div>
+        <div class="field"><label for="maxLead">أقصى مدة توريد (يوم)</label><input type="number" id="maxLead" min="0" step="any" placeholder="14"></div>
+      </div>
+      <table aria-label="نتيجة المتوسط-الأقصى">
+        <tbody>
+          <tr><th scope="row">مخزون الأمان</th><td id="safety1">—</td></tr>
+          <tr class="best"><th scope="row">نقطة إعادة الطلب</th><td id="rop1">—</td></tr>
+          <tr><th scope="row">التغطية عند نقطة الطلب</th><td id="cover">—</td></tr>
+        </tbody>
+      </table>
+      <h2>2) بطريقة مستوى الخدمة z (أدق، تحتاج بيانات تشتت)</h2>
+      <div class="grid4">
+        <div class="field"><label for="sigmaDaily">انحراف الطلب اليومي σ</label><input type="number" id="sigmaDaily" min="0" step="any" placeholder="3"></div>
+        <div class="field"><label for="sigmaLead">انحراف مدة التوريد σ</label><input type="number" id="sigmaLead" min="0" step="any" placeholder="2"></div>
+        <div class="field"><label for="z">z (1.65 ≈ 95%، 2.33 ≈ 99%)</label><input type="number" id="z" min="0" max="4" step="any" placeholder="1.65"></div>
+      </div>
+      <table aria-label="نتيجة مستوى الخدمة">
+        <tbody>
+          <tr><th scope="row">مخزون الأمان</th><td id="safety2">—</td></tr>
+          <tr><th scope="row">نقطة إعادة الطلب</th><td id="rop2">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المعادلات: نقطة الطلب = متوسط الطلب اليومي × مدة التوريد + مخزون الأمان؛ بطريقة المتوسط-الأقصى: مخزون الأمان = (أقصى طلب × أقصى مدة) − (متوسط الطلب × متوسط المدة) كما تشرح spscommerce وinFlow؛ وبطريقة z: z × الجذر(L×σd² + d²×σL²) — اطلاع 2026-12-20. أضف زمن دورة الطلب نفسها (إن تطلب أسبوعيًا) إلى مدة التوريد. هذه نقطة انطلاق تشغيلية، ليست ضمانًا ضد النقص.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
