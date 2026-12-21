@@ -87,3 +87,10 @@ test("fails clearly when no project contains an index.html", async () => {
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test("Pages deploy watches every gallery source asset and copied agent prompt", async () => {
+  const workflow = await readFile(new URL("../../.github/workflows/deploy-cleansheet.yml", import.meta.url), "utf8");
+  assert.match(workflow, /^      - "assets\/\*\*"$/m);
+  assert.match(workflow, /^      - "AI_COMPETITOR_AGENT\.md"$/m);
+  assert.match(workflow, /^      - "scripts\/build-pages\.mjs"$/m);
+});

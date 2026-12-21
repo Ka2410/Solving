@@ -7,6 +7,8 @@ on:
       - "CONTRIBUTING.md"
       - "CHANGELOG.md"
       - "RESEARCH_AND_IDEAS.md"
+      - "AI_COMPETITOR_AGENT.md"
+      - "assets/**"
       - "SECURITY.md"
       - "docs/**"
       - "projects/**"
