@@ -1,0 +1,23 @@
+:root {
+  --bg: #eef6fb; --card: #ffffff; --text: #14283a; --muted: #5d7891; --line: #cfe2ee;
+  --brand: #0a7ea4; --brand-soft: #ddeef8; --err: #b3261e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Tahoma, sans-serif; background: linear-gradient(180deg, #e2f0f9, #eef6fb); color: var(--text); line-height: 1.65; }
+.skip { position: absolute; inset-inline-start: -9999px; }
+.skip:focus { position: static; inset-inline-start: auto; background: var(--brand); color: #fff; padding: 0.5rem 1rem; }
+main { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+h1 { font-size: 1.5rem; color: var(--brand); margin: 1.2rem 0 0.25rem; }
+.lead { color: var(--muted); margin-bottom: 1rem; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.field label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.field.check label { display: flex; gap: 0.5rem; align-items: center; font-weight: 500; }
+input, select { font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); width: 100%; }
+.field.check input[type="checkbox"] { width: auto; }
+.out { margin-top: 1rem; font-weight: 600; }
+.out.big { font-size: 1.2rem; color: var(--brand); }
+.err { color: var(--err); min-height: 1.4rem; }
+.note { color: var(--muted); font-size: 0.9rem; }
+input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #8a6d1f; outline-offset: 2px; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مكيفي: حدد مقاس مكيّف غرفتك بالـBTU (القاعدة المعيارية 20 BTU/قدم مربع) واحسب تكلفة تشغيله اليومية والشهرية.">
+  <title>مكيفي — مقاس المكيف بالـBTU وتكلفة تشغيله</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>مكيفي</h1>
+    <p class="lead">مكيّف أصغر من اللازم ينهك نفسه ولا يبرد، وأكبر من اللازم يستهلك أكثر ويرطب أسوأ. حدد المقاس الصحيح بالـBTU وتكلفة تشغيله.</p>
+    <p class="note" id="tariffNote"></p>
+    <div class="grid">
+      <div class="field"><label for="area">مساحة الغرفة (م²)</label><input type="number" id="area" min="0" step="any" placeholder="مثال: 20"></div>
+      <div class="field"><label for="sun">التعرض للشمس</label>
+        <select id="sun">
+          <option value="average">متوسط</option>
+          <option value="sunny">مشمسة جدًا (+10%)</option>
+          <option value="shaded">مظللة جدًا (-10%)</option>
+        </select>
+      </div>
+      <div class="field"><label for="occupants">عدد الأشخاص المعتاد</label><input type="number" id="occupants" min="1" step="1" value="2"></div>
+      <div class="field check"><label for="kitchen"><input type="checkbox" id="kitchen"> الغرفة مرتبطة بمطبخ (+4000 BTU)</label></div>
+      <div class="field"><label for="eer">معامل الكفاءة EER (من الملصق، اختياري)</label><input type="number" id="eer" min="0" step="any" placeholder="مثال: 10"></div>
+      <div class="field"><label for="hours">ساعات التشغيل اليومية (اختياري)</label><input type="number" id="hours" min="0" step="any" placeholder="مثال: 8"></div>
+      <div class="field"><label for="tariff">تعرفة الكهرباء (ج/ك.و.ه، اختياري)</label><input type="number" id="tariff" min="0" step="any" placeholder="مثال: 2.18"></div>
+    </div>
+    <p class="out big" id="size" aria-live="polite"></p>
+    <p class="out" id="detail"></p>
+    <p class="out" id="cost" aria-live="polite"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">الأداة تتبع القاعدة المعيارية المنشورة (~20 BTU/قدم²) وهي مناسبة للغرف المسكونية بأسقف معتادة؛ الأحمال الهندسية الدقيقة (Manual J أو ما يعادلها) تبقى المرجع للتكييف المركزي. الحسابات كلها في متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

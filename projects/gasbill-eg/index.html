@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="غازي: احسب فاتورة الغاز الطبيعي المنزلي بالشرائح (6 و8 و12 جنيهًا للمتر المكعب) قبل وصولها.">
+  <title>غازي — فاتورة الغاز الطبيعي المنزلي بالشرائح</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <h1>غازي</h1>
+    <p class="lead">أدخل قراءة استهلاك الشهر بالمتر المكعب، واحسب فاتورة الغاز الطبيعي المنزلي بالشرائح قبل صدورها، واعرف كم يفصلك عن الشريحة الأغلى.</p>
+    <p class="note" id="ratesDate"></p>
+    <div class="grid">
+      <div class="field"><label for="m3">استهلاك الشهر (م³)</label><input type="number" id="m3" min="0" step="any" placeholder="مثال: 45"></div>
+      <div class="field"><label for="daily">استهلاك يومي تقديري (م³، اختياري)</label><input type="number" id="daily" min="0" step="any" placeholder="مثال: 1.5"></div>
+    </div>
+    <details class="rates">
+      <summary>تعديل أسعار الشرائح (ج/م³)</summary>
+      <div class="grid">
+        <div class="field"><label for="rate1">حتى 30 م³</label><input type="number" id="rate1" min="0" step="any"></div>
+        <div class="field"><label for="rate2">أكثر من 30 حتى 60 م³</label><input type="number" id="rate2" min="0" step="any"></div>
+        <div class="field"><label for="rate3">أكثر من 60 م³</label><input type="number" id="rate3" min="0" step="any"></div>
+      </div>
+    </details>
+    <table>
+      <thead><tr><th>الشريحة</th><th>الوحدات</th><th>السعر</th><th>القيمة</th></tr></thead>
+      <tbody id="out"></tbody>
+    </table>
+    <p class="out big" id="total" aria-live="polite"></p>
+    <p class="out" id="next" aria-live="polite"></p>
+    <p class="out" id="dailyOut"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">الأداة تحسب قيمة الاستهلاك بالشرائح فقط ولا تشمل رسوم اشتراك أو ضرائب أو متأخرات قد تظهر في الفاتورة الرسمية. كل الحسابات في متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
