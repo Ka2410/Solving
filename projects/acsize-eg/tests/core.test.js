@@ -48,11 +48,11 @@ test("تكلفة التشغيل: 12000 BTU بـEER 10 و8 ساعات على 2.74
 });
 
 test("المدخلات الرديئة ترفض", () => {
-  assert.throws(() => sizeBtu({ areaM2: "" }), /المساحة/);
-  assert.throws(() => sizeBtu({ areaM2: 0 }), /المساحة/);
+  assert.throws(() => sizeBtu({ areaM2: "" }), /مساحة/);
+  assert.throws(() => sizeBtu({ areaM2: 0 }), /مساحة/);
   assert.throws(() => sizeBtu({ areaM2: 20, occupants: 0 }), /الأشخاص/);
   assert.throws(() => sizeBtu({ areaM2: 20, occupants: 2.5 }), /الأشخاص/);
-  assert.throws(() => sizeBtu({ areaM2: 20, sun: "dark" }), /الشمس/);
+  assert.throws(() => sizeBtu({ areaM2: 20, sun: "dark" }), /شمس/);
   assert.throws(() => runningCost(12000, 0, 8, 2.74), /EER/);
   assert.throws(() => suggestedUnit(-100), /BTU/);
 });

@@ -26,7 +26,7 @@ test("الدخل الشهري من سعر معين", () => {
 
 test("الهامش الصفري يعطي الحد الأدنى المجرد", () => {
   const r = hourlyRate({ targetMonthly: 9200, monthlyCosts: 0, weeksPerYear: 46, hoursPerWeek: 20, bufferPct: 0 });
-  assert.equal(r.rate, 10);
+  assert.equal(r.rate, 120);
 });
 
 test("أسابيع العمل خارج 1-52 مرفوضة", () => {

@@ -54,5 +54,6 @@ test("مدة توريد صفرية تعطي ROP = مخزون الأمان فقط
 
 test("قيم عشرية تُقبل وتُقرّب لخانتين", () => {
   const r = safetyAvgMax({ avgDaily: 1.5, avgLead: 2.5, maxDaily: 3, maxLead: 4 });
-  assert.equal(r.rop, 8.25);
+  assert.equal(r.safety, 8.25);
+  assert.equal(r.rop, 12);
 });

@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { categoryDescriptions, categoryFor, categoryIcons, describeProject } from "./project-catalog.mjs";
 
 const root = process.cwd();
 const projectsRoot = path.join(root, "projects");
@@ -14,14 +15,6 @@ const esc = value => String(value).replace(/[&<>"']/g, char => ({
 const themeHue = slug => [...slug].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 360, 17);
 const decodeHtml = value => String(value).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 const jsonForHtml = value => JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
-const categoryFor = slug => {
-  if (["accessmap", "contrastlab", "uploadready"].includes(slug)) return "Design & accessibility";
-  if (["arabic-rescue", "bankstep", "billsplit", "claimflow", "date-label-guide", "networktrail", "packvalue", "quotekit", "receiptvault-lite", "stamp-my-copy"].includes(slug)) return "Everyday life";
-  if (["qafla", "hassalty", "shoppilot", "fixdesk"].includes(slug)) return "Small business";
-  if (["cleansheet", "csv-sentinel", "dataport", "json-lens", "policydiff", "tableforge", "textdiff"].includes(slug)) return "Files & information";
-  if (["bugpack", "commitsmith", "cronpilot", "envdoctor", "envshield", "launchcheck", "opsrunbook", "queryguard", "restoreproof", "schemasentry", "tokenlens", "zipsharecheck"].includes(slug)) return "Developer tools";
-  return "Useful tools";
-};
 const projectIcons = {
   accessmap: "♿", accidentpack: "🚗", "arabic-rescue": "ع", bankstep: "🏦", basketlog: "🧺",
   billsplit: "÷", bugpack: "🐞", buildingfund: "🏢", "chat-evidence": "💬", chequebook: "🧾",
@@ -35,19 +28,6 @@ const projectIcons = {
   tableforge: "▦", textdiff: "⇄", tokenlens: "🔑", trustcheck: "🧭", uploadready: "🖼️",
   zipsharecheck: "🗜️",
 };
-const categoryIcons = {
-  "Design & accessibility": "◐", "Developer tools": "⌘", "Everyday life": "✦",
-  "Files & information": "▦", "Small business": "▣", "Useful tools": "✳",
-};
-const categoryDescriptions = {
-  "Design & accessibility": "Make interfaces easier to use and understand.",
-  "Developer tools": "Small utilities for safer, clearer development work.",
-  "Everyday life": "Practical help with common household and personal tasks.",
-  "Files & information": "Work with everyday data, documents, and text.",
-  "Small business": "Straightforward tools for shops and independent work.",
-  "Useful tools": "Focused utilities for recurring tasks.",
-};
-
 await rm(out, { recursive: true, force: true });
 await mkdir(path.join(out, "projects"), { recursive: true });
 await mkdir(path.join(out, "assets"), { recursive: true });
@@ -71,9 +51,7 @@ for (const dir of dirs) {
 
   const readme = await readFile(path.join(source, "README.md"), "utf8").catch(() => "");
   const title = readme.match(/^#\s+(.+)$/m)?.[1]?.trim() || dir.name;
-  const paragraph = readme.split(/\r?\n\s*\r?\n/).map(part => part.trim())
-    .find(part => part && !part.startsWith("#") && !part.startsWith("|")) || "A focused tool for a practical problem.";
-  const desc = paragraph.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_]/g, "").slice(0, 220);
+  const desc = describeProject(readme, dir.name);
   await cp(source, path.join(out, "projects", dir.name), { recursive: true });
 
   const htmlPath = path.join(out, "projects", dir.name, "index.html");

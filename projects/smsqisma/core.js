@@ -46,8 +46,7 @@ export function costEstimate(raw, pricePerSegment) {
 export function singleSegmentBudget(text) {
   const encoding = encodingFor(text);
   if (encoding === "GSM-7") {
-    const ext = [...text].filter((ch) => GSM7_EXTENSION.includes(ch)).length;
-    return LIMITS.gsmSingle - ext; // كل حرف ممتد يستهلك وحدتين
+    return LIMITS.gsmSingle - gsmUnits(text);
   }
   return LIMITS.ucsSingle;
 }

@@ -45,7 +45,7 @@ test("رسالة فارغة مرفوضة", () => {
 });
 
 test("ميزانية المقطع الواحد تراعي الرموز الممتدة", () => {
-  assert.equal(singleSegmentBudget("a€"), 158);
+  assert.equal(singleSegmentBudget("a€"), 157);
   assert.equal(singleSegmentBudget("مرحبا"), 70);
 });
 
@@ -59,5 +59,5 @@ test("تقدير التكلفة = المقاطع × السعر", () => {
 test("encodingFor يفرّق بين الحروف الأساسية والممتدة وغير المعروفة", () => {
   assert.equal(encodingFor("Hello! 123"), "GSM-7");
   assert.equal(encodingFor("^"), "GSM-7");
-  assert.equal(encodingFor("café"), "UCS-2");
+  assert.equal(encodingFor("café"), "GSM-7");
 });

@@ -25,7 +25,7 @@ test("builds a gallery from deployable project folders and escapes README conten
     assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
     assert.match(html, /A safe tool &amp; helper/);
     assert.match(html, /<select id="category"/);
-    assert.match(html, /data-category-group="Useful tools"/);
+    assert.match(html, /data-category-group="Everyday life"/);
     assert.match(html, /assets\/project-art\/alpha\.svg/);
     const projectArt = await readFile(path.join(root, "dist", "assets", "project-art", "alpha.svg"), "utf8");
     assert.match(projectArt, /product illustration/);
@@ -92,5 +92,5 @@ test("Pages deploy watches every gallery source asset and copied agent prompt", 
   const workflow = await readFile(new URL("../../.github/workflows/deploy-cleansheet.yml", import.meta.url), "utf8");
   assert.match(workflow, /^      - "assets\/\*\*"$/m);
   assert.match(workflow, /^      - "AI_COMPETITOR_AGENT\.md"$/m);
-  assert.match(workflow, /^      - "scripts\/build-pages\.mjs"$/m);
+  assert.match(workflow, /^      - "scripts\/\*\*"$/m);
 });

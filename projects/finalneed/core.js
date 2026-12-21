@@ -4,7 +4,8 @@
 // المرجع (اطلعت عليه 2026-12-20): rapidtables.com/calc/grade/grade-calculator.html وrogerhub.com/final-grade-calculator/.
 
 export function validateItems(items, finalWeight, target) {
-  if (!(finalWeight > 0 && finalWeight < 100)) throw new RangeError("وزن النهائي يجب أن يكون بين 0 و100 (حصريًا).");
+  if (!(finalWeight > 0 && finalWeight <= 100)) throw new RangeError("وزن النهائي يجب أن يكون أكبر من صفر ولا يتجاوز 100.");
+  if (finalWeight === 100 && items.length !== 0) throw new RangeError("وزن النهائي 100٪ لا يترك وزنًا لعناصر سابقة.");
   if (!(target >= 0 && target <= 100)) throw new RangeError("الهدف بين 0 و100.");
   const wsum = items.reduce((a, i) => a + i.weight, 0);
   if (Math.abs(wsum + finalWeight - 100) > 0.01) throw new RangeError("مجموع أوزان عناصرك + وزن النهائي يجب أن يساوي 100.");

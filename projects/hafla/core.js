@@ -17,8 +17,8 @@ export const DEFAULT_ITEMS = [
 ];
 
 function guestsOf(n) {
-  const g = Math.floor(Number(n));
-  if (!Number.isFinite(g) || g < 1 || g > 5000) throw new RangeError("عدد الضيوف: عدد صحيح من 1 إلى 5000.");
+  const g = Number(n);
+  if (!Number.isInteger(g) || g < 1 || g > 5000) throw new RangeError("عدد الضيوف: عدد صحيح من 1 إلى 5000.");
   return g;
 }
 

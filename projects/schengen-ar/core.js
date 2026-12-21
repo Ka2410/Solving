@@ -37,6 +37,7 @@ export function check90(trips, checkDate) {
 // أقصى إقامة ممكنة تبدأ في تاريخ الدخول، مع تجاهل الرحلات التي تنتهي بعد تاريخ الدخول.
 export function planStay(trips, entryDate) {
   const start = parseDate(entryDate);
+  if (trips.some((t) => parseDate(t.entry) <= start && parseDate(t.exit) >= start)) return 0;
   const past = trips.filter((t) => parseDate(t.exit) < start);
   for (let n = 1; n <= 180; n++) {
     const day = start + (n - 1) * DAY;

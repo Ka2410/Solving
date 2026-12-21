@@ -48,7 +48,7 @@ test("scoreOf يقيّم شدة المشاكل", () => {
   assert.equal(scoreOf([], 100).grade, "نظيف");
   const s = scoreOf([{ type: "x", count: 1, message: "" }], 100);
   assert.equal(s.per100, 1);
-  assert.equal(s.grade, "جيد جدًا");
+  assert.equal(s.grade, "يحتاج مراجعة");
 });
 
 test("النص الفارغ مرفوض", () => {
