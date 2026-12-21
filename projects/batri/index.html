@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="بَطري: احسب زمن تشغيل منظومة UPS أو الإنفرتر من حمولتك وحزمة بطارياتك، أو الأمبير-ساعة اللازمة لزمن تشغيل مطلوب — محليًا في متصفحك.">
+  <title>بَطري — زمن تشغيل UPS وإنفرتر محليًا</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">بَطري</p>
+    <h1>كم تصمد البطارية عند انقطاع الكهرباء؟</h1>
+    <p class="lead">أدخل حمولتك بالواط ومواصفات حزمة البطارية (فولت × أمبير-ساعة × عدد المسارات الموازية) وستعرف زمن التشغيل المتوقع بالدقائق — أو السعة اللازمة لزمن تحدده أنت.</p>
+    <div class="panel">
+      <h2>1) زمن التشغيل من بطارية معروفة</h2>
+      <div class="grid">
+        <div class="field"><label for="volts">جهد الحزمة (فولت)</label><input type="number" id="volts" min="1" step="any" value="12"></div>
+        <div class="field"><label for="ah">السعة (أمبير-ساعة)</label><input type="number" id="ah" min="1" step="any" value="100"></div>
+        <div class="field"><label for="parallel">مسارات موازية</label><input type="number" id="parallel" min="1" step="1" value="1"></div>
+        <div class="field"><label for="loadW">الحمولة (واط)</label><input type="number" id="loadW" min="1" step="any" value="300"></div>
+        <div class="field"><label for="efficiency">كفاءة الإنفرتر (0-1)</label><input type="number" id="efficiency" min="0.1" max="1" step="0.01" value="0.85"></div>
+        <div class="field"><label for="usable">نسبة الاستفادة (0-1)</label><input type="number" id="usable" min="0.1" max="1" step="0.01" value="0.8"></div>
+      </div>
+      <table aria-label="زمن التشغيل">
+        <tbody>
+          <tr class="best"><th scope="row">زمن التشغيل المتوقع</th><td id="runtime">—</td></tr>
+          <tr><th scope="row">بالصيغة الرقمية</th><td id="runtimeRaw">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>2) السعة المطلوبة لزمن محدد</h2>
+      <div class="grid">
+        <div class="field"><label for="wantMin">الزمن المطلوب (دقيقة)</label><input type="number" id="wantMin" min="1" step="any" value="120"></div>
+        <div class="field"><label for="volts2">جهد الحزمة (فولت)</label><input type="number" id="volts2" min="1" step="any" value="12"></div>
+        <div class="field"><label for="loadW2">الحمولة (واط)</label><input type="number" id="loadW2" min="1" step="any" value="600"></div>
+        <div class="field"><label for="eff2">كفاءة الإنفرتر (0-1)</label><input type="number" id="eff2" min="0.1" max="1" step="0.01" value="0.85"></div>
+        <div class="field"><label for="use2">نسبة الاستفادة (0-1)</label><input type="number" id="use2" min="0.1" max="1" step="0.01" value="0.8"></div>
+      </div>
+      <table aria-label="السعة المطلوبة">
+        <tbody>
+          <tr class="best"><th scope="row">الأمبير-ساعة المطلوبة</th><td id="needAh">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المعادلة: الدقائق = (V × Ah × المسارات × الكفاءة × الاستفادة × 60) ÷ الحمولة. مثال المصدر الموثق: 500 واط على 12V×9Ah بكفاءة 0.8 واستفادة 0.7 ≈ 7 دقائق (<a href="https://calcpanel.com/tools/ups-runtime">calcpanel</a>، <a href="https://www.elec-mate.com/tools/battery-backup-calculator">elec-mate: الكفاءة النموذجية 0.85-0.95</a> — اطلاع 2026-12-21). تقدير تخطيطي: معدل التفريغ والحرارة وعمر البطارية يغيرون الواقع، وليس مواصفة مصنع.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
