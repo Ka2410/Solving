@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ساعتي: احسب الحد الأدنى لسعر ساعة عملك الحر من هدف دخلك الشهري ومصاريفك وساعات الفوترة الواقعية — محليًا في متصفحك.">
+  <title>ساعتي — كم أتقاضى في ساعة العمل الحر؟</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">ساعتي</p>
+    <h1>كم أتقاضى في الساعة؟</h1>
+    <p class="lead">أدخل هدف دخلك الشهري ومصاريف عملك وعدد الساعات التي تستطيع فعلًا فوترتها، وستعرف الحد الأدنى لسعر ساعتك — لا العرض الذي تحلم به.</p>
+    <div class="panel">
+      <div class="grid">
+        <div class="field"><label for="targetMonthly">هدف الدخل الشهري (صافي)</label><input type="number" id="targetMonthly" min="0" step="any" value="8000"></div>
+        <div class="field"><label for="monthlyCosts">مصاريف العمل الشهرية</label><input type="number" id="monthlyCosts" min="0" step="any" value="1000"></div>
+        <div class="field"><label for="weeksPerYear">أسابيع العمل سنويًا</label><input type="number" id="weeksPerYear" min="1" max="52" step="1" value="46"></div>
+        <div class="field"><label for="hoursPerWeek">ساعات قابلة للفوترة أسبوعيًا</label><input type="number" id="hoursPerWeek" min="1" max="80" step="any" value="20"></div>
+        <div class="field"><label for="bufferPct">هامش أمان ٪</label><input type="number" id="bufferPct" min="0" max="100" step="any" value="15"></div>
+      </div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">الحد الأدنى لسعر الساعة</th><td id="rate">—</td></tr>
+        <tr><th scope="row">ساعات الفوترة السنوية</th><td id="hours">—</td></tr>
+        <tr><th scope="row">الحاجة السنوية (مع الهامش)</th><td id="annual">—</td></tr>
+      </tbody>
+    </table>
+    <div class="panel" style="margin-top:1rem">
+      <div class="grid2">
+        <div class="field"><label for="rateTry">جرّب سعرًا (لوحدة عملتك)</label><input type="number" id="rateTry" min="1" step="any" value="100"></div>
+      </div>
+      <p class="verdict" aria-live="polite" id="income"></p>
+    </div>
+    <p class="verdict" aria-live="polite" id="adv"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المعادلة: السعر = (الهدف + المصاريف) ÷ (الأسابيع × ساعات الفوترة)، مع هامش أمان لأن وقت العميل والإدارة غير قابل للفوترة. المصادر: <a href="https://calculatorlib.com/freelance-hourly-rate-calculator">calculatorlib</a> (المعادلة نفسها)، <a href="https://www.kalberry.com/en/us/freelancer-rate-calculator/">kalberry (2026)</a> (ساعات فوترة واقعية 25-30 أسبوعيًا وهامش 10-20٪)، <a href="https://www.contractrates.fyi/incomecalculator">contractrates (2026)</a> — اطلاع 2026-12-21. الناتج إجمالي قبل ضرائبك الشخصية، ولكل بلد نظام ضريبي مختلف.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
