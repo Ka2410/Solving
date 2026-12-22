@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="شبكتي: هل سرعة باقة الإنترنت المنزلي تكفي لاستخدام بيتك المتزامن؟ احسب الاحتياج من FCC — بلا أي إرسال.">
+  <title>شبكتي — هل سرعة إنترنتك تكفي بيتك؟ بلا إرسال</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">شبكتي</p>
+    <h1>هل سرعة باقتك تكفي بيتك فعلًا؟</h1>
+    <p class="lead">عدّد ما يجري متزامنًا في أوج الاستخدام: شاشات الفيديو، المكالمات، الألعاب. سنجمع الاحتياج من دليل FCC ونقارنه بباقتك — بلا أي إرسال ولا قياس سرعة.</p>
+    <div class="panel">
+      <div class="row"><label for="plan">سرعة باقتك (ميجابت/ثانية تنزيلًا)</label><input type="number" id="plan" min="1" step="1" value="50"></div>
+      <div class="bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+    </div>
+    <div class="panel">
+      <h2>الاستخدام المتزامن (عدد الأجهزة/الشخص)</h2>
+      <div id="acts"></div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">احتياجك المتزامن</th><td id="need">—</td></tr>
+        <tr><th scope="row">الاحتياج مع هامش 25%</th><td id="target">—</td></tr>
+      </tbody>
+    </table>
+    <div class="meter" aria-hidden="true"><span id="bar"></span></div>
+    <p class="verdict" id="verdict"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">قيم الأنشطة من <a href="https://www.fcc.gov/consumers/guides/broadband-speed-guide">دليل FCC للسرعات</a> و<a href="https://www.fcc.gov/consumers/guides/household-broadband-guide">دليل النطاق المنزلي</a> (اطلاع 2026-12-22) وقابلة للتعديل في core.js. الهامش 25% تقدير للتقلبات. الأداة تخطيط لا قياس: سرعتك الفعلية تعتمد على الشبكة والراوتر والوقت — قسها بأداة قياس عند الشك، وأسرّع تُقاس بالكابل لا الواي فاي.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
