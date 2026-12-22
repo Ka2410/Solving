@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سفرفي: كم يكلفك قبول DCC عند الدفع أو السحب بالخارج؟ قارن تكلفة الدفع بعملة المكان مقابل عملتك — بلا أي إرسال.">
+  <title>سفرفي — كلفة DCC ورسوم الدفع بالخارج بلا إرسال</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">سفرفي</p>
+    <h1>يقولونك: «بعملتك ولا بعملة المكان؟»</h1>
+    <p class="lead">هذا السؤال عند كل نقطة دفع وصراف في الخارج. أدخل المبلغ ورسوم بنكك وهامش الجهاز المعروض، وستعرف كم يكلفك اختيار عملتك (DCC) وما هامش التعادل — بلا أي إرسال.</p>
+    <div class="panel">
+      <div class="row"><label for="amount">المبلغ بعملة المكان (مثلًا 100 يورو)</label><input type="number" id="amount" min="0.01" step="0.01" value="100"></div>
+      <div class="row"><label for="foreign">رسوم معاملة أجنبية لبنكك (%)</label><input type="number" id="foreign" min="0" step="0.05" value="2.75"></div>
+      <div class="row"><label for="dcc">هامش DCC المعروض على الجهاز (%)</label><input type="number" id="dcc" min="0" step="0.1" value="5"></div>
+      <div class="row"><label for="fixed">رسوم ثابتة (سحب من صراف، بعملة المكان)</label><input type="number" id="fixed" min="0" step="0.5" value="0"></div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">التكلفة باختيار عملة المكان</th><td class="board" id="local">—</td></tr>
+        <tr><th scope="row">التكلفة باختيار عملتك (DCC)</th><td class="board" id="dcc">—</td></tr>
+        <tr><th scope="row">الفارق الزائد مقابل DCC</th><td id="extra">—</td></tr>
+        <tr><th scope="row">هامش التعادل (فوقه DCC خسارة)</th><td id="be">—</td></tr>
+      </tbody>
+    </table>
+    <div class="meter" aria-hidden="true"><span id="bar"></span></div>
+    <p class="verdict" id="verdict"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">الأداة تقارن الفروقات النسبية فقط ولا تجلب أسعار الصرف. المراجع (اطلاع 2026-12-22): صفحة <a href="https://www.visa.com/en-us/personal/travel/dynamic-currency-conversion">Visa عن DCC</a>، و<a href="https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/DCC-Guide-2025-Merchant-Version.pdf">دليل Mastercard للتجار 2025</a>، و<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R0518">لائحة الاتحاد الأوروبي (EU) 2019/518</a> التي تُلزم بإظهار الخيارين. النواتج مقارنة تقديرية لا نصيحة مالية، ورسوم بنكك الفعلية في كشف حسابك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
