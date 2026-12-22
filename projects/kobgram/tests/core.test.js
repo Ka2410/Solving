@@ -15,8 +15,9 @@ test("8 ملاعق كبيرة زبدة = نصف كوب = 114 جرام", () => {
   assert.equal(tablespoons('butter', 8), 114);
 });
 
-test("ملعقة صغيرة = 1/48 كوب", () => {
-  assert.equal(teaspoons('water', 48), 5);
+test("ملعقة صغيرة واحدة = 1/48 كوب = 5 جم ماء", () => {
+  assert.equal(teaspoons('water', 1), 5);
+  assert.equal(teaspoons('water', 48), 240);
 });
 
 test("نصف كوب عسل = 170 جرام", () => {
