@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="خبز: النسب المخبزية بالعربية — من وزن الدقيق إلى الماء والملح والخميرة، ومن العجينة المطلوبة إلى الدقيق اللازم، مع التحويل العكسي — محليًا في متصفحك.">
+  <title>خبز — النسب المخبزية بالعربية</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">خبز</p>
+    <h1>لغة الخبزِ الحقيقي: الدقيق 100%</h1>
+    <p class="lead">في النسب المخبزية يُكتب كل مكوّن كنسبة من وزن الدقيق: ترطيب 70% يعني ماء = 0.7 × دقيق. أدخل وزن دقيقك أو وزن العجينة التي تريدها، وستحصل على مكوناتك بالجرام.</p>
+    <div class="panel">
+      <h2>1) من الدقيق إلى المكونات</h2>
+      <div class="grid">
+        <div class="field"><label for="flour">الدقيق (جم)</label><input type="number" id="flour" min="1" step="any" value="500"></div>
+        <div class="field"><label for="hydration">الترطيب ٪</label><input type="number" id="hydration" min="30" max="120" step="any" value="70"></div>
+        <div class="field"><label for="salt">الملح ٪</label><input type="number" id="salt" min="0" max="5" step="any" value="2"></div>
+        <div class="field"><label for="yeast">الخميرة الفورية ٪</label><input type="number" id="yeast" min="0" max="10" step="any" value="1"></div>
+        <div class="field"><label for="oil">زيت/سمن ٪ (اختياري)</label><input type="number" id="oil" min="0" step="any" value="0"></div>
+        <div class="field"><label for="sugar">سكر/عسل ٪ (اختياري)</label><input type="number" id="sugar" min="0" step="any" value="0"></div>
+      </div>
+    </div>
+    <table aria-label="مكونات العجينة">
+      <tbody>
+        <tr class="best"><th scope="row">وزن العجينة الكلي</th><td id="totalDough">—</td></tr>
+        <tr><th scope="row">الماء</th><td id="water">—</td></tr>
+        <tr><th scope="row">الملح</th><td id="saltOut">—</td></tr>
+        <tr><th scope="row">الخميرة الفورية</th><td id="yeastOut">—</td></tr>
+        <tr><th scope="row">الزيت</th><td id="oilOut">—</td></tr>
+        <tr><th scope="row">السكر</th><td id="sugarOut">—</td></tr>
+      </tbody>
+    </table>
+    <div class="panel">
+      <h2>2) من وزن العجينة إلى الدقيق</h2>
+      <div class="grid">
+        <div class="field"><label for="targetTotal">أريد عجينة بوزن (جم)</label><input type="number" id="targetTotal" min="1" step="any" value="865"></div>
+      </div>
+      <p class="verdict" aria-live="polite" id="flourNeed"></p>
+    </div>
+    <div class="panel">
+      <h2>3) قراءة وصفة موجودة (تحويل عكسي)</h2>
+      <div class="grid">
+        <div class="field"><label for="wFlour">دقيق الوصفة (جم)</label><input type="number" id="wFlour" min="1" step="any" value="500"></div>
+        <div class="field"><label for="wWater">ماء الوصفة (جم)</label><input type="number" id="wWater" min="0" step="any" value="350"></div>
+        <div class="field"><label for="wSalt">ملح الوصفة (جم)</label><input type="number" id="wSalt" min="0" step="any" value="10"></div>
+      </div>
+      <p class="verdict" aria-live="polite" id="readOut"></p>
+    </div>
+    <p class="verdict" aria-live="polite" id="adv"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">الأوزان بالجرام. المصادر: <a href="https://www.kingarthurbaking.com/pro/reference/bakers-percentage">King Arthur Baking</a> (تعريف النسب المخبزية)، <a href="https://formulafactory.tools/cooking-calculators/bread-recipe-calculator/">FormulaFactory</a> (ترطيب ~60% ساندوتش و~70% فنّي و75-80% تشاباتا؛ ملح ~2% وخميرة ~1%)، <a href="https://breadhydration.com/blog/bakers-percentage-complete-reference/">BreadHydration</a> — اطلاع 2026-12-23. النسب نقطة بداية: الدقيق والجو المحليان يغيّران الماء المطلوب.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
