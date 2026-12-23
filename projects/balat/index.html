@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="بلاط: احسب عدد قطع وصناديق البلاط المطلوبة من مساحة الأرضية وحجم البلاطة ونسبة الهدر المناسبة لنمط التركيب — محليًا في متصفحك.">
+  <title>بلاط — كم صندوق بلاط تحتاج؟</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">بلاط</p>
+    <h1>كم صندوق بلاط تحتاج؟</h1>
+    <p class="lead">مساحة الأرضية وحجم البلاطة لا يكفيان: القطع والتكسير يأكلان جزءًا من الطلب. أدخل القياسات واختر نسبة الهدر المناسبة لنمطك، وستعرف القطع والصناديق والكلفة.</p>
+    <div class="panel">
+      <div class="grid">
+        <div class="field"><label for="roomW">عرض الأرضية (م)</label><input type="number" id="roomW" min="0.01" step="any" value="4"></div>
+        <div class="field"><label for="roomL">طول الأرضية (م)</label><input type="number" id="roomL" min="0.01" step="any" value="5"></div>
+        <div class="field"><label for="tileWcm">عرض البلاطة (سم)</label><input type="number" id="tileWcm" min="1" step="any" value="60"></div>
+        <div class="field"><label for="tileLcm">طول البلاطة (سم)</label><input type="number" id="tileLcm" min="1" step="any" value="60"></div>
+        <div class="field"><label for="wastePct">نسبة الهدر ٪</label>
+          <select id="wastePct">
+            <option value="10" selected>10 — تثبيت مستقيم</option>
+            <option value="15">15 — قطع قُطري</option>
+            <option value="20">20 — مبتدئ أو قص كثير</option>
+          </select>
+        </div>
+        <div class="field"><label for="perBox">قطع في الصندوق</label><input type="number" id="perBox" min="0" step="1" value="8"></div>
+        <div class="field"><label for="pricePerBox">سعر الصندوق</label><input type="number" id="pricePerBox" min="0" step="any" value="250"></div>
+      </div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">الصناديق المطلوبة</th><td id="boxes">—</td></tr>
+        <tr><th scope="row">عدد القطع (مع الهدر)</th><td id="pieces">—</td></tr>
+        <tr><th scope="row">القطع النظرية قبل الهدر</th><td id="piecesExact">—</td></tr>
+        <tr><th scope="row">مساحة الأرضية</th><td id="area">—</td></tr>
+        <tr><th scope="row">مساحة البلاطة</th><td id="tileArea">—</td></tr>
+        <tr><th scope="row">الكلفة التقديرية</th><td id="cost">—</td></tr>
+      </tbody>
+    </table>
+    <p class="verdict" aria-live="polite" id="adv"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">نصيحة متداولة في الأدلة: اطلب صندوقًا إضافيًا فوق الحساب لأضرار النقل، واحتفظ بفائض للإصلاحات لاحقًا — دفعات الإنتاج الجديدة تختلف في اللون. المصادر: <a href="https://tilecalculator.us/blog/how-much-extra-tile-should-you-buy">tilecalculator.us</a> (10% مستقيم، 15% قطري، 15-20% مبتدئ)، <a href="https://diycalclab.com/guides/tile-waste-factor-explained/">DIYCalcLab (2026-10)</a>، <a href="https://tileprocalculator.com/guides/tile-waste-calculator">TilePro Calculator</a> — اطلاع 2026-12-23. نسبة الهدر تقدير مهني لا قياس لموقعك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

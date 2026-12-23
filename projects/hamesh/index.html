@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="هامش: هل تقصد هامش الربح أم التوصيف؟ الفرق بين المفهومين، سعر الهامش المستهدف، والفخ الشائع الذي يفقدك ربحك — محليًا في متصفحك.">
+  <title>هامش — هل تقصد الهامش أم التوصيف؟</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">هامش</p>
+    <h1>40% توصيفًا ليست 40% هامشًا</h1>
+    <p class="lead">أكثر خطأ تسعير يقتل ربح المتاجر الصغيرة: الخلط بين هامش الربح والتوصيف. حسب الاثنين معًا، واحسب السعر الذي يحقق الهامش الذي تريده فعلًا.</p>
+    <div class="panel">
+      <h2>1) من التكلفة والسعر</h2>
+      <div class="grid">
+        <div class="field"><label for="cost">تكلفة الوحدة</label><input type="number" id="cost" min="0.01" step="any" value="60"></div>
+        <div class="field"><label for="price">سعر البيع</label><input type="number" id="price" min="0.01" step="any" value="100"></div>
+      </div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">هامش الربح (من السعر)</th><td id="margin">—</td></tr>
+        <tr><th scope="row">التوصيف (من التكلفة)</th><td id="markup">—</td></tr>
+        <tr><th scope="row">الربح لكل وحدة</th><td id="profit">—</td></tr>
+      </tbody>
+    </table>
+    <div class="panel">
+      <h2>2) السعر الذي يحقق الهامش المستهدف</h2>
+      <div class="grid">
+        <div class="field"><label for="cost2">تكلفة الوحدة</label><input type="number" id="cost2" min="0.01" step="any" value="70"></div>
+        <div class="field"><label for="targetMargin">الهامش المستهدف ٪</label><input type="number" id="targetMargin" min="1" max="99" step="any" value="30"></div>
+      </div>
+      <p class="verdict ok" aria-live="polite" id="marginPrice"></p>
+    </div>
+    <div class="panel">
+      <h2>3) الفخ: السعر من التوصيف</h2>
+      <div class="grid">
+        <div class="field"><label for="cost3">تكلفة الوحدة</label><input type="number" id="cost3" min="0.01" step="any" value="60"></div>
+        <div class="field"><label for="targetMarkup">التوصيف المستهدف ٪</label><input type="number" id="targetMarkup" min="1" step="any" value="40"></div>
+      </div>
+      <p class="verdict warn" aria-live="polite" id="markupPrice"></p>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المعادلات: الهامش = (السعر−التكلفة)÷السعر، التوصيف = (السعر−التكلفة)÷التكلفة، وسعر الهامش المستهدف = التكلفة÷(1−الهامش). المصادر: <a href="https://www.shopify.com/blog/markup-vs-margin-whats-the-difference">Shopify (2026)</a> (توصيف 40% على تكلفة 60 = سعر 84 بهامش فعلي 28.6%)، <a href="https://www.inflowinventory.com/blog/calculate-margin-vs-markup/">inFlow Inventory</a> (تكلفة 70 بهامش 30% = سعر 100)، <a href="https://www.accountingtools.com/articles/what-is-the-difference-between-margin-and-markup.html">AccountingTools</a> — اطلاع 2026-12-23. الأداة حساب لا استشارة تسعيرية؛ السوق والمنافسة قد تفرض سعرًا مختلفًا.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

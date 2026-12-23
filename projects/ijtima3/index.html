@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="اجتماع: احسب كلفة اجتماعك الحقيقية بالمال والساعات البشرية قبل أن تجدوله أو تجدّه من تقويمك — محليًا في متصفحك.">
+  <title>اجتماع — كم تكلف هذه الغرفة؟</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">اجتماع</p>
+    <h1>كم تكلف هذه الغرفة؟</h1>
+    <p class="lead">ثمانية أشخاص في ساعة ليست ساعة واحدة: إنها ثماني ساعات بشرية. أدخل الحضور والمدة والكلفة للساعة وسترى الفاتورة، وإن تكرر أسبوعيًا سترى فاتورة السنة.</p>
+    <div class="panel">
+      <div class="grid">
+        <div class="field"><label for="attendees">عدد الحضور</label><input type="number" id="attendees" min="1" step="1" value="8"></div>
+        <div class="field"><label for="minutes">المدة (دقيقة)</label><input type="number" id="minutes" min="1" step="1" value="60"></div>
+        <div class="field"><label for="hourly">متوسط الكلفة للساعة للشخص</label><input type="number" id="hourly" min="1" step="any" value="100"></div>
+        <div class="field"><label for="weekly">يتكرر كل أسبوع (عدد المرات) — اختياري</label><input type="number" id="weekly" min="0" step="1" value="0"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>لا تعرف الكلفة للساعة؟</h2>
+      <div class="grid">
+        <div class="field"><label for="monthly">متوسط الراتب الشهري</label><input type="number" id="monthly" min="1" step="any" value="8000"></div>
+      </div>
+      <p class="verdict" aria-live="polite" id="hr"></p>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">كلفة الاجتماع الواحد</th><td id="cost">—</td></tr>
+        <tr><th scope="row">الساعات البشرية المستهلكة</th><td id="personHours">—</td></tr>
+        <tr><th scope="row">الكلفة السنوية إن تكرر</th><td id="costYear">—</td></tr>
+      </tbody>
+    </table>
+    <p class="verdict" aria-live="polite" id="adv"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المعادلة: الكلفة = الحضور × المدة/60 × الكلفة للساعة. السياق من المصادر: الهدر في الاجتماعات تضاعف منذ 2019 إلى 5 ساعات أسبوعيًا لكل موظف ([SpeakWise، 2026](https://speakwiseapp.com/blog/meeting-cost-statistics))، وتُهدر 24 مليار ساعة سنويًا عالميًا ([Flowtrace، 2026](https://www.flowtrace.co/collaboration-blog/50-meeting-statistics))، و70% من المديرين يرونها مكلفة وغير منتجة ([CBS عن MIT Sloan](https://www.cbsnews.com/news/unnecessary-meetings-cost-big-companies-100-million-annually/)) — اطلاع 2026-12-23. الأرقام تقدير تنبيهي لا محاسبي؛ لا تشمل التكاليف غير المباشرة.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

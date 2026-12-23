@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="جبر: أدوات مدرسية عربية — تبسيط الجذور التربيعية، تحويل العشري الدوري إلى كسر، والكسر المختلط مع الخطوات — محليًا في متصفحك.">
+  <title>جبر — جذور وعشور دورية وكسور</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">جبر</p>
+    <h1>ثلاث خطوات تحلّها ببطء كل مرة؟ هنا فورًا</h1>
+    <p class="lead">تبسيط الجذور، تحويل العشري الدوري إلى كسر، وقراءة الكسر المختلط — مع طريقة الحل لا الناتج وحده.</p>
+    <div class="panel">
+      <h2>1) تبسيط الجذر</h2>
+      <div class="field"><label for="sq">√ عدد صحيح (مثل 72)</label><input type="number" id="sq" min="0" step="1" value="72"></div>
+      <p class="verdict" aria-live="polite" id="sqOut"></p>
+    </div>
+    <div class="panel">
+      <h2>2) عشري دوري إلى كسر</h2>
+      <div class="field"><label for="dec">العدد (الدور بين قوسين، مثل 0.1(6) أو 0.3(3))</label><input type="text" id="dec" value="0.1(6)" inputmode="decimal"></div>
+      <p class="verdict" aria-live="polite" id="decOut"></p>
+    </div>
+    <div class="panel">
+      <h2>3) كسر مختلط وتبسيط</h2>
+      <div class="grid">
+        <div class="field"><label for="num">البسط</label><input type="number" id="num" step="1" value="7"></div>
+        <div class="field"><label for="den">المقام</label><input type="number" id="den" min="-100000" step="1" value="3"></div>
+      </div>
+      <p class="verdict" aria-live="polite" id="mixOut"></p>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">الطرق: الجذر يُبسّط بإخراج أكبر مربع كامل (72 = 36×2 → 6√2). العشري الدوري يُحوَّل بضرب بمرفوعات 10 حتى تصطف الأدوار ثم الطرح: x = 0.1(6) → 10x − x = 1.6(6) − 0.1(6) = 1.5 → x = 15/90 = 1/6. المصادر: <a href="https://www.calculatorsoup.com/calculators/math/decimal-to-fraction-calculator.php">CalculatorSoup</a>، <a href="https://www.rapidtables.com/convert/number/decimal-to-fraction.html">RapidTables</a> — اطلاع 2026-12-23. ملاحظة: 0.(9) = 1 رياضيًا — الأداة تعيدها 1/1.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

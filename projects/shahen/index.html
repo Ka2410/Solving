@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="شحن: كم يستغرق شحن هاتفك؟ تقدير مبني على نموذج التيار الثابت ثم الجهد الثابت (CC/CV) الحقيقي لبطاريات الليثيوم — محليًا في متصفحك.">
+  <title>شحن — كم يستغرق شحن هاتفك؟</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">شحن</p>
+    <h1>كم دقيقة يحتاج هاتفك؟</h1>
+    <p class="lead">الشحن ليس خطًا مستقيمًا: أول 80% يجري بالقدرة الكاملة تقريبًا، وآخر 20% يتباطأ بنيّة حماية البطارية. أدخل بياناتك وسترى الزمن المقدر بمراحله.</p>
+    <div class="panel">
+      <div class="grid">
+        <div class="field"><label for="mah">سعة البطارية (mAh)</label><input type="number" id="mah" min="500" max="30000" step="any" value="5000"></div>
+        <div class="field"><label for="watts">قدرة الشاحن (واط)</label><input type="number" id="watts" min="1" max="240" step="any" value="15"></div>
+        <div class="field"><label for="efficiency">كفاءة التحويل ٪</label><input type="number" id="efficiency" min="40" max="100" step="any" value="85"></div>
+        <div class="field"><label for="from">الشحن الحالي ٪</label><input type="number" id="from" min="0" max="95" step="1" value="10"></div>
+        <div class="field"><label for="to">الشحن المستهدف ٪</label><input type="number" id="to" min="5" max="100" step="1" value="100"></div>
+      </div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">الزمن الكلي المقدر</th><td id="minutes">—</td></tr>
+        <tr><th scope="row">مرحلة التيار الثابت (حتى 80%)</th><td id="cc">—</td></tr>
+        <tr><th scope="row">مرحلة الجهد الثابت (التباطؤ)</th><td id="cv">—</td></tr>
+        <tr><th scope="row">الطاقة المطلوبة</th><td id="wh">—</td></tr>
+      </tbody>
+    </table>
+    <p class="verdict" aria-live="polite" id="adv"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">نموذج تقريبي موثق: تيار ثابت بالقدرة الكاملة حتى ~80% ثم جهد ثابت يتناقص فيه التيار؛ نمذجنا المرحلة الثانية بقدرة نصفية. المصادر: <a href="https://www.battery.mba/resources/lithium-ion-charge">battery.mba (2026)</a>، <a href="https://descentanalysis.org/articles/lithium-battery-charging-cc-cv">Descent Analysis</a>، <a href="https://www.herewinpower.com/blog/lithium-battery-pack-charging-current-charging-time">Herewin Power</a> — اطلاع 2026-12-23. هذا تقدير تخطيطي لا قياسًا: يحد الهاتف الفعلي من القدرة، وتختلف الكفاءة والحرارة وحالة البطارية.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

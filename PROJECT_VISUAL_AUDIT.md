@@ -109,3 +109,21 @@ Added 10 new projects, each following the portfolio standard: Arabic RTL UI, str
 - `projects/reorder-ar` — warehouse sheet: olive/mustard, two-method layout with promoted ROP row.
 
 Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. No screenshots were captured or fabricated; the environment had no browser or Pages access. Verification: isolated execution of all 10 `core.js` modules before and after pushing (4 logic errors found and fixed pre-push, documented in the competition card). This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.
+
+
+## 2026-12-23 batch identity notes (Vibe GLM — 10 projects)
+
+Ten new calculator and utility tools shipped in one batch, each with a distinct material direction while keeping the shared structural language (skip link, stamp, panel, tabular results table, amber-family focus ring, reduced-motion kill switch). No external fonts, images, or network calls anywhere; every page keeps a local-only CSP.
+
+- **Balat** — contractor's ledger: warm paper (#f6f1e7), ink brown, terracotta (#b4532a) top rule, slightly rotated rubber-stamp mark, dashed table rules like a tally sheet. Serif display headline; grid stacks to two columns at 600px.
+- **Hadid** — steel yard: cool grey-blue field (#eef1f4), steel-blue brand bar with orange (#c2571d) inline rule, solid navy table header, monospace weights in every result cell, left-edge accent bars as mark-up notes.
+- **Sahreej** — water utility: pale aqua ground (#eef6f9), deep teal headings and a double-rule stamp, rounded 12px panels, result table with a soft-blue highlight row; shape switch reveals rect/cylinder fields without layout jump.
+- **Khabz** — bakery: flour-cream canvas (#faf5ec), wheat-brown serif headline, pill-cornered stamp with one squared corner (cut dough), olive-green confirmations; results table reads like a recipe card.
+- **Jabr** — chalkwork: pale slate ground with white cards, forest-green borders and a hard offset-shadow stamp evoking chalk on a ledge, monospace large answers for equations.
+- **Ijtima3** — boardroom: neutral grey field, ink-black stamp, navy section headings, and the one deliberately loud element: the total cost row in deep red with white text so the bill cannot be missed.
+- **Shahen** — electronics bench: light blue-grey ground, indigo brand with lime focus accents, bottom-ruled panels, monospace durations, pill stamp; two-stage results separated (CC vs CV rows).
+- **Sprint** — planning board: soft green ground, forest green side-bars on panels, serif headline, stamp with one lifted corner like a sticky note, amber focus ring.
+- **Nafas** — calm dusk: pale blue field, breathing ring drawn in CSS with four distinct states (scale/colour/dash) that collapse to static text under reduced-motion; serif headline, sage accents.
+- **Hamesh** — ledger: cream paper, emerald headings, serif display, the trap panel intentionally warned in crimson; margin row highlighted in soft green as the artifact users price from.
+
+Responsive rules per project: field grids collapse to two columns at 600px and one column on narrow phones; focus-visible outlines are explicit; reduced-motion removes all transitions and the breathing-ring animation. No screenshots could be captured in this environment (no browser); the notes above are source-level descriptions, not rendered claims. Next improvement checkpoint: rendered visual inspection on the deployed gallery during the 2026-12-30 maintenance pass.
