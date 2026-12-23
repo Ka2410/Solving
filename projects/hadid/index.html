@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="حديد: احسب وزن حديد التسليح بالكيلوجرام من القطر والطول والعدد بقاعدة ق²÷162 مع جدول الأقطار الشائعة — محليًا في متصفحك.">
+  <title>حديد — وزن حديد التسليح</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">حديد</p>
+    <h1>كم يزن الحديد الذي ستشتريه؟</h1>
+    <p class="lead">الحديد يُباع بالطن ويُحسب بالكيلوجرام. أدخل القطر والطول والعدد وستعرف وزن المتر والقضيب والمجموع، مع جدول الأقطار الشائعة.</p>
+    <div class="panel">
+      <div class="grid">
+        <div class="field"><label for="diameterMm">القطر (ملم)</label><input type="number" id="diameterMm" min="5" max="50" step="1" value="12"></div>
+        <div class="field"><label for="lengthM">طول القضيب (م)</label><input type="number" id="lengthM" min="0.1" max="24" step="any" value="12"></div>
+        <div class="field"><label for="count">عدد القضبان</label><input type="number" id="count" min="1" step="1" value="100"></div>
+      </div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">الوزن الكلي</th><td id="total">—</td></tr>
+        <tr><th scope="row">وزن المتر الواحد</th><td id="kgPerM">—</td></tr>
+        <tr><th scope="row">وزن القضيب</th><td id="perBar">—</td></tr>
+      </tbody>
+    </table>
+    <div class="panel">
+      <h2>جدول الأقطار الشائعة (كجم/م بقاعدة ق²÷162)</h2>
+      <table id="tbl" aria-label="جدول الأوزان"><thead><tr><th scope="col">القطر (ملم)</th><th scope="col">كجم/م</th><th scope="col">كجم لقضيب 12 م</th></tr></thead><tbody></tbody></table>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">القاعدة: وزن المتر = ق²÷162، مشتقة من كثافة الصلب 7850 كجم/م³. المصادر: <a href="https://jivialcomposite.com/rebar-weight-chart-calculator">Jivial Composite</a> (الاشتقاق وقضيب 12 م من ق12 ≈ 10.7 كجم)، <a href="https://www.engineeringnepal.com.np/2026/10/weight-of-steel-bar-per-metre-d2-162.html">Engineering Nepal (2026-10)</a> (جدول IS 1786: ق25 = 3.85 كجم/م)، <a href="https://qscivilcalc.com/steel-weight-calculator/">QsCivilCalc</a> — اطلاع 2026-12-23. ملاحظة صدق: الجدول الرسمي IS 1786 يستخدم القيمة الدقيقة للكثافة فأرقامه أدنى بقليل (مثلًا ق12 = 0.888 لا 0.889) — الفرق لا يتجاوز 0.3% ولا يغني عن وزن ميزان النُّقل عند الشراء الفعلي.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
