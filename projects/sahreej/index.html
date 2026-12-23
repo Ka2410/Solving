@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="صهريج: احسب سعة خزان المياه باللتر من أبعاده، وزمن تعبئته من تدفق الصنبور أو اختبار الدلو، وعدد الصهاريج اللازمة — محليًا في متصفحك.">
+  <title>صهريج — سعة الخزان وزمن التعبئة</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">صهريج</p>
+    <h1>كم يلزم من الماء — وكم يلزم من الوقت؟</h1>
+    <p class="lead">سعة الخزان باللتر من أبعاده، زمن تعبئته من تدفقك الفعلي (باختبار الدلو)، وعدد الصهاريج إذا كنت تطلب ماءً بالعربة.</p>
+    <div class="panel">
+      <h2>1) سعة الخزان</h2>
+      <div class="field"><label for="shape">شكل الخزان</label>
+        <select id="shape"><option value="rect" selected>متوازي مستطيلات</option><option value="cyl">أسطواني</option></select>
+      </div>
+      <div class="grid">
+        <div class="field rect"><label for="l">الطول (م)</label><input type="number" id="l" min="0.01" step="any" value="2"></div>
+        <div class="field rect"><label for="w">العرض (م)</label><input type="number" id="w" min="0.01" step="any" value="1.5"></div>
+        <div class="field cyl"><label for="d">القطر (م)</label><input type="number" id="d" min="0.01" step="any" value="1.6"></div>
+        <div class="field"><label for="h">الارتفاع (م)</label><input type="number" id="h" min="0.01" step="any" value="1.2"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>2) التدفق الفعلي</h2>
+      <div class="grid">
+        <div class="field"><label for="bucketL">حجم الدلو (لتر)</label><input type="number" id="bucketL" min="0.1" step="any" value="10"></div>
+        <div class="field"><label for="seconds">زمن ملئه (ثانية)</label><input type="number" id="seconds" min="1" step="any" value="45"></div>
+      </div>
+      <p class="verdict" aria-live="polite" id="flow"></p>
+    </div>
+    <div class="panel">
+      <h2>3) خطة التعبئة</h2>
+      <div class="field"><label for="tankerL">سعة عربة الصهريج (لتر) — اختياري</label><input type="number" id="tankerL" min="0" step="any" value="5000"></div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">سعة الخزان</th><td id="liters">—</td></tr>
+        <tr><th scope="row">الحجم بالمتر المكعب</th><td id="m3">—</td></tr>
+        <tr><th scope="row">زمن التعبئة بالكامل</th><td id="time">—</td></tr>
+        <tr><th scope="row">عدد عربات الصهريج</th><td id="loads">—</td></tr>
+      </tbody>
+    </table>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المعادلات: الحجم = الأبعاد (1 م³ = 1000 لتر)، وزمن التعبئة = السعة ÷ التدفق. المصادر: <a href="https://watertankcalculator.com/calculators/flow/tank-refill-time-calculator">WaterTankCalculator</a> (زمن التعبئة بتحويل الوحدات)، <a href="https://calcformula.com/liters-per-minute-calculator/">CalcFormula</a> (اختبار الدلو) — اطلاع 2026-12-23. قِس التدفق من نفس الصنبور الذي ستعبئ منه؛ أرقام مضخات الصنبور الاسمية أعلى من الفعلية غالبًا.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
