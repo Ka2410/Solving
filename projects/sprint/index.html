@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سبرنت: احسب السعة الحقيقية لفريقك بالساعات بعد الغيابات والاجتماعات ومعامل التركيز، قبل التزام خطة السبرنت — محليًا في متصفحك.">
+  <title>سبرنت — السعة الحقيقية لفريقك</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">سبرنت</p>
+    <h1>كم ساعة عملًا حقيقيًا لديكم؟</h1>
+    <p class="lead">عشرة أيام × خمسة أشخاص ليس 400 ساعة عمل: الغياب يقتطع، والاجتماعات الدورية تقتطع، والانقطاعات تأكل الباقي. أدخل بياناتك وسترى السعة التي يستطيع الفريق الالتزام بها فعلًا.</p>
+    <div class="panel">
+      <div class="grid">
+        <div class="field"><label for="members">عدد الأعضاء</label><input type="number" id="members" min="1" max="500" step="1" value="5"></div>
+        <div class="field"><label for="sprintDays">أيام السبرنت</label><input type="number" id="sprintDays" min="1" max="30" step="1" value="10"></div>
+        <div class="field"><label for="hoursDay">ساعات العمل يوميًا</label><input type="number" id="hoursDay" min="1" max="16" step="any" value="8"></div>
+        <div class="field"><label for="ptoDays">أيام غياب/إجازة لكل عضو</label><input type="number" id="ptoDays" min="0" step="1" value="2"></div>
+        <div class="field"><label for="ceremoniesHours">ساعات اجتماعات السبرنت لكل عضو</label><input type="number" id="ceremoniesHours" min="0" step="any" value="6"></div>
+        <div class="field"><label for="focusPct">معامل التركيز ٪</label><input type="number" id="focusPct" min="1" max="100" step="any" value="70"></div>
+      </div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">السعة الحقيقية للسبرنت</th><td id="hours">—</td></tr>
+        <tr><th scope="row">الساعات النظرية قبل الخصومات</th><td id="rawHours">—</td></tr>
+        <tr><th scope="row">إجمالي ساعات الاجتماعات</th><td id="ceremonies">—</td></tr>
+        <tr><th scope="row">سعة العضو الواحد</th><td id="perMember">—</td></tr>
+        <tr><th scope="row">أيام العمل الفعلية لكل عضو</th><td id="workDays">—</td></tr>
+      </tbody>
+    </table>
+    <p class="verdict" aria-live="polite" id="adv"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المعادلة: السعة = الأعضاء × (الأيام − الغياب) × ساعات اليوم × معامل التركيز − ساعات الاجتماعات. المصادر: <a href="https://www.teamwork.com/blog/agile-capacity-planning/">Teamwork.com</a> (معادلة السعة الرشيقة)، <a href="https://www.tempo.io/blog/how-to-calculate-sprint-capacity">Tempo</a> (معامل التركيز المحافظ والفرق المضطربة) — اطلاع 2026-12-23. معامل التركيز تقدير إداري لا قياسًا؛ اضبطه من سرعة سبرنتاتكم السابقة.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
