@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="علبتي: خطط كورس دوائك محليًا — كم علبة تحتاج، متى تنتهي، ومتى تشتري التالية قبل النفاد — حسابات وتواريخ فقط، بلا أي إرسال ولا نصيحة طبية.">
+  <title>علبتي — خطة الكورس ومتى تشتري العلبة التالية</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">علبتي</p>
+    <h1>كم علبة تكفي كورسي؟ ومتى أشتري التالية؟</h1>
+    <p class="lead">أدخل عدد الجرعات اليومية ومحتوى العلبة وتاريخ البداية، فتحصل على: عدد العلب اللازمة، آخر يوم تغطيه كمية تحوزها، وتاريخ الشراء المبكر قبل النفاد بيومين. حسابات وتواريخ فقط — الأداة لا تعرف دواءك ولا حالتك.</p>
+    <div class="tabs" role="tablist" aria-label="نمط الحساب">
+      <button type="button" id="tabCourse" class="tab active" role="tab" aria-selected="true">كورس معروف الطول</button>
+      <button type="button" id="tabPacks" class="tab" role="tab" aria-selected="false">كم تكفي علبتي؟</button>
+    </div>
+    <div class="panel" id="panelCourse">
+      <div class="builder">
+        <div class="field"><label for="cDays">طول الكورس (يومًا)</label><input type="number" id="cDays" min="1" step="1" value="21" inputmode="numeric"></div>
+        <div class="field"><label for="cDoses">جرعات/أقراص في اليوم</label><input type="number" id="cDoses" min="1" step="1" value="3" inputmode="numeric"></div>
+        <div class="field"><label for="cPack">محتوى العلبة (قرصًا/كبسولة)</label><input type="number" id="cPack" min="1" step="1" value="20" inputmode="numeric"></div>
+        <div class="field"><label for="cStart">تاريخ البداية</label><input type="date" id="cStart"></div>
+        <div class="field"><label for="cHave">أعلبة معي الآن (اختياري)</label><input type="number" id="cHave" min="0" step="1" value="0" inputmode="numeric"></div>
+      </div>
+      <button type="button" class="primary" id="goCourse">احسب الخطة</button>
+      <div id="outCourse" hidden>
+        <table aria-label="خطة الكورس">
+          <tbody>
+            <tr class="best"><th scope="row">العلب المطلوبة للكورس</th><td id="oPacks">—</td></tr>
+            <tr><th scope="row">إجمالي الأقراص</th><td id="oTablets">—</td></tr>
+            <tr><th scope="row">آخر يوم في الكورس</th><td id="oEnd">—</td></tr>
+            <tr><th scope="row">اشترِ التالية قبل</th><td id="oBuy">—</td></tr>
+            <tr class="warnrow"><th scope="row">النقص مع ما تحوز</th><td id="oShort">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel" id="panelPacks" hidden>
+      <div class="builder">
+        <div class="field"><label for="pPacks">عدد العلب معي</label><input type="number" id="pPacks" min="1" step="1" value="1" inputmode="numeric"></div>
+        <div class="field"><label for="pPack">محتوى العلبة</label><input type="number" id="pPack" min="1" step="1" value="20" inputmode="numeric"></div>
+        <div class="field"><label for="pDoses">جرعات/أقراص في اليوم</label><input type="number" id="pDoses" min="1" step="1" value="3" inputmode="numeric"></div>
+        <div class="field"><label for="pStart">تاريخ البداية</label><input type="date" id="pStart"></div>
+      </div>
+      <button type="button" class="primary" id="goPacks">احسب التغطية</button>
+      <div id="outPacks" hidden>
+        <table aria-label="تغطية العلب">
+          <tbody>
+            <tr class="best"><th scope="row">تغطي حتى</th><td id="o2End">—</td></tr>
+            <tr><th scope="row">أيام كاملة</th><td id="o2Days">—</td></tr>
+            <tr><th scope="row">إجمالي الأقراص</th><td id="o2Tot">—</td></tr>
+            <tr><th scope="row">اشترِ التالية قبل</th><td id="o2Buy">—</td></tr>
+            <tr class="warnrow"><th scope="row">ملاحظة آخر يوم</th><td id="o2Note">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <div class="panel safety">
+      <h2>تنبيه مهم</h2>
+      <p>هذه الأداة حساب أرقام وتواريخ فقط: <strong>لا تعرف الدواء ولا تُعدّل الجرعة</strong>. اتبع وصف طبيبك أو الصيدلي حرفيًا؛ إن انتهت علبتك قبل نهاية الكورس فالخطأ في كمية ما تشتريه لا في تقليل الجرعة. الأقراص القابلة للقسمة تغيّر الحساب، والجرعات على فترات غير متساوية لا تُمثَّل هنا.</p>
+    </div>
+    <p class="note">السياق: منظمة الصحة العالمية، «الالتزام بالعلاجات طويلة الأمد» (2003): نحو نصف مرضى الأمراض المزمنة في الدول المتقدمة لا يلتزمون بعلاجهم (<a href="https://www.who.int/news/item/01-07-2003-failure-to-take-prescribed-medicine-for-chronic-diseases-is-a-massive-world-wide-problem">بيان WHO، 1 يوليو 2003</a>، <a href="https://iris.who.int/items/bf8058c0-03b2-4b47-838f-5534849927fb">التقرير الكامل</a> — اطلاع 2026-12-24). حاسبة إدارة الوقت بين الجرعات موجودة في تطبيقات التذكير؛ هذه الأداة لا تذكّر بالجرعة بل تخطط للكمية والشراء قبل النفاد.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="شمسي: تقدير أولي لنظام الطاقة الشمسية المنزلي في مصر — كم كيلوواط لوحات وبطارية وعاكس تحتاج؟ افتراضات مكشوفة مبنية على أطلس الطاقة الشمسية، محليًا بلا أي إرسال، وليست عرض سعر.">
+  <title>شمسي — تقدير أولي لنظامك الشمسي المنزلي</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">شمسي</p>
+    <h1>كم لوحات وبطارية تحتاج سقفك؟</h1>
+    <p class="lead">أدخل استهلاكك اليومي من الفاتورة (ك.و.ه) فتحصل على تقدير أولي: كيلوواط اللوحات، عددها، سعة البطارية، قدرة العاكس، والمساحة المطلوبة. كل الافتراضات مكشوفة وقابلة للتعديل — والتقدير سؤال أولي للمقاول لا عرض سعر.</p>
+    <div class="panel">
+      <h2>المدخلات</h2>
+      <div class="builder">
+        <div class="field"><label for="kwh">استهلاكك اليومي (ك.و.ه/يوم)</label><input type="number" id="kwh" min="0.5" step="0.5" value="10" inputmode="decimal"></div>
+        <div class="field"><label for="peak">أعلى حمل متزامن (كيلوواط)</label><input type="number" id="peak" min="0.5" step="0.5" value="3" inputmode="decimal"></div>
+        <div class="field"><label for="pvout">إنتاج سنوي لكل ك.و.ذ (افتراضي 1650)</label><input type="number" id="pvout" min="800" max="2500" step="10" value="1650" inputmode="numeric"></div>
+        <div class="field"><label for="panelW">قدرة اللوح (واط)</label><input type="number" id="panelW" min="100" step="10" value="550" inputmode="numeric"></div>
+        <div class="field"><label for="auto">أيام استقلال عن الشبكة</label><input type="number" id="auto" min="0.5" step="0.5" value="1" inputmode="decimal"></div>
+        <div class="field"><label for="dod">عمق تفريغ البطارية (0-1)</label><input type="number" id="dod" min="0.1" max="1" step="0.05" value="0.8" inputmode="decimal"></div>
+        <div class="field"><label for="eff">كفاءة العاكس/البطارية (0-1)</label><input type="number" id="eff" min="0.5" max="1" step="0.01" value="0.9" inputmode="decimal"></div>
+        <div class="field"><label for="areaKwp">مساحة لكل ك.و.ذ (م²)</label><input type="number" id="areaKwp" min="3" max="15" step="0.5" value="5" inputmode="decimal"></div>
+      </div>
+      <button type="button" class="primary" id="go">احسب تقديري</button>
+    </div>
+    <div id="out" hidden>
+      <table aria-label="التقدير"><tbody>
+        <tr class="best"><th scope="row">قدرة النظام</th><td id="oKwp">—</td></tr>
+        <tr><th scope="row">عدد اللوحات</th><td id="oPanels">—</td></tr>
+        <tr><th scope="row">سعة البطارية</th><td id="oBatt">—</td></tr>
+        <tr><th scope="row">قدرة العاكس</th><td id="oInv">—</td></tr>
+        <tr><th scope="row">المساحة التقديرية</th><td id="oArea">—</td></tr>
+        <tr><th scope="row">استهلاكك السنوي</th><td id="oAnnual">—</td></tr>
+      </tbody></table>
+      <div class="panel" id="notesWrap" hidden>
+        <h2>ملاحظات فحص</h2>
+        <ul id="notes"></ul>
+      </div>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المرجع: <a href="https://globalsolaratlas.info/download/egypt">Global Solar Atlas — مصر</a> (البنك الدولي) و<a href="https://datacatalog.worldbank.org/search/dataset/0041086/egypt-solar-irradiation-and-pv-power-potential-map">بيانات إمكانات مصر الشمسية</a> (اطلاع 2026-12-24). الافتراضي 1650 ك.و.ه/سنة لكل كيلوواط ذروة وسط النطاق المصري (1400-1800) حسب الموقع والتقنية والغبار والظل. المعادلات تبسيطية (لا حساب زاوية ميل ولا منحنى حرارة ولا منظم شحن)؛ القيم دليل أسئلة للمقاول لا قرار شراء، واللوائح والتعريفات مع شركة الكهرباء خارج نطاق الأداة.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

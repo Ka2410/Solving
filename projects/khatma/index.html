@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ختمتي: خطط ختمة القرآن محليًا — حدد تاريخ الانتهاء فتعرف صفحاتك اليومية، أو حدد معدلك اليومي فتعرف تاريخ الختم، مع متابعة تقدمك — المصحف المدني 604 صفحة قابلة للتعديل، بلا أي إرسال.">
+  <title>ختمتي — مخطط ختمة القرآن محليًا</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">ختمتي</p>
+    <h1>خطة ختمة تناسب أيامك</h1>
+    <p class="lead">حدد تاريخ انتهاء فتعرف كم صفحة يوميًا، أو حدد معدلك اليومي فتعرف متى تختتم، مع فحص «هل أنا على الخطة؟» (المفروض تكون في الصفحة المتوقعة قبل قراءة اليوم). المصحف المدني 604 صفحة افتراضيًا وقابل للتعديل. كل شيء في متصفحك.</p>
+    <div class="panel settings">
+      <label for="pages">إجمالي صفحات مصحفك</label>
+      <input type="number" id="pages" min="100" max="2000" step="1" value="604" inputmode="numeric">
+      <span class="note">الافتراضي: المصحف المدني برواية حفص = 604 صفحات.</span>
+    </div>
+    <div class="tabs">
+      <button type="button" id="tabDate" class="tab active">لديّ تاريخ انتهاء</button>
+      <button type="button" id="tabRate" class="tab">لديّ معدل يومي</button>
+    </div>
+    <div class="panel" id="panelDate">
+      <div class="builder">
+        <div class="field"><label for="dStart">أنا الآن في صفحة</label><input type="number" id="dStart" min="1" step="1" value="1" inputmode="numeric"></div>
+        <div class="field"><label for="dEnd">أريد الانتهاء في</label><input type="date" id="dEnd"></div>
+        <div class="field"><label for="dToday">اليوم</label><input type="date" id="dToday"></div>
+      </div>
+      <button type="button" class="primary" id="goDate">احسب الصفحات اليومية</button>
+      <div id="outDate" hidden>
+        <table aria-label="الخطة بالتاريخ"><tbody>
+          <tr class="best"><th scope="row">اقرأ يوميًا</th><td id="oPerDay">—</td></tr>
+          <tr><th scope="row">المتبقي</th><td id="oRem">—</td></tr>
+          <tr><th scope="row">الأيام المتاحة</th><td id="oDays">—</td></tr>
+          <tr><th scope="row">المقابل بالأجزاء</th><td id="oAjza">—</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="panel" id="panelRate" hidden>
+      <div class="builder">
+        <div class="field"><label for="rStart">أنا الآن في صفحة</label><input type="number" id="rStart" min="1" step="1" value="1" inputmode="numeric"></div>
+        <div class="field"><label for="rRate">صفحات يوميًا</label><input type="number" id="rRate" min="0.5" step="0.5" value="5" inputmode="decimal"></div>
+        <div class="field"><label for="rToday">اليوم</label><input type="date" id="rToday"></div>
+      </div>
+      <button type="button" class="primary" id="goRate">احسب تاريخ الختم</button>
+      <div id="outRate" hidden>
+        <table aria-label="الخطة بالمعدل"><tbody>
+          <tr class="best"><th scope="row">أختم في</th><td id="oFinish">—</td></tr>
+          <tr><th scope="row">عدد الأيام</th><td id="oRDays">—</td></tr>
+          <tr><th scope="row">صفحات آخر يوم</th><td id="oLast">—</td></tr>
+          <tr><th scope="row">المتبقي</th><td id="oRRem">—</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>هل أنا على الخطة؟</h2>
+      <div class="builder">
+        <div class="field"><label for="pStart">بدأت من صفحة</label><input type="number" id="pStart" min="1" step="1" value="1" inputmode="numeric"></div>
+        <div class="field"><label for="pRate">معدلي اليومي</label><input type="number" id="pRate" min="0.5" step="0.5" value="5" inputmode="decimal"></div>
+        <div class="field"><label for="pDate">تاريخ البدء</label><input type="date" id="pDate"></div>
+        <div class="field"><label for="pToday">اليوم</label><input type="date" id="pToday"></div>
+      </div>
+      <button type="button" class="primary" id="goProg">افحص تقدمي</button>
+      <div id="outProg" hidden>
+        <table aria-label="التقدم"><tbody>
+          <tr class="best"><th scope="row">المفروض تكون في</th><td id="oExp">—</td></tr>
+          <tr><th scope="row">نسبة الإنجاز</th><td id="oPct">—</td></tr>
+          <tr><th scope="row">المتبقي</th><td id="oPRem">—</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المرجع: المصحف المدني برواية حفص = 604 صفحات (15 سطرًا/صفحة) — <a href="https://quranmemorizer.com/how-many-pages-in-the-quran/">مقارنة ترقيم المصاحف</a> و<a href="https://archive.org/details/quran-mushaf-almadinah-hafs">نسخة أرشيفية للمصحف نفسه</a> (اطلاع 2026-12-24). إن كان مصحفك هنديًا أو بترقيم آخر فعدّل الإجمالي من الأعلى. الأداة خطة قراءة فقط: لا تتعلق بأي حكم شرعي ولا تقترح «الأفضل» في التقسيم، ولا تحفظ أي بيانات.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

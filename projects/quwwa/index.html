@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="قوت شرائي: كم يساوي جنيهك بعد سنوات بمعدل تضخم تختاره (آخر رقم رسمي 12.3% ديسمبر 2025)، وكم كان يعادل قبل سنوات، والمعدل الضمني بين سعرين تعرفهما — محليًا بلا أي إرسال.">
+  <title>قوت شرائي — كم يساوي جنيهك بمرور السنين</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">قوت شرائي</p>
+    <h1>كم يساوي جنيهك بمرور السنين؟</h1>
+    <p class="lead">ثلاثة أسئلة عملية: كم تحتاج لاحقًا لشراء ما تشتريه اليوم؟ ما قوة شراء مبلغ قديم اليوم؟ وما معدل التضخم الضمني بين سعرين تعرفهما (صنف واحد بسنّتين)؟ المعدل الافتراضي آخر رقم رسمي منشور (12.3% — CAPMAS ديسمبر 2025) وهو قابل للتعديل.</p>
+    <div class="panel ratebox">
+      <label for="rate">المعدل السنوي المفترض (%)</label>
+      <input type="number" id="rate" min="0" max="200" step="0.1" value="12.3" inputmode="decimal">
+      <span class="note">آخر رقم سنوي منشور: 12.3% (حضري، ديسمبر 2025). غيّره كما تشاء.</span>
+    </div>
+    <div class="panel">
+      <h2>1) كم أحتاج لاحقًا؟</h2>
+      <div class="builder">
+        <div class="field"><label for="fAmt">سعر الصنف اليوم (جنيه)</label><input type="number" id="fAmt" min="0.01" step="0.5" value="100" inputmode="decimal"></div>
+        <div class="field"><label for="fYears">بعد كم سنة؟</label><input type="number" id="fYears" min="1" max="50" step="1" value="3" inputmode="numeric"></div>
+        <button type="button" class="primary" id="goF">احسب</button>
+      </div>
+      <p class="big" id="outF" hidden></p>
+    </div>
+    <div class="panel">
+      <h2>2) ما قوة شراء مبلغ قديم اليوم؟</h2>
+      <div class="builder">
+        <div class="field"><label for="bAmt">المبلغ (جنيه)</label><input type="number" id="bAmt" min="0.01" step="0.5" value="1000" inputmode="decimal"></div>
+        <div class="field"><label for="bYears">منذ كم سنة؟ (حتى 20)</label><input type="number" id="bYears" min="1" max="20" step="1" value="3" inputmode="numeric"></div>
+        <button type="button" class="primary" id="goB">احسب</button>
+      </div>
+      <p class="big" id="outB" hidden></p>
+      <div id="tblWrap" hidden>
+        <div class="scroll"><table aria-label="جدول التآكل">
+          <thead><tr><th scope="col">بعد سنوات</th><th scope="col">يعادل شرائيًا</th><th scope="col">فقد</th></tr></thead>
+          <tbody id="tbl"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>3) ما معدل التضخم الضمني بين سعرين؟</h2>
+      <div class="builder">
+        <div class="field"><label for="iOld">السعر القديم</label><input type="number" id="iOld" min="0.01" step="0.5" inputmode="decimal" placeholder="10"></div>
+        <div class="field"><label for="iNew">السعر الجديد</label><input type="number" id="iNew" min="0.01" step="0.5" inputmode="decimal" placeholder="25"></div>
+        <div class="field"><label for="iFrom">سنة السعر القديم</label><input type="number" id="iFrom" min="1950" max="2100" step="1" inputmode="numeric" placeholder="2020"></div>
+        <div class="field"><label for="iTo">سنة السعر الجديد</label><input type="number" id="iTo" min="1950" max="2100" step="1" inputmode="numeric" placeholder="2026"></div>
+        <button type="button" class="primary" id="goI">احسب</button>
+      </div>
+      <p class="big" id="outI" hidden></p>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المراجع (اطلاع 2026-12-24): <a href="https://dailynewsegypt.com/2026/01/10/annual-urban-inflation-in-egypt-stabilises-at-12-3-in-december-2025/">ديلي نيوز إيجبت (10 يناير 2026): CAPMAS — 12.3% حضري ديسمبر 2025</a> و<a href="https://egyptian-gazette.com/egypt/capmas-annual-inflation-rate-declines-to-23-4-in-december/">الجريدة الرسمية: 23.4% ديسمبر 2024</a>. المعدل الافتراضي ليس تنبؤًا: التضخم المستقبلي مجهول ويتفاوت بين المدن والريف والأصناف؛ المخرجات تقديرات تعليمية للقوة الشرائية وليست نصيحة مالية أو استثمارية ولا تعويضًا عن بيانات CAPMAS الرسمية.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

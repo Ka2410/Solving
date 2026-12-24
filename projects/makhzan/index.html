@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مخزني: منذ متى اشتريت؟ كم يبقى الطعام في الثلاجة والفريزر؟ قيم توجيهية من دليل USDA FoodKeeper لأصناف المطبخ العربي الشائعة، مع قواعد التخزين الآمن — محليًا بلا أي إرسال.">
+  <title>مخزني — كم يبقى الطعام في الثلاجة والفريزر؟</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">مخزني</p>
+    <h1>منذ متى هذا في الثلاجة؟</h1>
+    <p class="lead">اختر صنفًا وتاريخ شرائه (أو طبخه)، فتعرف: كم تبقى له داخل الثلاجة (≤4°م) وكم يمنحه الفريزر (≤-18°م). القيم توجيهية من دليل USDA FoodKeeper لأصناف المطبخ العربي الشائعة، والقاعدة الذهبية: إن شككت فارمه.</p>
+    <div class="panel">
+      <div class="builder">
+        <div class="field"><label for="q">الصنف</label><input type="text" id="q" list="itemsList" placeholder="اكتب مثل: دجاج نيء" autocomplete="off">
+          <datalist id="itemsList"></datalist>
+        </div>
+        <div class="field small"><label for="when">تاريخ الشراء/الطبخ</label><input type="date" id="when"></div>
+        <div class="field small"><label for="today">اليوم</label><input type="date" id="today"></div>
+        <button type="button" class="primary" id="go">افحص</button>
+      </div>
+    </div>
+    <div id="out" hidden>
+      <table aria-label="الحالة"><tbody>
+        <tr class="best"><th scope="row">الحكم</th><td id="oVerdict">—</td></tr>
+        <tr><th scope="row">الصنف</th><td id="oItem">—</td></tr>
+        <tr><th scope="row">مرّ عليه</th><td id="oElapsed">—</td></tr>
+        <tr><th scope="row">التفصيل</th><td id="oMsg">—</td></tr>
+        <tr><th scope="row">الفريزر يمنحه</th><td id="oFrz">—</td></tr>
+      </tbody></table>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <div class="panel">
+      <h2>الجدول الكامل</h2>
+      <div class="filter">
+        <label for="cat">الفئة</label>
+        <select id="cat"><option value="">الكل</option></select>
+      </div>
+      <div class="scroll">
+        <table aria-label="جدول التخزين">
+          <thead><tr><th scope="col">الصنف</th><th scope="col">الثلاجة (أيام)</th><th scope="col">الفريزر (شهور)</th><th scope="col">ملاحظة</th></tr></thead>
+          <tbody id="table"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel safety">
+      <h2>قواعد التخزين الآمن</h2>
+      <ul id="rules"></ul>
+    </div>
+    <p class="note">المرجع: <a href="https://www.foodsafety.gov/keep-food-safe/foodkeeper-app">USDA FoodKeeper (FSIS مع كورنيل وFMI)</a> و<a href="https://ifdaonline.org/wp-content/uploads/2024/02/food-keeper-2015-pdf.pdf">النسخة المطبوعة</a> (اطلاع 2026-12-24). القيم مختصرة من مدى إلى رقم توجيهي واحد، وهي دلالة جودة لا فحص سلامة لقطعتك؛ الأداء يختلف بدرجة الثلاجة الفعلية ونظافة التداول. الأداة لا تغني عن حواسك ولا عن تاريخ الصلاحية المطبوع.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

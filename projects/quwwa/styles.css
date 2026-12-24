@@ -1,0 +1,50 @@
+:root {
+  --paper: #f4f3ec;
+  --ink: #22301c;
+  --note: #2e5c3a;
+  --engrave: #9db8a1;
+  --card: #fffef8;
+  --warn: #a03b2e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; padding: 1.2rem 1rem 3rem; max-width: 720px;
+  background: var(--paper); color: var(--ink);
+  font-family: "Segoe UI", Tahoma, sans-serif; line-height: 1.7;
+}
+.skip { position: absolute; right: -999px; }
+.skip:focus { right: 1rem; top: 1rem; background: var(--card); padding: .4rem .8rem; z-index: 2; }
+.stamp {
+  display: inline-block; padding: .18rem 1rem; background: var(--note); color: #fff;
+  font-weight: 700; border: 1.5px double var(--engrave); border-radius: 4px;
+}
+h1 { color: var(--note); margin: .5rem 0 .2rem; font-size: 1.8rem; }
+.lead { margin-top: .2rem; }
+.panel {
+  background: var(--card); border: 1px solid #cfd8c8; border-radius: 10px;
+  padding: 1rem; margin: 1rem 0;
+}
+.ratebox { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; background: #eef4ee; }
+.ratebox label { font-weight: 700; }
+.ratebox input { width: 100px; padding: .4rem .5rem; border: 1.5px solid var(--engrave); border-radius: 8px; font-size: 1rem; }
+.builder { display: flex; flex-wrap: wrap; gap: .7rem; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: .25rem; flex: 1 1 150px; }
+label { font-weight: 600; font-size: .92rem; }
+input {
+  padding: .5rem .6rem; border: 1.5px solid #c3cfba; border-radius: 8px; background: #fff; color: var(--ink); font-size: 1rem;
+}
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--note); outline-offset: 2px; }
+button.primary {
+  background: var(--note); color: #fff; border: 0;
+  padding: .55rem 1.3rem; border-radius: 8px; font-weight: 700; cursor: pointer;
+}
+.big { font-size: 1.25rem; font-weight: 800; color: var(--note); margin: .6rem 0 0; }
+table { width: 100%; border-collapse: collapse; margin-top: .6rem; }
+thead th { background: var(--note); color: #fff; }
+th, td { text-align: right; padding: .45rem .6rem; border-bottom: 1px solid #e7ecdf; }
+.scroll { max-height: 240px; overflow-y: auto; }
+.err { color: var(--warn); font-weight: 700; min-height: 1.2em; }
+.note { color: #5c6653; font-size: .88rem; }
+.note a { color: var(--note); }
+@media (max-width: 480px) { h1 { font-size: 1.45rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
