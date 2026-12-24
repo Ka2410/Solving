@@ -1,0 +1,50 @@
+:root {
+  --paper: #f6f1e8;
+  --ink: #33291e;
+  --leather: #8a5a33;
+  --stitch: #c9a06a;
+  --chalk: #fffcf6;
+  --accent: #a3542c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; padding: 1.2rem 1rem 3rem; max-width: 760px;
+  background: var(--paper); color: var(--ink);
+  font-family: "Segoe UI", Tahoma, sans-serif; line-height: 1.7;
+}
+.skip { position: absolute; right: -999px; }
+.skip:focus { right: 1rem; top: 1rem; background: var(--chalk); padding: .4rem .8rem; z-index: 2; }
+.stamp {
+  display: inline-block; padding: .18rem 1rem; background: var(--leather); color: var(--chalk);
+  font-weight: 700; border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--stitch);
+}
+h1 { color: var(--leather); margin: .5rem 0 .2rem; font-size: 1.8rem; }
+.lead { margin-top: .2rem; }
+.panel {
+  background: var(--chalk); border: 1.5px dashed var(--stitch); border-radius: 10px;
+  padding: .9rem 1rem; margin: 1rem 0;
+}
+.builder { display: flex; flex-wrap: wrap; gap: .7rem; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: .25rem; flex: 1 1 220px; }
+label { font-weight: 600; font-size: .92rem; }
+input {
+  padding: .5rem .6rem; border: 1.5px solid var(--stitch); border-radius: 8px;
+  background: #fff; color: var(--ink); font-size: 1rem;
+}
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.primary {
+  background: var(--leather); color: var(--chalk); border: 0;
+  padding: .55rem 1.3rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 1rem;
+}
+table { width: 100%; border-collapse: collapse; background: #fff; }
+thead th { background: var(--leather); color: var(--chalk); font-weight: 700; }
+th, td { text-align: center; padding: .5rem .4rem; border-bottom: 1px solid #eee2cc; }
+tbody th { text-align: center; font-weight: 800; color: var(--leather); }
+tr.best td, tr.best th { background: #f7ead2; font-size: 1.15rem; }
+.scroll { overflow-x: auto; }
+.note { color: #6b5a48; font-size: .88rem; }
+.note a { color: var(--leather); }
+.err { color: #a03b2e; font-weight: 700; min-height: 1.2em; }
+@media (max-width: 480px) { h1 { font-size: 1.45rem; } td, th { padding: .4rem .2rem; font-size: .9rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

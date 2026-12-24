@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مقاسي: قِس طول قدمك بالسنتيمتر مرة واحدة واحصل على مقاسك في الأنظمة الأربعة (EU/UK/US رجالي ونسائي/JP) مع خطوات قياس صحيحة وتنبيهات اختلاف العلامات — محليًا بلا أي إرسال.">
+  <title>مقاسي — طول قدمك إلى كل مقاسات الأحذية</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">مقاسي</p>
+    <h1>قدمك في كل مقاسات العالم</h1>
+    <p class="lead">قيّس طول قدمك بالسنتيمتر مرة واحدة، واعرف مقاسك الأقرب في EU وUK وUS (رجالي ونسائي) وJP. المقاس والملاءمة أكبر سبب لإرجاع الأحذية المشترى أونلاين — لا ترسل قياسك لأحد: كل الحساب في متصفحك.</p>
+    <div class="panel">
+      <h2>1) قِس قدمك في خطوات</h2>
+      <ol id="steps"></ol>
+    </div>
+    <div class="panel">
+      <h2>2) أدخل الطول</h2>
+      <div class="builder">
+        <div class="field">
+          <label for="len">طول أطول قدم (سم، مثال 26.4)</label>
+          <input type="number" id="len" min="22" max="31" step="0.1" inputmode="decimal" placeholder="26.4">
+        </div>
+        <button type="button" class="primary" id="go">اعرض مقاساتي</button>
+      </div>
+    </div>
+    <div id="out" hidden>
+      <table aria-label="مقاساتك">
+        <thead>
+          <tr><th scope="col">الطول (سم/JP)</th><th scope="col">EU</th><th scope="col">UK</th><th scope="col">US رجالي</th><th scope="col">US نسائي</th></tr>
+        </thead>
+        <tbody>
+          <tr class="best" id="mainRow"></tr>
+        </tbody>
+      </table>
+      <p class="note" id="shiftNote"></p>
+      <div class="panel">
+        <h2>نصائح قبل الشراء</h2>
+        <ul id="advice"></ul>
+      </div>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <div class="panel">
+      <h2>الجدول الكامل (22-31 سم)</h2>
+      <div class="scroll">
+        <table aria-label="الجدول الكامل">
+          <thead><tr><th scope="col">سم</th><th scope="col">EU</th><th scope="col">UK</th><th scope="col">US ر</th><th scope="col">US ن</th></tr></thead>
+          <tbody id="fullTable"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">المرجع: المقارنة بين أنظمة المقاسات (موندوبوينت ISO 9407: الطول بالمليمتر هو المرجع المحايد) وجداول العلامات المنشورة — ([أرقام عائدات التجزئة NRF/Happy Returns 2024](https://kodif.ai/blog/apparel-footwear-returns-statistics/) — اطلاع 2026-12-24). الجدول تقريبي: العلامة نفسها تختلف بين قطعها، والقطع الضيقة/الواسعة تغير الملاءمة؛ راجع جدول العلامة قبل الشراء. الأداة لا تغطي مقاسات الأطفال ولا العرض (اللياقة العرضية).</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
