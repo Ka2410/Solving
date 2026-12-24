@@ -1,0 +1,50 @@
+:root {
+  --paper: #f3f2ee;
+  --ink: #1e2430;
+  --navy: #1f3a5f;
+  --stamp: #b03a3a;
+  --card: #fffefb;
+  --good: #2e6b46;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; padding: 1.2rem 1rem 3rem; max-width: 720px;
+  background: var(--paper); color: var(--ink);
+  font-family: "Segoe UI", Tahoma, sans-serif; line-height: 1.7;
+}
+.skip { position: absolute; right: -999px; }
+.skip:focus { right: 1rem; top: 1rem; background: var(--card); padding: .4rem .8rem; z-index: 2; }
+.stamp {
+  display: inline-block; padding: .18rem 1rem; border: 2px solid var(--stamp); color: var(--stamp);
+  font-weight: 800; border-radius: 6px; transform: rotate(-1deg);
+}
+h1 { color: var(--navy); margin: .5rem 0 .2rem; font-size: 1.8rem; }
+.lead { margin-top: .2rem; }
+.panel {
+  background: var(--card); border: 1px solid #d3d0c6; border-radius: 10px;
+  padding: 1rem; margin: 1rem 0;
+}
+.builder { display: flex; flex-wrap: wrap; gap: .7rem; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: .25rem; flex: 1 1 180px; }
+.field.small { flex: 0 1 110px; }
+label { font-weight: 600; font-size: .92rem; }
+input, select {
+  padding: .5rem .6rem; border: 1.5px solid #bcb8ab; border-radius: 8px; background: #fff; color: var(--ink); font-size: 1rem;
+}
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+button.primary {
+  background: var(--navy); color: #fff; border: 0;
+  padding: .55rem 1.3rem; border-radius: 8px; font-weight: 700; cursor: pointer;
+}
+table { width: 100%; border-collapse: collapse; }
+thead th { background: var(--navy); color: #fff; font-weight: 700; }
+th, td { text-align: right; padding: .5rem .6rem; border-bottom: 1px solid #e8e5da; }
+tr.best td { font-weight: 800; font-size: 1.08rem; }
+td.good { color: var(--good); }
+td.bad { color: var(--stamp); }
+.scroll { overflow-x: auto; max-height: 340px; overflow-y: auto; }
+.err { color: var(--stamp); font-weight: 700; min-height: 1.2em; }
+.note { color: #5b6270; font-size: .88rem; }
+.note a { color: var(--navy); }
+@media (max-width: 480px) { h1 { font-size: 1.45rem; } .field.small { flex: 1 1 45%; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
