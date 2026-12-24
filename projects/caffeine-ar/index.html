@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="كافييني: احسب كافيين يومك من القهوة والشاي والمشروبات محليًا في متصفحك مقابل حد EFSA البالغ 400 ملغ (200 ملغ للحوامل و200 ملغ للجرعة المفردة) — بلا أي إرسال.">
+  <title>كافييني — ميزانية الكافيين اليومية محليًا</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">كافييني</p>
+    <h1>كم كافيينًا شربت اليوم؟</h1>
+    <p class="lead">اجمع فناجينك من القائمة، وشاهد المجموع مقابل حد 400 ملغ اليومي للبالغين الصحيحين، وتنبيه الجرعة المفردة 200 ملغ، وحد 200 ملغ للحوامل، وتقدير «المتبقي في جسمك» بعمر النصف. كل القيم تقديرية وقابلة للتعديل، ولا يُرسل شيء لأي خادم.</p>
+    <div class="panel builder" aria-label="أضف مشروبًا">
+      <div class="field">
+        <label for="drink">المشروب</label>
+        <select id="drink"></select>
+      </div>
+      <div class="field small">
+        <label for="cups">العدد</label>
+        <input type="number" id="cups" min="0" step="0.5" value="1" inputmode="decimal">
+      </div>
+      <div class="field small">
+        <label for="mg">ملغ/وحدة (قابل للتعديل)</label>
+        <input type="number" id="mg" min="0" step="1" inputmode="numeric">
+      </div>
+      <button type="button" id="add" class="primary">أضِف</button>
+    </div>
+    <p class="note" id="drinkNote"></p>
+    <div class="panel" id="listWrap" hidden>
+      <h2>مشروبات اليوم</h2>
+      <ul id="list"></ul>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">الحالة</th><td id="grade">—</td></tr>
+        <tr><th scope="row">مجموع اليوم</th><td id="total">—</td></tr>
+        <tr><th scope="row">الحد المطبَّق</th><td id="limit">—</td></tr>
+        <tr><th scope="row">المتبقي / التجاوز</th><td id="remain">—</td></tr>
+        <tr><th scope="row">أكبر جرعة مفردة (حد 200)</th><td id="single">—</td></tr>
+      </tbody>
+    </table>
+    <div class="panel">
+      <h2>متبقٍ في جسمك تقريبًا (عمر نصف افتراضي)</h2>
+      <div class="builder">
+        <div class="field small">
+          <label for="hours">عدد الساعات من الآن</label>
+          <input type="number" id="hours" min="0" step="0.5" value="0" inputmode="decimal">
+        </div>
+        <div class="field small">
+          <label for="half">عمر النصف (ساعات، افتراضي 5)</label>
+          <input type="number" id="half" min="1" step="0.5" value="5" inputmode="decimal">
+        </div>
+      </div>
+      <p class="big" id="bodyLeft">—</p>
+    </div>
+    <div class="panel mode">
+      <h2>الوضع</h2>
+      <p>
+        <label><input type="radio" name="mode" value="adult" checked> بالغ صحي (400 ملغ/يوم)</label>
+        <label><input type="radio" name="mode" value="pregnant"> حمل (200 ملغ/يوم من كل المصادر)</label>
+      </p>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المرجع: <a href="https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2015.4102">EFSA Scientific Opinion on the safety of caffeine (2015)</a> و<a href="https://www.efsa.europa.eu/en/topics/topic/caffeine">صفحة EFSA</a> (اطلاع 2026-12-24): 400 ملغ/يوم موزعة على اليوم للبالغين الأصحاء، وجرعة مفردة حتى 200 ملغ، و200 ملغ/يوم للحوامل من كل المصادر. قيم المشروبات تقديرات نموذجية تختلف بالتحضير والعلامة والوحدة، وعمر النصف تقريب تعليمي (المدى المنشور واسع) لا يعكس حساسيتك الشخصية. هذه الأداة ليست نصيحة طبية؛ استشر مختصًا إن كانت لديك حالة قلبية أو حمل أو قلق أو اضطراب نوم.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
