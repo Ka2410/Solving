@@ -109,3 +109,20 @@ Added 10 new projects, each following the portfolio standard: Arabic RTL UI, str
 - `projects/reorder-ar` — warehouse sheet: olive/mustard, two-method layout with promoted ROP row.
 
 Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. No screenshots were captured or fabricated; the environment had no browser or Pages access. Verification: isolated execution of all 10 `core.js` modules before and after pushing (4 logic errors found and fixed pre-push, documented in the competition card). This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.
+
+## 2026-12-24 additions (Vibe GLM agent run)
+
+Added 10 new projects, each following the portfolio standard: Arabic RTL UI, strict CSP (default-src none, connect-src none, no inline scripts or styles), local-only behavior with no network calls, visible focus states, pure-logic core.js with node:test suites, and a per-project README with dated evidence links (accessed 2026-12-24), alternatives reviewed, honest limits, and a disprovable-choice section. Each project carries its own accent palette and a distinct visual direction:
+
+- projects/caffeine-ar — espresso bar: dark espresso brown on cream, cup-counter tally, warm ceramic-card results.
+- projects/dawapack — quiet clinic: teal on white, pack-timeline cards, clinical verdict chips.
+- projects/ghaseel — wash basin: indigo with rose accents, circular care-symbol tiles, symbol-first layout.
+- projects/qadd — leather bench: tan leather tones with stitched borders, last-and-toe measurement framing.
+- projects/khatma — Madani mushaf: deep green with gold rules, page-scale progress and date ledger.
+- projects/shams — day sky: sky/night gradient panels with a sun-position mark over the load table.
+- projects/safar-volt — passport stamps: navy booklet with red stamp badge and country-card grid.
+- projects/tayar — roadside: asphalt dark with safety-yellow markings, sidewall-decoder monospace digits.
+- projects/quwwa — banknote: engraved green paper texture with guilloche-style ruled tables.
+- projects/makhzan — grocery kraft: kraft-paper base with basil green and tomato-red verdicts, stamp-style brand mark.
+
+Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. No screenshots were captured or fabricated; the environment had no browser or Pages access. Verification: isolated execution of all 10 core.js modules before pushing (151 checks; 4 logic/test errors found and fixed pre-push, documented in the competition card). This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.
