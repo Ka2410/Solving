@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="إطاري: افهم رموز جدار إطار سيارتك (205/55 R16 91V) — ماذا يعني مؤشر الحمولة ورمز السرعة، وهل المقاس البديل آمن؟ مقارنة قطرين وتنبيه ±3% — محليًا بلا أي إرسال.">
+  <title>إطاري — فك رموز الإطار ومقارنة المقاسات</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">إطاري</p>
+    <h1>ماذا تقول أرقام جدار الإطار؟</h1>
+    <p class="lead">اكتب الرمز كما هو محفور على الإطار (مثال: 205/55 R16 91V) فتحصل على: عرضه، ارتفاع جداره، قطره الكلي، أقصى حمولة للمؤشر بالكيلوجرام، وسرعة الرمز بالكيلومتر/ساعة، وعدد الدورات للكيلومتر — مع مقارنة مقاس بديل وتنبيه فرق القطر.</p>
+    <div class="panel">
+      <div class="builder">
+        <div class="field"><label for="codeA">المقاس الحالي</label><input type="text" id="codeA" value="205/55 R16 91V" spellcheck="false" dir="ltr"></div>
+        <div class="field"><label for="codeB">مقاس بديل (اختياري، للمقارنة)</label><input type="text" id="codeB" placeholder="215/50 R16 93V" spellcheck="false" dir="ltr"></div>
+        <button type="button" class="primary" id="go">افكّ الرمز</button>
+      </div>
+    </div>
+    <div id="out" hidden>
+      <table aria-label="تحليل الإطار"><tbody>
+        <tr class="best"><th scope="row">الرمز</th><td id="oRaw" dir="ltr">—</td></tr>
+        <tr><th scope="row">العرض × نسبة الجدار × الجنط</th><td id="oDims">—</td></tr>
+        <tr><th scope="row">ارتفاع الجدار</th><td id="oSw">—</td></tr>
+        <tr><th scope="row">القطر الكلي</th><td id="oDia">—</td></tr>
+        <tr><th scope="row">مؤشر الحمولة</th><td id="oLoad">—</td></tr>
+        <tr><th scope="row">رمز السرعة</th><td id="oSpeed">—</td></tr>
+        <tr><th scope="row">دورات لكل كيلومتر</th><td id="oRevs">—</td></tr>
+      </tbody></table>
+      <div id="cmpWrap" hidden>
+        <div class="panel">
+          <h2>مقارنة المقاسين</h2>
+          <table aria-label="المقارنة"><tbody>
+            <tr class="best"><th scope="row">فرق القطر</th><td id="oDiff">—</td></tr>
+            <tr><th scope="row">الحكم</th><td id="oWithin">—</td></tr>
+          </tbody></table>
+          <ul id="cmpNotes"></ul>
+        </div>
+      </div>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <div class="panel safety">
+      <h2>قبل الاستبدال</h2>
+      <ul id="safety"></ul>
+    </div>
+    <p class="note">المرجع: شرح مؤشر الحمولة ورمز السرعة من <a href="https://www.michelinman.com/auto/auto-tips-and-advice/tires-101/tire-load-rating-speed-rating">ميشلان</a> (مثالهم المؤكد: 91 = 615 كجم) و<a href="https://www.pirelli.com/tires/en-us/car/driving-and-tire-tips/how-to-read/tire-load-index">بيريلي</a> (اطلاع 2026-12-24). جداولنا تغطي مؤشرات الحمولة 60-110 ورموز السرعة L-Y، وهي قيم معيارية منشورة شائعة؛ قاعدة ±3% لفرق القطر ممارسة شائعة ليست تنظيمًا رسميًا، ودليل سيارتك ولوائح بلدك هما المرجع النهائي. الأداة لا تقيّم حالة الإطار (بلى، تاريخ التصنيع، إصلاحات).</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
