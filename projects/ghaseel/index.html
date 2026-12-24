@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="غاسيل: افهم رموز بطاقة العناية بالملابس (الحوض، المثلث، المربع، المكواة، الدائرة) بشرح عربي واضح — اختر الرموز كما على البطاقة واحصل على ممنوع ومسموح — محليًا بلا أي إرسال.">
+  <title>غاسيل — فك رموز بطاقة العناية بالملابس</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">غاسيل</p>
+    <h1>ماذا تقول بطاقة العناية؟</h1>
+    <p class="lead">اختر في كل صف الرمز الذي تشاهده على البطاقة، فتحصل على تفسير عربي وقائمة «افعل / لا تفعل». الأسر الخمس هي نفسها في معايير ISO 3758 وASTM D5489: الحوض، المثلث، المربع، المكواة، الدائرة.</p>
+    <div class="panel">
+      <fieldset>
+        <legend>1) الحوض — الغسيل</legend>
+        <div class="opts" id="optsTub"></div>
+      </fieldset>
+      <fieldset>
+        <legend>2) المثلث — التبييض</legend>
+        <div class="opts" id="optsBleach"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3) المربع — التجفيف</legend>
+        <div class="opts" id="optsDry"></div>
+      </fieldset>
+      <fieldset>
+        <legend>4) المكواة — الكيّ</legend>
+        <div class="opts" id="optsIron"></div>
+      </fieldset>
+      <fieldset>
+        <legend>5) الدائرة — التنظيف المهني</legend>
+        <div class="opts" id="optsCare"></div>
+      </fieldset>
+      <button type="button" class="primary" id="go">فكّ الرموز</button>
+    </div>
+    <div id="out" hidden>
+      <table aria-label="التفسير">
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="panel">
+        <h2>الخلاصة</h2>
+        <h3 class="okh">افعل</h3><ul id="dos"></ul>
+        <h3 class="careh">بحذر</h3><ul id="cares"></ul>
+        <h3 class="noh">لا تفعل</h3><ul id="nos"></ul>
+      </div>
+    </div>
+    <p class="err" role="alert" id="err"></p>
+    <div class="panel">
+      <h2>الورقة المرجعية</h2>
+      <div id="sheet"></div>
+    </div>
+    <p class="note">المرجع: <a href="https://en.wikipedia.org/wiki/Laundry_symbol">Laundry symbol — ويكيبيديا</a> (نظام GINETEX منذ 1963، والمعايير ISO 3758 وASTM D5489) و<a href="https://store.astm.org/d5489-18r23.html">ASTM D5489-18R23</a> (اطلاع 2026-12-24). الشركات تتفاوت في تطبيق الرموز، وبعض الأقمشة المعالجة تحتاج قيودًا إضافية غير مكتوبة؛ البطاقة المخيطة في ملابسك هي المرجع النهائي. التفسير هنا تعليمي وليس تعليمات تصنيع.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
