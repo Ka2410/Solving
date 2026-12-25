@@ -424,11 +424,11 @@ Reviewed the dated public candidate set contributed in PR #38, file competition/
 25. Arabic text normalization
 26. Egyptian savings certificate return calculator
 27. Exam revision planner
-28. DPI/print-size converter
-29. Medication reminder
-30. WHO child growth percentile chart
-31. Pregnancy week calculator
-32. Family/household scheduling and caregiving rota concept.
+28. Freelancer hourly-rate calculator
+29. DPI/print-size converter
+30. Medication reminder
+31. WHO child growth percentile chart
+32. Pregnancy week calculator.
 
 This is a screening set, not proof of 32 validated markets. Several overlap main products (zakat, waterbill-eg, umrah-fund, usedcarcheck, subwatch, textdiff, stamp-my-copy, shiftlog, shelfprice, uploadready, tokenlens, train-eg, schengen-ar, smsqisma, tanqih, savingcert, revision-plan and sa3a). Medical calculations were deferred for safety and data-quality reasons. The ten candidate implementations remain on an open PR and are not published products.
 
