@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="رضّاع: سجل رضاعة وحفاضات ونوم للمولود في الأسابيع الأولى، يعمل محليًا في متصفحك بلا حساب ولا إرسال بيانات، مع ملخص يومي قابل للتصدير لمشاركته مع طبيب الأطفال.">
+  <title>رضّاع — سجل رضاعة وحفاضات المولود محليًا</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">رضّاع</p>
+    <h1>سجل الرضّاعة في أسابيعه الأولى</h1>
+    <p class="lead">في أول أسابيع عمر المولود يسأل طبيب الأطفال عن عدد الرضعات والحفاضات المبللة. سجّل هنا كل رضعة وحفاضة وفترة نوم بضغطة واحدة — كل شيء يبقى في متصفحك، ويمكنك تصدير الملخص عند الزيارة.</p>
+
+    <section class="panel" aria-labelledby="add-h">
+      <h2 id="add-h">إضافة سريعة</h2>
+      <div class="grid2">
+        <div class="field"><label for="at">الوقت</label><input type="datetime-local" id="at"></div>
+        <div class="field"><label for="etype">النوع</label>
+          <select id="etype">
+            <option value="feed">رضاعة</option>
+            <option value="diaper">حفاض</option>
+            <option value="sleep">نوم</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2" id="feed-fields">
+        <div class="field"><label for="method">الطريقة</label>
+          <select id="method"><option value="breast">طبيعية (المدة)</option><option value="bottle">حليب/لبن (الحجم)</option></select>
+        </div>
+        <div class="field"><label for="feedval" id="feedlabel">المدة بالدقائق</label><input type="number" id="feedval" min="0" step="1" placeholder="15"></div>
+      </div>
+      <div class="grid2 hidden" id="diaper-fields">
+        <div class="field"><label for="kind">الحالة</label>
+          <select id="kind"><option value="wet">مبللة</option><option value="dirty">متسخة</option><option value="both">مبللة ومتسخة</option></select>
+        </div>
+      </div>
+      <div class="grid2 hidden" id="sleep-fields">
+        <div class="field"><label for="sleepmin">مدة النوم بالدقائق</label><input type="number" id="sleepmin" min="1" step="1" placeholder="90"></div>
+      </div>
+      <button type="button" id="add">أضِف الإدخال</button>
+      <p class="err" role="alert" id="err"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="sum-h">
+      <h2 id="sum-h">ملخص اليوم</h2>
+      <div class="field"><label for="day">اليوم</label><input type="date" id="day"></div>
+      <table aria-label="ملخص اليوم">
+        <tbody>
+          <tr class="best"><th scope="row">الحفاضات المبللة (المتوقع اليوم)</th><td id="wet">—</td></tr>
+          <tr><th scope="row">الحفاضات المتسخة</th><td id="dirty">—</td></tr>
+          <tr><th scope="row">الرضعات (طبيعية / زجاجة)</th><td id="feeds">—</td></tr>
+          <tr><th scope="row">إجمالي الحليب بالمليلتر</th><td id="ml">—</td></tr>
+          <tr><th scope="row">دقائق الرضاعة الطبيعية</th><td id="fmin">—</td></tr>
+          <tr><th scope="row">إجمالي النوم / أطول فترة</th><td id="sleep">—</td></tr>
+          <tr><th scope="row">منذ آخر رضعة</th><td id="since">—</td></tr>
+        </tbody>
+      </table>
+      <p class="verdict" id="wetverdict"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="log-h">
+      <h2 id="log-h">سجل اليوم</h2>
+      <ul id="log" class="loglist"></ul>
+      <p class="hint" id="empty">لا إدخالات بعد لهذا اليوم.</p>
+      <button type="button" class="ghost" id="export">تصدير CSV</button>
+      <button type="button" class="ghost danger" id="clear">حذف كل البيانات</button>
+    </section>
+
+    <p class="note">الأداة دفتر تغذية راجعة فقط وليست أداة طبية: قاعدة «حفاض مبلل لكل يوم عمر حتى اليوم السادس ثم 6 فأكثر» إرشاد تعبئة السجل المعروف لوليدي المولود، والمصدر يوجّه لمراجعة طبيب الأطفال عند قلة المبلّل عن المتوقع. القرار والنصيحة الطبية لطبيب الأطفال دائمًا. بياناتك تُخزَّن في متصفحك فقط (localStorage) ولا تُرسل لأي جهة. المصادر (اطلاع 2026-12-25): <a href="https://www.allinahealth.org/-/media/allina-health/files/health-conditions-and-treatments/health-library/patient-education/care-of-children/feeddiap.pdf">Allina Health — Feed &amp; Diaper Chart (PDF)</a>، <a href="https://www.alppibaby.com/blogs/posts/infant-feeding-and-diaper-log">ALPPiBaby — Infant Feeding and Diaper Log</a>، <a href="https://www.nubotracker.com/guides/track-feeding-sleep-diapers-first-12-weeks/">Nubo — Tracking the First 12 Weeks</a>.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
