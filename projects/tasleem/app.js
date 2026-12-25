@@ -99,6 +99,7 @@ $("reset").addEventListener("click", () => {
   $("form").reset();
   $("status").textContent = "تمت إعادة ضبط القائمة.";
   render();
+  updateSecurityGate();
 });
 
 $("form").addEventListener("input", () => {
