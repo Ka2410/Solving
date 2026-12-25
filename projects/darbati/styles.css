@@ -1,0 +1,39 @@
+/* ضربتي — هوية «فصل مشمس»: أصفر شمسي، مرجان دافئ، أرقام كبيرة مدورة.
+   السؤال هو المشهد الوحيد: رقم ضخم يقرأه طفل من آخر الفصل. */
+:root{--bg:#fdf3dd;--card:#ffffff;--text:#3a2a14;--muted:#8a7350;--line:#ecd9b0;--brand:#e07b39;--soft:#fdeccd;--err:#c94f3d;--ok:#2e7d4f;--warn:#9a6a10}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{position:static;inset-inline-start:auto;background:var(--brand);color:#fff;padding:.5rem 1rem}
+main{max-width:42rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+h1{font-size:1.7rem;margin:1.1rem 0 .2rem}
+h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--brand)}
+.lead{color:var(--muted);margin:0 0 1.2rem}
+.stamp{display:inline-block;border:3px solid var(--brand);color:var(--brand);border-radius:14px;padding:.1rem .9rem;font-weight:800;margin:0 0 .6rem}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:1rem;margin-bottom:1rem}
+.grid3{display:grid;grid-template-columns:2fr 1fr auto;gap:.7rem;align-items:end}
+.field label{display:block;font-weight:700;font-size:.9rem}
+input,select{font:inherit;width:100%;margin-top:.25rem;padding:.55rem .6rem;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+button{font:inherit;font-weight:800;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:.6rem 1.2rem;cursor:pointer;margin-top:.6rem}
+button.ghost{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+.question{font-size:2.6rem;font-weight:800;text-align:center;margin:.6rem 0;background:var(--soft);border-radius:14px;padding:1rem;font-variant-numeric:tabular-nums}
+.answerrow{display:flex;gap:.6rem;align-items:center}
+.answerrow input{font-size:1.6rem;text-align:center;max-width:10rem}
+.sr{position:absolute;inset-inline-start:-9999px}
+.verdict{font-weight:800;min-height:1.6rem;margin:.5rem 0;font-size:1.1rem}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--err)}
+table{width:100%;border-collapse:collapse;border:2px solid var(--line);margin-top:.7rem}
+th,td{text-align:start;padding:.55rem .7rem;border-bottom:2px solid var(--line)}
+th{width:52%;color:var(--muted)}
+td{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.15rem}
+tr.best td,tr.best th{background:var(--soft);font-size:1.3rem}
+.wslist{columns:2;column-gap:2rem;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.wslist li{margin-bottom:.5rem}
+.err{color:var(--err);min-height:1.2rem;margin:.4rem 0 0}
+.note{color:var(--muted);font-size:.88rem}
+.hint{color:var(--muted);font-size:.9rem}
+a{color:var(--brand)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+@media(max-width:600px){.grid3{grid-template-columns:1fr}.wslist{columns:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.panel:not(#printarea),.stamp,.note,button{display:none}#printarea{display:block!important}body{background:#fff}}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ضربتي: تدريب جدول الضرب لطلاب المرحلة الابتدائية — جلسة قصيرة، نجوم تشجيعية، كشف الجداول الضعيفة، وورقة عمل قابلة للطباعة. محليًا وبلا حساب.">
+  <title>ضربتي — تدريب جدول الضرب بالعربية</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">تمرين رياضيات</p>
+    <h1>تدرّب على جدول الضرب</h1>
+    <p class="lead">عشر أسئلة يوميًا تبني طلاقة الضرب أفضل من ساعة طويلة مرة في الأسبوع. اختر جداولك، أجب، وستعرف نجمك ودقتك والجداول التي تحتاج تدريبًا — ويمكنك طباعة ورقة عمل.</p>
+
+    <section class="panel">
+      <div class="grid3">
+        <div class="field"><label for="tables">الجداول (أرقام من 2 إلى 12، مفصولة بفاصلة)</label><input type="text" id="tables" value="2,3,4,5" inputmode="numeric"></div>
+        <div class="field"><label for="count">عدد الأسئلة</label>
+          <select id="count"><option>10</option><option>15</option><option>20</option><option>30</option></select>
+        </div>
+        <div class="field"><label>&nbsp;</label><button type="button" id="start">ابدأ التدريب</button></div>
+      </div>
+      <button type="button" class="ghost" id="worksheet">اطبع ورقة عمل (20 سؤالًا بنفس الجداول)</button>
+      <p class="err" role="alert" id="err"></p>
+    </section>
+
+    <section class="panel" id="quiz" hidden>
+      <h2>السؤال <span id="qnum"></span> من <span id="qtotal"></span></h2>
+      <p class="question" id="question"></p>
+      <div class="answerrow">
+        <label class="sr" for="answer">الجواب</label>
+        <input type="number" id="answer" inputmode="numeric" autocomplete="off">
+        <button type="button" id="submit">تحقق</button>
+      </div>
+      <p class="verdict" id="feedback" role="status"></p>
+      <div id="result" hidden>
+        <table aria-label="نتيجة الجلسة">
+          <tbody>
+            <tr class="best"><th scope="row">النجوم</th><td id="r-stars">—</td></tr>
+            <tr><th scope="row">الدقة</th><td id="r-acc">—</td></tr>
+            <tr><th scope="row">جداول تحتاج تدريبًا</th><td id="r-weak">—</td></tr>
+          </tbody>
+        </table>
+        <button type="button" class="ghost" id="again">جلسة جديدة</button>
+      </div>
+    </section>
+
+    <section class="panel" id="printarea" hidden aria-label="ورقة عمل">
+      <h2>ورقة عمل</h2>
+      <ol id="ws-list" class="wslist"></ol>
+      <p class="hint" id="ws-answers"></p>
+    </section>
+
+    <p class="note">لماذا التدريب؟ أدلة «الطلاقة في الحقائق الرياضية» تربط إتقان الضرب بالنجاح في الموضوعات اللاحقة (<a href="https://www.edweek.org/teaching-learning/what-is-math-fact-fluency-and-how-does-it-develop/2023/05">EdWeek — Math Fact Fluency, 2023</a>)، وأدلة المدارس توصي باسترجاع سريع منتظم لبناء الثقة (<a href="https://www.cis.org.au/publication/the-need-for-speed-why-fluency-counts-for-maths-learning/">CIS — The Need For Speed</a>)، اطلاع 2026-12-25. الأسئلة على الشكل «جدول × مضروب» (من 1 إلى 10)؛ لا يُرسل أي شيء لأي جهة ولا تُحفظ نتائج إلا في جلستك الحالية.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
