@@ -2,7 +2,7 @@
 
 ## Research and product decision
 
-Screened 30 distinct candidate workflows in [IDEAS.md](IDEAS.md). Evidence came from dated public user threads, but several related ideas share a thread; these are discovery signals, not representative research. Alternatives and overlaps with Solving projects are recorded per idea. None passed both independent-evidence and distinct-product gates, so no new project was published today. This is the correct outcome for the current evidence set, not a claim that no useful problem exists.
+Screened 30 candidate workflows in [IDEAS.md](IDEAS.md), then reviewed ten products in [competitor PR #38](https://github.com/Ka2410/Solving/pull/38). Evidence came from public user threads and independent references; these are discovery signals, not representative research. Three scoped tools passed review and were integrated: Basma EXIF, Bitaqati, and Maqadi. Seven proposals were declined for medical/current-information risk, existing alternatives, or insufficiently differentiated evidence. See [the review record](pr-review.md).
 
 ## Product and design work
 
@@ -10,14 +10,16 @@ Redesigned existing [DataPort](../../projects/dataport/) as a local transfer des
 
 Hardened CSV input validation: reject malformed quotes and row widths that would previously discard extra fields. Successful conversions enable an explicit download; conversion failures clear stale results and disable download. Kept the scope to simple CSV and JSON object arrays, with local processing and no network requests.
 
+Reviewed and hardened the three selected products: EXIF values and classroom names render as text nodes; Basma validates JPEG segment boundaries and caps input size; Maqadi rejects conflicting locked seats and bounds its search; Bitaqati validates restored progress. Their visual identities are distinct: darkroom metadata bench, warm flashcard catalogue, and classroom planning grid. This is source-level review; live screenshot review remains outstanding.
+
 ## Verification
 
 - DataPort core tests: 5 passed, including malformed quotes and extra cells.
-- Full repository: 125 project test files passed; repository script tests passed.
-- JavaScript syntax: 365 project `.js` / `.mjs` files passed `node --check`.
-- Pages build completed with 124 projects.
+- Full repository: 131 project test files passed; repository script tests passed.
+- JavaScript syntax: 377 project `.js` / `.mjs` files passed `node --check`.
+- Pages build completed with 127 projects.
 - GitHub Actions Quality and Pages Deploy for commit `5092175849b23b6f1ff305ba9b8655f0e25abec9` both completed successfully.
-- Live HTTP checks returned 200 for the gallery, DataPort page and DataPort app script. The gallery advertises 124 projects; deployed app script contains the strict quote validation.
+- The gallery previously advertised 124 projects; this change adds three projects. Live checks for this revision are pending.
 - Local visual screenshots: unavailable, so not captured or claimed.
 
 ## Links

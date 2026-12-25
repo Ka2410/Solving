@@ -1,0 +1,31 @@
+/* مقاعدي — هوية «سبورة»: أخضر لوح، طباشير أبيض، وشبكة مقاعد مرسومة بحدود باهتة.
+   الخطة قابلة للطباعة: مقعد لكل طالب بخانة واضحة. */
+:root{--bg:#20362c;--card:#2a4438;--text:#f4f1e8;--muted:#a9bfb2;--line:#405c4e;--brand:#e8d27a;--soft:#33503f;--err:#f0a48a;--ok:#a8d8a0;--warn:#e8c98a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{position:static;inset-inline-start:auto;background:var(--brand);color:#20362c;padding:.5rem 1rem}
+main{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:1.6rem;margin:1.1rem 0 .2rem}
+h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--brand)}
+.lead{color:var(--muted);margin:0 0 1.2rem}
+.stamp{display:inline-block;border:2px dashed var(--brand);color:var(--brand);border-radius:6px;padding:.1rem .8rem;font-weight:700;margin:0 0 .6rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem}
+.field label{display:block;font-weight:600;font-size:.9rem}
+input,textarea{font:inherit;width:100%;margin-top:.25rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:8px;background:#1b2e25;color:var(--text)}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin-bottom:.6rem}
+button{font:inherit;font-weight:700;background:var(--brand);color:#20362c;border:0;border-radius:8px;padding:.5rem 1rem;cursor:pointer;margin-top:.6rem}
+.seatgrid{display:grid;gap:.5rem;margin-top:.6rem}
+.seat{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:.55rem .4rem;text-align:center;min-height:2.6rem}
+.seat .num{display:block;color:var(--muted);font-size:.75rem;font-variant-numeric:tabular-nums}
+.seat .name{font-weight:700}
+.seat.empty{background:transparent;border-style:dashed;color:var(--muted)}
+.seat.locked{border-width:2px;border-color:var(--brand)}
+.err{color:var(--err);min-height:1.2rem;margin:.4rem 0 0}
+.note{color:var(--muted);font-size:.88rem}
+.hint{color:var(--muted);font-size:.9rem}
+a{color:var(--brand)}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media(max-width:640px){.grid3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff;color:#000}.panel:first-of-type,.stamp,.note,button{display:none}.seat{background:#fff;border-color:#999}.seat.locked{border-width:1px}.seat .num{color:#555}}

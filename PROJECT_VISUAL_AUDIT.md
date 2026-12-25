@@ -20,10 +20,11 @@ Review each live demo and source before editing. Do not mass-apply one theme ove
 
 ### Full portfolio coverage
 
-Source-level triage covers 124 deployable project pages after integrating Tasleem and adding ScopeBook. Six projects were missing narrow-screen layout rules; targeted mobile refinements have now been added for the file/review flows below. This source scan is not a substitute for visual inspection at desktop and phone sizes. Most pages still need screenshot-backed review and project-specific design scoring.
+Source-level triage covers 127 deployable project pages after this batch. Basma EXIF, Bitaqati, and Maqadi have distinct project-specific art direction and source-reviewed layouts. This does not complete the portfolio-wide identity goal: live desktop/phone screenshots and project-by-project scoring remain outstanding.
 
 | Status | Projects |
 |---|---|
+| New project-specific identity; source review complete, viewport screenshots pending | Basma EXIF, Bitaqati, Maqadi |
 | Product-specific redesign/mobile refinements added; viewport screenshots still needed | Arabic Rescue (workbench redesign), Hassalty, Stamp My Copy, Chat Evidence, Real Installment Cost, Old Rent Calculator, ShelfPrice, Used Car Check |
 | Visual review and project-specific design pass pending | AccessMap, AccidentPack, BasketLog, BillSplit, BugPack, BuildingFund, BankStep, ChequeBook, ClaimFlow, CleanSheet, CommitSmith, ContrastLab, CronPilot, CSV Sentinel, DataPort, Date Label Guide, EnvDoctor, EnvShield, FixDesk, GoldScale, Handover, IOU Receipt, JSON Lens, LaunchCheck, MeterProof, NetworkTrail, OpsRunbook, PackValue, PolicyDiff, Qafla, QueryGuard, QuoteKit, ReceiptVault Lite, RestoreProof, SchemaSentry, ShiftLog, ShopPilot, SubSync, TableForge, TextDiff, TokenLens, TrustCheck, UploadReady, ZipShareCheck |
 

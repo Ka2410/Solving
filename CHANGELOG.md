@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 - Tasleem: added a local pre-export credential-pattern guard for selected AWS/GitHub/Slack/Stripe/PEM formats and long values assigned to secret-like field names. Copy/download is blocked while a likely match remains. No values are transmitted or persisted. This heuristic is not a complete secret scanner.
+- Added **Basma EXIF**, a local JPEG EXIF inspector/remover; **Bitaqati**, an Arabic-first Leitner flashcard tool; and **Maqadi**, a deterministic classroom seating planner with print output.
+- Hardened the three tools against unsafe HTML rendering and invalid input/state; bounded Maqadi's seating search and Basma's JPEG file size.
 
 ## 2026-12-17
 - **CopyClean:** fixed the empty-input/retry flow so validation no longer removes the result controls; stale results are cleared, and clipboard fallback selects the result with instructions. Converted source references into crawlable HTML links and added canonical/social metadata.
