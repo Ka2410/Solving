@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="بصمة: اعرض بيانات EXIF داخل صورك (إحداثيات GPS، وقت التصوير، الجهاز) وامسحها محليًا في متصفحك قبل المشاركة — لا يُرفع أي ملف إلى أي خادم.">
+  <title>بصمة — اعرض وامسح بيانات EXIF محليًا قبل مشاركة الصور</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">غرفة مظلمة</p>
+    <h1>ماذا تحمل صورتك قبل أن تشاركها؟</h1>
+    <p class="lead">صور JPEG تحمل بيانات EXIF: إحداثيات الموقع، وقت التصوير، ونوع الجهاز. اختر صورة لعرض هذه البيانات وامسحها بنسخة نظيفة — كل المعالجة داخل متصفحك والملف لا يغادر جهازك أبدًا.</p>
+
+    <section class="panel">
+      <div class="field">
+        <label for="file">اختر صورة JPEG</label>
+        <input type="file" id="file" accept="image/jpeg">
+      </div>
+      <p class="hint">تُعالج الصورة في الذاكرة فقط؛ لا رفع ولا شبكة ولا حساب.</p>
+    </section>
+
+    <section class="panel" id="work" hidden>
+      <h2>معاينة</h2>
+      <img id="preview" alt="معاينة الصورة المختارة" width="320">
+      <table aria-label="بيانات الملف">
+        <tbody id="exif-table"></tbody>
+      </table>
+      <p class="verdict" id="verdict" role="status"></p>
+      <div id="actions" hidden>
+        <button type="button" id="strip">امسح بيانات EXIF</button>
+        <button type="button" class="ghost" id="download">نزّل النسخة النظيفة</button>
+      </div>
+    </section>
+
+    <p class="note">الأداة تقرأ وتزيل مقاطع EXIF (APP1) من ملف JPEG فقط؛ لا تضغط الصورة ولا تغيّر محتواها المرئي. تنبيه صادق: بعض المنصات تمسح البيانات تلقائيًا عند رفعها «كصورة»، لكن إرسالها كملف يحفظ EXIF كاملًا، والنسخة النظيفة هنا تضمن ذلك قبل الرفع. حدود الأداة: JPEG فقط (لا PNG ولا HEIC)، ولا تقرأ وسوم XMP أو IPTC الموسعة. خلفية الخطر موثقة في <a href="https://proton.me/blog/exif-data">Proton — EXIF data in shared photos</a> (اطلاع 2026-12-25).</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
