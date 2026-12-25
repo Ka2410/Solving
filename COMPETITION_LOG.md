@@ -117,3 +117,10 @@
 - Scorecard and rationale are recorded in DESIGN_AUDIT.md and DESIGN_SYSTEM.md. No genuine screenshot is available. No victory claim.
 - CI caveat: exact starting-main Quality run #433 failed in the aggregate test step. Job metadata does not expose the failing assertion; this HTML/CSS-focused change does not claim to repair it. Exact-commit Quality and Pages status must be checked after push.
 - Next challenger: PR #25 Solar-EG and ExamNeed visual systems after they are merged, focusing on narrow-screen state and input hierarchy.
+
+## 2026-12-25 — Tasleem handoff kit (independent build)
+- Starting base: main at `ba287bb529c2386f213bacf2cc183c6d276819bb`. Open PRs #25, #32, #34, #36 and #38 were inspected; no contributor branch was modified. PR #38's ten projects were observed on its own branch, not on main, and its quality run failed only at repository catalog/gallery integration (10 missing category entries and missing README art/live/source links).
+- Built `projects/tasleem/`: Arabic RTL local-only website project handoff checklist, 25 checks across scope, deliverables, access, operations and closeout; progress indicator; Markdown report export; explicit no-secrets and no-contractual-acceptance boundaries. Added independent README, MIT license, core tests and original SVG art.
+- Added Tasleem to `scripts/project-catalog.mjs`, root README gallery, changelog, research notes and SEO audit. No live credentials or external services are used.
+- Competitor references reviewed: Dropbox freelancer offboarding checklist, FileCheckout website handoff checklist, Lineproof handoff checklist and Checklister PDF. Differentiation remains a hypothesis until user validation.
+- Verification status at commit preparation: repository CI has not yet run on this branch; browser/device accessibility and visual inspection are not claimed. Await the PR quality workflow before considering this shipped.
