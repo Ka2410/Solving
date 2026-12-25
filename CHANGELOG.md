@@ -84,3 +84,6 @@ Notable repository changes are recorded here. Individual project behavior and li
 ## 2026-12-18 — Butagaz blank-input validation
 - Required numeric fields now reject empty and whitespace-only strings instead of silently coercing them to zero. Explicit zero remains valid where the field permits it.
 - Added regression coverage for blank price, weight and weekly-consumption values.
+
+## 2026-12-25 — Tasleem
+- Added an Arabic-first, local-only website project handoff checklist with five review stages, live completion progress, and Markdown closeout export. The tool never asks for passwords or API keys and does not claim to transfer ownership or establish contractual acceptance.
