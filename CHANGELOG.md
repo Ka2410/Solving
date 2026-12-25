@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-25
+- Tasleem: added a local pre-export credential-pattern guard for selected AWS/GitHub/Slack/Stripe/PEM formats and long values assigned to secret-like field names. Copy/download is blocked while a likely match remains. No values are transmitted or persisted. This heuristic is not a complete secret scanner.
+
 ## 2026-12-17
 - **CopyClean:** fixed the empty-input/retry flow so validation no longer removes the result controls; stale results are cleared, and clipboard fallback selects the result with instructions. Converted source references into crawlable HTML links and added canonical/social metadata.
 

@@ -46,3 +46,33 @@ test("notes are length-limited and angle brackets are removed", () => {
   assert.doesNotMatch(result, /<script>/);
   assert.ok(result.length < 3000);
 });
+
+test("credential guard catches common provider tokens without returning their values", async () => {
+  const { findCredentialWarnings } = await import("../core.js");
+  const aws = "AKIA" + "1".repeat(16);
+  const github = "ghp_" + "A".repeat(36);
+  const slack = "xoxb-" + "1".repeat(12) + "-" + "2".repeat(12) + "-" + "a".repeat(20);
+  const warnings = findCredentialWarnings({ notes: "AWS " + aws + " GitHub " + github, project: "Slack " + slack });
+  assert.ok(warnings.some(item => item.includes("AWS")));
+  assert.ok(warnings.some(item => item.includes("GitHub")));
+  assert.ok(warnings.some(item => item.includes("Slack")));
+  assert.equal(warnings.some(item => item.includes(aws) || item.includes(github)), false);
+});
+test("credential guard catches private keys and assigned secrets", async () => {
+  const { findCredentialWarnings } = await import("../core.js");
+  const value = "AbCdEf" + "0123456789";
+  const warnings = findCredentialWarnings({
+    notes: "-----BEGIN RSA PRIVATE KEY-----",
+    liveUrl: "https://example.com/?" + "api_key=" + value,
+  });
+  assert.ok(warnings.some(item => item.includes("خاص")));
+  assert.ok(warnings.some(item => item.includes("قيمة حساسة")));
+});
+test("credential guard ignores ordinary text and obvious placeholders", async () => {
+  const { findCredentialWarnings } = await import("../core.js");
+  assert.deepEqual(findCredentialWarnings({
+    project: "Website redesign",
+    notes: "your_api_key_here is a documentation placeholder, not a credential",
+    owner: "Example User",
+  }), []);
+});

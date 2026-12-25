@@ -34,6 +34,27 @@ export function getProgress(checklist) {
   return { done, total, percent: total ? Math.round(done / total * 100) : 0, remaining: total - done };
 }
 
+// High-confidence local patterns only; this is not a complete secret scanner.
+export function findCredentialWarnings(fields = {}) {
+  const patterns = [
+    { label: "مفتاح AWS", regex: /\bAKIA[0-9A-Z]{16}\b/ },
+    { label: "رمز GitHub", regex: /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})\b/ },
+    { label: "رمز Slack", regex: /\bxox[baprs]-[A-Za-z0-9-]{20,}\b/ },
+    { label: "مفتاح Stripe حي", regex: /\bsk_live_[A-Za-z0-9]{16,}\b/ },
+    { label: "مفتاح خاص", regex: /-----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----/i },
+  ];
+  const generic = /\b(?:api[_-]?key|secret|password|access[_-]?token|refresh[_-]?token)\b\s*[:=]\s*["']?([A-Za-z0-9_./+=-]{12,})/i;
+  const placeholders = /^(?:your[_-]?(?:api[_-]?)?key|replace[_-]?me|change[_-]?me|example|sample|dummy|test|xxxx+|redacted)$/i;
+  const warnings = new Set();
+  for (const value of Object.values(fields)) {
+    const text = String(value ?? "");
+    for (const pattern of patterns) if (pattern.regex.test(text)) warnings.add(pattern.label);
+    const match = text.match(generic);
+    if (match && !placeholders.test(match[1])) warnings.add("قيمة حساسة بعد حقل مفتاح أو كلمة مرور");
+  }
+  return [...warnings];
+}
+
 export function buildReport(input = {}) {
   const checklist = normalizeChecklist(input.checklist);
   const progress = getProgress(checklist);

@@ -1,7 +1,26 @@
-import { createChecklist, getProgress, buildReport } from "./core.js";
+import { createChecklist, getProgress, buildReport, findCredentialWarnings } from "./core.js";
 
 const $ = id => document.getElementById(id);
 let checklist = createChecklist();
+
+function updateSecurityGate() {
+  const warnings = findCredentialWarnings({
+    project: $("project").value, client: $("client").value,
+    owner: $("owner").value, liveUrl: $("liveUrl").value, notes: $("notes").value,
+  });
+  const notice = $("securityWarning");
+  notice.hidden = warnings.length === 0;
+  notice.textContent = warnings.length
+    ? "أوقفنا التصدير مؤقتًا. راجع الحقول بحثًا عن: " + warnings.join("، ") + ". احذف القيمة أو استبدلها بمرجع آمن، ثم أعد التصدير."
+    : "";
+  return warnings.length === 0;
+}
+function allowExport() {
+  if (updateSecurityGate()) return true;
+  $("securityWarning").focus();
+  $("status").textContent = "لم يتم إنشاء المحضر حتى إزالة البيانات الحساسة المحتملة.";
+  return false;
+}
 
 function updateProgress() {
   const progress = getProgress(checklist);
@@ -54,6 +73,7 @@ function report() {
 }
 
 $("copy").addEventListener("click", async () => {
+  if (!allowExport()) return;
   try {
     await navigator.clipboard.writeText(report());
     $("status").textContent = "تم نسخ محضر التسليم.";
@@ -63,6 +83,7 @@ $("copy").addEventListener("click", async () => {
 });
 
 $("download").addEventListener("click", () => {
+  if (!allowExport()) return;
   const blob = new Blob([report()], { type: "text/markdown;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
@@ -82,6 +103,8 @@ $("reset").addEventListener("click", () => {
 
 $("form").addEventListener("input", () => {
   $("status").textContent = "";
+  updateSecurityGate();
 });
 
 render();
+updateSecurityGate();

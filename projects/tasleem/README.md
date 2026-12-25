@@ -39,3 +39,9 @@ node --test projects/tasleem/tests/
 ```
 
 MIT License.
+
+## Pre-export credential guard
+
+Before copying or downloading the handoff report, Tasleem checks user-entered project, client, owner, URL and notes fields for selected common formats (AWS, GitHub, Slack, Stripe, PEM private-key headers and long values assigned to names such as password or api_key). A likely match blocks both export actions until the value is removed or replaced with a safe reference.
+
+This check runs locally in the browser and never sends the text to a service. It is not a complete secret scanner: it can miss unknown formats and can produce false positives. Do not paste real secrets into handoff notes; use an approved password manager or secure secret-sharing channel. This guardrail is not a security guarantee.

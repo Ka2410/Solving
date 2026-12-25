@@ -389,3 +389,68 @@ The current-day 32-hypothesis screen is maintained in [competition/2026-12-17/ID
 **Differentiation hypothesis:** a compact Arabic RTL browser tool that tracks five technical closeout stages, shows completion, and exports a portable Markdown record without signup, network calls or credential collection. The alternatives are mostly articles or static templates; this tool turns the workflow into an interactive local checklist. This is a product hypothesis, not validated demand.
 
 **Risks and limits:** it cannot verify live links, actual account ownership, access transfer, payment or legal acceptance. The export explicitly states these limits. Do not put secrets in the report.
+
+
+## 2026-12-25 — Fresh opportunity scan and Tasleem security improvement
+
+### 32 candidate opportunities reviewed
+
+Reviewed the dated public candidate set contributed in PR #38, file competition/2026-12-25/IDEAS.md. It contains 32 hypotheses, cross-checked against the current 124-project main tree:
+
+1. Newborn feeding/diaper/sleep log (radea)
+2. Egypt child vaccination schedule (laqahati)
+3. Local EXIF viewer/remover (basma-exif)
+4. Home blood-pressure log (daghty)
+5. Classroom seat assignment with constraints (maqadi)
+6. Arabic Leitner flashcards (bitaqati)
+7. Arabic typing speed/accuracy practice (naqrati)
+8. Annualized job-offer comparison (offer-compare-ar)
+9. Multiplication-table practice (darbati)
+10. Fair elder-care rota (nubati)
+11. Gold/cash zakat calculator
+12. Egyptian tiered utility bill calculator
+13. Umrah budget planner
+14. Used-car inspection
+15. Subscription renewal reminder
+16. Text version comparison
+17. Document copy-stamp
+18. Shift planner
+19. Unit-price shelf comparison
+20. Upload file/link preflight
+21. Translator token counter
+22. Egypt train timetable
+23. Schengen requirements guide
+24. SMS transaction classifier
+25. Arabic text normalization
+26. Egyptian savings certificate return calculator
+27. Exam revision planner
+28. DPI/print-size converter
+29. Medication reminder
+30. WHO child growth percentile chart
+31. Pregnancy week calculator
+32. Family/household scheduling and caregiving rota concept.
+
+This is a screening set, not proof of 32 validated markets. Several overlap main products (zakat, waterbill-eg, umrah-fund, usedcarcheck, subwatch, textdiff, stamp-my-copy, shiftlog, shelfprice, uploadready, tokenlens, train-eg, schengen-ar, smsqisma, tanqih, savingcert, revision-plan and sa3a). Medical calculations were deferred for safety and data-quality reasons. The ten candidate implementations remain on an open PR and are not published products.
+
+### Why improve Tasleem instead of adding another app
+
+Tasleem already creates a handoff record and explicitly warns users not to put passwords/API keys in it. That relied on the user noticing the warning. A local pre-export guard is a bounded improvement with no external service, account or upload.
+
+Competitor evidence:
+- Dropbox freelancer offboarding (https://www.dropbox.com/resources/freelancer-offboarding-checklist), reviewed 2026-12-25: scope completion, deliverables and secure file/access handoff.
+- Lineproof handoff checklist (https://getlineproof.com/freelance-project-handoff-checklist/), reviewed 2026-12-25: deliverable versions, owners, open items, support limits and retention.
+- Checklister client handover (https://checklist.com/client-project-handover-checklist), reviewed 2026-12-25: customizable handoff, acceptance basis, access tests and print/export.
+- GitGuardian detector documentation (https://docs.gitguardian.com/secrets-detection/quick_start), reviewed 2026-12-25: specific/generic detectors, post-validation and placeholder filtering.
+- TruffleHog (https://github.com/trufflesecurity/trufflehog), reviewed 2026-12-25: broad source scanning and provider verification. These are materially more comprehensive than Tasleem's limited pattern tripwire.
+
+### Implemented boundary
+
+Tasleem checks only user-entered project/client/owner/URL/notes fields for selected common token/key formats and generic secret-like assignments. It returns detector labels only, blocks copy/download while a match is present, and runs entirely in the browser. It does not scan repositories, attachments, browser storage or every possible credential format; it cannot prove a report is safe. Users should not paste secrets into handoff notes at all.
+
+### Search guidance checked
+- Google Search Essentials: https://developers.google.com/search/docs/essentials
+- People-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Crawlable links: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Sitemap best practices: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+
+No SEO landing page or keyword doorway was added in this cycle.
