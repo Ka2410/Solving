@@ -56,3 +56,9 @@ Run all project tests, build the gallery, parse sitemap XML, verify every listed
 - The page uses no external images or scripts and has a restrictive CSP. The app itself makes no network requests.
 - The sitemap is generated from deployable project directories; Qafla is included automatically because its project folder contains index.html.
 - Technical readiness is not evidence of indexing or ranking. Search Console access, URL inspection, indexing, impressions and rankings remain unverified.
+
+## 2026-12-25 — Tasleem
+- URL: https://ka2410.github.io/Solving/projects/tasleem/
+- Intent: Arabic website project handoff checklist / محضر تسليم مشروع موقع.
+- The initial HTML includes a unique title, meta description, canonical URL, Open Graph metadata, Arabic H1, workflow explanation, privacy boundary and direct project UI. No external scripts, fonts or network connections are required.
+- Limitations: no Search Console access or indexing evidence was available; no ranking or indexing claim is made. Gallery build and CI remain the verification gate.

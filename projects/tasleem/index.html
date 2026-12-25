@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="جهّز تسليم مشروع موقع أو تطبيق للعميل بقائمة تحقق للنطاق والملفات والصلاحيات والتشغيل والدعم، ثم صدّر محضرًا واضحًا.">
+  <link rel="canonical" href="https://ka2410.github.io/Solving/projects/tasleem/">
+  <meta property="og:title" content="تسليم | محضر تسليم مشاريع الويب">
+  <meta property="og:description" content="قائمة تحقق ومحضر تسليم عملي للمستقلين ومطوري الويب.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ka2410.github.io/Solving/projects/tasleem/">
+  <title>تسليم | محضر تسليم مشاريع الويب</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="top"><a href="../../" class="brand"><span class="mark">ت</span> تسليم <small>PROJECT CLOSEOUT</small></a><span class="local"><i></i> يعمل على جهازك فقط</span></header>
+  <main>
+    <section class="hero">
+      <p class="kicker">آخر خطوة في المشروع، وأول يوم للعميل</p>
+      <h1>سلّم الشغل.<br><em>واقفل الدائرة.</em></h1>
+      <p class="intro">حوّل التسليم من رسائل متفرقة إلى سجل واضح: إيه اتسلّم، إيه اتنقل، إيه لسه مفتوح، وحدود الدعم بعد الإغلاق.</p>
+      <div class="meter"><div class="meter-head"><strong>جاهزية التسليم</strong><span id="progressText">0 من 25 مهمة</span><b id="progressPercent">0%</b></div><div class="track"><div id="progressBar" role="progressbar" aria-label="نسبة إنجاز قائمة التسليم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div></div>
+    </section>
+    <form id="form" class="details">
+      <div class="section-title"><span>01</span><div><h2>بيانات المشروع</h2><p>اكتب معلومات التسليم الأساسية.</p></div></div>
+      <div class="fields">
+        <label>اسم المشروع<input id="project" maxlength="100" placeholder="مثال: موقع الشركة"></label>
+        <label>اسم العميل<input id="client" maxlength="100" placeholder="اسم العميل أو الشركة"></label>
+        <label>تاريخ التسليم<input id="date" type="date"></label>
+        <label>مسؤول الاستلام<input id="owner" maxlength="100" placeholder="الشخص المسؤول لدى العميل"></label>
+        <label class="wide">رابط الموقع النهائي<input id="liveUrl" type="url" maxlength="300" placeholder="https://example.com"></label>
+      </div>
+    </form>
+    <section class="checklist">
+      <div class="section-title"><span>02</span><div><h2>قائمة التحقق</h2><p>علّم ما تم بالفعل. العناصر غير المكتملة ستظل ظاهرة في المحضر.</p></div></div>
+      <div id="groups" class="groups"></div>
+    </section>
+    <section class="notes">
+      <div class="section-title"><span>03</span><div><h2>الملاحظات والعناصر المفتوحة</h2><p>سجّل المطلوب، المسؤول عنه، أو أي حدود متفق عليها.</p></div></div>
+      <label>ملاحظات التسليم<textarea id="notes" rows="4" maxlength="1200" placeholder="مثال: العميل سيرسل النصوص النهائية يوم ..."></textarea></label>
+    </section>
+    <section class="export">
+      <div><p class="kicker">04 / ملف الإغلاق</p><h2>محضر واحد بدل 17 رسالة</h2><p>نزّل Markdown أو انسخه إلى مستندك. لا تضع كلمات مرور أو مفاتيح API في المحضر.</p></div>
+      <div class="actions"><button id="download" type="button" class="primary">تنزيل المحضر <span>↓</span></button><button id="copy" type="button" class="secondary">نسخ المحضر</button><button id="reset" type="button" class="quiet">إعادة ضبط</button></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <footer>تسليم · أداة تنظيمية محلية، لا تنقل الحسابات ولا تثبت القبول أو استحقاق الدفع.</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

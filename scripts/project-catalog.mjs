@@ -21,7 +21,7 @@ export const categoryGroups = {
     "debtplan-ar", "exit-rights", "extra-hour", "gameya", "goldscale", "iou-receipt",
     "latepay", "leave-ledger", "lendkeep", "mokafa-eg", "mortgage-eg", "old-rent",
     "paycheck-eg", "real-installment", "rentview", "sa3a", "savingcert", "shiftlog",
-    "true-rate", "zakat",
+    "true-rate", "tasleem", "zakat",
   ],
   "Small business": [
     "carkeep", "cashrecon", "dishcost", "fixdesk", "hagm-weight", "hassalty", "jobpipe",

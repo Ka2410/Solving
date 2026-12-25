@@ -4,11 +4,11 @@
   <img src="assets/solving-social.svg" alt="Solving: an open-source product studio for researching real problems and building useful software together" width="100%">
 </p>
 
-<p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 122 deployable web apps, a daily product challenge, and evidence before hype.</p>
+<p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 123 deployable web apps, a daily product challenge, and evidence before hype.</p>
 
 <p align="center">
   <a href="https://ka2410.github.io/Solving/"><strong>Explore the live product gallery ↗</strong></a> &nbsp;·&nbsp;
-  <a href="#the-complete-project-gallery">Browse all 50 products</a> &nbsp;·&nbsp;
+  <a href="#the-complete-project-gallery">Browse all 123 products</a> &nbsp;·&nbsp;
   <a href="https://github.com/Ka2410/Solving/issues/new?template=feature_request.yml">💡 Suggest a problem</a>
 </p>
 
@@ -25,7 +25,7 @@ Daily work is published directly to `main` after the required checks. The schedu
 
 ## The complete project gallery
 
-Every one of the 122 deployable projects is listed below with an illustration, a plain-language description, and links to its live app and source.
+Every one of the 123 deployable projects is listed below with an illustration, a plain-language description, and links to its live app and source.
 
 ### Design & accessibility · 3
 
@@ -122,7 +122,7 @@ Every one of the 122 deployable projects is listed below with an illustration, a
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/waterbill-eg/"><img src="https://ka2410.github.io/Solving/assets/project-art/waterbill-eg.svg" alt="Illustration for مِياهي WaterBill — فهم فاتورة المياه بالشرائح" width="100%"></a><h3><a href="projects/waterbill-eg/">مِياهي WaterBill — فهم فاتورة المياه بالشرائح</a></h3><p>افتح مِياهي مباشرة</p><p><a href="https://ka2410.github.io/Solving/projects/waterbill-eg/">Open live app ↗</a> · <a href="projects/waterbill-eg/">Source and details</a></p></td></tr>
 </table>
 
-### Money & work · 26
+### Money & work · 27
 
 <p>Make routine financial and work tasks easier to follow.</p>
 
@@ -153,6 +153,7 @@ Every one of the 122 deployable projects is listed below with an illustration, a
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/shiftlog/"><img src="https://ka2410.github.io/Solving/assets/project-art/shiftlog.svg" alt="Illustration for دوّامي ShiftLog — حساب أجر العمل الإضافي وسجل الورديات" width="100%"></a><h3><a href="projects/shiftlog/">دوّامي ShiftLog — حساب أجر العمل الإضافي وسجل الورديات</a></h3><p>دوّامي أداة عربية تعمل في المتصفح: اكتب راتبك الشهري ودوامك، واحسب أجر الساعة الإضافية بالنسب الثلاث المنشورة في تقارير قانون العمل المصري الجديد (35% نهاري، 70% ليلي، 135% استثنائي)، وسجّل وردياتك الإضافية واحصل على ملخ</p><p><a href="https://ka2410.github.io/Solving/projects/shiftlog/">Open live app ↗</a> · <a href="projects/shiftlog/">Source and details</a></p></td></tr>
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/true-rate/"><img src="https://ka2410.github.io/Solving/assets/project-art/true-rate.svg" alt="Illustration for ساعتك كم؟ (True Rate)" width="100%"></a><h3><a href="projects/true-rate/">ساعتك كم؟ (True Rate)</a></h3><p>حاسبة الأجر الفعلي للمستقل: تدخل أتعاب المشروع، الساعات القابلة للفوترة، والساعات المخفية (اجتماعات، مراسلات، مراجعات، إدارة)، ومصروفاتك ودخلك المستهدف وأيام عملك؛ فتحسب الأجر الفعلي لكل ساعة حقيقية، وأرضيتك الدنيا، والف</p><p><a href="https://ka2410.github.io/Solving/projects/true-rate/">Open live app ↗</a> · <a href="projects/true-rate/">Source and details</a></p></td>
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/zakat/"><img src="https://ka2410.github.io/Solving/assets/project-art/zakat.svg" alt="Illustration for زكاتي Zakat — حاسبة زكاة المال والنصاب" width="100%"></a><h3><a href="projects/zakat/">زكاتي Zakat — حاسبة زكاة المال والنصاب</a></h3><p>افتح زكاتي مباشرة</p><p><a href="https://ka2410.github.io/Solving/projects/zakat/">Open live app ↗</a> · <a href="projects/zakat/">Source and details</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/tasleem/"><img src="https://ka2410.github.io/Solving/assets/project-art/tasleem.svg" alt="Illustration for تسليم Tasleem — محضر تسليم مشاريع الويب" width="100%"></a><h3><a href="projects/tasleem/">تسليم Tasleem — محضر تسليم مشاريع الويب</a></h3><p>جهّز تسليم مشروع موقع أو تطبيق بقائمة تحقق للنطاق والملفات والصلاحيات والتشغيل والدعم، ثم صدّر محضرًا واضحًا قابلًا للمشاركة. يعمل محليًا دون حساب أو رفع بيانات.</p><p><a href="https://ka2410.github.io/Solving/projects/tasleem/">Open live app ↗</a> · <a href="projects/tasleem/">Source and details</a></p></td><td width="50%"></td></tr>
 </table>
 
 ### Small business · 14
