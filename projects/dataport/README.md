@@ -2,6 +2,10 @@
 
 Convert CSV to JSON and JSON records to CSV locally, with quoted-field parsing and safe previews.
 
+## Interface direction
+
+DataPort uses a paper-like transfer manifest: ink for the source, blue for the selected route, and a restrained orange mark for the converted result. The screen reads as source → direction → output, making the task and its boundaries visible before use. Compared with CleanSheet's consumer worksheet language, DataPort leans into a technical transfer-desk identity because people need to distinguish formats and inspect output. This design comparison is provisional and source-inspected; no browser screenshot is claimed.
+
 ## Problem
 
 Data exports are often trapped in incompatible formats. DataPort starts with transparent CSV and JSON conversion, strict validation, and local processing. It does not claim to migrate proprietary application backups.

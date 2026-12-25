@@ -1,6 +1,93 @@
-function parseCsv(text){const rows=[];let row=[],cell="",quoted=false;const s=String(text??"");for(let i=0;i<s.length;i++){const c=s[i];if(quoted){if(c==='"'&&s[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}else if(c==='"'&&cell==="")quoted=true;else if(c===","){row.push(cell);cell="";}else if(c==="\n"){row.push(cell.replace(/\r$/,""));rows.push(row);row=[];cell="";}else cell+=c;}if(quoted)throw new Error("Unclosed quoted field.");row.push(cell.replace(/\r$/,""));if(row.length>1||row[0]!=="")rows.push(row);if(!rows.length)return [];const headers=rows.shift();if(new Set(headers).size!==headers.length)throw new Error("Duplicate column names are not supported.");return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??""])));}
-function toCsv(records){if(!Array.isArray(records)||records.some(x=>!x||typeof x!=="object"||Array.isArray(x)))throw new Error("Expected an array of JSON objects.");const headers=[...new Set(records.flatMap(Object.keys))];const q=v=>{const s=v==null?"":typeof v==="object"?JSON.stringify(v):String(v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};return [headers.map(q).join(","),...records.map(r=>headers.map(h=>q(r[h])).join(","))].join("\r\n");}
-function convertData(mode,input){if(mode==="csv-json")return JSON.stringify(parseCsv(input),null,2);const data=JSON.parse(input);return toCsv(data);}
+function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = "", quoted = false, closedQuote = false;
+  const source = String(text ?? "");
+  for (let index = 0; index < source.length; index += 1) {
+    const char = source[index];
+    if (quoted) {
+      if (char === '"' && source[index + 1] === '"') { cell += '"'; index += 1; }
+      else if (char === '"') { quoted = false; closedQuote = true; }
+      else cell += char;
+    } else if (closedQuote && char !== "," && char !== "\n" && char !== "\r") throw new Error("Unexpected text after a quoted field.");
+    else if (char === '"' && cell === "") quoted = true;
+    else if (char === '"') throw new Error("Unexpected quote in an unquoted field.");
+    else if (char === ",") { row.push(cell); cell = ""; closedQuote = false; }
+    else if (char === "\n") { row.push(cell.replace(/\r$/, "")); rows.push(row); row = []; cell = ""; closedQuote = false; }
+    else cell += char;
+  }
+  if (quoted) throw new Error("Unclosed quoted field.");
+  row.push(cell.replace(/\r$/, ""));
+  if (row.length > 1 || row[0] !== "") rows.push(row);
+  if (!rows.length) return [];
+  const headers = rows.shift();
+  if (new Set(headers).size !== headers.length) throw new Error("Duplicate column names are not supported.");
+  return rows.map((values, index) => {
+    if (values.length !== headers.length) throw new Error(`Row ${index + 2} has ${values.length} fields; expected ${headers.length}.`);
+    return Object.fromEntries(headers.map((header, column) => [header, values[column]]));
+  });
+}
 
-if(typeof module!=="undefined"&&module.exports)module.exports={parseCsv,toCsv,convertData};
-if(typeof document!=="undefined"){const $=id=>document.getElementById(id);let result="";$("convert").addEventListener("click",()=>{try{result=convertData($("mode").value,$("input").value);$("output").textContent=result;}catch(e){$("output").textContent="Conversion error: "+e.message;}});$("sample").addEventListener("click",()=>{$("mode").value="csv-json";$("input").value='name,notes\nKaram,"Developer, student"\nAda,"Uses ""quotes"""';$("convert").click();});$("download").addEventListener("click",()=>{if(!result)return;const a=document.createElement("a"),u=URL.createObjectURL(new Blob([result],{type:"text/plain"}));a.href=u;a.download=$("mode").value==="csv-json"?"data.json":"data.csv";a.click();URL.revokeObjectURL(u);});}
+function toCsv(records) {
+  if (!Array.isArray(records) || records.some(value => !value || typeof value !== "object" || Array.isArray(value))) {
+    throw new Error("Expected an array of JSON objects.");
+  }
+  const headers = [...new Set(records.flatMap(Object.keys))];
+  const quote = value => {
+    const text = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
+    return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  };
+  return [headers.map(quote).join(","), ...records.map(record => headers.map(header => quote(record[header])).join(","))].join("\r\n");
+}
+
+function convertData(mode, input) {
+  if (mode === "csv-json") return JSON.stringify(parseCsv(input), null, 2);
+  if (mode === "json-csv") return toCsv(JSON.parse(input));
+  throw new Error("Unknown conversion direction.");
+}
+
+if (typeof module !== "undefined" && module.exports) module.exports = { parseCsv, toCsv, convertData };
+
+if (typeof document !== "undefined") {
+  const $ = id => document.getElementById(id);
+  let result = "";
+  let resultMode = "csv-json";
+  const convert = () => {
+    const mode = $("mode").value;
+    try {
+      result = convertData(mode, $("input").value);
+      resultMode = mode;
+      $("output").textContent = result;
+      $("download").disabled = false;
+      $("status").textContent = "Conversion ready. Review the result before downloading.";
+    } catch (error) {
+      result = "";
+      $("output").textContent = "Conversion error: " + error.message;
+      $("download").disabled = true;
+      $("status").textContent = "Check the format and try again.";
+    }
+  };
+  const syncRoute = () => {
+    const csvToJson = $("mode").value === "csv-json";
+    $("fromFormat").textContent = csvToJson ? "CSV" : "JSON";
+    $("toFormat").textContent = csvToJson ? "JSON" : "CSV";
+    $("route")?.setAttribute("aria-label", `Convert from ${csvToJson ? "CSV" : "JSON"} to ${csvToJson ? "JSON" : "CSV"}`);
+  };
+  $("mode").addEventListener("change", () => {
+    syncRoute(); result = ""; $("output").textContent = "Converted result appears here.";
+    $("download").disabled = true; $("status").textContent = "Direction changed. Convert again to create a fresh result.";
+  });
+  $("convert").addEventListener("click", convert);
+  $("sample").addEventListener("click", () => {
+    $("mode").value = "csv-json"; syncRoute(); $("input").value = 'name,notes\nKaram,"Developer, student"\nAda,"Uses ""quotes"""'; convert();
+  });
+  $("download").addEventListener("click", () => {
+    if (!result) return;
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(new Blob([result], { type: "text/plain;charset=utf-8" }));
+    link.href = url;
+    link.download = resultMode === "csv-json" ? "data.json" : "data.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  syncRoute();
+}

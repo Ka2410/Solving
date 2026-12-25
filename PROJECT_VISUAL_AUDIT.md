@@ -115,3 +115,7 @@ Added 10 new projects, each following the portfolio standard: Arabic RTL UI, str
 - `projects/reorder-ar` — warehouse sheet: olive/mustard, two-method layout with promoted ROP row.
 
 Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. No screenshots were captured or fabricated; the environment had no browser or Pages access. Verification: isolated execution of all 10 `core.js` modules before and after pushing (4 logic errors found and fixed pre-push, documented in the competition card). This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.
+
+## 2026-12-25 — DataPort source redesign
+
+Reviewed and redesigned DataPort's first screen and conversion workspace. New identity: a local data transfer manifest with paper, ink, route-blue source/direction and a restrained orange result marker. It improves on the previous generic dark gradient by giving CSV/JSON formats and source-to-result flow a task-specific visual map. It differs from CleanSheet's consumer worksheet direction. Skip navigation, visible focus, live status output, responsive source rules and reduced-motion support are present in source. Browser was unavailable; no screenshot, computed mobile overflow, contrast measurement or visual claim is made. Core test suite: 5 passing, including malformed-quote and row-width rejection; `node --check` passed. Independent visual judging remains pending.
