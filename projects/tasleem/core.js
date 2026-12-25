@@ -63,7 +63,7 @@ export function buildReport(input = {}) {
 }
 
 function clean(value, max) {
-  return String(value ?? "").replace(/[<>]/g, "").replace(/[\\r\\n\\t]+/g, " ").trim().slice(0, max);
+  return String(value ?? "").replace(/<[^>]*>/g, "").replace(/[\r\n\t]+/g, " ").trim().slice(0, max);
 }
 
 function safeUrl(value) {
