@@ -20,7 +20,7 @@ Review each live demo and source before editing. Do not mass-apply one theme ove
 
 ### Full portfolio coverage
 
-Source-level triage covers 123 deployable project pages as of 2026-12-23. Six projects were missing narrow-screen layout rules; targeted mobile refinements have now been added for the file/review flows below. This source scan is not a substitute for visual inspection at desktop and phone sizes. Most pages still need screenshot-backed review and project-specific design scoring.
+Source-level triage covers 124 deployable project pages after integrating Tasleem and adding ScopeBook. Six projects were missing narrow-screen layout rules; targeted mobile refinements have now been added for the file/review flows below. This source scan is not a substitute for visual inspection at desktop and phone sizes. Most pages still need screenshot-backed review and project-specific design scoring.
 
 | Status | Projects |
 |---|---|
