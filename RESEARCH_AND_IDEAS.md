@@ -375,3 +375,17 @@ Competitor feature pages establish existing alternatives, not demand. No search-
 ## 2026-12-17 — Butagaz comparison regression review
 
 The current-day 32-hypothesis screen is maintained in [competition/2026-12-17/IDEAS.md](competition/2026-12-17/IDEAS.md). For this run, repository quality evidence outranked another speculative product: the latest CI log isolated one failing Butagaz assertion. The current government-set depot prices are EGP 300 for 12.5 kg and EGP 600 for 25 kg effective 10 December 2026, making both EGP 24/kg; the UI should therefore show no savings at the defaults. The test's custom comparison uses EGP 580 for the 25 kg cylinder, making that cylinder cheaper per kg and placing the positive saving on the first (best) sorted row. Sources: [Al-Masdar, 10 Dec 2026](https://www.almasdar.com/176912), [Youm7, 10 Dec 2026](https://www.youm7.com/story/2026/12/10/الجريدة-الرسمية-تنشر-قرارًا-جديدًا-بأسعار-أسطوانات-البوتاجاز-والغاز-الصب/7650155). This is a regression-test correction, not new demand validation.
+
+## 2026-12-25 — Tasleem: website project handoff record
+
+**Audience and intent:** Arabic-speaking freelance web developers and small studios preparing a website/app handoff. Primary search intent: Arabic website project handover checklist / محضر تسليم مشروع موقع.
+
+**Evidence and alternatives reviewed (2026-12-25):**
+- Dropbox freelancer offboarding checklist: https://www.dropbox.com/resources/freelancer-offboarding-checklist — practical guidance on final scope, deliverables, context and permissions.
+- FileCheckout website handoff checklist: https://www.filecheckout.com/blog/website-handoff-checklist-for-freelancers — website-specific items including source, accounts, database and design assets.
+- Lineproof freelance project handoff checklist: https://getlineproof.com/freelance-project-handoff-checklist/ — emphasizes ownership, acceptance, open work and support boundaries.
+- Checklister client handover PDF: https://checklist.com/downloads/pdf/client-project-handover-checklist.pdf — printable checklist with roles, scope and acceptance basis.
+
+**Differentiation hypothesis:** a compact Arabic RTL browser tool that tracks five technical closeout stages, shows completion, and exports a portable Markdown record without signup, network calls or credential collection. The alternatives are mostly articles or static templates; this tool turns the workflow into an interactive local checklist. This is a product hypothesis, not validated demand.
+
+**Risks and limits:** it cannot verify live links, actual account ownership, access transfer, payment or legal acceptance. The export explicitly states these limits. Do not put secrets in the report.
