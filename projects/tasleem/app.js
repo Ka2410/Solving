@@ -3,7 +3,15 @@ import { createChecklist, getProgress, buildReport } from "./core.js";
 const $ = id => document.getElementById(id);
 let checklist = createChecklist();
 
-function updateProgress() {\n  updateProgress();\n}\n\nfunction render() {
+function updateProgress() {
+  const progress = getProgress(checklist);
+  $("progressText").textContent = progress.done + " من " + progress.total + " مهمة";
+  $("progressPercent").textContent = progress.percent + "%";
+  $("progressBar").style.width = progress.percent + "%";
+  $("progressBar").setAttribute("aria-valuenow", String(progress.percent));
+}
+
+function render() {
   const root = $("groups");
   root.replaceChildren();
   for (const group of checklist) {
@@ -18,7 +26,11 @@ function updateProgress() {\n  updateProgress();\n}\n\nfunction render() {
       const input = document.createElement("input");
       input.type = "checkbox";
       input.checked = item.done;
-      input.addEventListener("change", () => { item.done = input.checked; label.classList.toggle("is-done", item.done); updateProgress(); });
+      input.addEventListener("change", () => {
+        item.done = input.checked;
+        label.classList.toggle("is-done", item.done);
+        updateProgress();
+      });
       const text = document.createElement("span");
       text.textContent = item.label;
       label.append(input, text);
@@ -26,17 +38,18 @@ function updateProgress() {\n  updateProgress();\n}\n\nfunction render() {
     }
     root.append(section);
   }
-  const progress = getProgress(checklist);
-  $("progressText").textContent = progress.done + " من " + progress.total + " مهمة";
-  $("progressPercent").textContent = progress.percent + "%";
-  $("progressBar").style.width = progress.percent + "%";
-  $("progressBar").setAttribute("aria-valuenow", String(progress.percent));
+  updateProgress();
 }
 
 function report() {
   return buildReport({
-    project: $("project").value, client: $("client").value, date: $("date").value,
-    owner: $("owner").value, liveUrl: $("liveUrl").value, notes: $("notes").value, checklist,
+    project: $("project").value,
+    client: $("client").value,
+    date: $("date").value,
+    owner: $("owner").value,
+    liveUrl: $("liveUrl").value,
+    notes: $("notes").value,
+    checklist,
   });
 }
 
@@ -44,21 +57,31 @@ $("copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(report());
     $("status").textContent = "تم نسخ محضر التسليم.";
-  } catch { $("status").textContent = "تعذر النسخ التلقائي. استخدم تنزيل الملف."; }
+  } catch {
+    $("status").textContent = "تعذر النسخ التلقائي. استخدم تنزيل الملف.";
+  }
 });
+
 $("download").addEventListener("click", () => {
   const blob = new Blob([report()], { type: "text/markdown;charset=utf-8" });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = "tasleem-handover.md"; a.click();
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "tasleem-handover.md";
+  anchor.click();
   URL.revokeObjectURL(url);
   $("status").textContent = "تم تجهيز ملف محضر التسليم.";
 });
+
 $("reset").addEventListener("click", () => {
   checklist = createChecklist();
   $("form").reset();
   $("status").textContent = "تمت إعادة ضبط القائمة.";
   render();
 });
-$("form").addEventListener("input", () => { $("status").textContent = ""; });
+
+$("form").addEventListener("input", () => {
+  $("status").textContent = "";
+});
+
 render();
