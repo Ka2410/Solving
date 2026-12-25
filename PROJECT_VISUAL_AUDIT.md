@@ -20,7 +20,7 @@ Review each live demo and source before editing. Do not mass-apply one theme ove
 
 ### Full portfolio coverage
 
-Source-level triage covers all 52 deployable project pages. Six projects were missing narrow-screen layout rules; targeted mobile refinements have now been added for the file/review flows below. This source scan is not a substitute for visual inspection at desktop and phone sizes. All pages still need screenshot-backed review and project-specific design scoring.
+Source-level triage covers 123 deployable project pages as of 2026-12-23. Six projects were missing narrow-screen layout rules; targeted mobile refinements have now been added for the file/review flows below. This source scan is not a substitute for visual inspection at desktop and phone sizes. Most pages still need screenshot-backed review and project-specific design scoring.
 
 | Status | Projects |
 |---|---|
@@ -66,7 +66,13 @@ For each design entry, record the date, agent, project, design reference (if any
 
 ## Next batch
 
-Start with Batch A. Capture before/after screenshots from actual hosted pages, then redesign each project individually. Keep the portfolio system shared while preserving product-specific identity.
+Batch A remains open. This cycle added source-level design passes for ScopeBook and ReceiptVault Lite; no live browser screenshots were available, so these are not visually verified releases. Continue with Date Label Guide and PackValue, and capture genuine before/after desktop and phone screenshots when browser tooling is available. Keep the portfolio system shared while preserving product-specific identity.
+
+## 2026-12-23 — ScopeBook and ReceiptVault Lite
+
+**ScopeBook** is a new consumer-side renovation change ledger. Direction: a practical site notebook with mineral paper, charcoal text, calm blueprint teal, and amber/rust status marks. Its timeline separates proposed, approved-in-writing (user-set status only), and cancelled changes; totals prioritize the original scope, approved changes, pending exposure, and added days. The product avoids contractor ratings, price claims, signing, and legal interpretation. Nearest Solving baselines: Handover for handoff language and BankStep for a record plus printable summary. The intended improvement is a visible chronology and explicit status accounting, rather than an all-purpose project-management dashboard. CSS declares desktop/mobile grid changes, RTL, keyboard focus rings, reduced-motion support, and print-only summary. No external images or fonts are needed. Source review only; browser timeout prevented rendering, overflow checks, contrast measurement, and screenshot capture.
+
+**ReceiptVault Lite** received a product-specific archive-sleeve direction: mineral paper, deep archive green, copper record accents, and a restrained local-device seal. The form and encrypted export remain the visual focus. Added a skip link, named workspace section, and explicit focus-visible rings; the seal disappears at narrow widths while fields stack. Existing encryption and record code were not changed. Source review only; no live screenshot, computed contrast, or keyboard traversal is claimed.
 
 ## 2026-12-14 additions (Vibe GLM agent run)
 

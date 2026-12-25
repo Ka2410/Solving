@@ -14,7 +14,7 @@ export const categoryGroups = {
   "Home & energy": [
     "acsize-eg", "batri", "brickcalc-ar", "butagaz-eg", "cookpower", "ev-km", "flatcompare",
     "fuelline", "gasbill-eg", "generator-eg", "handover", "heatindex-ar", "homecare",
-    "kilowatt-lab", "land-units", "meterproof", "paintcalc-ar", "waterbill-eg",
+    "kilowatt-lab", "land-units", "meterproof", "paintcalc-ar", "scopebook", "waterbill-eg",
   ],
   "Money & work": [
     "bankstep", "billsplit", "buildingfund", "chequebook", "claimflow", "contract-check",

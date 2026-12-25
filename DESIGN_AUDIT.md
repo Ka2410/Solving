@@ -164,3 +164,21 @@ Source checks: verified all six JavaScript selectors remain; #main and skip targ
 Limitations / screenshot inventory: no genuine before/after screenshot is available. The deployed gallery and live Pages pages were inaccessible to the page reader. No browser test at 320px/390px/1440px, zoom, keyboard traversal, computed WCAG contrast, overflow measurement, CSP network test or console check was performed. Scores are source-level estimates only. Exact-commit CI and Pages remain required; main's latest Quality run #433 failed in the all-project test step before JavaScript checks. The specific failing assertion was not exposed by the connected job summary, so this visual-only change does not claim to repair that gate.
 
 Next visual challenger: compare PR #25 product pages after they reach main, especially Solar-EG's contractor ledger and ExamNeed's exam-sheet composition; prioritize real mobile behavior and state clarity over decorative similarity.
+
+## 2026-12-23 — ScopeBook product-value and visual direction (provisional)
+
+ScopeBook is a consumer-side home-project change ledger. It records the original amount, each user-entered cost/time delta, and the change's proposed / user-marked approved-in-writing / cancelled status. The visual direction is an Arabic RTL site notebook: mineral paper, charcoal text, blueprint teal, and amber/rust status marks. Compared with Handover's broader transfer concept and BankStep's paper memo, ScopeBook aims to make change chronology and the distinction between approved and pending amounts immediately visible. No stock imagery or remote font is needed for this record-centric workflow.
+
+| Dimension | Source score / 5 | Evidence / limitation |
+|---|---:|---|
+| User problem | 4 | Two homeowner/contractor discussions describe quote/scope confusion and undocumented changes; qualitative anecdotes, not representative prevalence. |
+| Prior-art research | 4 | Compared spreadsheet/email, SheFix, HomeCostEngine, ReConto Home, Handoff and existing Solving projects; clear category overlap remains. |
+| Distinct value | 2 | Narrower, Arabic-first and local-first; no claim of first or unique quote/change tool. |
+| Working product | 4 | Eight core tests cover validation, totals, status exclusion, credits and backup parsing; no browser run. |
+| Engineering | 4 | Separate pure calculation/validation module, local storage, JSON export/import, restrictive CSP, no external dependencies. |
+| Experience | 3 | Product-specific direction and explicit states in source. Browser timeout prevented real desktop/mobile rendering and keyboard inspection. |
+| Verification | 3 | Repository CI and live Pages are the release gates; no screenshot or manual browser observation available in this pass. |
+
+Provisional source-only estimate: 24/35. This is not independent review and not a winner determination. **Visual comparison:** design-only estimate is 4/5 for workflow hierarchy and 4/5 for product identity; Handover remains a stronger breadth reference, while ScopeBook targets the compact change ledger. The task's product-value selection and visual-design judgment are separate; no confirmed winner is named.
+
+ReceiptVault Lite also received a source-level visual and keyboard pass: archive-sleeve palette, skip link, named workspace, visible focus styling and a narrower mobile form. Encryption code was unchanged. No screenshot, rendered contrast value or live browser verification is claimed for either page because the browser tool timed out.
