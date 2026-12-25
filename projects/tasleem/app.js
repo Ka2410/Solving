@@ -1,9 +1,9 @@
-import { GROUPS, createChecklist, getProgress, buildReport } from "./core.js";
+import { createChecklist, getProgress, buildReport } from "./core.js";
 
 const $ = id => document.getElementById(id);
 let checklist = createChecklist();
 
-function render() {
+function updateProgress() {\n  updateProgress();\n}\n\nfunction render() {
   const root = $("groups");
   root.replaceChildren();
   for (const group of checklist) {
@@ -18,7 +18,7 @@ function render() {
       const input = document.createElement("input");
       input.type = "checkbox";
       input.checked = item.done;
-      input.addEventListener("change", () => { item.done = input.checked; render(); });
+      input.addEventListener("change", () => { item.done = input.checked; label.classList.toggle("is-done", item.done); updateProgress(); });
       const text = document.createElement("span");
       text.textContent = item.label;
       label.append(input, text);
