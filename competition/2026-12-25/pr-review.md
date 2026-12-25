@@ -21,3 +21,7 @@ The PR added ten products but failed repository quality because the project cata
 ## Quality finding and fixes
 
 The original PR's catalog test failed because all ten slugs were absent from the catalog; the gallery also lacked the required source links. The three adopted projects were registered and the README gallery regenerated. Review caught unsafe HTML insertion of EXIF fields and student names; both now use text nodes. Additional hardening covers malformed JPEG segments, oversized files, conflicting locked seats, bounded seating search, and invalid persisted flashcard progress. Selected project suites and full repository checks are recorded in the daily card after they complete.
+
+## Older open PR queue
+
+PRs [#25](https://github.com/Ka2410/Solving/pull/25), [#32](https://github.com/Ka2410/Solving/pull/32), [#34](https://github.com/Ka2410/Solving/pull/34), and [#36](https://github.com/Ka2410/Solving/pull/36) are still open, were based on older `main` commits, and their Quality checks are failing. Their product sets and overlapping ideas have not been fully revalidated in this pass, so none was merged or closed on a title-only review. They remain an explicit backlog for later code/evidence review.

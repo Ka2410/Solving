@@ -18,15 +18,16 @@ Reviewed and hardened the three selected products: EXIF values and classroom nam
 - Full repository: 131 project test files passed; repository script tests passed.
 - JavaScript syntax: 377 project `.js` / `.mjs` files passed `node --check`.
 - Pages build completed with 127 projects.
-- GitHub Actions Quality and Pages Deploy for commit `5092175849b23b6f1ff305ba9b8655f0e25abec9` both completed successfully.
-- The gallery previously advertised 124 projects; this change adds three projects. Live checks for this revision are pending.
+- GitHub Actions Quality (#555) and Pages Deploy (#205) for commit `61a66ea7ef44a8b5a123e11d9bf8a7193c59a868` both completed successfully.
+- Live HTTP GET checks returned 200 for the gallery and all three product pages; the gallery response contains the 127-project count.
+- PR #38 was closed without merging after its three accepted projects shipped on `main`; the other seven were declined. Older open PRs #25, #32, #34 and #36 remain an explicit review backlog because their Quality checks fail and their product sets were not fully revalidated in this pass.
 - Local visual screenshots: unavailable, so not captured or claimed.
 
 ## Links
 
-- Commit: https://github.com/Ka2410/Solving/commit/5092175849b23b6f1ff305ba9b8655f0e25abec9
+- Commit: https://github.com/Ka2410/Solving/commit/61a66ea7ef44a8b5a123e11d9bf8a7193c59a868
 - Live DataPort: https://ka2410.github.io/Solving/projects/dataport/
-- Quality run: https://github.com/Ka2410/Solving/actions/runs/51786900081
-- Pages deployment: https://github.com/Ka2410/Solving/actions/runs/51786900102
+- Quality run: https://github.com/Ka2410/Solving/actions/runs/51819116361
+- Pages deployment: https://github.com/Ka2410/Solving/actions/runs/51819116396
 
 Next design batch: continue the everyday-utility audit with Date Label Guide and PackValue, capturing actual desktop and mobile screenshots when browser inspection is available.
