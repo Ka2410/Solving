@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="لقاحتي: قائمة متابعة تفاعلية بتطعيمات الطفولة في مصر وفق الجدول المنشور — أدخل تاريخ الميلاد فتحصل على مواعيد كل جرعة وحالتها، محليًا وبلا حساب.">
+  <title>لقاحتي — مواعيد تطعيمات الطفل في مصر محليًا</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">سجل متابعة</p>
+    <h1>مواعيد تطعيمات طفلك في مصر</h1>
+    <p class="lead">أدخل تاريخ ميلاد طفلك، وستحصل على جدول الجرعات الاعتيادية في برنامج التطعيمات المصري بحسب النشر الرسمي، مع حالة كل جرعة (تم / متأخرة / قادمة) وتاريخها المحسوب — كل الحسابات في متصفحك.</p>
+
+    <section class="panel">
+      <div class="grid2">
+        <div class="field"><label for="birth">تاريخ ميلاد الطفل</label><input type="date" id="birth"></div>
+        <div class="field"><label for="today">تاريخ اليوم (للتجربة أو التصحيح)</label><input type="date" id="today"></div>
+      </div>
+      <p class="hint">تذكّر أن تحدّث بطاقة التطعيم الورقية الرسمية عند كل جرعة؛ هذه القائمة للتنظيم المنزلي فقط.</p>
+    </section>
+
+    <section class="panel" id="overview" hidden>
+      <h2>نظرة عامة</h2>
+      <table aria-label="ملخص الحالة">
+        <tbody>
+          <tr class="best"><th scope="row">عمر الطفل اليوم</th><td id="age">—</td></tr>
+          <tr><th scope="row">الجرعات المكتملة</th><td id="progress">—</td></tr>
+          <tr><th scope="row">الجرعة القادمة</th><td id="next">—</td></tr>
+        </tbody>
+      </table>
+      <p class="verdict" id="overdue-note" role="status"></p>
+      <button type="button" id="print">طباعة القائمة</button>
+    </section>
+
+    <section id="visits" aria-label="جدول الجرعات"></section>
+
+    <p class="note">الأداة تنظيمية وليست طبية: الجدول مبني على النشر الرسمي لبرنامج التطعيمات المصري (<a href="https://www.unicef.org/egypt/media/3366/file">اليونيسف مصر — الجدول الزمني لتطعيمات الطفولة، PDF</a>) ومراجعاته المنشورة لعام 2026 (<a href="https://clinit.app/blog/egypt-childhood-immunisation-schedule-2026">Clinit — Egypt Childhood Immunisation Schedule 2026</a>)، اطلاع 2026-12-25. الجرعات قد تُحدَّث بقرار وزارة الصحة، وبطاقة التطعيم الرسمية وتوجيه مقدم الخدمة هي المرجع دائمًا. لا تُخزَّن أي بيانات خارج متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

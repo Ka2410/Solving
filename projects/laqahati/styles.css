@@ -1,0 +1,44 @@
+/* لقاحتي — هوية «ملف عيادة»: ورق أبيض بارد، أزرق مخبري، وختم تاريخ.
+   القائمة المطبوعة هي الغاية: كل صف يقرأ كسطر في بطاقة تطعيم. */
+:root{--bg:#eef3f7;--card:#ffffff;--text:#12242e;--muted:#4d6a78;--line:#c9d8e0;--brand:#0e7490;--soft:#dff0f4;--err:#b3261e;--ok:#1f7a3d;--warn:#8c5a10}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{position:static;inset-inline-start:auto;background:var(--brand);color:#fff;padding:.5rem 1rem}
+main{max-width:46rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;margin:1.1rem 0 .2rem}
+h2{font-size:1.05rem;margin:.2rem 0 .6rem}
+.lead{color:var(--muted);margin:0 0 1.2rem}
+.stamp{display:inline-block;border:2px solid var(--brand);color:var(--brand);border-radius:4px;padding:.1rem .8rem;font-weight:700;letter-spacing:.06em;margin:0 0 .6rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;margin-bottom:1rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.field label{display:block;font-weight:600;font-size:.9rem}
+input{font:inherit;width:100%;margin-top:.25rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+button{font:inherit;font-weight:700;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:.5rem 1rem;cursor:pointer;margin-top:.6rem}
+.visit{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:10px;padding:.9rem 1rem;margin-bottom:.9rem}
+.visit h3{margin:0 0 .4rem;font-size:1rem;color:var(--brand)}
+.visit.overdue{border-inline-start-color:var(--err)}
+.dose{display:flex;align-items:flex-start;gap:.6rem;padding:.3rem 0;border-bottom:1px dashed var(--line)}
+.dose:last-child{border-bottom:0}
+.dose input{width:1.1rem;height:1.1rem;margin-top:.4rem;accent-color:var(--brand)}
+.dose .meta{flex:1}
+.dose .date{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:4px;padding:0 .45rem;border:1px solid}
+.tag.done{color:var(--ok);border-color:var(--ok)}
+.tag.overdue{color:var(--err);border-color:var(--err)}
+.tag.upcoming{color:var(--warn);border-color:var(--warn)}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);margin-top:.7rem}
+th,td{text-align:start;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+th{width:52%;color:var(--muted)}
+td{font-variant-numeric:tabular-nums;font-weight:700}
+tr.best td,tr.best th{background:var(--soft)}
+.verdict{font-weight:700;min-height:1.4rem;margin:.5rem 0}
+.verdict.bad{color:var(--err)}
+.err{color:var(--err);min-height:1.2rem;margin:.4rem 0 0}
+.note{color:var(--muted);font-size:.88rem}
+.hint{color:var(--muted);font-size:.9rem}
+a{color:var(--brand)}
+input:focus-visible,button:focus-visible,a:focus-visible,.dose input:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.panel:first-of-type{display:none}.stamp,.note{color:#000}button{display:none}body{background:#fff}}
