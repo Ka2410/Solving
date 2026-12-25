@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ضغطتي: دفتر قياس ضغط الدم المنزلي بالمنهجية المنشورة — سجّل قياساتك، اعرض تصنيف كل قراءة ومتوسطاتك اليومية، وصدّر CSV لطبيبك. محليًا وبلا حساب.">
+  <title>ضغطتي — دفتر قياس ضغط الدم المنزلي محليًا</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">دفتر قياس</p>
+    <h1>سجّل ضغطك لتقرأه طبيبك</h1>
+    <p class="lead">قياس الضغط المنزلي يكمل قياس العيادة ولا يعوّضه. أدخل كل قراءة (قياسان بفارق دقيقة صباحًا ومساءً وفق المنهجية المنشورة)، وستحصل على تصنيف كل قراءة ومتوسطاتك اليومية والاتجاه الأسبوعي — وصدّر CSV لزيارتك الطبية.</p>
+
+    <section class="panel" aria-labelledby="add-h">
+      <h2 id="add-h">قياس جديد</h2>
+      <div class="grid3">
+        <div class="field"><label for="at">الوقت</label><input type="datetime-local" id="at"></div>
+        <div class="field"><label for="sys">الانقباضي (الأعلى)</label><input type="number" id="sys" min="60" max="260" inputmode="numeric" placeholder="120"></div>
+        <div class="field"><label for="dia">الانبساطي (الأدنى)</label><input type="number" id="dia" min="30" max="180" inputmode="numeric" placeholder="80"></div>
+      </div>
+      <div class="grid3">
+        <div class="field"><label for="pulse">النبض (اختياري)</label><input type="number" id="pulse" min="25" max="250" inputmode="numeric" placeholder="75"></div>
+        <div class="field"><label for="note">ملاحظة (اختياري)</label><input type="text" id="note" maxlength="80" placeholder="بعد الدواء، قبل الرياضة..."></div>
+        <div class="field"><label>&nbsp;</label><button type="button" id="add">سجّل القياس</button></div>
+      </div>
+      <p class="err" role="alert" id="err"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="stats-h">
+      <h2 id="stats-h">ملخصك وفق المنهجية</h2>
+      <table aria-label="الملخص">
+        <tbody>
+          <tr class="best"><th scope="row">متوسط الأيام (باستبعاد يوم البدء)</th><td id="avg">—</td></tr>
+          <tr><th scope="row">عدد أيام التسجيل / القياسات</th><td id="count">—</td></tr>
+          <tr><th scope="row">اتجاه آخر 7 أيام مقابل ما قبلها</th><td id="trend">—</td></tr>
+        </tbody>
+      </table>
+      <p class="verdict" id="alert" role="alert"></p>
+      <button type="button" class="ghost" id="export">تصدير CSV</button>
+    </section>
+
+    <section class="panel" aria-labelledby="log-h">
+      <h2 id="log-h">آخر القياسات</h2>
+      <ul id="log" class="loglist"></ul>
+      <p class="hint" id="empty">لا قياسات بعد.</p>
+    </section>
+
+    <p class="note">هذا الدفتر أداة تسجيل لا تشخيص: التصنيفات المعروضة هي فئات AHA المرجعية للأرقام وحدها، والتفسير والقرار العلاجي للطبيب. قراءة ≥180 و/أو ≥120 مع أعراض (ألم صدر، ضيق نفس، تغير رؤية) تستوجب التواصل مع الرعاية الطارئة فورًا. المصادر (اطلاع 2026-12-25): <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home">AHA — Home Blood Pressure Monitoring</a>، <a href="https://www.heart.org/-/media/files/health-topics/high-blood-pressure/my-blood-pressure-log.pdf">AHA — Blood Pressure Log (PDF)</a>، <a href="https://www.mayoclinic.org/diseases-conditions/high-blood-pressure/in-depth/high-blood-pressure/art-20047889">Mayo Clinic — Home monitoring</a>. بياناتك في متصفحك فقط ولا تُرسل لأي جهة.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
