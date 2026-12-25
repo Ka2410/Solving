@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="قارن عرضين: حوّل عرضي عمل إلى قيمة سنوية كاملة (أساسي، بدلات، مكافأة، تأمين، إجازات، تنقل، عمل عن بُعد) وقارنها بكل مكون — محليًا بلا حساب.">
+  <title>قارن عرضين — المقارنة العادلة بين عرضي عمل</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">ميزان القرار</p>
+    <h1>عرضان على الطاولة؟ قارنهما بالأرقام</h1>
+    <p class="lead">نحو 6 من كل 10 باحثي عمل يتلقون عرضين معًا، والقرار يُخسر حين يُقارن «الأساسي» فقط. أدخل تفاصيل العرضين كما في خطاب التوظيف، والأداة تحوّل كل مكون إلى قيمة سنوية وتقارن بندًا بندًا — محليًا في متصفحك.</p>
+
+    <form id="form">
+      <fieldset class="offer offer-a">
+        <legend>العرض الأول</legend>
+        <div class="grid3">
+          <div class="field"><label for="a-label">اسم مختصر</label><input type="text" id="a-label" value="شركة أ" maxlength="30"></div>
+          <div class="field"><label for="a-base">راتب شهري أساسي</label><input type="number" id="a-base" min="0" inputmode="numeric" placeholder="12000"></div>
+          <div class="field"><label for="a-housing">بدل سكن شهري</label><input type="number" id="a-housing" min="0" inputmode="numeric" placeholder="2000"></div>
+        </div>
+        <div class="grid3">
+          <div class="field"><label for="a-transport">بدل انتقال شهري</label><input type="number" id="a-transport" min="0" inputmode="numeric" placeholder="500"></div>
+          <div class="field"><label for="a-other">بدلات أخرى شهريًا</label><input type="number" id="a-other" min="0" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="a-bonus">مكافأة سنوية ٪ من الأساسي</label><input type="number" id="a-bonus" min="0" max="200" inputmode="numeric" placeholder="10"></div>
+        </div>
+        <div class="grid3">
+          <div class="field"><label for="a-medical">قيمة تأمين طبي سنويًا</label><input type="number" id="a-medical" min="0" inputmode="numeric" placeholder="6000"></div>
+          <div class="field"><label for="a-leave">إجازات مدفوعة سنويًا</label><input type="number" id="a-leave" min="0" max="365" inputmode="numeric" placeholder="21"></div>
+          <div class="field"><label for="a-days">أيام عمل أسبوعيًا</label><input type="number" id="a-days" min="1" max="7" value="5" inputmode="numeric"></div>
+        </div>
+        <div class="grid3">
+          <div class="field"><label for="a-remote">أيام عن بُعد شهريًا</label><input type="number" id="a-remote" min="0" max="31" inputmode="numeric" placeholder="4"></div>
+          <div class="field"><label for="a-commute">كلفة تنقل يومية</label><input type="number" id="a-commute" min="0" inputmode="numeric" placeholder="40"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="offer offer-b">
+        <legend>العرض الثاني</legend>
+        <div class="grid3">
+          <div class="field"><label for="b-label">اسم مختصر</label><input type="text" id="b-label" value="شركة ب" maxlength="30"></div>
+          <div class="field"><label for="b-base">راتب شهري أساسي</label><input type="number" id="b-base" min="0" inputmode="numeric" placeholder="13500"></div>
+          <div class="field"><label for="b-housing">بدل سكن شهري</label><input type="number" id="b-housing" min="0" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="grid3">
+          <div class="field"><label for="b-transport">بدل انتقال شهري</label><input type="number" id="b-transport" min="0" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="b-other">بدلات أخرى شهريًا</label><input type="number" id="b-other" min="0" inputmode="numeric" placeholder="500"></div>
+          <div class="field"><label for="b-bonus">مكافأة سنوية ٪ من الأساسي</label><input type="number" id="b-bonus" min="0" max="200" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="grid3">
+          <div class="field"><label for="b-medical">قيمة تأمين طبي سنويًا</label><input type="number" id="b-medical" min="0" inputmode="numeric" placeholder="3000"></div>
+          <div class="field"><label for="b-leave">إجازات مدفوعة سنويًا</label><input type="number" id="b-leave" min="0" max="365" inputmode="numeric" placeholder="15"></div>
+          <div class="field"><label for="b-days">أيام عمل أسبوعيًا</label><input type="number" id="b-days" min="1" max="7" value="5" inputmode="numeric"></div>
+        </div>
+        <div class="grid3">
+          <div class="field"><label for="b-remote">أيام عن بُعد شهريًا</label><input type="number" id="b-remote" min="0" max="31" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="b-commute">كلفة تنقل يومية</label><input type="number" id="b-commute" min="0" inputmode="numeric" placeholder="60"></div>
+        </div>
+      </fieldset>
+    </form>
+
+    <section class="panel" id="result-panel" hidden>
+      <h2>المقارنة</h2>
+      <table aria-label="جدول المقارنة">
+        <thead><tr><th scope="col">البند</th><th scope="col" id="th-a">العرض الأول</th><th scope="col" id="th-b">العرض الثاني</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="verdict" id="verdict"></p>
+    </section>
+
+    <p class="note">المقارنة مالية فحسب: لا تشمل ثقافة الفريق ولا المسار الوظيفي ولا استقرار الشركة، وهي عوامل قرار حقيقية. منهجية «حوّل كل مكون إلى رقم سنوي» هي توصية دلاء التوظيف، واستطلاع Robert Half يوثق شيوع تلقي أكثر من عرض ([Robert Half — Multiple Job Offers](https://www.roberthalf.com/us/en/insights/landing-job/multiple-job-offers-heres-how-to-make-the-right-decision)، [Frontline Source Group 2026](https://www.frontlinesourcegroup.com/blog-how-to-decide-between-job-offers.html)، اطلاع 2026-12-25). القيم ما تدخلها أنت؛ الأداة لا تحتاج أي بيانات شخصية ولا ترسل شيئًا.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

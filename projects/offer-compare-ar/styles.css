@@ -1,0 +1,39 @@
+/* قارن عرضين — هوية «دفتري متجاوران»: ورق فاتح، كحلي للعرض الأول وزيتوني للثاني.
+   جدول المقارنة هو البطل: بند مقابل بند بعمودين متقابلين. */
+:root{--bg:#f6f4ee;--card:#ffffff;--text:#20242b;--muted:#66707d;--line:#d9d5c9;--brand:#203a5c;--soft:#eef1f6;--navy:#203a5c;--olive:#4e6b2f;--err:#b3261e;--ok:#2e7d4f;--warn:#9a6a10}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{position:static;inset-inline-start:auto;background:var(--brand);color:#fff;padding:.5rem 1rem}
+main{max-width:50rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;margin:1.1rem 0 .2rem}
+h2{font-size:1.05rem;margin:.2rem 0 .7rem;color:var(--brand)}
+.lead{color:var(--muted);margin:0 0 1.2rem}
+.stamp{display:inline-block;border:2px solid var(--brand);color:var(--brand);border-radius:999px;padding:.1rem .8rem;font-weight:700;margin:0 0 .6rem}
+.offer{border:1px solid var(--line);border-radius:12px;padding:1rem;margin:0 0 1rem;background:var(--card)}
+.offer-a{border-inline-start:5px solid var(--navy)}
+.offer-b{border-inline-start:5px solid var(--olive)}
+.offer legend{font-weight:800;padding:0 .5rem}
+.offer-a legend{color:var(--navy)}
+.offer-b legend{color:var(--olive)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:.6rem}
+.field label{display:block;font-weight:600;font-size:.85rem}
+input{font:inherit;width:100%;margin-top:.25rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+button{font:inherit;font-weight:700;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:.55rem 1.2rem;cursor:pointer;margin-top:.4rem}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);margin-top:.7rem;background:#fff}
+th,td{text-align:start;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft)}
+#th-a{color:var(--navy)}
+#th-b{color:var(--olive)}
+td{font-variant-numeric:tabular-nums;font-weight:700}
+tr.best td,tr.best th{background:var(--soft);font-size:1.12rem}
+td .win{display:inline-block;margin-inline-start:.4rem;font-size:.75rem;color:var(--ok);font-weight:800}
+.verdict{font-weight:700;min-height:1.5rem;margin:.6rem 0}
+.err{color:var(--err);min-height:1.2rem;margin:.4rem 0 0}
+.note{color:var(--muted);font-size:.88rem}
+.hint{color:var(--muted);font-size:.9rem}
+a{color:var(--brand)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+@media(max-width:640px){.grid3{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{button{display:none}body{background:#fff}}
