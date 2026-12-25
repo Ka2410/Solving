@@ -137,3 +137,16 @@
 - Changed files: Tasleem core.js, app.js, index.html, tests/core.test.js, README.md; root CHANGELOG.md, COMPETITION_LOG.md and RESEARCH_AND_IDEAS.md.
 - Validation: new node:test cases cover AWS/GitHub/Slack patterns, private-key header, generic assigned secret, placeholder/ordinary text and the rule that findings return labels only. Final CI is authoritative. No browser screenshot or deployed visual check is claimed.
 - Google Search guidance reviewed: crawlable anchors with href, helpful people-first content and absolute sitemap URLs. No duplicate keyword pages, fake structured data or ranking claims were added.
+
+
+### Publication verification addendum — 2026-12-25
+
+- Product/security implementation commit: a8a73331079adfa44d68cf1019eca0412e651d5f.
+- Research-list correction commit: e0bb391dca966468426a32b14c72ea84c3cdb89f.
+- Quality checks on a8a7333: success, run https://github.com/Ka2410/Solving/actions/runs/51791962909. The suite step ran every project test suite and the JavaScript syntax check; both passed.
+- GitHub Pages deploy on a8a7333: success, run https://github.com/Ka2410/Solving/actions/runs/51791962888. The workflow test, syntax, gallery build, artifact upload and Deploy to GitHub Pages steps all passed.
+- Final research-doc commit e0bb391: Quality checks success, run https://github.com/Ka2410/Solving/actions/runs/51792142874; Pages deploy success, run https://github.com/Ka2410/Solving/actions/runs/51792142574.
+- PR backlog at final check: #38, #36, #34, #32 and #25 remain open and unpublished. Their quality checks are failed on both observed runs: #38 (51747933931, 51747915647), #36 (51537679666, 51537657634), #34 (51281633586, 51281566477), #32 (50997760959, 50997714200), #25 (50463275479, 50463252446). Do not infer exact failure causes without logs.
+- PR #38 has 70 added files covering ten project folders and competition notes, but its diff does not include scripts/project-catalog.mjs, root README.md or any project art/assets. The current main catalog does not list any of the ten slugs. Its base is ba287bb529c2386f213bacf2cc183c6d276819bb, behind the main observed at this run. The ten proposals must remain excluded from published product counts until their contributor resolves catalog, artwork, README integration and CI, and the changes are merged by an authorized owner.
+- Main still contains 124 project directories; Tasleem was already catalogued, so this improvement required no catalog count change.
+- Visual browser inspection remains blocked: web open returned an inaccessible-page error for the Pages URL. Deployment success is verified from the GitHub Actions job, but no screenshot or responsive visual pass is claimed.
