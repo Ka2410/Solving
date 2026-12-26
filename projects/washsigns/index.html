@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="رَموز: فك رموز الغسيل والعناية بالنسيج (ISO 3758) بالعربية — اختر الرموز كما تراها على البطاقة واقرأ المعنى والتحذيرات، محليًا في متصفحك.">
+  <title>رَموز — فك رموز الغسيل على بطاقة القطعة</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">رَموز</p>
+    <h1>ماذا تعني رموز بطاقة العناية؟</h1>
+    <p class="lead">استبيان وثّق أن 56% من الناس لا يفهمون رموز بطاقات العناية دائمًا. اختر الرموز كما تراها على البطاقة (الغسيل، التبييض، المجفف، الكوي، التنظيف الجاف) واقرأ المعنى بالعربية.</p>
+    <div class="panel">
+      <h2>1) الغسيل (الحوض)</h2>
+      <div class="grid">
+        <fieldset class="field"><legend>الرمز</legend>
+          <label><input type="radio" name="wash-type" value="tub" checked> حوض (غسيل)</label>
+          <label><input type="radio" name="wash-type" value="hand"> يد داخل الحوض</label>
+          <label><input type="radio" name="wash-type" value="none"> حوض مشطوب</label>
+        </fieldset>
+        <fieldset class="field"><legend>الدرجة داخل الرمز</legend>
+          <label><input type="radio" name="wash-temp" value="30"> 30</label>
+          <label><input type="radio" name="wash-temp" value="40" checked> 40</label>
+          <label><input type="radio" name="wash-temp" value="60"> 60</label>
+          <label><input type="radio" name="wash-temp" value="95"> 95</label>
+        </fieldset>
+        <fieldset class="field"><legend>الشرطات أسفل الرمز</legend>
+          <label><input type="radio" name="wash-extra" value="none" checked> بلا شرطات</label>
+          <label><input type="radio" name="wash-extra" value="bar"> شرطة واحدة</label>
+          <label><input type="radio" name="wash-extra" value="double"> شرطتان</label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>2) التبييض (المثلث) والتجفيف (المربع)</h2>
+      <div class="grid">
+        <fieldset class="field"><legend>التبييض</legend>
+          <label><input type="radio" name="bleach" value="allow" checked> مثلث فارغ</label>
+          <label><input type="radio" name="bleach" value="nonChlorine"> بخطوط مائلة</label>
+          <label><input type="radio" name="bleach" value="no"> مشطوب</label>
+        </fieldset>
+        <fieldset class="field"><legend>المجفف الدوّار</legend>
+          <label><input type="radio" name="tumble" value="no" checked> مشطوب أو غير موجود</label>
+          <label><input type="radio" name="tumble" value="low"> نقطة واحدة</label>
+          <label><input type="radio" name="tumble" value="normal"> نقطتان</label>
+          <label><input type="radio" name="tumble" value="high"> ثلاث نقاط</label>
+          <label><input type="radio" name="tumble" value="line"> رمز التعليق</label>
+          <label><input type="radio" name="tumble" value="flat"> رمز الفرد</label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>3) الكوي (المكواة) والتنظيف الجاف (الدائرة)</h2>
+      <div class="grid">
+        <fieldset class="field"><legend>الكوي</legend>
+          <label><input type="radio" name="iron" value="no" checked> مشطوب</label>
+          <label><input type="radio" name="iron" value="low"> نقطة واحدة</label>
+          <label><input type="radio" name="iron" value="medium"> نقطتان</label>
+          <label><input type="radio" name="iron" value="high"> ثلاث نقاط</label>
+        </fieldset>
+        <fieldset class="field"><legend>التنظيف الجاف</legend>
+          <label><input type="radio" name="dry" value="no" checked> مشطوب أو غير موجود</label>
+          <label><input type="radio" name="dry" value="any"> دائرة فارغة</label>
+          <label><input type="radio" name="dry" value="p"> بداخلها P</label>
+          <label><input type="radio" name="dry" value="f"> بداخلها F</label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>النتيجة</h2>
+      <ul id="output" aria-live="polite"></ul>
+      <div id="warnings"></div>
+      <div class="actions">
+        <button id="copy">نسخ الملخص</button>
+        <button id="print" class="ghost">طباعة</button>
+      </div>
+      <pre id="summary" class="note" hidden></pre>
+      <p class="note">الأداة تشرح منهج ISO 3758 للرموز الشائعة؛ بعض العلامات تستخدم رموزًا خاصة — الملصق الأصلي دائمًا هو المرجع. إن شككت فاتبع التحذير الأشد.</p>
+    </div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
