@@ -1,8 +1,8 @@
 function attr(tag,name){
-  const match=String(tag).match(new RegExp("(?:^|\s)"+name+"\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))","i"));
+  const match=String(tag).match(new RegExp("(?:^|\\s)"+name+"\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))","i"));
   return match ? (match[1]??match[2]??match[3]??"").trim() : "";
 }
-function tags(source,name){return [...String(source).matchAll(new RegExp("<"+name+"\b[^>]*>","gi"))].map(match=>match[0]);}
+function tags(source,name){return [...String(source).matchAll(new RegExp("<"+name+"\\b[^>]*>","gi"))].map(match=>match[0]);}
 function inspectAccessibility(html){
   const source=String(html??""), findings=[];
   const push=(ok,title,detail)=>findings.push({status:ok?"pass":"review",title,detail});
