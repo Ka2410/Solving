@@ -477,3 +477,58 @@ For accessibility, Pa11y provides CLI/CI/dashboard tooling and WAVE combines aut
 - Google Search Central SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
 - Google crawlable links: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
 - Google sitemap guidance: https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
+
+
+## Fresh opportunity screen — 2026-12-26 (30 hypotheses)
+
+These are discovery hypotheses, not evidence of demand. Scores are qualitative feasibility/risk notes; no market-size or search-volume claims are made.
+
+| # | Opportunity | Audience / locale | Query intent | Existing gap / decision | Feasibility | Privacy / maintenance |
+|---:|---|---|---|---|---|---|
+| 1 | Supplier invoice line matcher | Small retailers / Egypt/Arabic | match supplier invoice rows to purchase orders | manual matching; undefined | low | local CSV parsing; no finance credentials |
+| 2 | School fee installment calendar | Parents/schools / Egypt/Arabic | school fees installment planner | generic calendar apps; undefined | low | manual amounts only |
+| 3 | Shared appliance warranty timeline | Households / Global/Arabic | warranty expiry tracker | warranty apps; undefined | medium | local reminders/export only |
+| 4 | Accessible PDF reading order checklist | Educators/admins / Arabic/English | PDF reading order checker | PAC, Acrobat; undefined | medium | manual file inspection |
+| 5 | Rental move-in meter record | Tenants / Egypt/Arabic | move in utility meter record | generic notes; undefined | low | local photos/notes |
+| 6 | Freelance scope change ledger | Freelancers / Arabic/English | scope change approval log | project management suites; undefined | low | local export |
+| 7 | Food allergen cross-contact planner | Small kitchens / Arabic | allergen prep checklist | enterprise kitchen systems; undefined | high | safety-critical; no medical claims |
+| 8 | Care shift handover board | Families / Arabic | caregiver shift handover checklist | care platforms; undefined | medium | sensitive household data |
+| 9 | Public transport fare comparer | Commuters / Egypt/Arabic | commute fare comparison | maps/transit apps; undefined | medium | requires maintained fare data |
+| 10 | Student exam topic confidence map | Students / Arabic | exam topic confidence tracker | flashcard apps; undefined | low | local-only learning data |
+| 11 | Small shop supplier price history | Retailers / Egypt/Arabic | supplier price history spreadsheet | inventory suites; undefined | medium | manual entries; no scraping |
+| 12 | Home maintenance part compatibility log | Homeowners / Arabic | appliance spare part compatibility | manufacturer portals; undefined | medium | manual model numbers |
+| 13 | Personal document expiry bundle | Families / Egypt/Arabic | family document expiry checklist | calendar apps; undefined | low | sensitive document metadata |
+| 14 | Community event volunteer rota | Organizers / Arabic | volunteer shift rota | When2Meet, SignUpGenius; undefined | medium | no accounts in MVP |
+| 15 | Arabic keyboard shortcut trainer | Learners / Arabic | Arabic typing shortcut practice | typing tutors; undefined | low | no personal data |
+| 16 | Accessible color token auditor | Frontend teams / Global | design token contrast audit | Stark, axe; undefined | medium | computed colors require browser |
+| 17 | Website form field inventory | Agencies / Arabic/English | website form inventory export | browser devtools; undefined | low | static HTML only |
+| 18 | Local data retention register | Small organizations / Arabic/English | data retention schedule template | OneTrust, spreadsheets; undefined | high | legal/compliance implications |
+| 19 | Invoice payment allocation planner | Freelancers / Arabic | allocate partial payments to invoices | accounting suites; undefined | medium | manual figures only |
+| 20 | Used device condition report | Resellers / Arabic | used phone condition checklist | marketplace templates; undefined | low | manual inspection |
+| 21 | Household bulk purchase split | Families / Arabic | bulk grocery split calculator | split bill apps; undefined | low | local only |
+| 22 | Classroom accommodation note planner | Teachers / Arabic | classroom accommodation planning | LMS tools; undefined | high | sensitive disability data |
+| 23 | Website redirect chain worksheet | Developers / Global | redirect chain analyzer | Screaming Frog; undefined | medium | requires URL fetch |
+| 24 | Privacy notice change highlighter | Consumers / Arabic/English | privacy policy change comparison | Polisis, diff tools; undefined | medium | no legal interpretation |
+| 25 | Water tank refill log | Households / Egypt/Arabic | water tank refill tracker | generic logs; undefined | low | local data |
+| 26 | Workshop job photo checklist | Repair shops / Arabic | repair job before after checklist | shop software; undefined | low | local images only |
+| 27 | Medication schedule print sheet | Caregivers / Arabic | medicine schedule printable | medication apps; undefined | high | health safety risk |
+| 28 | Donation receipt organizer | NGOs / Arabic | donation receipt log | accounting tools; undefined | medium | sensitive donor data |
+| 29 | Arabic subtitle line-length checker | Video editors / Arabic | subtitle line length checker Arabic | Subtitle Edit; undefined | low | local SRT parsing |
+| 30 | Website heading and landmark outline | Frontend teams / Arabic/English | HTML landmark outline checker | axe, WAVE; undefined | low | static source only |
+
+### Selected improvement: AccessMap ID-reference integrity
+AccessMap already checks common static HTML accessibility patterns. The next bounded gap was unresolved references in `label[for]` and ARIA IDREF/IDREFS attributes. The shipped check is local, dependency-free, and explicitly scoped to pasted source snapshots. It does not infer runtime DOM state or certify WCAG conformance.
+
+### Competitor validation (checked 2026-12-26)
+- WAVE (WebAIM): browser extension, online checker and paid API; useful visual feedback, but automated results still need human interpretation. https://wave.webaim.org/
+- axe-core / axe DevTools (Deque): mature rule engine and developer integrations; still cannot decide every context-dependent accessibility requirement. https://github.com/dequelabs/axe-core
+- Pa11y: open-source automated accessibility testing for CI and command-line workflows. https://pa11y.org/
+- Equalify: open-source multi-page HTML/PDF scanning, scheduled audits and blocker tracking. https://github.com/EqualifyEverything/equalify
+- W3C WAI tools list and selection guidance explain tool capabilities and limitations: https://www.w3.org/WAI/test-evaluate/tools/list/ and https://www.w3.org/WAI/test-evaluate/tools/selecting/
+- Stanford's accessibility testing guidance notes automated tools can miss issues and that manual testing is necessary: https://uit.stanford.edu/accessibility/testing/tools
+
+### Decision
+No new standalone idea was selected. The existing AccessMap workflow had a concrete, testable gap and was cheaper to improve than shipping another generic checker. Audience: frontend developers and small agencies working with static HTML; language: English now, with Arabic guidance a later validation question. Query intent: check missing HTML label/ARIA references. Cost: low, no runtime dependencies. Privacy: pasted HTML stays in the current browser; no network request is added. Maintenance: regex/static source heuristic only.
+
+### SEO / content policy
+No landing-page route or metadata changed in this release. Google Search Central's current people-first guidance was checked on 2026-12-26: https://developers.google.com/search/docs/fundamentals/creating-helpful-content . We avoided creating 30 thin landing pages; these ideas are recorded for prioritization only. Technical SEO and indexing remain separate; no Search Console evidence is available.

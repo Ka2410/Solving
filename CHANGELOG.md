@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026-12-26
+- **AccessMap:** added a local structural check for dangling label `for` and ARIA ID references (`aria-labelledby`, `aria-describedby`, `aria-controls`, `aria-owns`, `aria-activedescendant`, `aria-details`, `aria-errormessage`). Added valid, dangling, and fragment-link regression tests. Dynamic references still require manual review.
+
+
+## 2026-12-26
 - **AccessMap:** expanded the local HTML preflight with primary-H1, duplicate-ID, document-title, and non-empty language checks; replaced dynamic label-ID regex interpolation with set-based matching. Added regression tests. Findings remain heuristic and are not WCAG certification.
 
 ## 2026-12-25

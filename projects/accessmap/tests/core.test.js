@@ -24,3 +24,16 @@ test("detects empty language and missing document title",()=>{
 });
 test("ignores non-user-facing input types",()=>assert.equal(finding('<html lang="en"><title>X</title><h1>A</h1><input type="hidden">',"Form control labels").status,"pass"));
 test("accepts aria-labelled controls",()=>assert.equal(finding('<html lang="en"><title>X</title><h1>A</h1><textarea aria-label="Notes"></textarea>',"Form control labels").status,"pass"));
+
+test("detects dangling label and ARIA ID references",()=>{
+  const html='<html lang="en"><title>X</title><h1>A</h1><label for="missing">Name</label><button aria-labelledby="missing another">Save</button>';
+  assert.equal(finding(html,"ID reference targets").status,"review");
+});
+test("accepts existing label and multi-token ARIA references",()=>{
+  const html='<html lang="en"><title>X</title><h1>A</h1><span id="label">Name</span><span id="hint">Help</span><label for="field">Name</label><input id="field" aria-labelledby="label" aria-describedby="hint"><button aria-controls="field">Toggle</button>';
+  assert.equal(finding(html,"ID reference targets").status,"pass");
+});
+test("checks ARIA ID references without treating URL fragments as IDREFs",()=>{
+  const html='<html lang="en"><title>X</title><h1>A</h1><a href="#section">Jump</a><section id="section">Content</section>';
+  assert.equal(finding(html,"ID reference targets").status,"pass");
+});

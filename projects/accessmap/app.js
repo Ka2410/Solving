@@ -24,6 +24,24 @@ function inspectAccessibility(html){
   push(levels.filter(level=>level===1).length===1,"Primary page heading","Provide one clear H1 that describes the page's main topic.");
   const ids=[...source.matchAll(/\bid\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)].map(match=>(match[1]??match[2]??match[3]).trim()).filter(Boolean);
   push(new Set(ids).size===ids.length,"Unique element IDs","IDs should be unique so labels, fragments, and ARIA references resolve predictably.");
+
+  const idSet=new Set(ids);
+  const idRefAttributes=["for","aria-labelledby","aria-describedby","aria-controls","aria-owns","aria-activedescendant","aria-details","aria-errormessage"];
+  const dangling=[];
+  for(const match of source.matchAll(/<([a-z][\\w:-]*)\\b[^>]*>/gi)){
+    const tag=match[0],tagName=match[1].toLowerCase();
+    for(const name of idRefAttributes){
+      if(name==="for"&&tagName!=="label")continue;
+      if(name.startsWith("aria-")&&!/^(aria-labelledby|aria-describedby|aria-controls|aria-owns|aria-activedescendant|aria-details|aria-errormessage)$/.test(name))continue;
+      const value=attr(tag,name);
+      if(!value)continue;
+      for(const target of value.split(/\\s+/).filter(Boolean)){
+        if(!idSet.has(target))dangling.push(name+" → "+target);
+      }
+    }
+  }
+  push(dangling.length===0,"ID reference targets","Check label-for and ARIA ID references. Every referenced target should exist in this HTML snapshot; dynamic widgets may need a manual review.");
+
   const lang=source.match(/<html\b([^>]*)>/i);
   push(Boolean(lang&&attr(lang[1],"lang")),"Page language","Declare a non-empty language tag on the html element.");
   push(/<title\b[^>]*>\s*[^<\s][\s\S]*?<\/title>/i.test(source),"Document title","Give the page a concise, descriptive document title.");

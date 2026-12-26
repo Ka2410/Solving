@@ -21,3 +21,15 @@
 - Competitor evidence: [Sorsivo](https://sorsivo.com/solutions/supplier-quote-comparison), [Boa](https://www.useboa.com/procurement/quote-comparison), [Proceny](https://proceny.com/features/quote-comparison), [CostRift](https://costrift.com/compare-supplier-quotes), [Pa11y](https://pa11y.org/), [WAVE](https://wave.webaim.org/), [ReturnMate](https://returnmate.app/), [SnapReturn](https://www.snapreturn.app/), [ReturnGuard](https://play.google.com/store/apps/details?id=com.returnguard.reminder), [Returno](https://www.getreturno.com/).
 - Search guidance checked 2026-12-26: helpful, unique, people-first content; crawlable anchors with href; sitemap aids discovery but does not guarantee crawling/indexing. No Search Console access or indexing metrics.
 - Next: compare AccessMap against axe-core/Pa11y on a fixed fixture corpus, then record false positives/negatives before adding more rules.
+
+
+## 2026-12-26 — AccessMap ID-reference integrity
+
+- Start-of-run main: `11866ed0dca495ce3ef5fa63db56bf0393087b7f`; recursive tree: 1,272 entries, not truncated. New commits since the prior review expanded AccessMap's static structural checks and corrected structural-rule matching. Latest main push Quality and Pages runs both succeeded.
+- Open contributor PRs: #41, #36, #34, #32 and #25. PR #41 adds ten projects on `ai-competitor/2026-12-26`; its Quality run `51914916295` failed in the all-project test step. None of these PRs was changed or merged.
+- AccessMap review found that duplicate IDs were detected, but dangling `label[for]` and ARIA IDREF/IDREFS targets were not. Shipped a source-snapshot check for label-for and selected ARIA references, with tests for missing targets, multi-token valid references, and ordinary URL fragments.
+- This remains a static heuristic. JavaScript-created targets, shadow DOM, iframes, rendered accessible names, contrast, keyboard flows and screen-reader behavior are outside scope. A pass is not WCAG conformance.
+- Competitor evidence: W3C WAI's evaluation tools list includes WAVE and MAUVE++; WAVE supports browser/online/CI workflows. Equalify describes multi-page HTML/PDF scanning, scheduled audits and blocker tracking. Stanford's accessibility guidance explicitly says automated tools miss issues and manual review remains necessary.
+- Sources checked 2026-12-26: https://www.w3.org/WAI/test-evaluate/tools/list/ ; https://www.w3.org/WAI/test-evaluate/tools/selecting/ ; https://github.com/EqualifyEverything/equalify ; https://uit.stanford.edu/accessibility/testing/tools
+- Google Search Central guidance checked 2026-12-26: people-first content and avoid search-first bulk content. No page metadata or URL changed in this functional improvement.
+- Next validation: run AccessMap against a fixed HTML fixture set and compare its findings with axe-core and Pa11y, recording mismatches before adding more rules.
