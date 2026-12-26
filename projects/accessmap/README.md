@@ -13,7 +13,7 @@ Automated accessibility checks catch only a subset of barriers. AccessMap checks
 - Keyboard-operable controls and responsive layout.
 - Automated tests for the core logic.
 
-## Checks included\n\nThe first-pass review flags missing image `alt` attributes, unnamed buttons, form controls without an associated label or accessible name, skipped heading levels, a missing or repeated primary H1, duplicate IDs, an empty/missing document language, and a missing document title. These are heuristic source checks, not a DOM parser or WCAG audit. Review each finding manually; a pass is not proof of accessibility.\n\n## Run
+## Run
 
 Open `index.html` in a modern browser. Run the core tests from the repository root:
 

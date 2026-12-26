@@ -3,9 +3,9 @@ const assert=require("node:assert/strict");
 const {inspectAccessibility}=require("../app.js");
 const finding=(html,title)=>inspectAccessibility(html).find(item=>item.title===title);
 test("detects image without alt and unnamed button",()=>{
-  const r=inspectAccessibility('<html lang="en"><head><title>Page</title></head><h1>Page</h1><img src="x"><button></button></html>');
-  assert.equal(finding('<html lang="en"><head><title>Page</title></head><h1>Page</h1><img src="x"><button></button></html>',"Image text alternatives").status,"review");
-  assert.equal(r.find(x=>x.title==="Button names").status,"review");
+  const html='<html lang="en"><head><title>Page</title></head><h1>Page</h1><img src="x"><button></button></html>';
+  assert.equal(finding(html,"Image text alternatives").status,"review");
+  assert.equal(finding(html,"Button names").status,"review");
 });
 test("passes labelled input and named button",()=>{
   const html='<html lang="en"><head><title>Page</title></head><h1>A</h1><button>Save</button><input id="x"><label for="x">Name</label><img alt="">';
