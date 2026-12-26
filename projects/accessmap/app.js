@@ -1,4 +1,39 @@
-function inspectAccessibility(html){const s=String(html??""),findings=[];const push=(ok,title,detail)=>findings.push({status:ok?"pass":"review",title,detail});const imgs=[...s.matchAll(/<img\b([^>]*)>/gi)];push(imgs.every(m=>/\balt\s*=/.test(m[1])),"Image text alternatives","Check each image: informative images need meaningful alt text; decorative images need alt=\"\".");const buttons=[...s.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)];push(buttons.every(m=>/aria-label\s*=/.test(m[1])||m[2].replace(/<[^>]+>/g,"").trim()),"Button names","Every button needs a clear accessible name.");const inputs=[...s.matchAll(/<input\b([^>]*)>/gi)];push(inputs.every(m=>/type=["'](hidden|submit|button|reset)["']/i.test(m[1])||/aria-label=|aria-labelledby=/.test(m[1])||(/id=["']([^"']+)/.test(m[1])&&new RegExp('<label[^>]*for=["\']'+m[1].match(/id=["']([^"']+)/)?.[1]+'["\']').test(s))),"Form control labels","Associate each form control with a visible label or accessible name.");const levels=[...s.matchAll(/<h([1-6])\b/gi)].map(x=>Number(x[1]));push(levels.every((x,i)=>i===0||x<=levels[i-1]+1),"Heading sequence","Avoid skipped heading levels and use headings to express structure.");push(/<html[^>]*lang=/.test(s),"Page language","Declare the document language on html.");return findings;}
-
+function attr(tag,name){
+  const match=String(tag).match(new RegExp("(?:^|\\\\s)"+name+"\\\\s*=\\\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\\\s>]+))","i"));
+  return match ? (match[1]??match[2]??match[3]??"").trim() : "";
+}
+function tags(source,name){return [...String(source).matchAll(new RegExp("<"+name+"\\\\b[^>]*>","gi"))].map(match=>match[0]);}
+function inspectAccessibility(html){
+  const source=String(html??""), findings=[];
+  const push=(ok,title,detail)=>findings.push({status:ok?"pass":"review",title,detail});
+  const imgs=tags(source,"img");
+  push(imgs.every(tag=>/\\balt\\s*=/i.test(tag)),"Image text alternatives","Check each image: informative images need meaningful alt text; decorative images need alt=\"\".");
+  const buttons=[...source.matchAll(/<button\\b([^>]*)>([\\s\\S]*?)<\\/button>/gi)];
+  push(buttons.every(match=>attr(match[1],"aria-label")||attr(match[1],"aria-labelledby")||match[2].replace(/<[^>]+>/g,"").trim()),"Button names","Every button needs a clear accessible name, including icon-only controls.");
+  const controls=[...source.matchAll(/<(input|select|textarea)\\b([^>]*)>/gi)];
+  const labels=new Set([...source.matchAll(/<label\\b([^>]*)>/gi)].map(match=>attr(match[1],"for")).filter(Boolean));
+  const controlsNamed=controls.every(match=>{
+    const tag=match[1].toLowerCase(),attrs=match[2],type=attr(attrs,"type").toLowerCase();
+    if(tag==="input"&&["hidden","submit","button","reset"].includes(type))return true;
+    const id=attr(attrs,"id");
+    return Boolean(attr(attrs,"aria-label")||attr(attrs,"aria-labelledby")||(id&&labels.has(id)));
+  });
+  push(controlsNamed,"Form control labels","Associate each input, select, and textarea with a visible label or a non-empty accessible name.");
+  const levels=[...source.matchAll(/<h([1-6])\\b/gi)].map(match=>Number(match[1]));
+  push(levels.every((level,index)=>index===0||level<=levels[index-1]+1),"Heading sequence","Avoid skipped heading levels and use headings to express structure.");
+  push(levels.filter(level=>level===1).length===1,"Primary page heading","Provide one clear H1 that describes the page's main topic.");
+  const ids=[...source.matchAll(/\\bid\\s*=\\s*(?:\"([^\"]+)\"|'([^']+)'|([^\\s>]+))/gi)].map(match=>(match[1]??match[2]??match[3]).trim()).filter(Boolean);
+  push(new Set(ids).size===ids.length,"Unique element IDs","IDs should be unique so labels, fragments, and ARIA references resolve predictably.");
+  const lang=source.match(/<html\\b([^>]*)>/i);
+  push(Boolean(lang&&attr(lang[1],"lang")),"Page language","Declare a non-empty language tag on the html element.");
+  push(/<title\\b[^>]*>\\s*[^<\\s][\\s\\S]*?<\\/title>/i.test(source),"Document title","Give the page a concise, descriptive document title.");
+  return findings;
+}
 if(typeof module!=="undefined"&&module.exports)module.exports={inspectAccessibility};
-if(typeof document!=="undefined"){const $=id=>document.getElementById(id);function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}function run(){const r=inspectAccessibility($("html").value);$("output").innerHTML=r.map(x=>'<article class="finding '+x.status+'"><strong>'+esc(x.title)+'</strong><p>'+esc(x.detail)+'</p></article>').join("");}$("scan").addEventListener("click",run);$("sample").addEventListener("click",()=>{$("html").value='<html lang="en"><h1>Page</h1><img src="x"><button><svg></svg></button><input id="email"><label for="email">Email</label><h3>Skipped</h3></html>';run();});}
+if(typeof document!=="undefined"){
+  const $=id=>document.getElementById(id);
+  function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function run(){const r=inspectAccessibility($("html").value);$("output").innerHTML=r.map(x=>'<article class="finding '+x.status+'"><strong>'+esc(x.title)+'</strong><p>'+esc(x.detail)+'</p></article>').join("");}
+  $("scan").addEventListener("click",run);
+  $("sample").addEventListener("click",()=>{$("html").value='<html lang="en"><head><title>Example</title></head><h1>Page</h1><img src="x"><button><svg></svg></button><input id="email"><label for="email">Email</label><h3>Skipped</h3></html>';run();});
+}

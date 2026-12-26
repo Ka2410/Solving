@@ -1,6 +1,26 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const {inspectAccessibility}=require("../app.js");
-test("detects image without alt and unnamed button",()=>{const r=inspectAccessibility('<html lang="en"><img src="x"><button></button></html>');assert.equal(r.find(x=>x.title==="Image text alternatives").status,"review");assert.equal(r.find(x=>x.title==="Button names").status,"review");});
-test("passes labelled input and named button",()=>{const r=inspectAccessibility('<html lang="en"><h1>A</h1><button>Save</button><input id="x"><label for="x">Name</label><img alt="">');assert.equal(r.find(x=>x.title==="Form control labels").status,"pass");});
-test("detects skipped heading levels",()=>assert.equal(inspectAccessibility('<html lang="en"><h1>A</h1><h3>B</h3>').find(x=>x.title==="Heading sequence").status,"review"));
+const finding=(html,title)=>inspectAccessibility(html).find(item=>item.title===title);
+test("detects image without alt and unnamed button",()=>{
+  const r=inspectAccessibility('<html lang="en"><head><title>Page</title></head><h1>Page</h1><img src="x"><button></button></html>');
+  assert.equal(finding('<html lang="en"><head><title>Page</title></head><h1>Page</h1><img src="x"><button></button></html>',"Image text alternatives").status,"review");
+  assert.equal(r.find(x=>x.title==="Button names").status,"review");
+});
+test("passes labelled input and named button",()=>{
+  const html='<html lang="en"><head><title>Page</title></head><h1>A</h1><button>Save</button><input id="x"><label for="x">Name</label><img alt="">';
+  assert.equal(finding(html,"Form control labels").status,"pass");
+  assert.equal(finding(html,"Button names").status,"pass");
+});
+test("detects skipped heading levels",()=>assert.equal(finding('<html lang="en"><title>X</title><h1>A</h1><h3>B</h3>',"Heading sequence").status,"review"));
+test("detects missing primary H1",()=>assert.equal(finding('<html lang="en"><title>X</title><h2>Section</h2>',"Primary page heading").status,"review"));
+test("detects multiple H1 headings for human review",()=>assert.equal(finding('<html lang="en"><title>X</title><h1>A</h1><h1>B</h1>',"Primary page heading").status,"review"));
+test("detects duplicate IDs",()=>assert.equal(finding('<html lang="en"><title>X</title><h1>A</h1><p id="x"></p><a id="x"></a>',"Unique element IDs").status,"review"));
+test("accepts IDs containing regex punctuation without crashing",()=>assert.equal(finding('<html lang="en"><title>X</title><h1>A</h1><input id="field[1]"><label for="field[1]">Name</label>',"Form control labels").status,"pass"));
+test("detects empty language and missing document title",()=>{
+  const r=inspectAccessibility('<html lang=""><h1>Page</h1>');
+  assert.equal(r.find(x=>x.title==="Page language").status,"review");
+  assert.equal(r.find(x=>x.title==="Document title").status,"review");
+});
+test("ignores non-user-facing input types",()=>assert.equal(finding('<html lang="en"><title>X</title><h1>A</h1><input type="hidden">',"Form control labels").status,"pass"));
+test("accepts aria-labelled controls",()=>assert.equal(finding('<html lang="en"><title>X</title><h1>A</h1><textarea aria-label="Notes"></textarea>',"Form control labels").status,"pass"));
