@@ -33,3 +33,13 @@
 - Sources checked 2026-12-26: https://www.w3.org/WAI/test-evaluate/tools/list/ ; https://www.w3.org/WAI/test-evaluate/tools/selecting/ ; https://github.com/EqualifyEverything/equalify ; https://uit.stanford.edu/accessibility/testing/tools
 - Google Search Central guidance checked 2026-12-26: people-first content and avoid search-first bulk content. No page metadata or URL changed in this functional improvement.
 - Next validation: run AccessMap against a fixed HTML fixture set and compare its findings with axe-core and Pa11y, recording mismatches before adding more rules.
+
+
+## 2026-12-26 — AccessMap ID-reference release verification
+
+- Final published code commit: `a3ceb1702d8c8c7aed3745b481012dd560821a84`. An initial implementation attempt exposed an escaping regression in the pre-existing RegExp-constructor helpers; the failing CI run `51957409388` identified the issue. The helper definitions were restored verbatim and the final source was re-run.
+- Final Quality checks: success on `a3ceb1702d8c8c7aed3745b481012dd560821a84` — https://github.com/Ka2410/Solving/actions/runs/51957539416. The full project test step, JavaScript syntax step and gallery build passed.
+- Final GitHub Pages deployment: success on the same commit — https://github.com/Ka2410/Solving/actions/runs/51957539402. Build and artifact upload succeeded, and the Deploy to GitHub Pages step completed successfully.
+- A local Node.js 22.16.0 run of the AccessMap core fixture suite passed 12/12 tests. The live Pages URL remained inaccessible to the available page reader, so no visual/browser screenshot or viewport claim is made.
+- The source check covers static `label[for]` and selected ARIA IDREF/IDREFS attributes. It is not a rendered-DOM audit or WCAG conformance result.
+- Current contributor backlog at verification: open PRs #41, #36, #34, #32 and #25. Each latest recorded Quality run for those PR heads concluded failure. PR #41's run `51914916295` failed because the project catalog test reported a missing README source link for `daghatti`; its other nine project entries and integration requirements still need owner-side fixes. All PRs remain untouched and unpublished.
