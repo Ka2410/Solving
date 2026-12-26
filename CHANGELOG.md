@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26
+- **AccessMap:** expanded the local HTML preflight with primary-H1, duplicate-ID, document-title, and non-empty language checks; replaced dynamic label-ID regex interpolation with set-based matching. Added regression tests. Findings remain heuristic and are not WCAG certification.
+
 ## 2026-12-25
 - Tasleem: added a local pre-export credential-pattern guard for selected AWS/GitHub/Slack/Stripe/PEM formats and long values assigned to secret-like field names. Copy/download is blocked while a likely match remains. No values are transmitted or persisted. This heuristic is not a complete secret scanner.
 - Added **Basma EXIF**, a local JPEG EXIF inspector/remover; **Bitaqati**, an Arabic-first Leitner flashcard tool; and **Maqadi**, a deterministic classroom seating planner with print output.

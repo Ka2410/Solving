@@ -454,3 +454,26 @@ Tasleem checks only user-entered project/client/owner/URL/notes fields for selec
 - Sitemap best practices: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
 
 No SEO landing page or keyword doorway was added in this cycle.
+
+
+## 2026-12-26 — Daily discovery: small workflow gaps
+
+Screened 30 directions across small business, education, household administration, personal finance, privacy/data portability, accessibility and local-first utilities. The full candidate table, overlap decisions and top ten are in [competition/2026-12-26/IDEAS.md](competition/2026-12-26/IDEAS.md).
+
+The strongest small-business signal was a 21 Dec 2026 discussion about comparing supplier offers with different pack sizes, minimums, delivery charges and usable-unit costs: https://www.reddit.com/r/smallbusiness/comments/1yq3jgl/trying-to-organize-suppliers-and-pricing/. Existing products already cover this space deeply: Sorsivo, Boa Procurement, Proceny, CostRift and TradeBeyond. PackValue and QuoteKit also overlap locally, so no standalone product is justified.
+
+Return-window tracking is crowded. ReturnMate, SnapReturn, ReturnGuard and Returno advertise reminders, receipt capture and refund status. ReceiptVault Lite and ClaimFlow cover adjacent workflows. Do not create another return tracker.
+
+For accessibility, Pa11y provides CLI/CI/dashboard tooling and WAVE combines automated findings with human evaluation. AccessMap should remain an explicitly narrow source-level teaching aid until its results are benchmarked against mature tools.
+
+### Sources
+- Supplier comparison discussion (21 Dec 2026): https://www.reddit.com/r/smallbusiness/comments/1yq3jgl/trying-to-organize-suppliers-and-pricing/
+- Sorsivo: https://sorsivo.com/solutions/supplier-quote-comparison
+- Boa Procurement: https://www.useboa.com/procurement/quote-comparison
+- Proceny: https://proceny.com/features/quote-comparison
+- CostRift: https://costrift.com/compare-supplier-quotes
+- Pa11y: https://pa11y.org/
+- WAVE: https://wave.webaim.org/
+- Google Search Central SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- Google crawlable links: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Google sitemap guidance: https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
