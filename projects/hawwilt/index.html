@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="حوّلت: اعرف الكلفة الحقيقية الكلية لتحويلك المالي — عمولة + رسوم ثابتة + هامش سعر الصرف — مقارنة بسعر مرجعي أدخله أنت ومتوسط البنك الدولي 6.62% ومستهدف الـ3%، محليًا.">
+  <title>حوّلت — الكلفة الحقيقية لتحويلك المالي</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">حوّلت</p>
+    <h1>كم يصل فعلًا إلى أهلك؟</h1>
+    <p class="lead">متوسط كلفة التحويلات العالمي كان 6.62% في الربع الثالث 2024، والبنوك الأغلى بمتوسط 14.55%. أدخل تفاصيل عرض التحويل كما قرأته فتعرف الكلفة الحقيقية الكلية وما يخسره المستفيد فوق مستهدف الـ3%.</p>
+    <div class="panel">
+      <h2>تفاصيل التحويل</h2>
+      <div class="grid">
+        <div class="field"><label for="sent">المبلغ المُرسَل</label><input type="number" id="sent" min="0" step="any" value="1000"></div>
+        <div class="field"><label for="flat">رسوم ثابتة (0 إن لم توجد)</label><input type="number" id="flat" min="0" step="any" value="0"></div>
+        <div class="field"><label for="pct">عمولة % (0 إن لم توجد)</label><input type="number" id="pct" min="0" max="50" step="any" value="0"></div>
+        <div class="field"><label for="applied">سعر التحويل المطبَّق (من الموفر)</label><input type="number" id="applied" min="0" step="any" value="48"></div>
+        <div class="field"><label for="mid">سعر الصرف المرجعي (الوسط)</label><input type="number" id="mid" min="0" step="any" value="50"></div>
+      </div>
+      <p id="err" class="err" role="alert"></p>
+      <p id="out" class="verdict ok" aria-live="polite"></p>
+      <table aria-label="تفصيل التحويل"><tbody id="table"></tbody></table>
+    </div>
+    <div class="panel">
+      <h2>كيف تعرف السعر المرجعي؟</h2>
+      <ul>
+        <li>قارن السعر المطبَّق بسعر السوق الوسط من موقع متابعة عملات موثوق أو تطبيق بنكك.</li>
+        <li>انتبه لعرض «صفر عمولة»: الهامش غالبًا مخبأ في سعر الصرف المطبَّق.</li>
+        <li>قارن أكثر من موفر على المبلغ نفسه قبل الإرسال.</li>
+      </ul>
+      <p class="note">الأداة حاسبة مقارنة لا تقدم استشارة مالية ولا تعرف أسعار لحظية؛ دقتها بدقة السعر المرجعي الذي تُدخله. المرجع: Remittance Prices Worldwide (البنك الدولي) — المتوسط العالمي 6.62% (Q3 2024)، البنوك 14.55%، المستهدف الأممي SDG 10.c وG20 هو 3% (اطلاع 2026-12-26).</p>
+    </div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

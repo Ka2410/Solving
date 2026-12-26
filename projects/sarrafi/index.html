@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="صرّافي: قبل أن توافق على «الدفع بعملتك» عند الصراف أو نقطة البيع، احسب هامش التحويل الحقيقي مقابل سعر الصرف المرجعي، وكلفة عمولات التحويل — محليًا في متصفحك.">
+  <title>صرّافي — كلفة تحويل العملة قبل الموافقة</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">صرّافي</p>
+    <h1>«تفضّل ندفع لك بعملتك؟» — احسب الفرق أولًا</h1>
+    <p class="lead">قياسات جمعيات المستهلكين وثّقت هوامش تحويل ديناميكي (DCC) تقارب 7.6% فوق سعر الشبكة. اقرأ المبلغين من شاشة الجهاز، أدخل سعر الصرف المرجعي من تطبيق بنكك، واعرف الهامش الحقيقي قبل أن تضغط «موافق».</p>
+    <div class="panel">
+      <h2>1) فحص عرض الدفع بعملتك (DCC)</h2>
+      <div class="grid">
+        <div class="field"><label for="local">مبلغ الفاتورة بالعملة المحلية</label><input type="number" id="local" min="0" step="any" value="100"></div>
+        <div class="field"><label for="offered">المبلغ المعروض بعملتك</label><input type="number" id="offered" min="0" step="any" value="5000"></div>
+        <div class="field"><label for="rate">سعر الصرف المرجعي (عملتك لكل وحدة محلية)</label><input type="number" id="rate" min="0" step="any" value="48"></div>
+      </div>
+      <p id="dcc-err" class="err" role="alert"></p>
+      <p id="dcc-out" class="verdict ok" aria-live="polite"></p>
+      <table aria-label="تفصيل الفحص"><tbody id="dcc-table"></tbody></table>
+    </div>
+    <div class="panel">
+      <h2>2) كلفة عمولة تحويل نقدي</h2>
+      <div class="grid">
+        <div class="field"><label for="amount">المبلغ المُحوَّل</label><input type="number" id="amount" min="0" step="any" value="10000"></div>
+        <div class="field"><label for="pct">عمولة %</label><input type="number" id="pct" min="0" max="50" step="any" value="1"></div>
+        <div class="field"><label for="flat">رسوم ثابتة</label><input type="number" id="flat" min="0" step="any" value="50"></div>
+      </div>
+      <p id="fee-err" class="err" role="alert"></p>
+      <p id="fee-out" class="verdict ok" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <h2>كيف تحمي نفسك؟</h2>
+      <ul>
+        <li>عند عرض «الدفع بعملتك» على الجهاز اختر دائمًا الدفع بالعملة المحلية إلا إذا كان الهامش صفرًا تقريبًا.</li>
+        <li>اطلب دائمًا أن تُعالَج المعاملة بعملة بلد البائع.</li>
+        <li>راجع سعر الصرف المرجعي من تطبيق بنكك أو موقع البنك المركزي قبل القرار.</li>
+      </ul>
+      <p class="note">الأداة حاسبة مقارنة لا تحدد السعر الصحيح: «المرجعي» هو السعر الذي تُدخله أنت (مثل سعر بنكك أو سعر الشبكة). ليس استشارة مالية. المصادر: دراسة DCC في Journal of Consumer Affairs 2023، وقياس المجلس النرويجي للمستهلكين (~7.6%)، ودليل ماستركارد لـDCC (اطلاع 2026-12-26).</p>
+    </div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
