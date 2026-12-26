@@ -28,3 +28,8 @@ BankStep now uses a private complaint-dossier direction: warm case-paper, navy i
 ## 2026-12-25 — Gallery keyboard entry and focus polish
 
 The generated gallery had visible focus rules for hero actions, filter controls and project links, but no skip-to-content route; the brand and footer links also relied on browser-default focus treatment. CopyClean and the three newly merged tools (Basma EXIF, Bitaqati and Maqadi) use explicit skip links, making this a concrete gallery-level gap rather than a speculative restyle. Added a visually-hidden-until-focused skip link before the wrapper, a stable `main#main` target, and consistent focus-visible treatment for the brand and footer links. The skip control uses the gallery's existing accent and no new assets. Existing card composition, hue tokens, project order, search/filter behavior, SEO metadata, and project-specific identities are unchanged. Keyboard path is structurally supported: focus first link → activate Skip to projects → main target. No live screenshot, browser keyboard traversal, zoom, computed contrast, or mobile overflow measurement was available in this run.
+
+
+## 2026-12-26 — AccessMap label semantics
+
+AccessMap's source-snapshot form-name heuristic recognizes both explicit `<label for="id">` associations and implicit wrapping labels such as `<label>Email <input></label>`. This prevents a common valid HTML pattern from being reported as unlabeled. It remains a lightweight regex heuristic: it does not replace parsing a browser DOM or testing the rendered accessible name. Regression fixtures cover wrapped and orphan controls.

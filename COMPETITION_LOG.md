@@ -43,3 +43,14 @@
 - A local Node.js 22.16.0 run of the AccessMap core fixture suite passed 12/12 tests. The live Pages URL remained inaccessible to the available page reader, so no visual/browser screenshot or viewport claim is made.
 - The source check covers static `label[for]` and selected ARIA IDREF/IDREFS attributes. It is not a rendered-DOM audit or WCAG conformance result.
 - Current contributor backlog at verification: open PRs #41, #36, #34, #32 and #25. Each latest recorded Quality run for those PR heads concluded failure. PR #41's run `51914916295` failed because the project catalog test reported a missing README source link for `daghatti`; its other nine project entries and integration requirements still need owner-side fixes. All PRs remain untouched and unpublished.
+
+
+## 2026-12-26 — AccessMap implicit label support
+
+- Start-of-run main: `209948687e4691769135bb8c8b09bf9c718afab0`; recursive tree contained 983 entries (not truncated). Latest main commits: AccessMap IDREF improvements, regex-escape corrections, and release-verification notes.
+- Latest main Quality checks passed on `209948687e4691769135bb8c8b09bf9c718afab0` (run 51957661829). Latest successful Pages deployment was run 51957539402 on `a3ceb1702d8c8c7aed3745b481012dd560821a84`; main's later commit changed documentation only. The live gallery and AccessMap/Qafla URLs were attempted and were inaccessible to the page reader.
+- Open contributor PRs: #41, #36, #34, #32 and #25. PR #41 adds ten products; its current source includes Daghatti and FridgeSafe with distinct red and teal palettes but a similar single-column panel structure. Its last observed quality run failed because the project catalog test reported a missing README source link for Daghatti. All PRs remain untouched.
+- Reviewed source: AccessMap, Qafla, ContrastLab, and PR #41's Daghatti and FridgeSafe pages/styles.
+- Found a valid HTML pattern AccessMap incorrectly flagged: controls nested inside a wrapping label without a `for` attribute. Shipped recognition for that pattern and two regression tests (wrapped control passes; orphan control remains review).
+- Updated AccessMap README, DESIGN_AUDIT, DESIGN_SYSTEM and this log. No visual screenshot was available; no browser viewport/keyboard/zoom/contrast/console test is claimed.
+- Next: verify implicit label detection against browser DOM fixtures and compare Daghatti/FridgeSafe after contributor PR merge; do not modify the PR.

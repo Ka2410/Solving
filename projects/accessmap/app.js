@@ -16,7 +16,13 @@ function inspectAccessibility(html){
     const tag=match[1].toLowerCase(),attrs=match[2],type=attr(attrs,"type").toLowerCase();
     if(tag==="input"&&["hidden","submit","button","reset"].includes(type))return true;
     const id=attr(attrs,"id");
-    return Boolean(attr(attrs,"aria-label")||attr(attrs,"aria-labelledby")||(id&&labels.has(id)));
+    const before=source.slice(0,match.index).toLowerCase();
+    const opening=before.lastIndexOf("<label");
+    const closing=before.lastIndexOf("</label");
+    const openingEnd=before.indexOf(">",opening);
+    const closingAfter=source.toLowerCase().indexOf("</label",match.index);
+    const wrappedByLabel=opening>closing&&openingEnd>=0&&openingEnd<match.index&&closingAfter>=0;
+    return Boolean(attr(attrs,"aria-label")||attr(attrs,"aria-labelledby")||(id&&labels.has(id))||wrappedByLabel);
   });
   push(controlsNamed,"Form control labels","Associate each input, select, and textarea with a visible label or a non-empty accessible name.");
   const levels=[...source.matchAll(/<h([1-6])\b/gi)].map(match=>Number(match[1]));

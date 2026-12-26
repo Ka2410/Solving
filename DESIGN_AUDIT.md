@@ -25,3 +25,30 @@ Evidence: gallery source had explicit focus styling for hero actions, controls a
 **Responsive/accessibility source checks:** existing breakpoints 900/720/420px retained; the skip link is fixed and does not consume layout space while hidden; focus state brings it into view; `main#main` target exists; existing `prefers-reduced-motion` disables transitions. No browser execution, actual 320/390/1440px rendering, zoom, keyboard traversal, computed WCAG contrast, screenshot, or console check is claimed.
 
 **Screenshot inventory:** no before/after screenshots available; live gallery URL attempt failed in the page reader. No victory claim. Next visual challenger: Maqadi's seating-board layout at narrow widths, after browser inspection is available.
+
+
+## 2026-12-26 — AccessMap implicit-label recognition
+
+**Starting main:** `209948687e4691769135bb8c8b09bf9c718afab0`. Source reviewed: generated gallery, AccessMap, Qafla and ContrastLab; live gallery and project URLs were inaccessible to the page reader. Current competitor PR #41 adds Daghatti (blood-pressure log), FridgeSafe (food outage safety), Hawwilt, Jaraati, Khazzan, Maktabi, Sarrafi, Tarhal, Tayarti and WashSigns. PR #41 remains open and contributor-owned; its changed files were inspected, not merged.
+
+### Source-based scorecard (0–5; not browser measurements)
+| Dimension | AccessMap | Qafla | ContrastLab | Daghatti (PR) | FridgeSafe (PR) |
+|---|---:|---:|---:|---:|---:|
+| Identity / art direction | 4 | 4 | 4 | 3 | 3 |
+| Typography | 3 | 3 | 3 | 3 | 3 |
+| Color / contrast | 4 | 4 | 4 | 4 | 4 |
+| Composition / grid | 4 | 4 | 4 | 3 | 3 |
+| Responsive source | 4 | 4 | 4 | 3 | 3 |
+| Original/local imagery | 1 | 1 | 1 | 1 | 1 |
+| Motion / reduced motion | 3 | 3 | 3 | 2 | 2 |
+| Interaction states | 3 | 4 | 4 | 3 | 3 |
+| Accessibility source | 3 | 3 | 4 | 3 | 3 |
+| Landing / app coherence | 4 | 4 | 4 | 3 | 3 |
+
+Evidence: Daghatti and FridgeSafe use warm/cool color variants of a compact single-column panel pattern, with skip links and visible focus rules. AccessMap retains the more distinct field-notebook composition and explicit limitation copy. These scores are source-level judgments; no live rendering was accessible.
+
+**Shipped:** AccessMap's control-name heuristic now recognizes a control nested inside a wrapping `<label>`, which is a valid HTML labeling pattern even without a `for`/ID pair. Added regression coverage for a wrapped email input and for an orphan input following a closed label. Existing explicit label, ARIA-name, IDREF, and hidden-control behavior remains.
+
+**Limitations:** the scanner is still regex-based and cannot reliably parse malformed HTML, comments containing markup, shadow DOM, frames, or runtime-created labels. This is a focused false-positive reduction, not a DOM accessibility audit or WCAG conformance check.
+
+**Screenshot inventory:** none. The live gallery and deployed project pages were inaccessible to the page reader; no browser, viewport, zoom, keyboard, contrast calculation, or console test is claimed. Next challenger: review Daghatti/FridgeSafe's shared panel template for stronger product-specific hierarchy if PR #41 is merged.

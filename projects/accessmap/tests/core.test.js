@@ -37,3 +37,12 @@ test("checks ARIA ID references without treating URL fragments as IDREFs",()=>{
   const html='<html lang="en"><title>X</title><h1>A</h1><a href="#section">Jump</a><section id="section">Content</section>';
   assert.equal(finding(html,"ID reference targets").status,"pass");
 });
+
+test("accepts a form control implicitly labelled by a wrapping label",()=>{
+  const html='<html lang="en"><title>X</title><h1>A</h1><label>Email address <input type="email"></label>';
+  assert.equal(finding(html,"Form control labels").status,"pass");
+});
+test("does not treat a control after a closed label as implicitly labelled",()=>{
+  const html='<html lang="en"><title>X</title><h1>A</h1><label>Name</label><input id="orphan">';
+  assert.equal(finding(html,"Form control labels").status,"review");
+});
