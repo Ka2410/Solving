@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="جرعاتي: بطاقة مواعيد الدواء بخط كبير قابلة للطباعة لكبار السن — أدخل أدويتك وأوقاتها كما وصفها الطبيب واحصل على جدول يومي مرتب، محليًا وبدون إنترنت.">
+  <title>جرعاتي — بطاقة مواعيد الدواء القابلة للطباعة</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">جرعاتي</p>
+    <h1>جدول دواء بخط كبير على باب الثلاجة</h1>
+    <p class="lead">تقول منظمة الصحة العالمية إن الالتزام بالأدوية المزمنة لا يتجاوز 50% في المتوسط. اكتب أدويتك سطرًا لكل دواء كما كتبها الطبيب، فتحصل على بطاقة يومية كبيرة مرتبة بالساعة جاهزة للطباعة.</p>
+    <div class="panel">
+      <h2>أدويتك</h2>
+      <p class="note">صيغة كل سطر: <code>الاسم | الجرعة | 08:00,20:00 | مع الطعام</code> — شرط الطعام اختياري (مع الطعام / على معدة فارغة / بدون شرط).</p>
+      <label for="meds" class="visually-hidden">أدويتك</label>
+      <textarea id="meds" rows="6" spellcheck="false" aria-describedby="err"></textarea>
+      <p id="err" class="err" role="alert"></p>
+      <div class="actions">
+        <button id="print">طباعة البطاقة</button>
+        <button id="example" class="ghost">مثال جاهز</button>
+      </div>
+    </div>
+    <div class="panel card-output">
+      <h2>بطاقة اليوم <span id="counts" class="note"></span></h2>
+      <ol id="schedule" aria-live="polite"></ol>
+      <p class="note missed" id="missed"></p>
+    </div>
+    <div class="panel no-print">
+      <h2>تنبيه مهم</h2>
+      <ul>
+        <li>الأداة تجدول ما كتبته أنت فقط؛ لا تنصح بجرعة ولا بدائل ولا تنقل تفاعلات دوائية.</li>
+        <li>الجرعات والأوقات من وصفة طبيبك هي المرجع — إن اختلفت عن البطاقة فالبطاقة خاطئة.</li>
+        <li>عند فاتورة جرعة اقرأ ملاحظة الجرعة الفائتة أدناه وراجع نشرة دوائك.</li>
+      </ul>
+      <p class="note missed" id="missed-note"></p>
+    </div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
