@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="برادك: هل طعام الثلاجة والفريزر آمن بعد انقطاع الكهرباء؟ مهلة الـ4 ساعات، مهلة الفريزر 24/48 ساعة، وحكم لكل صنف وفق إرشادات FSIS — محليًا في متصفحك.">
+  <title>برادك — طعامك بعد انقطاع الكهرباء</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">برادك</p>
+    <h1>هل ما زال طعامك آمنًا بعد الانقطاع؟</h1>
+    <p class="lead">إرشاد FSIS الرسمي: الثلاجة تحفظ سلامة الطعام نحو 4 ساعات بابًا مغلقًا، والفريزر الممتلئ نحو 48 ساعة (24 إن كان نصف ممتلئ). أدخل مدة الانقطاع واحصل على الحكم، ثم افحص أصنافك واحدًا واحدًا. لا تتذوق أي طعام لاختباره أبدًا.</p>
+    <div class="panel">
+      <h2>1) كم انقطعت الكهرباء؟</h2>
+      <div class="grid">
+        <div class="field"><label for="hours">عدد الساعات (0-72)</label><input type="number" id="hours" min="0" max="72" step="1" value="2"></div>
+        <div class="field checkbox"><label><input type="checkbox" id="closed" checked> أبقيتَ الباب مغلقًا</label></div>
+      </div>
+      <p id="fridge-out" class="verdict ok" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <h2>2) افحص صنفًا</h2>
+      <fieldset class="field"><legend>أين كان الصنف؟</legend>
+        <label><input type="radio" name="mode" value="fridge" checked> الثلاجة</label>
+        <label><input type="radio" name="mode" value="freezer"> الفريزر</label>
+      </fieldset>
+      <div class="field" id="fridge-row">
+        <label for="fridge-item">الصنف</label>
+        <select id="fridge-item"></select>
+      </div>
+      <div class="field" id="freezer-row" hidden>
+        <label for="freezer-item">الصنف</label>
+        <select id="freezer-item"></select>
+        <label class="chk"><input type="checkbox" id="crystals" checked> ما زالت فيه بلورات ثلج</label>
+      </div>
+      <p id="item-out" class="verdict ok" aria-live="polite"></p>
+      <div class="actions">
+        <button id="print" class="ghost">طباعة الصفحة</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>قواعد سريعة (FSIS/FoodSafety.gov)</h2>
+      <ul>
+        <li>أقل من 4 ساعات بابًا مغلقًا: كل شيء في الثلاجة آمن غالبًا.</li>
+        <li>أكثر من 4 ساعات: اللحوم والدواجن والأسماك والبيض والحليب والأطعمة المطبوخة المتبقية تُرمى.</li>
+        <li>الزبدة والأجبان الصلبة والفاكهة الكاملة والخبز والكاتشب والمربى تبقى.</li>
+        <li>الفريزر: ما بقي فيه ثلج يُعاد تجميده (جودة أقل، أمان مماثل)؛ المذاب كليًا يُحكم عليه صنفًا صنفًا.</li>
+        <li>لا تتذوق الطعام للاختبار أبدًا، ولا تعتمد على الرائحة.</li>
+      </ul>
+      <p class="note">الأداة تنقل إرشادات FSIS/USDA وFoodSafety.gov (اطلاع 2026-12-26) وهي ليست فتوى سلامة غذائية فردية؛ عند الشك ارمِ («When in doubt, throw it out»).</p>
+    </div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
