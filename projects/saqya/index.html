@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>سقيا — جدول سقي نباتاتك المنزلية</title>
+<meta name="description" content="أداة عربية محلية ترتّب مواعيد سقي نباتاتك المنزلية بحسب نوعها والفصل، وتلفت الانتباه للمتأخر، مع تذكير دائم بفحص التربة قبل السقي.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header>
+  <p class="brand">سقيا</p>
+  <h1>متى تسقي كل نبتة؟ مرتب بحسب نوعها وفصلها</h1>
+  <p class="lede">الإفراط في السقي هو القاتل الأول لنباتات المنزل. سجّل نباتاتك وتاريخ آخر سقي، فتحصل على قائمة استحقاق مرتبة: متأخر، أو خلال يومين، أو سليم.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="add-h">
+    <h2 id="add-h">أضف نبتة</h2>
+    <form id="form">
+      <label for="f-name">اسم النبتة</label>
+      <input id="f-name" required maxlength="40" placeholder="مثال: سنبل المطبخ">
+      <label for="f-type">النوع</label>
+      <select id="f-type"></select>
+      <label for="f-last">تاريخ آخر سقي</label>
+      <input id="f-last" type="date" required>
+      <button type="submit">أضف</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="plan-h">
+    <h2 id="plan-h">قائمة الاستحقاق</h2>
+    <div class="season">
+      <label for="f-season">الفصل</label>
+      <select id="f-season">
+        <option value="">تلقائي (بحسب تاريخ اليوم)</option>
+        <option value="summer">صيف (غرفة حارة أو تكييف قوي)</option>
+        <option value="winter">شتاء (غرفة باردة)</option>
+      </select>
+    </div>
+    <ul id="plan-list" aria-live="polite"></ul>
+    <p id="plan-empty">لا نباتات بعد. أضف أول نبتة.</p>
+  </section>
+
+  <aside class="disclaimer">
+    <h2>قاعدة ذهبية قبل كل سقي</h2>
+    <p>الفترات هنا إرشادية عامة من إرشادات مشاتل الجامعات، والتحقق الحقيقي هو فحص التربة: أدخل إصبعك 2–3 سم؛ إن كانت رطبة فانتظر. الجفاف الزائد أقل ضررًا من الإفراط في السقي. ضع في حسبانك حجم الإصيص والضوء ورطوبة بيتك.</p>
+  </aside>
+</main>
+<footer><p>سقيا — جزء من مختبر Solving مفتوح المصدر. رخصة MIT.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

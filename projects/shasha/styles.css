@@ -1,0 +1,87 @@
+:root {
+  --bg: #fdf6f0;
+  --card: #ffffff;
+  --ink: #33302b;
+  --muted: #7a7166;
+  --accent: #d97706;
+  --accent-soft: #fbeedd;
+  --calm: #2b6cb0;
+  --over: #b3452f;
+  --line: #ecdfcd;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.7;
+  padding: 0 16px 48px;
+}
+.skip {
+  position: absolute;
+  right: 16px;
+  top: -48px;
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: top 0.2s;
+}
+.skip:focus { top: 8px; }
+header { max-width: 720px; margin: 24px auto 0; }
+.brand { color: var(--accent); font-weight: 700; margin: 0; }
+h1 { font-size: 1.55rem; margin: 4px 0 8px; }
+.lede { color: var(--muted); margin: 0; }
+main { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+section, aside {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+aside.disclaimer { border-inline-start: 4px solid var(--calm); background: #f5f9fd; }
+h2 { font-size: 1.1rem; margin: 0 0 10px; }
+form.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+form.row > div { display: grid; gap: 2px; }
+label { font-size: 0.9rem; color: var(--muted); }
+input, select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.ghost { background: transparent; color: var(--accent); font-weight: 400; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.guidance {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-radius: 8px;
+  font-weight: 700;
+}
+.guidance small { display: block; font-weight: 400; color: var(--muted); margin-top: 4px; }
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.week-grid label { text-align: center; }
+.week-grid input { width: 100%; text-align: center; padding: 6px; }
+#week-form > button { margin-top: 10px; }
+.result { font-weight: 700; color: var(--calm); }
+.result.over-week { color: var(--over); }
+.hint { color: var(--muted); font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 560px) {
+  h1 { font-size: 1.25rem; }
+  .week-grid { grid-template-columns: repeat(4, 1fr); }
+}

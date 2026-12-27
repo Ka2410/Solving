@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>بنك المصروف — دفتر مصروف الأطفال</title>
+<meta name="description" content="أداة عربية محلية تدير مصروف الأطفال: مصروف أسبوعي بموعد، حركات وفر وصرف وتصدق، هدف توفير بتقدم مرئي، وخطة تقسيم تعلّم إدارة المال.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header>
+  <p class="brand">بنك المصروف</p>
+  <h1>دفتر مصروف الأولاد: وفر، صرف، تصدّق</h1>
+  <p class="lede">سجّل أطفالك ومصروفهم الأسبوعي ومواعيده، وسجّل معهم كل حركة، وتابع هدف التوفير لكل طفل. الدفتر كله في متصفحك.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="kids-h">
+    <h2 id="kids-h">الأطفال</h2>
+    <form id="kid-form" class="row">
+      <div><label for="k-name">الاسم</label><input id="k-name" required maxlength="30"></div>
+      <div><label for="k-weekly">المصروف الأسبوعي</label><input id="k-weekly" type="number" min="1" value="20"></div>
+      <div><label for="k-day">يوم الصرف</label><select id="k-day"></select></div>
+      <button type="submit">أضف</button>
+    </form>
+    <ul id="kids-list"></ul>
+    <p id="kids-empty">لا أطفال بعد.</p>
+  </section>
+
+  <section aria-labelledby="tx-h">
+    <h2 id="tx-h">حركة جديدة</h2>
+    <form id="tx-form" class="row">
+      <div><label for="t-kid">الطفل</label><select id="t-kid"></select></div>
+      <div><label for="t-kind">النوع</label>
+        <select id="t-kind">
+          <option value="allowance">استلام المصروف</option>
+          <option value="save">إيداع توفير</option>
+          <option value="spend">صرف</option>
+          <option value="donate">تصدّق</option>
+        </select>
+      </div>
+      <div><label for="t-amount">المبلغ</label><input id="t-amount" type="number" min="1" required></div>
+      <div><label for="t-date">التاريخ</label><input id="t-date" type="date" required></div>
+      <div class="grow"><label for="t-note">ملاحظة</label><input id="t-note" maxlength="60" placeholder="مثال: عصير المدرسة"></div>
+      <button type="submit">سجّل</button>
+    </form>
+    <p id="split-line" class="hint" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="led-h">
+    <h2 id="led-h">الدفاتر</h2>
+    <div id="ledgers"></div>
+    <p id="led-empty">سجّل طفلًا وحركة لرؤية الدفاتر.</p>
+  </section>
+
+  <aside class="disclaimer">
+    <h2>فكرة الأداة</h2>
+    <p>المصروف المنتظم مع حوار حول وفره وصرفه ملاحظ في أبحاث التربية المالية كمدخل لتعلم إدارة المال مبكرًا، لكن الأثر يعتمد على طريقة استخدام الأسرة ومتابعتها. هذه الأداة دفتر تنظيم ولا تقدم نصيحة استثمارية.</p>
+  </aside>
+</main>
+<footer><p>بنك المصروف — جزء من مختبر Solving مفتوح المصدر. رخصة MIT.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

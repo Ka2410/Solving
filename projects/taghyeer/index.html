@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>تغييرها — مواعيد استبدال مستلزمات البيت</title>
+<meta name="description" content="أداة عربية محلية تتذكر عنك مواعيد استبدال فرشاة الأسنان وإسفنجة المطبخ والشفرة والفلتر، بمصادر موثقة وفترات قابلة للتعديل.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header>
+  <p class="brand">تغييرها</p>
+  <h1>أشياء صغيرة ننسى تغييرها، على موعد محدد</h1>
+  <p class="lede">فرشاة أسنان عمرها سنة، وإسفنجة مطبخ عمرها شهور… سجّل آخر استبدال وستحصل على قائمة استحقاق مرتبة: متأخر، أو قريب خلال 3 أيام، أو سليم.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="add-h">
+    <h2 id="add-h">أضف متتبعًا</h2>
+    <form id="form">
+      <label for="f-type">العنصر</label>
+      <select id="f-type"></select>
+      <p id="type-note" class="hint"></p>
+      <label for="f-last">تاريخ آخر استبدال/غسيل</label>
+      <input id="f-last" type="date" required>
+      <label for="f-custom">فترة مخصصة بالأيام (اختياري)</label>
+      <input id="f-custom" type="number" min="1" max="3650" placeholder="افتراضي من المصدر">
+      <button type="submit">أضف</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="plan-h">
+    <h2 id="plan-h">قائمة الاستحقاق</h2>
+    <ul id="plan-list" aria-live="polite"></ul>
+    <p id="plan-empty">لا متتبعات بعد. أضف أول عنصر.</p>
+  </section>
+
+  <aside class="disclaimer">
+    <h2>تنبيه مهم</h2>
+    <p>الفترات هنا إرشادية من مصادرها المذكورة لكل عنصر (راجع README)، وهي ليست قواعد صحية صارمة: الاستخدام المكثف يوجب استبدالًا أبكر، والعلامات الواضحة (شعيرات منفرجة، رائحة، بقع) تسبق الموعد دائمًا. لفترات فلاتر المياه اتبع دليل جهازك وجودة ماء منطقتك.</p>
+  </aside>
+</main>
+<footer><p>تغييرها — جزء من مختبر Solving مفتوح المصدر. رخصة MIT.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
