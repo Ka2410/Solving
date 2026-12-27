@@ -1,0 +1,33 @@
+name: Debug CI (temporary)
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Probe every project test file
+        shell: bash
+        run: |
+          set +e
+          mapfile -t test_files < <(find projects -type f \( -path "*/tests/*.test.js" -o -path "*/tests/*.test.mjs" \) | sort)
+          echo "::error::TOTAL_TEST_FILES=${#test_files[@]}"
+          for test_file in "${test_files[@]}"; do
+            if ! node --test "$test_file" > /tmp/o 2>&1; then
+              echo "::error::FAILFILE $test_file"
+              echo "::error::FAILDETAIL $(head -c 350 /tmp/o | tr '\n' ' ')"
+            fi
+          done
+          if ! node --test scripts/tests/*.test.mjs > /tmp/s 2>&1; then
+            echo "::error::SCRIPTS_TESTS_FAIL"
+            echo "::error::SCRIPTS_DETAIL $(head -c 350 /tmp/s | tr '\n' ' ')"
+          else
+            echo "::error::SCRIPTS_TESTS_PASS"
+          fi
