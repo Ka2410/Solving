@@ -5,7 +5,7 @@ export const categoryGroups = {
     "launchcheck", "opsrunbook", "queryguard", "raqamcheck", "regexsafe", "restoreproof",
     "schemasentry", "sirrqawi", "tokenlens", "trustcheck", "zipsharecheck",
   ],
-  "Everyday life": ["basketlog"],
+  "Everyday life": ["basketlog", "bloodnext", "dawaai", "kafein", "luqahi", "shasha"],
   "Files & information": [
     "arabic-rescue", "basma-exif", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport",
     "json-lens", "policydiff", "printcount", "receiptvault-lite", "smsqisma", "stamp-my-copy",
@@ -14,13 +14,13 @@ export const categoryGroups = {
   "Home & energy": [
     "acsize-eg", "batri", "brickcalc-ar", "butagaz-eg", "cookpower", "ev-km", "flatcompare",
     "fuelline", "gasbill-eg", "generator-eg", "handover", "heatindex-ar", "homecare",
-    "kilowatt-lab", "land-units", "meterproof", "paintcalc-ar", "scopebook", "waterbill-eg",
+    "kilowatt-lab", "land-units", "meterproof", "paintcalc-ar", "saqya", "scopebook", "taghyeer", "waterbill-eg",
   ],
   "Money & work": [
     "bankstep", "billsplit", "buildingfund", "chequebook", "claimflow", "contract-check",
     "debtplan-ar", "exit-rights", "extra-hour", "gameya", "goldscale", "iou-receipt",
     "latepay", "leave-ledger", "lendkeep", "mokafa-eg", "mortgage-eg", "old-rent",
-    "paycheck-eg", "real-installment", "rentview", "sa3a", "savingcert", "shiftlog",
+    "paycheck-eg", "pocketbank", "real-installment", "rentview", "sa3a", "savingcert", "shiftlog",
     "true-rate", "tasleem", "zakat",
   ],
   "Small business": [
@@ -29,7 +29,7 @@ export const categoryGroups = {
   ],
   "Study & planning": [
     "arabic-plurals", "bitaqati", "cv-match", "dawri", "examtime", "finalneed", "ghiyab", "hafla",
-    "jadwali", "khutba", "maqadi", "momayaz", "revision-plan", "shanta",
+    "jadwali", "khutba", "maqadi", "momayaz", "refarabi", "revision-plan", "shanta",
   ],
   "Travel & public services": [
     "accidentpack", "commute-eg", "date-label-guide", "datebridge", "gemvisit", "holidays-eg",
