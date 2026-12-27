@@ -65,3 +65,16 @@
 - SEO research checked 2026-12-27: Google Search Essentials emphasizes useful people-first content and crawlable links; the SEO Starter Guide cautions that no change guarantees indexing or ranking. Sources: https://developers.google.com/search/docs/essentials and https://developers.google.com/search/docs/fundamentals/seo-starter-guide . This is a functional correction, so no keyword landing page or metadata was changed.
 - Validation is limited to the added regression cases and repository CI after publication; no live browser visual, assistive-technology, Lighthouse or Search Console result is claimed.
 - Next competitive opportunity: compare AccessMap's static findings with a fixed axe-core/Pa11y fixture corpus and document false positives/negatives before broadening the rule set.
+
+
+## 2026-12-27 — AccessMap ignores non-rendered source regions
+
+- Start-of-run main: `89974cb7275f28833b25664cc7aa030aa0fb01fa`; recursive tree had 127 project directories and was not truncated. New commits since the previous run added implicit wrapping-label support and corrected image-submit control naming. Main Quality checks passed on `89974cb7275f28833b25664cc7aa030aa0fb01fa` (run 52076027039).
+- New contributor activity: PR #43 proposes ten health, education and household tools on `83d80b5`; its Quality run 52114757343 failed at “Run every project test suite”. PR #44 is a diagnostic probe based on main; its purpose is to isolate the main test step and it remains open. PRs #41, #36, #34, #32 and #25 also remain open and contributor-owned. No PR or contributor branch was changed.
+- Screened 30 fresh directions across household, education, small business, personal finance, privacy, accessibility and open-source workflows. The screen is recorded in RESEARCH_AND_IDEAS.md; no demand or search-volume claim is made.
+- Found a concrete AccessMap false-positive source: HTML-looking strings inside comments, JavaScript and CSS were scanned as if they were active markup. Added a preprocessing boundary that removes closed comments and complete script/style blocks before the existing static checks.
+- Added regression tests for comment-only markup, script/style examples, and real markup adjacent to ignored blocks. Existing accessibility checks remain unchanged.
+- Competitor context: WAVE supports online and browser-extension review; axe-core is a mature engine integrated into developer test environments; Pa11y offers automated CLI/CI workflows. These are broader tools and not direct feature parity. W3C says automated tools cannot evaluate every accessibility aspect and human judgement remains necessary.
+- Sources checked 2026-12-27: https://www.w3.org/WAI/test-evaluate/tools/list/ ; https://www.w3.org/WAI/test-evaluate/tools/selecting/ ; https://wave.webaim.org/ ; https://github.com/dequelabs/axe-core ; https://pa11y.org/ ; https://developers.google.com/search/docs/fundamentals/creating-helpful-content .
+- Privacy: all processing remains local. No dependency, network request, storage, or backend was added. Limitation: this remains a regex-based static snapshot scanner, not an HTML parser, rendered DOM, WCAG audit, or substitute for manual testing.
+- Next: build a fixed, consent-free HTML fixture corpus and compare findings with axe-core/Pa11y in a controlled local browser environment before adding rules.

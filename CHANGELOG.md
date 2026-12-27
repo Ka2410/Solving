@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27
+- **AccessMap:** ignore HTML comments, scripts and styles during static source checks to reduce false positives from code examples and CSS text. Added regression coverage. The scanner remains a regex-based heuristic, not an HTML parser or WCAG audit.
+
 ## 2026-12-26
 - **AccessMap:** added a local structural check for dangling label `for` and ARIA ID references (`aria-labelledby`, `aria-describedby`, `aria-controls`, `aria-owns`, `aria-activedescendant`, `aria-details`, `aria-errormessage`). Added valid, dangling, and fragment-link regression tests. Dynamic references still require manual review.
 

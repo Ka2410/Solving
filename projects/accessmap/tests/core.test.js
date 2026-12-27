@@ -61,3 +61,19 @@ test("accepts an image submit control with an explicit accessible label",()=>{
   const html='<html lang="en"><title>X</title><h1>A</h1><input type="image" src="send.png" aria-label="Send form">';
   assert.equal(finding(html,"Form control labels").status,"pass");
 });
+
+test("ignores HTML-looking examples inside comments",()=>{
+  const html='<!-- <img src="x"><button></button> --><html lang="en"><title>X</title><h1>Page</h1>';
+  assert.equal(finding(html,"Image text alternatives").status,"pass");
+  assert.equal(finding(html,"Button names").status,"pass");
+});
+test("ignores HTML-looking strings inside script and style blocks",()=>{
+  const html='<html lang="en"><title>X</title><h1>Page</h1><script>const example = "<img src=x><button>";</script><style>.x::before{content:"<input>";}</style>';
+  assert.equal(finding(html,"Image text alternatives").status,"pass");
+  assert.equal(finding(html,"Button names").status,"pass");
+  assert.equal(finding(html,"Form control labels").status,"pass");
+});
+test("still inspects real markup surrounding ignored blocks",()=>{
+  const html='<!-- <img> --><html lang="en"><title>X</title><h1>Page</h1><script>const x="<button>";</script><img src="real.png">';
+  assert.equal(finding(html,"Image text alternatives").status,"review");
+});

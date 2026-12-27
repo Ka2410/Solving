@@ -532,3 +532,61 @@ No new standalone idea was selected. The existing AccessMap workflow had a concr
 
 ### SEO / content policy
 No landing-page route or metadata changed in this release. Google Search Central's current people-first guidance was checked on 2026-12-26: https://developers.google.com/search/docs/fundamentals/creating-helpful-content . We avoided creating 30 thin landing pages; these ideas are recorded for prioritization only. Technical SEO and indexing remain separate; no Search Console evidence is available.
+
+
+## Fresh opportunity screen — 2026-12-27 (30 hypotheses)
+
+Screened during this run across household/admin, small business, education, personal finance, privacy/data portability, accessibility and open-source maintenance. These are hypotheses, not validated demand. “Defer” means the concept overlaps an existing Solving tool or requires evidence/integrations beyond a safe MVP.
+
+| # | Area | Opportunity | Audience / language | Query intent | Feasibility and boundary |
+|---:|---|---|---|---|---|
+| 1 | Household | Appliance serial/model inventory with warranty evidence | Households / Arabic | Find model number and warranty organizer | Medium; local notes, no manufacturer lookup |
+| 2 | Household | Move-out room condition checklist | Renters / Arabic | Rental move-out inspection checklist | Low; photo checklist only |
+| 3 | Household | Shared freezer batch/date ledger | Families / Arabic | Freezer food date tracker | Low; manual entries, no food-safety guarantee |
+| 4 | Household | Water filter cartridge change log | Households / Arabic | Water filter replacement reminder | Low; user-supplied intervals |
+| 5 | Household | Home paint color and batch register | Homeowners / Global | Save wall paint color codes | Low; local export |
+| 6 | Small business | Supplier delivery discrepancy log | Retail / Arabic | Record short or damaged deliveries | Low; no supplier integration |
+| 7 | Small business | Cash purchase receipt-to-job allocator | Repair shops / Arabic | Allocate material receipts to jobs | Medium; manual accounting only |
+| 8 | Small business | Pop-up stall stock count sheet | Micro-retail / Arabic | Temporary stall stock count | Low; overlaps inventory tools, defer |
+| 9 | Small business | Service quote expiry tracker | Freelancers / Arabic | Track quotation validity dates | Low; overlaps CRM, defer |
+| 10 | Small business | Reusable packaging deposit ledger | Food vendors / Arabic | Track reusable container deposits | Medium; needs local workflow validation |
+| 11 | Education | Oral exam practice timer and rubric | Students / Arabic | Oral exam practice rubric | Low; no grading claims |
+| 12 | Education | Lab equipment checkout sheet | Schools / Arabic | Track borrowed lab equipment | Low; local-only |
+| 13 | Education | Citation DOI/URL field completeness check | Students / English/Arabic | Check bibliography completeness | Medium; no DOI API lookup |
+| 14 | Education | Study group session notes exporter | Students / Arabic | Study group meeting notes template | Low; generic notes, weak differentiation |
+| 15 | Education | Offline spelling dictation practice | Learners / Arabic | Arabic spelling dictation practice | Medium; audio and curriculum maintenance |
+| 16 | Personal finance | Irregular income envelope planner | Freelancers / Arabic | Budget irregular freelance income | Medium; no bank sync |
+| 17 | Personal finance | Installment due-date collision calendar | Households / Arabic | View overlapping installment dates | Low; overlaps finance planners, defer |
+| 18 | Personal finance | Shared utility bill contribution ledger | Households / Arabic | Split household utility contributions | Low; overlaps BillSplit, defer |
+| 19 | Personal finance | Refund evidence checklist | Consumers / Arabic | Prepare online purchase refund evidence | Low; legal rules vary |
+| 20 | Personal finance | Subscription price-change log | Consumers / Arabic | Track subscription price increases | Low; overlaps SubWatch, defer |
+| 21 | Privacy | Image filename privacy scrubber | Consumers / Global | Remove personal details from filenames | Low; local batch rename plan |
+| 22 | Privacy | Clipboard sensitive-data timer guide | Developers / Global | Reduce accidental secret exposure | Medium; browser permissions risks |
+| 23 | Privacy | Local JSON schema minimizer | Developers / Global | Remove unused fields from JSON samples | Medium; schema inference limits |
+| 24 | Privacy | Data export field dictionary generator | Small teams / Global | Document personal-data export fields | Medium; legal review needed |
+| 25 | Accessibility | ARIA live-region inventory | Frontend teams / Global | Find live regions in HTML | Low; static-only caveat |
+| 26 | Accessibility | Keyboard focus order annotation sheet | Frontend teams / Global | Document keyboard focus sequence | Low; manual annotation |
+| 27 | Accessibility | Accessible error-message checklist | Frontend teams / Global | Review form validation messages | Low; complements AccessMap |
+| 28 | Open source | Self-hosted status-page incident note formatter | Maintainers / Global | Format status incident updates | Low; overlaps ops tools, defer |
+| 29 | Open source | License notice inventory from package lock | Developers / Global | Review dependency license inventory | High; license parsing accuracy |
+| 30 | Open source | Changelog fragment validator | Maintainers / Global | Validate changelog release sections | Low; niche developer utility |
+
+### Selected improvement: static source false-positive reduction in AccessMap
+
+The selected audience is frontend developers and small agencies pasting HTML snapshots for a first-pass review. The intent is to check common HTML accessibility issues without uploading source. A specific defect was that comments, scripts, and styles could contain strings resembling tags and be interpreted as active markup. Removing these non-markup regions before the existing checks is a small, testable correction with no new runtime dependency.
+
+### Competitor evidence (checked 2026-12-27)
+
+- WAVE offers an online checker and browser extensions, including rendered/dynamic-page review. AccessMap does not offer rendered page inspection or WAVE's visual annotation: https://wave.webaim.org/
+- axe-core is a mature accessibility engine designed for integration into test environments; AccessMap's heuristic scanner is not a substitute: https://github.com/dequelabs/axe-core
+- Pa11y provides automated accessibility testing through CLI/CI workflows; AccessMap remains a paste-and-review static snapshot: https://pa11y.org/
+- W3C WAI lists evaluation tools and explicitly cautions that tools cannot evaluate all accessibility aspects; human judgement is required: https://www.w3.org/WAI/test-evaluate/tools/list/ and https://www.w3.org/WAI/test-evaluate/tools/selecting/
+- UK DWP guidance also notes automated tools are a starting point, not a guarantee: https://accessibility-manual.dwp.gov.uk/tools-and-resources/automated-accessibility-testing
+
+### Engineering and privacy assessment
+
+Implementation cost is low: a deterministic preprocessor plus fixtures. Maintenance risk remains moderate because regex is not a full HTML tokenizer and malformed/unclosed raw-text elements need future parser-level handling. No HTML leaves the browser, no account is required, and no source is persisted. Search intent is narrow: “ignore script/comment HTML in accessibility source checker”; no separate landing page was justified.
+
+### Search guidance checked 2026-12-27
+
+Google Search Central says content should be useful, original and people-first, and that technical eligibility does not guarantee crawling, indexing or ranking. This functional fix does not warrant a new SEO page or metadata change: https://developers.google.com/search/docs/fundamentals/creating-helpful-content and https://developers.google.com/search/docs/essentials.

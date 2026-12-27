@@ -3,8 +3,16 @@ function attr(tag,name){
   return match ? (match[1]??match[2]??match[3]??"").trim() : "";
 }
 function tags(source,name){return [...String(source).matchAll(new RegExp("<"+name+"\\b[^>]*>","gi"))].map(match=>match[0]);}
+function stripNonMarkup(source){
+  // This tool reviews a static HTML snapshot. Ignore markup-like text inside
+  // comments, scripts, and styles so examples/code do not become fake elements.
+  return String(source??"")
+    .replace(/<!--[\\s\\S]*?-->/g,"")
+    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script\\s*>/gi,"")
+    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style\\s*>/gi,"");
+}
 function inspectAccessibility(html){
-  const source=String(html??""), findings=[];
+  const source=stripNonMarkup(html), findings=[];
   const push=(ok,title,detail)=>findings.push({status:ok?"pass":"review",title,detail});
   const imgs=tags(source,"img");
   push(imgs.every(tag=>/\balt\s*=/i.test(tag)),"Image text alternatives","Check each image: informative images need meaningful alt text; decorative images need alt=\"\".");
