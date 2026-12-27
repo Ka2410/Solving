@@ -33,3 +33,8 @@ The generated gallery had visible focus rules for hero actions, filter controls 
 ## 2026-12-26 — AccessMap label semantics
 
 AccessMap's source-snapshot form-name heuristic recognizes both explicit `<label for="id">` associations and implicit wrapping labels such as `<label>Email <input></label>`. This prevents a common valid HTML pattern from being reported as unlabeled. It remains a lightweight regex heuristic: it does not replace parsing a browser DOM or testing the rendered accessible name. Regression fixtures cover wrapped and orphan controls.
+
+
+## 2026-12-27 — Qafla count completeness
+
+Qafla keeps its dark green cash-counter identity, mint action color and tabular EGP figures. A compact native progress indicator sits directly below the denomination grid. Its unit is the number of denomination rows with an entered quantity, not the monetary total. Explicit zero is a reviewed entry; blank remains unreviewed. The progress bar is labeled and paired with visible count text, so meaning does not depend on the color fill. It follows the existing responsive column and spacing rules, adds no imagery or network dependency, and uses no motion. The semantic choice follows MDN's native `<progress>` guidance (checked 2026-12-27): https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress .

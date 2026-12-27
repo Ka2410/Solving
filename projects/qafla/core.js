@@ -9,6 +9,12 @@ export const DEFAULT_DENOMINATIONS = Object.freeze([
   Object.freeze({id:"0.5",label:"٥٠ قرش",value:50}),
   Object.freeze({id:"0.25",label:"٢٥ قرش",value:25}),
 ]);
+export function denominationEntryProgress(counts={},denominations=DEFAULT_DENOMINATIONS){
+  if(!counts||typeof counts!=="object"||Array.isArray(counts))throw new TypeError("Counts must be an object.");
+  if(!Array.isArray(denominations)||denominations.length===0)throw new TypeError("At least one cash denomination is required.");
+  const count=denominations.reduce((total,item)=>total+(String(counts[item.id]??"").trim()!==""?1:0),0);
+  return Object.freeze({count,total:denominations.length});
+}
 export function normalizeDigits(value){
   return String(value??"").replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x0660))
     .replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x06f0)).replace(/٫/g,".").replace(/٬/g,",");

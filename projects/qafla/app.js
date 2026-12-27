@@ -1,6 +1,7 @@
-import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP} from "./core.js";
+import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,denominationEntryProgress} from "./core.js";
 const $=id=>document.getElementById(id);
 const denominationList=$("denominationList"),reportPreview=$("reportPreview"),status=$("status");
+const countProgress=$("countProgress"),countProgressText=$("countProgressText");
 function makeElement(tag,className,text){
   const node=document.createElement(tag);
   if(className)node.className=className;
@@ -82,7 +83,14 @@ function showEmptyState(message){
   $("varianceAmount").textContent="—";$("varianceHint").textContent=message;
   reportPreview.replaceChildren(makeElement("p","empty-state","أدخل بيانات الوردية وعدّ الفلوس لعرض ملخص التسليم هنا."));
 }
+function refreshCountProgress(){
+  const progress=denominationEntryProgress(readCounts());
+  countProgress.max=progress.total;
+  countProgress.value=progress.count;
+  countProgressText.textContent=progress.count+" من "+progress.total;
+}
 function refresh(){
+  refreshCountProgress();
   if(!hasFinancialInputs()){
     showEmptyState("أدخل حركة الوردية وعدّ النقدية لعرض النتيجة.");
     showStatus("البيانات لا تغادر الصفحة. نزّل التقرير قبل إغلاق التبويب للاحتفاظ به.");

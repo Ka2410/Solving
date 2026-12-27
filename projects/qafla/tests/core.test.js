@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,moneyToPiastres,normalizeDigits} from "../core.js";
+import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,moneyToPiastres,normalizeDigits,denominationEntryProgress} from "../core.js";
 
 test("converts decimal amounts to integer piastres without float drift",()=>{
   assert.equal(moneyToPiastres("0.10"),10);
@@ -61,4 +61,11 @@ test("formats EGP and preserves exact major/minor totals",()=>{
 test("zero count and zero movement produce a balanced closeout",()=>{
   const result=calculateCashCloseout({},{});
   assert.deepEqual([result.expectedPiastres,result.actualPiastres,result.differencePiastres],[0,0,0]);
+});
+test("tracks entered denomination fields without confusing zero with blank",()=>{
+  assert.deepEqual(denominationEntryProgress({}),{count:0,total:9});
+  assert.deepEqual(denominationEntryProgress({"200":"0","100":"2","50":""}),{count:2,total:9});
+  assert.deepEqual(denominationEntryProgress(Object.fromEntries(DEFAULT_DENOMINATIONS.map(item=>[item.id,"0"]))),{count:9,total:9});
+  assert.throws(()=>denominationEntryProgress(null));
+  assert.throws(()=>denominationEntryProgress({},[]));
 });

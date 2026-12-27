@@ -81,3 +81,16 @@
 
 
 - Follow-up: the first CI run for `a645753` failed in “Run every project test suite”. Inspection of the committed source showed the new regex literals contained over-escaped backslashes. Corrected the helper to use JavaScript regex character classes `[\s\S]` and word boundaries `\b`; a new full Quality run is required before calling this fix verified.
+
+## 2026-12-27 — Qafla denomination completeness indicator
+
+- Start-of-run main: `a5db33601539d61828da9bda2c4ad7fb97b6b022`; recent main commits corrected AccessMap's image-submit names, non-markup source filtering and static-markup regex handling. Recursive tree: 1,272 entries, 127 project directories; not truncated.
+- Latest main Quality checks succeeded on `a5db336` (run 52115235527); latest Pages deployment succeeded on the same commit (run 52115235608). The immediately preceding competitor head had intermittent failures, but the main head is green.
+- Open PRs at review: #44 (diagnostic CI probe), #43 (10 products: Dawaai, Luqahi, Kafein, Sleep Debt, BloodNext, RefArabi, Saqya, PocketBank, Shasha, Taghyeer), #41, #36, #34, #32 and #25. All are contributor-owned/open; none was modified or merged. PR #43 exposes individual visual identities and local SVG art, though Dawaai and BloodNext share a compact panel-led composition in source.
+- Reviewed main source pages: Qafla, AccessMap and ContrastLab. Also reviewed PR #43 source artifacts for Dawaai and BloodNext. Live gallery and project URLs were inaccessible to the page reader; no screenshot or browser claim.
+- Found a workflow visibility gap in Qafla: the nine denomination fields had no compact indication of how many rows had received an explicit quantity. Shipped a count-completeness strip below the grid. It treats explicit zero as entered and blank as not yet reviewed; it does not claim the cash count is accurate or complete.
+- Changed Qafla core helper, app wiring, native labeled progress markup, styling, regression tests and README. No calculation formula, report schema, storage, network or backend changed.
+- Tests added for 0/9, explicit zero, partial entry, complete entry, invalid counts and empty denomination definitions. Full CI is required for execution evidence.
+- Design scorecard and rationale appended to DESIGN_AUDIT.md and DESIGN_SYSTEM.md. Screenshot inventory remains empty because no browser capture was available.
+- Reference checked 2026-12-27: MDN native progress semantics and accessible labeling: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress .
+- Next: inspect Dawaai/BloodNext after PR #43 merge for narrow-width hierarchy and status distinction; do not modify the competitor PR.

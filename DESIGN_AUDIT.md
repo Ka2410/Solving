@@ -52,3 +52,34 @@ Evidence: Daghatti and FridgeSafe use warm/cool color variants of a compact sing
 **Limitations:** the scanner is still regex-based and cannot reliably parse malformed HTML, comments containing markup, shadow DOM, frames, or runtime-created labels. This is a focused false-positive reduction, not a DOM accessibility audit or WCAG conformance check.
 
 **Screenshot inventory:** none. The live gallery and deployed project pages were inaccessible to the page reader; no browser, viewport, zoom, keyboard, contrast calculation, or console test is claimed. Next challenger: review Daghatti/FridgeSafe's shared panel template for stronger product-specific hierarchy if PR #41 is merged.
+
+
+## 2026-12-27 — Qafla denomination-entry progress
+
+Reviewed source: Qafla, AccessMap and ContrastLab; also inspected the unmerged PR #43 product artifacts Dawaai and BloodNext. The live gallery and deployed project pages were inaccessible to the web page reader, so no live visual inspection or screenshot is claimed.
+
+### Source-based scorecard (0–5; not browser measurements)
+| Dimension | Qafla before | Qafla after |
+|---|---:|---:|
+| Identity / art direction | 4 | 4 |
+| Typography | 3 | 3 |
+| Color / contrast | 4 | 4 |
+| Composition / grid | 4 | 4 |
+| Responsive source | 4 | 4 |
+| Original/local imagery | 1 | 1 |
+| Motion / reduced motion | 3 | 3 |
+| Interaction states | 3 | 4 |
+| Accessibility source | 3 | 4 |
+| Landing / app coherence | 4 | 4 |
+
+Evidence: Qafla already had a distinctive cash-closeout workflow, separate cash/non-cash fields, a sticky desktop result panel and a print-only report. The denomination grid previously showed nine count inputs but no indication of how many denominations had been explicitly reviewed. Added a compact progress strip beneath the denomination grid. It counts non-empty denomination fields, including an explicit zero, and uses a native labeled `<progress>` element plus visible text.
+
+The indicator does not claim that the cash count is complete or accurate; it only reports how many denomination fields received an entry. It does not infer correctness from the amount or force every denomination to be entered.
+
+**Responsive/accessibility source checks:** progress remains in the denomination column and inherits the existing 920/620/380px layout behavior; native progress has an accessible name; the numeric text remains visible; mint accent is reused from Qafla's existing palette. Existing reduced-motion rules remain. No new animation or external asset was introduced.
+
+**Screenshot inventory:** none. The live gallery and Qafla/AccessMap URLs were inaccessible to the page reader. No browser rendering at 320/390/1440px, keyboard traversal, zoom, computed contrast, console or print preview was available in this run.
+
+Reference: MDN documents native `<progress>` as the semantic task-progress element and recommends an accessible label: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress (checked 2026-12-27).
+
+Next challenger: compare Dawaai and BloodNext after PR #43 is merged, especially whether their status/entry grids remain distinguishable at narrow widths.

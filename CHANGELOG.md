@@ -105,3 +105,8 @@ Notable repository changes are recorded here. Individual project behavior and li
 
 ## 2026-12-25 — Tasleem
 - Added an Arabic-first, local-only website project handoff checklist with five review stages, live completion progress, and Markdown closeout export. The tool never asks for passwords or API keys and does not claim to transfer ownership or establish contractual acceptance.
+
+
+## 2026-12-27
+
+- Qafla: added a live denomination-entry completeness indicator. Explicit zero counts as reviewed; blank fields remain unreviewed. No cash-closeout calculation or report schema changed.
