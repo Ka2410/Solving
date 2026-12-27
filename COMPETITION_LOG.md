@@ -78,3 +78,6 @@
 - Sources checked 2026-12-27: https://www.w3.org/WAI/test-evaluate/tools/list/ ; https://www.w3.org/WAI/test-evaluate/tools/selecting/ ; https://wave.webaim.org/ ; https://github.com/dequelabs/axe-core ; https://pa11y.org/ ; https://developers.google.com/search/docs/fundamentals/creating-helpful-content .
 - Privacy: all processing remains local. No dependency, network request, storage, or backend was added. Limitation: this remains a regex-based static snapshot scanner, not an HTML parser, rendered DOM, WCAG audit, or substitute for manual testing.
 - Next: build a fixed, consent-free HTML fixture corpus and compare findings with axe-core/Pa11y in a controlled local browser environment before adding rules.
+
+
+- Follow-up: the first CI run for `a645753` failed in “Run every project test suite”. Inspection of the committed source showed the new regex literals contained over-escaped backslashes. Corrected the helper to use JavaScript regex character classes `[\s\S]` and word boundaries `\b`; a new full Quality run is required before calling this fix verified.

@@ -7,9 +7,9 @@ function stripNonMarkup(source){
   // This tool reviews a static HTML snapshot. Ignore markup-like text inside
   // comments, scripts, and styles so examples/code do not become fake elements.
   return String(source??"")
-    .replace(/<!--[\\s\\S]*?-->/g,"")
-    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script\\s*>/gi,"")
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style\\s*>/gi,"");
+    .replace(/<!--[\s\S]*?-->/g,"")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,"")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi,"");
 }
 function inspectAccessibility(html){
   const source=stripNonMarkup(html), findings=[];

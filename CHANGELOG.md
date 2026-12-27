@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 (follow-up)
+- Corrected escaping in AccessMap's non-markup stripping regex after CI caught the first implementation. Regression suite remains the release gate.
+
 ## 2026-12-27
 - **AccessMap:** ignore HTML comments, scripts and styles during static source checks to reduce false positives from code examples and CSS text. Added regression coverage. The scanner remains a regex-based heuristic, not an HTML parser or WCAG audit.
 
