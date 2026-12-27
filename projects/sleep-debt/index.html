@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>دين النوم — كم ساعة تأخرك عن أسبوعك؟</title>
+<meta name="description" content="أداة عربية محلية تحسب دين نومك الأسبوعي مقابل توصية 7 ساعات على الأقل للبالغين، وتقترح خطة سداد تدريجية، بلا حساب أو أجهزة.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header>
+  <p class="brand">دين النوم</p>
+  <h1>ساعاتك الناقصة هذا الأسبوع، مرقّمة بصدق</h1>
+  <p class="lede">أدخل ما نمته كل ليلة من آخر 7 ليالٍ، فتحصل على دين النوم مقابل توصية 7 ساعات على الأقل للبالغين، ومتوسطك، وخطة سداد تدريجية مقترحة.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="form-h">
+    <h2 id="form-h">لياليك السبع</h2>
+    <form id="form">
+      <div id="nights"></div>
+      <button type="submit">احسب دين النوم</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="res-h" id="results" hidden>
+    <h2 id="res-h">النتيجة</h2>
+    <p id="debt-line" class="big" aria-live="polite"></p>
+    <ul id="details"></ul>
+    <p id="plan-line" aria-live="polite"></p>
+  </section>
+
+  <aside class="disclaimer">
+    <h2>تنبيه مهم</h2>
+    <p>التوصية المعتمدة هنا هي أن يحصل البالغ على 7 ساعات نوم أو أكثر يوميًا (توافق الأكاديمية الأمريكية لطب النوم وجمعية أبحاث النوم، 2015). هذه أداة حسابية تعليمية، وليست تشخيصًا أو خطة علاج؛ اضطرابات النوم والشعور بالتعب رغم النوم الكافي تحتاج استشارة مختص.</p>
+  </aside>
+</main>
+<footer><p>دين النوم — جزء من مختبر Solving مفتوح المصدر. رخصة MIT.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

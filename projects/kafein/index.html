@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>كافيينك — عدّاد الكافيين اليومي</title>
+<meta name="description" content="أداة عربية محلية لحساب كافيين يومك من القهوة والشاي ومشروبات الطاقة مقابل الحد المرجعي 400 ملغ، وما يتبقى في جسمك وقت النوم.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header>
+  <p class="brand">كافيينك</p>
+  <h1>كم بقي من كافيين يومك — وفيك وقت النوم؟</h1>
+  <p class="lede">سجّل مشروباتك بأوقاتها، وشاهد إجمالي اليوم مقابل الحد المرجعي 400 ملغ، وما يتبقى من كل جرعة عند موعد نومك بعمر النصف.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="log-h">
+    <h2 id="log-h">سجّل مشروبًا</h2>
+    <form id="form">
+      <label for="f-drink">النوع</label>
+      <select id="f-drink"></select>
+      <label for="f-count">العدد</label>
+      <input id="f-count" type="number" min="1" max="20" value="1">
+      <label for="f-time">الوقت</label>
+      <input id="f-time" type="time" required>
+      <label for="f-mg">تعديل الكافيين للوحدة (ملغ، اختياري)</label>
+      <input id="f-mg" type="number" min="0" max="1000" placeholder="افتراضي من الجدول">
+      <button type="submit">أضف</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="total-h">
+    <h2 id="total-h">إجمالي اليوم</h2>
+    <div class="meter" role="img" aria-label="مقياس الكافيين اليومي">
+      <div id="meter-fill" class="meter-fill"></div>
+    </div>
+    <p id="total-line" class="big" aria-live="polite">—</p>
+    <p id="status-line" class="status"></p>
+  </section>
+
+  <section aria-labelledby="bed-h">
+    <h2 id="bed-h">ما يتبقى في جسمك وقت النوم</h2>
+    <form id="bed-form" class="inline">
+      <label for="f-bed">موعد نومك</label>
+      <input id="f-bed" type="time" value="23:00">
+      <button type="submit">احسب</button>
+    </form>
+    <p id="residual-line" class="big" aria-live="polite">—</p>
+    <p class="hint">الحساب بعمر نصف 5 ساعات (متوسط البالغين المنشور بين 1.5 و9.5 ساعة). ربع الكافيين يبقى بعد 10 ساعات، وثُمنه بعد 15.</p>
+  </section>
+
+  <section aria-labelledby="today-h">
+    <h2 id="today-h">مشروبات اليوم</h2>
+    <ul id="list"></ul>
+    <p id="empty">لا مشروبات مسجلة اليوم.</p>
+    <div class="actions">
+      <button type="button" id="btn-clear" class="ghost">امسح سجل اليوم</button>
+    </div>
+  </section>
+
+  <aside class="disclaimer">
+    <h2>تنبيه مهم</h2>
+    <p>حد 400 ملغ مرجع سكاني للبالغين الأصحاء من إدارة الغذاء والدواء الأمريكية، وليس وصفة شخصية. الحساسية تختلف، وللحوامل الحد المنشور أقل (نحو 200 ملغ — راجع طبيبك)، ومرضى القلب والقلق واضطرابات النوم والكبد يحتاجون حدًا يحدده الطبيب. قيم الملغ في الجدول متوسطة تقديرية من المصادر المنشورة وتختلف بالعلامة التجارية وطريقة التحضير.</p>
+  </aside>
+</main>
+<footer><p>كافيينك — جزء من مختبر Solving مفتوح المصدر. رخصة MIT.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

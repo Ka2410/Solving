@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>دوائي — متتبع جرعات الأدوية</title>
+<meta name="description" content="أداة عربية محلية لجدولة جرعات الأدوية اليومية وتسجيل ما تم تناوله، بلا حساب أو إرسال بيانات.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header>
+  <p class="brand">دوائي</p>
+  <h1>جدول جرعاتك اليومي، مرتب ومحفوظ محليًا</h1>
+  <p class="lede">أدخل أسماء أدويتك وأوقات جرعاتها ومدة العلاج، ثم علّم كل جرعة بعد تناولها. كل شيء يبقى في متصفحك.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="add-h">
+    <h2 id="add-h">أضف دواء</h2>
+    <form id="add-form">
+      <label for="f-name">اسم الدواء</label>
+      <input id="f-name" required maxlength="60" placeholder="مثال: دواء الضغط الصباحي">
+      <label for="f-times">أوقات الجرعات (سطر أو فاصلة)</label>
+      <input id="f-times" required placeholder="08:00, 20:00">
+      <button type="button" id="btn-interval" class="ghost">بدلًا من ذلك: جرعة كل فترة ثابتة</button>
+      <div id="interval-box" hidden>
+        <label for="f-start-t">وقت الجرعة الأولى</label>
+        <input id="f-start-t" type="time" value="08:00">
+        <label for="f-int">كل كم ساعة (1–24)</label>
+        <input id="f-int" type="number" min="1" max="24" value="8">
+        <label for="f-count">عدد الجرعات في اليوم (1–12)</label>
+        <input id="f-count" type="number" min="1" max="12" value="2">
+        <button type="button" id="btn-gen" class="ghost">ولّد الأوقات</button>
+      </div>
+      <label for="f-days">مدة العلاج (أيام)</label>
+      <input id="f-days" type="number" min="1" max="365" value="7">
+      <label for="f-start">تاريخ البدء</label>
+      <input id="f-start" type="date" required>
+      <label for="f-purpose">سبب الاستخدام (اختياري)</label>
+      <input id="f-purpose" maxlength="80" placeholder="مثال: بعد الأكل">
+      <button type="submit">أضف إلى الجدول</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">الجرعة التالية</h2>
+    <p id="next-dose" class="big" aria-live="polite">—</p>
+  </section>
+
+  <section aria-labelledby="today-h">
+    <h2 id="today-h">قائمة اليوم</h2>
+    <p id="today-date" class="meta"></p>
+    <ul id="today-list" aria-live="polite"></ul>
+    <p id="empty-today">لا جرعات مسجلة لليوم. أضف دواءً للبدء.</p>
+  </section>
+
+  <section aria-labelledby="ad-h">
+    <h2 id="ad-h">التزام آخر 7 أيام</h2>
+    <p id="adherence" class="big" aria-live="polite">—</p>
+    <p class="hint">النسبة تُحسب من الجرعات التي علّمتها (تناولت أو تخطيت) في آخر 7 أيام.</p>
+  </section>
+
+  <section aria-labelledby="meds-h">
+    <h2 id="meds-h">أدويتي</h2>
+    <ul id="meds-list"></ul>
+    <p id="empty-meds">لا أدوية محفوظة بعد.</p>
+    <div class="actions">
+      <button type="button" id="btn-export" class="ghost">صدّر نسخة احتياطية (JSON)</button>
+      <button type="button" id="btn-clear" class="danger">امسح كل البيانات</button>
+    </div>
+    <p class="hint">بياناتك في متصفحك فقط (localStorage). مسح بيانات المتصفح يمسحها.</p>
+  </section>
+
+  <aside class="disclaimer">
+    <h2>تنبيه مهم</h2>
+    <p>هذه الأداة منظّم تذكير شخصي فقط: لا تحدد جرعات، ولا تقترح بدائل، ولا تُغني عن تعليمات الطبيب أو الصيدلي. عند الشك في جرعة أو تفويت جرعة، اتبع ما أقره طبيبك.</p>
+  </aside>
+</main>
+<footer><p>دوائي — جزء من مختبر Solving مفتوح المصدر. رخصة MIT.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
