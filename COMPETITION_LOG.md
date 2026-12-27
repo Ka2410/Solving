@@ -54,3 +54,14 @@
 - Found a valid HTML pattern AccessMap incorrectly flagged: controls nested inside a wrapping label without a `for` attribute. Shipped recognition for that pattern and two regression tests (wrapped control passes; orphan control remains review).
 - Updated AccessMap README, DESIGN_AUDIT, DESIGN_SYSTEM and this log. No visual screenshot was available; no browser viewport/keyboard/zoom/contrast/console test is claimed.
 - Next: verify implicit label detection against browser DOM fixtures and compare Daghatti/FridgeSafe after contributor PR merge; do not modify the PR.
+
+
+## 2026-12-27 — AccessMap image-submit naming correction
+
+- Start-of-run `main`: `93c4587d0b86a8d6c5273b35bec4d9eb0392f27f`. Recent commits on main corrected AccessMap structural checks and its latest Quality + Pages workflows both passed on this SHA.
+- Visible competing work: open PR #41 proposes ten additional tools (WashSigns, FridgeSafe, Khazzan, Jaraati, Sarrafi, Maktabi, Tarhal, Hawwilt, Daghatti and Tayarti). Its files show compact standalone HTML/CSS/JS apps and per-project core tests. PR #41 remains open and untouched; the last recorded failure in main's backlog was a catalog README-link assertion for Daghatti. Other open PRs #36, #34, #32 and #25 also remain untouched.
+- Scorecard focus this run: product correctness and testability over another new project. AccessMap's generic form-control rule treated `input[type=image]` as an ordinary text-like control. It did not recognize its image alternative text as the control's accessible name, and an empty/missing `alt` was not called out as the specific defect.
+- Shipped a narrow correction: non-empty image-submit `alt`, explicit ARIA naming, or an associated label now satisfies the static naming check; missing/empty `alt` without another name is flagged. Added regression tests and clarified the README scope. No network, storage, dependencies or backend were added.
+- SEO research checked 2026-12-27: Google Search Essentials emphasizes useful people-first content and crawlable links; the SEO Starter Guide cautions that no change guarantees indexing or ranking. Sources: https://developers.google.com/search/docs/essentials and https://developers.google.com/search/docs/fundamentals/seo-starter-guide . This is a functional correction, so no keyword landing page or metadata was changed.
+- Validation is limited to the added regression cases and repository CI after publication; no live browser visual, assistive-technology, Lighthouse or Search Console result is claimed.
+- Next competitive opportunity: compare AccessMap's static findings with a fixed axe-core/Pa11y fixture corpus and document false positives/negatives before broadening the rule set.

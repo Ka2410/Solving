@@ -46,3 +46,18 @@ test("does not treat a control after a closed label as implicitly labelled",()=>
   const html='<html lang="en"><title>X</title><h1>A</h1><label>Name</label><input id="orphan">';
   assert.equal(finding(html,"Form control labels").status,"review");
 });
+
+test("accepts an image submit control with non-empty alternative text",()=>{
+  const html='<html lang="en"><title>X</title><h1>A</h1><input type="image" src="send.png" alt="Send form">';
+  assert.equal(finding(html,"Form control labels").status,"pass");
+});
+test("flags image submit controls with missing or empty alternative text",()=>{
+  for(const input of ['<input type="image" src="send.png">','<input type="image" src="send.png" alt="">']){
+    const html='<html lang="en"><title>X</title><h1>A</h1>'+input;
+    assert.equal(finding(html,"Form control labels").status,"review");
+  }
+});
+test("accepts an image submit control with an explicit accessible label",()=>{
+  const html='<html lang="en"><title>X</title><h1>A</h1><input type="image" src="send.png" aria-label="Send form">';
+  assert.equal(finding(html,"Form control labels").status,"pass");
+});

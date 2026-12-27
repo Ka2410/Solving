@@ -16,6 +16,11 @@ function inspectAccessibility(html){
     const tag=match[1].toLowerCase(),attrs=match[2],type=attr(attrs,"type").toLowerCase();
     if(tag==="input"&&["hidden","submit","button","reset"].includes(type))return true;
     const id=attr(attrs,"id");
+    const explicitlyNamed=Boolean(attr(attrs,"aria-label")||attr(attrs,"aria-labelledby"));
+    if(tag==="input"&&type==="image"){
+      // An image submit control gets its accessible name from alt (or an explicit label).
+      return Boolean(attr(attrs,"alt")||explicitlyNamed||(id&&labels.has(id)));
+    }
     const before=source.slice(0,match.index).toLowerCase();
     const opening=before.lastIndexOf("<label");
     const closing=before.lastIndexOf("</label");

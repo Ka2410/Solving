@@ -15,7 +15,7 @@ Automated accessibility checks catch only a subset of barriers. AccessMap checks
 
 ## Checks included
 
-The first-pass review flags missing image `alt` attributes, unnamed buttons, form controls without an associated label or accessible name (including both explicit `for` associations and controls nested inside a `<label>`), skipped heading levels, a missing or repeated primary H1, duplicate IDs, dangling label/ARIA ID references, an empty/missing document language, and a missing document title. The ID-reference check covers static `for` and selected ARIA IDREF/IDREFS attributes in the pasted snapshot; references created by JavaScript at runtime may be reported for manual review. These are heuristic source checks, not a DOM parser or WCAG audit. Review each finding manually; a pass is not proof of accessibility.
+The first-pass review flags missing image `alt` attributes (including image-submit controls without a usable name), unnamed buttons, form controls without an associated label or accessible name (including both explicit `for` associations and controls nested inside a `<label>`), skipped heading levels, a missing or repeated primary H1, duplicate IDs, dangling label/ARIA ID references, an empty/missing document language, and a missing document title. The ID-reference check covers static `for` and selected ARIA IDREF/IDREFS attributes in the pasted snapshot; references created by JavaScript at runtime may be reported for manual review. These are heuristic source checks, not a DOM parser or WCAG audit. Review each finding manually; a pass is not proof of accessibility.
 
 ## Run
 
