@@ -13,21 +13,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Probe every project test file
+      - name: Probe script test files individually
         shell: bash
         run: |
           set +e
-          mapfile -t test_files < <(find projects -type f \( -path "*/tests/*.test.js" -o -path "*/tests/*.test.mjs" \) | sort)
-          echo "::error::TOTAL_TEST_FILES=${#test_files[@]}"
-          for test_file in "${test_files[@]}"; do
-            if ! node --test "$test_file" > /tmp/o 2>&1; then
-              echo "::error::FAILFILE $test_file"
-              echo "::error::FAILDETAIL $(head -c 350 /tmp/o | tr '\n' ' ')"
+          for f in scripts/tests/*.test.mjs; do
+            if ! node --test "$f" > /tmp/o 2>&1; then
+              echo "::error::SCRIPTFAIL $f"
+              echo "::error::S1 $(head -c 340 /tmp/o | tr '\n' ' ')"
+              echo "::error::S2 $(tail -c +341 /tmp/o | head -c 340 | tr '\n' ' ')"
+              echo "::error::S3 $(tail -c +681 /tmp/o | head -c 340 | tr '\n' ' ')"
+              echo "::error::S4 $(tail -c +1021 /tmp/o | head -c 340 | tr '\n' ' ')"
+            else
+              echo "::error::SCRIPTPASS $f"
             fi
           done
-          if ! node --test scripts/tests/*.test.mjs > /tmp/s 2>&1; then
-            echo "::error::SCRIPTS_TESTS_FAIL"
-            echo "::error::SCRIPTS_DETAIL $(head -c 350 /tmp/s | tr '\n' ' ')"
-          else
-            echo "::error::SCRIPTS_TESTS_PASS"
-          fi
