@@ -38,6 +38,16 @@ test("cashless payments do not change expected cash",()=>{
   const baseline=calculateCashCloseout({openingCash:100,cashSales:50});
   const digital=calculateCashCloseout({openingCash:100,cashSales:50,cardSales:50000,digitalSales:90000});
   assert.equal(digital.expectedPiastres,baseline.expectedPiastres);
+  assert.equal(digital.movements.cardSales,5000000);
+  assert.equal(digital.movements.digitalSales,9000000);
+});
+test("validates non-cash totals without adding them to the cash drawer",()=>{
+  assert.throws(()=>calculateCashCloseout({cardSales:"12xyz"}),/Enter a non-negative amount/);
+  assert.throws(()=>calculateCashCloseout({digitalSales:"-1"}),/Enter a non-negative amount/);
+  const result=calculateCashCloseout({openingCash:100,cashSales:50,cardSales:"25.50",digitalSales:"١٠"});
+  assert.equal(result.expectedPiastres,15000);
+  assert.equal(result.movements.cardSales,2550);
+  assert.equal(result.movements.digitalSales,1000);
 });
 test("rejects impossible negative expected cash",()=>{
   assert.throws(()=>calculateCashCloseout({openingCash:10,cashOut:20}),/negative expected balance/);

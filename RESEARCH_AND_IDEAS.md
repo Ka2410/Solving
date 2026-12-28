@@ -590,3 +590,50 @@ Implementation cost is low: a deterministic preprocessor plus fixtures. Maintena
 ### Search guidance checked 2026-12-27
 
 Google Search Central says content should be useful, original and people-first, and that technical eligibility does not guarantee crawling, indexing or ranking. This functional fix does not warrant a new SEO page or metadata change: https://developers.google.com/search/docs/fundamentals/creating-helpful-content and https://developers.google.com/search/docs/essentials.
+
+
+## 2026-12-28 — Fresh opportunity screen and Qafla competitor check
+
+### Thirty fresh hypotheses screened
+These are idea hypotheses, not validated demand. The screen was used to avoid shipping a duplicate when a correctness improvement had clearer value.
+
+| # | Area | Hypothesis | Initial disposition |
+|---:|---|---|---|
+| 1 | Consumer | Warranty expiry timeline from receipt photos | Defer; needs OCR accuracy and reminders |
+| 2 | Consumer | Product recall lookup by barcode | Defer; reliable recall feeds required |
+| 3 | Consumer | Return-window tracker with proof checklist | Defer; policy varies by merchant |
+| 4 | Consumer | Shared appliance repair history | Defer; low urgency for one-off users |
+| 5 | Consumer | Travel document expiry planner | Defer; sensitive data handling |
+| 6 | Small business | Petty-cash voucher register | Defer; overlaps cash books |
+| 7 | Small business | Stocktake variance worksheet | Defer; needs item import and units |
+| 8 | Small business | Supplier price-change ledger | Defer; overlaps purchasing spreadsheets |
+| 9 | Small business | Shift handover note with sign-off | Defer; overlaps task/shift logs |
+| 10 | Small business | Cash collection route sheet | Defer; local route and cash-security concerns |
+| 11 | Education | Lab equipment checkout register | Defer; needs multi-user coordination |
+| 12 | Education | Group assignment contribution log | Defer; trust and dispute concerns |
+| 13 | Education | Exam timetable collision checker | Defer; calendar import needed |
+| 14 | Education | Citation completeness checker for student drafts | Defer; source parsing limitations |
+| 15 | Education | Offline Arabic dictation worksheet | Defer; audio/content maintenance |
+| 16 | Household/admin | Appliance maintenance interval log | Defer; overlaps generic reminders |
+| 17 | Household/admin | Shared utility meter reading ledger | Defer; overlaps household bill tools |
+| 18 | Household/admin | School fee schedule organizer | Defer; school-specific formats |
+| 19 | Household/admin | Document expiry checklist for a family | Defer; sensitive document storage |
+| 20 | Household/admin | Rotating shared chores board | Defer; coordination and sync needed |
+| 21 | Personal finance | Irregular income cash runway planner | Defer; overlaps budget tools |
+| 22 | Personal finance | Installment affordability stress test | Defer; assumptions could mislead |
+| 23 | Personal finance | Debt payoff scenario comparison | Defer; crowded category |
+| 24 | Personal finance | Cash envelope allocation worksheet | Defer; overlaps budget planners |
+| 25 | Privacy/data portability | PDF metadata inspection and scrubber | Defer; format/security edge cases |
+| 26 | Privacy/data portability | Local contacts export deduplicator | Defer; vCard parsing and data sensitivity |
+| 27 | Privacy/data portability | Browser bookmark export normalizer | Defer; browser export variants |
+| 28 | Accessibility | Heading outline and skipped-level inspector | Research further; static/dynamic gap |
+| 29 | Accessibility | Keyboard focus sequence worksheet | Defer; rendered DOM needed |
+| 30 | Open-source alternative | Local incident handoff note builder | Defer; overlaps OpsRunbook |
+
+### Qafla alternative evidence (checked 2026-12-28)
+- Posflect documents POS shift opening and closing with expected-vs-counted cash and shift history: https://posflect.com/docs/pos-checkout/shifts/
+- QuantDev offers both a cash-register closeout worksheet and a denomination count sheet: https://quantdev.co/en/tools/cash-register-close and https://quantdev.co/en/tools/cash-count-template
+- RH Now offers a daily retail register/payment reconciliation worksheet covering opening float, refunds, paid-outs and variance: https://rhnow.com/pages/retail-register-reconciliation
+- Fuze Store includes an end-of-day cash count template with denomination rows and variance: https://www.fuze-store.com/resources
+
+These alternatives confirm the task is real but also show that Qafla is not a novel category. Its defensible scope is an Arabic-first, Egyptian-pound, no-account worksheet for a manual closeout, not a POS replacement. No search-volume, conversion, or field-demand data was available. The chosen work this cycle is correctness hardening, not a new product.

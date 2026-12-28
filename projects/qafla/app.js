@@ -63,18 +63,22 @@ function buildReport(result){
   addReportRow(rows,"إيداع في الدرج",formatEGP(result.movements.cashIn));
   addReportRow(rows,"السحب والمصروف",formatEGP(result.movements.cashOut));
   addReportRow(rows,"التوريد للخزنة",formatEGP(result.movements.safeDrop));
-  addReportRow(rows,"مدفوعات البطاقات",formatEGP(Math.round(Number($("cardSales").value||0)*100)));
-  addReportRow(rows,"المحافظ والتحويلات",formatEGP(Math.round(Number($("digitalSales").value||0)*100)));
+  addReportRow(rows,"مدفوعات البطاقات",formatEGP(result.movements.cardSales));
+  addReportRow(rows,"المحافظ والتحويلات",formatEGP(result.movements.digitalSales));
   const details=makeElement("div","report-meta"),parts=[];
   if(meta.storeName)parts.push("المحل: "+meta.storeName);
   if(meta.cashierName)parts.push("الكاشير: "+meta.cashierName);
   if(meta.shiftDate)parts.push("التاريخ: "+meta.shiftDate);
   details.textContent=parts.length?parts.join(" · "):"لم يتم إدخال اسم المحل أو الكاشير.";
+  const progress=denominationEntryProgress(readCounts());
   const state=closeoutStatus(result.differencePiastres),outcome=makeElement("div","report-verdict");
   outcome.classList.toggle("shortage",state==="shortage");
-  outcome.textContent=state==="balanced"?"الدرج متوازن: المبلغ الفعلي يساوي المتوقع."
+  outcome.classList.toggle("incomplete",progress.count<progress.total);
+  outcome.textContent=progress.count<progress.total
+    ?"النتيجة مبدئية: راجع كل فئات النقدية أولًا ("+progress.count+" من "+progress.total+")."
+    :state==="balanced"?"الدرج متوازن: المبلغ الفعلي يساوي المتوقع."
     :state==="shortage"?"عجز قدره "+formatEGP(Math.abs(result.differencePiastres))+". راجع الحركة والعدّ قبل التسليم."
-    :"زيادة قدرها "+formatEGP(result.differencePiastres)+". راجع الحركة والعدّ قبل التسليم.";
+    :"زيادة قدرها "+formatEGP(result.differencePiastres)+". راجع الحركة والعدّ قبل التسليم."
   reportPreview.replaceChildren(details,stats,rows,outcome);
 }
 function showEmptyState(message){
@@ -108,13 +112,26 @@ function refresh(){
     $("varianceHint").textContent=state==="balanced"?"الموجود يساوي المبلغ المتوقع بالضبط."
       :state==="shortage"?"المبلغ الفعلي أقل من المتوقع. راجع السحوبات والمرتجعات والعدّ."
       :"المبلغ الفعلي أكبر من المتوقع. راجع الإيداعات وحركة البيع والعدّ.";
-    showStatus("الحساب اتحدّث. راجع الأرقام قبل اعتماد الإغلاق.");buildReport(result);return result;
+    const progress=denominationEntryProgress(readCounts());
+    showStatus(progress.count<progress.total
+      ?"الحساب مبدئي: أدخل عدد كل فئة، واكتب 0 للفئات غير الموجودة."
+      :"الحساب اتحدّث. راجع الأرقام قبل اعتماد الإغلاق.",progress.count<progress.total);
+    buildReport(result);return result;
   }catch(error){
     showEmptyState(error.message);$("varianceLabel").textContent="راجع الإدخالات";showStatus(error.message,true);return null;
   }
 }
+function ensureCompleteCount(action){
+  const progress=denominationEntryProgress(readCounts());
+  if(progress.count===progress.total)return true;
+  const firstBlank=denominationList.querySelector("[data-denomination]:not([value])");
+  const blankInputs=[...denominationList.querySelectorAll("[data-denomination]")].filter(input=>input.value.trim()==="");
+  showStatus("لا يمكن "+action+" قبل مراجعة كل الفئات. أدخل عدد الأوراق والقطع، أو اكتب 0 إذا لم توجد فئة.",true);
+  (blankInputs[0]||firstBlank)?.focus();
+  return false;
+}
 function exportReport(){
-  const result=refresh();if(!result)return;
+  const result=refresh();if(!result||!ensureCompleteCount("تنزيل التقرير"))return;
   const payload={
     product:"Qafla",schemaVersion:1,exportedAt:new Date().toISOString(),...metadata(),
     movements:Object.fromEntries(["openingCash","cashSales","cashRefunds","cashIn","cashOut","safeDrop","cardSales","digitalSales"].map(id=>[id,$(id).value])),
@@ -149,5 +166,5 @@ document.querySelectorAll("input,select").forEach(node=>node.addEventListener("i
 document.querySelectorAll("select").forEach(node=>node.addEventListener("change",refresh));
 $("loadSample").addEventListener("click",loadSample);$("resetAll").addEventListener("click",resetAll);
 $("downloadReport").addEventListener("click",exportReport);
-$("printReport").addEventListener("click",()=>{if(refresh())window.print();});
+$("printReport").addEventListener("click",()=>{if(refresh()&&ensureCompleteCount("طباعة التقرير"))window.print();});
 refresh();

@@ -110,3 +110,10 @@ Notable repository changes are recorded here. Individual project behavior and li
 ## 2026-12-27
 
 - Qafla: added a live denomination-entry completeness indicator. Explicit zero counts as reviewed; blank fields remain unreviewed. No cash-closeout calculation or report schema changed.
+
+
+## 2026-12-28 — Qafla closeout validation
+- Live variance is marked preliminary until every denomination row has an explicit quantity.
+- Printing and JSON export require all nine rows to be reviewed; enter 0 for a denomination that is not present.
+- Card and digital payment totals now use the shared money validator and remain excluded from expected cash.
+- Added regression tests for malformed and negative non-cash amounts.

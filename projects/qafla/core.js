@@ -60,11 +60,13 @@ export function calculateCashCloseout(movements={},counts={},denominations=DEFAU
   const cashIn=amountField(movements,"cashIn");
   const cashOut=amountField(movements,"cashOut");
   const safeDrop=amountField(movements,"safeDrop");
+  const cardSales=amountField(movements,"cardSales");
+  const digitalSales=amountField(movements,"digitalSales");
   const expectedPiastres=opening+sales+cashIn-refunds-cashOut-safeDrop;
   if(!Number.isSafeInteger(expectedPiastres))throw new RangeError("The expected amount is too large.");
   if(expectedPiastres<0)throw new RangeError("Cash movements produce a negative expected balance. Check the entries.");
   return Object.freeze({expectedPiastres,actualPiastres,differencePiastres:actualPiastres-expectedPiastres,counted,
-    movements:Object.freeze({opening,sales,refunds,cashIn,cashOut,safeDrop})});
+    movements:Object.freeze({opening,sales,refunds,cashIn,cashOut,safeDrop,cardSales,digitalSales})});
 }
 export function formatEGP(piastres,locale="ar-EG"){
   if(!Number.isSafeInteger(piastres))throw new TypeError("Amount must be integer piastres.");

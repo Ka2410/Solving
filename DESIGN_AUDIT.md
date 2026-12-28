@@ -83,3 +83,10 @@ The indicator does not claim that the cash count is complete or accurate; it onl
 Reference: MDN documents native `<progress>` as the semantic task-progress element and recommends an accessible label: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress (checked 2026-12-27).
 
 Next challenger: compare Dawaai and BloodNext after PR #43 is merged, especially whether their status/entry grids remain distinguishable at narrow widths.
+
+
+## 2026-12-28 — Qafla closeout safety states
+
+Source review identified that the denomination progress indicator was informational only: a partially entered count could still produce a printable/exportable variance. The app now labels live results as preliminary until all nine denominations are explicitly reviewed; print and JSON export are gated until every row has a value, including explicit zero. The first blank field receives focus when the gate blocks an action. Non-cash card/wallet amounts are validated with the same integer-piastre parser as cash while remaining outside the drawer equation.
+
+Source-based interaction score: Qafla's closeout state handling improves from 4/5 to 5/5 for this specific workflow because incomplete counts are now distinguished from a final report and invalid non-cash values cannot break report rendering. This is a source-level judgement, not a browser or user-study measurement. No visual screenshot, contrast measurement, or assistive-technology test is claimed. Next verification: browser interaction test for disabled-by-validation export/print behavior.
