@@ -9,10 +9,13 @@ export const DEFAULT_DENOMINATIONS = Object.freeze([
   Object.freeze({id:"0.5",label:"٥٠ قرش",value:50}),
   Object.freeze({id:"0.25",label:"٢٥ قرش",value:25}),
 ]);
+export function denominationEntryState(value){
+  return String(value??"").trim()===""?"pending":"entered";
+}
 export function denominationEntryProgress(counts={},denominations=DEFAULT_DENOMINATIONS){
   if(!counts||typeof counts!=="object"||Array.isArray(counts))throw new TypeError("Counts must be an object.");
   if(!Array.isArray(denominations)||denominations.length===0)throw new TypeError("At least one cash denomination is required.");
-  const count=denominations.reduce((total,item)=>total+(String(counts[item.id]??"").trim()!==""?1:0),0);
+  const count=denominations.reduce((total,item)=>total+(denominationEntryState(counts[item.id])==="entered"?1:0),0);
   return Object.freeze({count,total:denominations.length});
 }
 export function normalizeDigits(value){

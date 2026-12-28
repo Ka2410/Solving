@@ -38,3 +38,8 @@ AccessMap's source-snapshot form-name heuristic recognizes both explicit `<label
 ## 2026-12-27 — Qafla count completeness
 
 Qafla keeps its dark green cash-counter identity, mint action color and tabular EGP figures. A compact native progress indicator sits directly below the denomination grid. Its unit is the number of denomination rows with an entered quantity, not the monetary total. Explicit zero is a reviewed entry; blank remains unreviewed. The progress bar is labeled and paired with visible count text, so meaning does not depend on the color fill. It follows the existing responsive column and spacing rules, adds no imagery or network dependency, and uses no motion. The semantic choice follows MDN's native `<progress>` guidance (checked 2026-12-27): https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress .
+
+
+## 2026-12-28 — Qafla denomination state language
+
+Qafla's denomination grid now has two explicit row states: pending review uses a muted amber border/surface and the visible text “لم تُراجع”; entered review uses a forest-green border/surface and “تمت المراجعة”. An explicit zero counts as reviewed, matching the calculator's closeout rule. The aggregate progress panel mirrors the same pending/complete distinction, with mint retained for completion and amber reserved for incomplete work. The row state is rendered as actual text, not a pseudo-element or color-only cue. Grid columns, type scale, tabular figures, dark forest palette, no-image approach, and local-only CSP remain unchanged. No motion was added; existing reduced-motion rules disable transitions. This is a state-design extension, not a new product template.

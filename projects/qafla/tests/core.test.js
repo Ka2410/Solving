@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,moneyToPiastres,normalizeDigits,denominationEntryProgress} from "../core.js";
+import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,moneyToPiastres,normalizeDigits,denominationEntryProgress,denominationEntryState} from "../core.js";
 
 test("converts decimal amounts to integer piastres without float drift",()=>{
   assert.equal(moneyToPiastres("0.10"),10);
@@ -88,4 +88,12 @@ test("accepts common thousands-grouped EGP input without weakening decimal valid
   assert.equal(moneyToPiastres("12,50"),1250);
   assert.throws(()=>moneyToPiastres("12,50,0"));
   assert.throws(()=>moneyToPiastres("1234,567"));
+});
+
+test("exposes a clear pending/entered state and treats explicit zero as reviewed",()=>{
+  assert.equal(denominationEntryState(""),"pending");
+  assert.equal(denominationEntryState("   "),"pending");
+  assert.equal(denominationEntryState("0"),"entered");
+  assert.equal(denominationEntryState(0),"entered");
+  assert.equal(denominationEntryState("12"),"entered");
 });

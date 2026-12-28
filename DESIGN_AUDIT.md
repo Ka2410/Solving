@@ -90,3 +90,28 @@ Next challenger: compare Dawaai and BloodNext after PR #43 is merged, especially
 Source review identified that the denomination progress indicator was informational only: a partially entered count could still produce a printable/exportable variance. The app now labels live results as preliminary until all nine denominations are explicitly reviewed; print and JSON export are gated until every row has a value, including explicit zero. The first blank field receives focus when the gate blocks an action. Non-cash card/wallet amounts are validated with the same integer-piastre parser as cash while remaining outside the drawer equation.
 
 Source-based interaction score: Qafla's closeout state handling improves from 4/5 to 5/5 for this specific workflow because incomplete counts are now distinguished from a final report and invalid non-cash values cannot break report rendering. This is a source-level judgement, not a browser or user-study measurement. No visual screenshot, contrast measurement, or assistive-technology test is claimed. Next verification: browser interaction test for disabled-by-validation export/print behavior.
+
+
+## 2026-12-28 — Qafla denomination review states
+
+Reviewed source pages: Qafla and AccessMap on current main; competitor artifacts Dawaai and BloodNext from open PR #43 (head `15e1c459`). Qafla uses a dark forest/mint cash-counter identity with tabular EGP figures; AccessMap uses a warm paper/blue field-notebook identity. Dawaai uses a light paper/green medication schedule; BloodNext uses a pale rose/red donor-date tracker. These are source observations, not live-browser comparisons. The deployed gallery and both current project URLs could not be opened by the page reader.
+
+### Qafla scorecard (0–5; source-level)
+| Dimension | Before | After | Evidence |
+|---|---:|---:|---|
+| Identity / art direction | 4 | 4 | Existing forest/mint cash workflow retained |
+| Typography | 3 | 3 | System UI and tabular monospace figures retained |
+| Color / contrast | 4 | 4 | Existing mint; muted amber reserved for pending review |
+| Composition / grid | 4 | 4 | Denomination grid unchanged; each row gains a compact state line |
+| Responsive behavior | 4 | 4 | Existing 3/2/1-column denomination breakpoints retained |
+| Original/local imagery | 1 | 1 | No imagery needed for a numeric counting tool |
+| Motion / reduced motion | 3 | 3 | No new motion; new transitions inherit existing reduced-motion override |
+| Interaction states | 4 | 5 | Each row now visibly distinguishes pending from entered, including explicit zero as entered |
+| Accessibility | 4 | 4 | State is visible as text as well as color; input accessible names and native progress remain |
+| Landing / app coherence | 4 | 4 | Same product identity and workflow retained |
+
+**Shipped:** denomination rows now show “لم تُراجع” until a quantity is entered, then “تمت المراجعة”. Explicit `0` is entered/reviewed, consistent with the existing closeout gate. The progress panel and incomplete report verdict use a restrained amber pending state; completion returns to the existing mint/forest palette. No remote assets, font requests, network calls, or new dependencies.
+
+**Checks and limitations:** added pure-state regression coverage for blank, whitespace, numeric zero, string zero and positive quantity. Existing 920/620/380px layout rules remain. Source review confirms state text is a real DOM span, not CSS generated content. CI is the authoritative project/full-repository test; no browser viewport, keyboard traversal, zoom, computed contrast, print preview, console, or screenshot was available in this run.
+
+**Screenshot inventory:** none. Live gallery, Qafla and AccessMap page-reader attempts failed; source only was inspected. Next visual challenger: after PR #43 is resolved by its owner, reassess Dawaai's medication schedule density at 320–390px and BloodNext's date/history hierarchy. No competitor branch was modified.

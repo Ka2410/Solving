@@ -1,4 +1,4 @@
-import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,denominationEntryProgress} from "./core.js";
+import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,denominationEntryProgress,denominationEntryState} from "./core.js";
 const $=id=>document.getElementById(id);
 const denominationList=$("denominationList"),reportPreview=$("reportPreview"),status=$("status");
 const countProgress=$("countProgress"),countProgressText=$("countProgressText");
@@ -16,10 +16,10 @@ function renderDenominations(){
   for(const item of DEFAULT_DENOMINATIONS){
     const wrapper=makeElement("div","denomination"),label=makeElement("label");
     label.append(makeElement("span","denom-icon",item.id.includes(".")?"قرش":"جنيه"),makeElement("span","",item.label));
-    const input=makeElement("input");
+    const input=makeElement("input"),entryState=makeElement("span","denomination-state","لم تُراجع");
     input.type="number";input.min="0";input.step="1";input.inputMode="numeric";input.placeholder="0";input.value="";
     input.dataset.denomination=item.id;input.setAttribute("aria-label","عدد "+item.label);input.addEventListener("input",refresh);
-    wrapper.append(label,input);fragment.append(wrapper);
+    wrapper.append(label,input,entryState);fragment.append(wrapper);
   }
   denominationList.replaceChildren(fragment);
 }
@@ -92,6 +92,12 @@ function refreshCountProgress(){
   countProgress.max=progress.total;
   countProgress.value=progress.count;
   countProgressText.textContent=progress.count+" من "+progress.total;
+  for(const input of denominationList.querySelectorAll("[data-denomination]")){
+    const state=denominationEntryState(input.value),row=input.closest(".denomination");
+    row.dataset.entry=state;
+    row.querySelector(".denomination-state").textContent=state==="entered"?"تمت المراجعة":"لم تُراجع";
+  }
+  countProgress.closest(".count-progress").dataset.state=progress.count===progress.total?"complete":"incomplete";
 }
 function refresh(){
   refreshCountProgress();
