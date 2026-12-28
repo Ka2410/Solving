@@ -637,3 +637,15 @@ These are idea hypotheses, not validated demand. The screen was used to avoid sh
 - Fuze Store includes an end-of-day cash count template with denomination rows and variance: https://www.fuze-store.com/resources
 
 These alternatives confirm the task is real but also show that Qafla is not a novel category. Its defensible scope is an Arabic-first, Egyptian-pound, no-account worksheet for a manual closeout, not a POS replacement. No search-volume, conversion, or field-demand data was available. The chosen work this cycle is correctness hardening, not a new product.
+
+
+### 2026-12-28 — Qafla amount-format regression
+
+A focused input-format review found that the parser rejected `1,250` because a lone comma was always treated as a decimal separator. The parser now distinguishes an unambiguous three-digit thousands grouping from decimal-comma input. Regression cases cover Western and Arabic separators, grouped integers, mixed thousands/decimal notation, decimal comma, and malformed grouping.
+
+Current competitor references rechecked:
+- [Loyverse shift management](https://help.loyverse.com/help/shift-management-loyverse-pos) documents expected-versus-actual cash reconciliation, cash in/out, and shift reports.
+- [Odoo POS 16](https://www.odoo.com/documentation/16.0/applications/sales/point_of_sale.html) documents denomination-based cash counting during closing control.
+- [Tillsheet](https://apps.apple.com/eg/app/tillsheet-count-money/id6806662791) describes per-denomination closeout, blind count, saved protocol and offline use.
+
+The opportunity remains a narrow Arabic/Egyptian-pound manual closeout worksheet. No field validation, market-size or search-volume evidence is claimed. Google Search Central people-first guidance (updated 2026-10-05) supports prioritizing a useful correction over creating another thin landing page: https://developers.google.com/search/docs/fundamentals/creating-helpful-content.

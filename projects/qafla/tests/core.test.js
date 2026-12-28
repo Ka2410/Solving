@@ -79,3 +79,13 @@ test("tracks entered denomination fields without confusing zero with blank",()=>
   assert.throws(()=>denominationEntryProgress(null));
   assert.throws(()=>denominationEntryProgress({},[]));
 });
+
+test("accepts common thousands-grouped EGP input without weakening decimal validation",()=>{
+  assert.equal(moneyToPiastres("1,250"),125000);
+  assert.equal(moneyToPiastres("12,500"),1250000);
+  assert.equal(moneyToPiastres("1,250.50"),125050);
+  assert.equal(moneyToPiastres("١٬٢٥٠٫٥٠ جنيه"),125050);
+  assert.equal(moneyToPiastres("12,50"),1250);
+  assert.throws(()=>moneyToPiastres("12,50,0"));
+  assert.throws(()=>moneyToPiastres("1234,567"));
+});

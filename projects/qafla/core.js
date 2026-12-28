@@ -27,7 +27,11 @@ export function moneyToPiastres(value){
   let raw=normalizeDigits(value).trim().replace(/\s+/g,"").replace(/(?:جنيه(?:مصري)?|EGP|LE)/gi,"");
   if(!raw)return 0;
   if(raw.includes(",")&&raw.includes("."))raw=raw.replace(/,/g,"");
-  else if(raw.includes(","))raw=raw.replace(",",".");
+  else if(raw.includes(",")){
+    // A three-digit final group is thousands notation; otherwise a single comma is decimal notation.
+    if(/^[0-9]{1,3}(?:,[0-9]{3})+$/.test(raw))raw=raw.replace(/,/g,"");
+    else raw=raw.replace(",",".");
+  }
   if(!/^\d+(?:\.\d{1,2})?$/.test(raw))throw new TypeError("Enter a non-negative amount with up to two decimal places.");
   const [whole,fraction=""]=raw.split(".");
   const major=Number(whole);

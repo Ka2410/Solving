@@ -117,3 +117,7 @@ Notable repository changes are recorded here. Individual project behavior and li
 - Printing and JSON export require all nine rows to be reviewed; enter 0 for a denomination that is not present.
 - Card and digital payment totals now use the shared money validator and remain excluded from expected cash.
 - Added regression tests for malformed and negative non-cash amounts.
+
+
+## 2026-12-28 — Qafla amount parsing
+- Qafla now recognizes unambiguous comma-grouped thousands such as `1,250` and mixed formats such as `1,250.50`, while retaining decimal-comma input and Arabic separators. Added malformed-grouping regression tests.
