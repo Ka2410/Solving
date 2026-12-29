@@ -77,3 +77,20 @@ test("still inspects real markup surrounding ignored blocks",()=>{
   const html='<!-- <img> --><html lang="en"><title>X</title><h1>Page</h1><script>const x="<button>";</script><img src="real.png">';
   assert.equal(finding(html,"Image text alternatives").status,"review");
 });
+
+
+test("does not mistake hyphenated custom elements for native HTML elements",()=>{
+  const html='<html lang="en"><head><title>Page</title></head><h1>Page</h1><img-card src="x"></img-card><button-widget></button-widget><input-widget></input-widget><h1-card>Example</h1-card></html>';
+  assert.equal(finding(html,"Image text alternatives").status,"pass");
+  assert.equal(finding(html,"Button names").status,"pass");
+  assert.equal(finding(html,"Form control labels").status,"pass");
+  assert.equal(finding(html,"Heading sequence").status,"pass");
+  assert.equal(finding(html,"Primary page heading").status,"pass");
+  assert.equal(finding(html,"Page language").status,"pass");
+  assert.equal(finding(html,"Document title").status,"pass");
+});
+
+test("does not treat data-id as a real id target",()=>{
+  const html='<html lang="en"><title>Page</title><h1>Page</h1><div data-id="field"></div><label for="field">Name</label>';
+  assert.equal(finding(html,"ID reference targets").status,"review");
+});

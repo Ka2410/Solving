@@ -2,24 +2,24 @@ function attr(tag,name){
   const match=String(tag).match(new RegExp("(?:^|\\s)"+name+"\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))","i"));
   return match ? (match[1]??match[2]??match[3]??"").trim() : "";
 }
-function tags(source,name){return [...String(source).matchAll(new RegExp("<"+name+"\\b[^>]*>","gi"))].map(match=>match[0]);}
+function tags(source,name){return [...String(source).matchAll(new RegExp("<"+name+"(?=[\\s/>])[^>]*>","gi"))].map(match=>match[0]);}
 function stripNonMarkup(source){
   // This tool reviews a static HTML snapshot. Ignore markup-like text inside
   // comments, scripts, and styles so examples/code do not become fake elements.
   return String(source??"")
     .replace(/<!--[\s\S]*?-->/g,"")
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,"")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi,"");
+    .replace(/<script(?=[\s/>])[^>]*>[\s\S]*?<\/script\s*>/gi,"")
+    .replace(/<style(?=[\s/>])[^>]*>[\s\S]*?<\/style\s*>/gi,"");
 }
 function inspectAccessibility(html){
   const source=stripNonMarkup(html), findings=[];
   const push=(ok,title,detail)=>findings.push({status:ok?"pass":"review",title,detail});
   const imgs=tags(source,"img");
   push(imgs.every(tag=>/\balt\s*=/i.test(tag)),"Image text alternatives","Check each image: informative images need meaningful alt text; decorative images need alt=\"\".");
-  const buttons=[...source.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)];
+  const buttons=[...source.matchAll(/<button(?=[\s/>])([^>]*)>([\s\S]*?)<\/button>/gi)];
   push(buttons.every(match=>attr(match[1],"aria-label")||attr(match[1],"aria-labelledby")||match[2].replace(/<[^>]+>/g,"").trim()),"Button names","Every button needs a clear accessible name, including icon-only controls.");
-  const controls=[...source.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)];
-  const labels=new Set([...source.matchAll(/<label\b([^>]*)>/gi)].map(match=>attr(match[1],"for")).filter(Boolean));
+  const controls=[...source.matchAll(/<(input|select|textarea)(?=[\s/>])([^>]*)>/gi)];
+  const labels=new Set([...source.matchAll(/<label(?=[\s/>])([^>]*)>/gi)].map(match=>attr(match[1],"for")).filter(Boolean));
   const controlsNamed=controls.every(match=>{
     const tag=match[1].toLowerCase(),attrs=match[2],type=attr(attrs,"type").toLowerCase();
     if(tag==="input"&&["hidden","submit","button","reset"].includes(type))return true;
@@ -38,16 +38,16 @@ function inspectAccessibility(html){
     return Boolean(attr(attrs,"aria-label")||attr(attrs,"aria-labelledby")||(id&&labels.has(id))||wrappedByLabel);
   });
   push(controlsNamed,"Form control labels","Associate each input, select, and textarea with a visible label or a non-empty accessible name.");
-  const levels=[...source.matchAll(/<h([1-6])\b/gi)].map(match=>Number(match[1]));
+  const levels=[...source.matchAll(/<h([1-6])(?=[\s/>])/gi)].map(match=>Number(match[1]));
   push(levels.every((level,index)=>index===0||level<=levels[index-1]+1),"Heading sequence","Avoid skipped heading levels and use headings to express structure.");
   push(levels.filter(level=>level===1).length===1,"Primary page heading","Provide one clear H1 that describes the page's main topic.");
-  const ids=[...source.matchAll(/\bid\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)].map(match=>(match[1]??match[2]??match[3]).trim()).filter(Boolean);
+  const ids=[...source.matchAll(/(?:^|\s)id\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)].map(match=>(match[1]??match[2]??match[3]).trim()).filter(Boolean);
   push(new Set(ids).size===ids.length,"Unique element IDs","IDs should be unique so labels, fragments, and ARIA references resolve predictably.");
 
   const idSet=new Set(ids);
   const idRefAttributes=["for","aria-labelledby","aria-describedby","aria-controls","aria-owns","aria-activedescendant","aria-details","aria-errormessage"];
   const dangling=[];
-  for(const match of source.matchAll(/<([a-z][\w:-]*)\b[^>]*>/gi)){
+  for(const match of source.matchAll(/<([a-z][\w:-]*)(?=[\s/>])[^>]*>/gi)){
     const tag=match[0],tagName=match[1].toLowerCase();
     for(const name of idRefAttributes){
       if(name==="for"&&tagName!=="label")continue;
@@ -61,9 +61,9 @@ function inspectAccessibility(html){
   }
   push(dangling.length===0,"ID reference targets","Check label-for and ARIA ID references. Every referenced target should exist in this HTML snapshot; dynamic widgets may need a manual review.");
 
-  const lang=source.match(/<html\b([^>]*)>/i);
+  const lang=source.match(/<html(?=[\s/>])([^>]*)>/i);
   push(Boolean(lang&&attr(lang[1],"lang")),"Page language","Declare a non-empty language tag on the html element.");
-  push(/<title\b[^>]*>\s*[^<\s][\s\S]*?<\/title>/i.test(source),"Document title","Give the page a concise, descriptive document title.");
+  push(/<title(?=[\s/>])[^>]*>\s*[^<\s][\s\S]*?<\/title>/i.test(source),"Document title","Give the page a concise, descriptive document title.");
   return findings;
 }
 if(typeof module!=="undefined"&&module.exports)module.exports={inspectAccessibility};

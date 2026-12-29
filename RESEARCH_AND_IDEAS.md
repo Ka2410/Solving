@@ -649,3 +649,49 @@ Current competitor references rechecked:
 - [Tillsheet](https://apps.apple.com/eg/app/tillsheet-count-money/id6806662791) describes per-denomination closeout, blind count, saved protocol and offline use.
 
 The opportunity remains a narrow Arabic/Egyptian-pound manual closeout worksheet. No field validation, market-size or search-volume evidence is claimed. Google Search Central people-first guidance (updated 2026-10-05) supports prioritizing a useful correction over creating another thin landing page: https://developers.google.com/search/docs/fundamentals/creating-helpful-content.
+
+
+## 2026-12-29 — Fresh idea screen (30 hypotheses, not demand claims)
+
+The current catalog already contains 127 projects. This screen deliberately favors extensions or narrow workflow ideas over another generic calculator. Concepts were checked against the existing project names and the public alternatives below. No item is treated as validated demand.
+
+| # | Area | Fresh hypothesis | Initial disposition |
+|---:|---|---|---|
+| 1 | Consumer | Parcel failed-delivery evidence pack | Defer: overlaps general receipt/document capture; validate courier-specific workflow first |
+| 2 | Consumer | Household shared recurring-charge split calendar | Defer: overlaps SubWatch and BillSplit |
+| 3 | Consumer | Used-appliance condition checklist with photo evidence | Explore: distinct from UsedCarCheck and HomeCare |
+| 4 | Consumer | Utility meter reading drift detector | Defer: WaterBill/GasBill/Kilowatt tools cover adjacent calculations |
+| 5 | Consumer | Event vendor deposit and cancellation ledger | Explore: narrow evidence workflow, but interview event organizers first |
+| 6 | Small business | Supplier lead-time variance notebook | Explore: operational data gap; validate against reorder and QuoteKit workflows |
+| 7 | Small business | Purchase-order versus delivered-quantity discrepancy sheet | Explore: concrete receiving workflow; compare with inventory/POS suites |
+| 8 | Small business | Cash float handover with dual sign-off | Defer: overlaps Qafla and Tasleem |
+| 9 | Small business | Food prep yield and waste variance log | Defer: overlaps DishCost and CookPower |
+| 10 | Small business | Customer credit promise-to-pay follow-up board | Defer: overlaps Hassalty and LatePay |
+| 11 | Education | Lab equipment checkout and return evidence | Explore: distinct from general Jadwali/exam planning |
+| 12 | Education | Group assignment contribution log with export | Defer: needs anti-surveillance and consent design |
+| 13 | Education | Exam accommodation request checklist | Explore cautiously: avoid collecting sensitive diagnoses or health details |
+| 14 | Education | Syllabus change impact tracker | Explore: version diff for course dates and assessment weights |
+| 15 | Education | Lab practical station reset checklist | Explore: low-risk repeatable workflow for teaching labs |
+| 16 | Household/admin | Appliance filter and consumable compatibility notebook | Defer: HomeCare already covers maintenance records |
+| 17 | Household/admin | Rental move-in photo-to-room index | Explore: distinguish from Tasleem handover and RentView |
+| 18 | Household/admin | Home renovation variation-order ledger | Explore: scope, approval and cost deltas without becoming a full PM suite |
+| 19 | Household/admin | Shared building water-tank cleaning log | Explore: local facility workflow, validate with building managers |
+| 20 | Personal finance | Bank fee statement line-item explainer | Explore: narrow fee taxonomy, no account connection |
+| 21 | Personal finance | Cash-envelope allocation rehearsal | Defer: overlaps DebtPlan and SavingCert |
+| 22 | Personal finance | Installment early-settlement comparison | Defer: overlaps RealInstallment |
+| 23 | Personal finance | Household irregular-expense sinking-fund planner | Defer: overlaps UmrahFund/SavingCert |
+| 24 | Privacy/data portability | Batch filename and metadata disclosure report | Defer: overlaps Basma EXIF and DataPort |
+| 25 | Privacy/data portability | PDF redaction leak checker for hidden text layers | Explore: meaningful privacy gap; compare with mature PDF redaction tools before implementation |
+| 26 | Privacy/data portability | Browser export package manifest and missing-file audit | Explore: complements DataPort without claiming automatic migration |
+| 27 | Accessibility | Static HTML custom-element/native-tag boundary regression suite | Selected as AccessMap quality improvement; reduces false positives in current scanner |
+| 28 | Accessibility | Accessible-name IDREF graph visualizer | Defer: overlaps AccessMap; could be a focused next extension after differential tests |
+| 29 | Accessibility | Form validation error-summary association checker | Explore: real gap, but requires careful static-vs-rendered labeling |
+| 30 | Open-source alternatives | Local-first changelog and release-note evidence builder | Defer: overlaps CommitSmith; needs a clearly distinct audience |
+
+### Evidence and shortlist rationale
+
+- **AccessMap quality opportunity:** axe-core supports browser, static and in-memory testing; Pa11y and Pa11y CI support rendered URL/local-file workflows and CI/sitemap runs; WAVE provides rendered-page evaluation and browser extensions. Their capabilities make a differential corpus more valuable than expanding AccessMap's heuristic rule count. Sources: [axe-core](https://github.com/dequelabs/axe-core), [Pa11y](https://pa11y.org/), [Pa11y CI](https://github.com/pa11y/pa11y-ci), [WAVE](https://wave.webaim.org/).
+- **PDF redaction verification:** shortlisted only for research; do not claim safe redaction without testing text extraction, metadata, embedded files, annotations and visual overlays against established PDF tooling.
+- **Receiving discrepancy notebook:** shortlist for user interviews, not a build decision; compare with inventory systems and spreadsheet workflows before proceeding.
+- **Search intent:** initial query families are task-based (e.g. “check PDF redaction hidden text”, “compare purchase order to delivery quantity”, “track supplier lead time variance”) and problem-aware. No keyword-volume, ranking or demand claims are made.
+- **Decision:** ship no new product from this screen. Improve AccessMap's correctness first because the repository already has a relevant product and the defect is reproducible.

@@ -130,3 +130,14 @@
 - Added core helper `denominationEntryState` and tests for blank, whitespace, numeric/string zero and entered quantity. Source-level responsive review confirms the existing 920/620/380px breakpoints are unchanged. Browser checks at 320/390/1440px, keyboard traversal, zoom, contrast computation, console and screenshot were unavailable.
 - Public accessibility reference checked 2026-12-28: MDN, “Text labels and names”, explains native label association and visible labeling: https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Text_labels_and_names . The new state text supplements, and does not replace, the denomination input's accessible name.
 - Next challenge: after contributor-owned PR #43 is resolved, assess Dawaai schedule density on narrow mobile and BloodNext history hierarchy. Do not modify either competitor branch.
+
+
+## 2026-12-29 — AccessMap native-tag boundary correctness
+
+- Start-of-run `main`: `e020d39396b1ab13cd29284a57f710d32bd48421`; recursive tree: 1,272 entries, 127 project directories, no truncation. Latest main commits since the previous run include grouped Egyptian-pound parsing and clearer denomination review states in Qafla. Latest Quality and Pages runs on `e020d393` both succeeded.
+- Visible contributor backlog: PRs #44, #43, #41, #36, #34, #32 and #25 remain open. PR #43 contains ten additional Arabic product folders; PR #41 contains another ten. PR #44 is a diagnostic CI PR. These were inspected but not modified or merged.
+- AccessMap source review found a concrete parser false-positive: JavaScript word-boundary regexes treated custom elements such as `<button-widget>`, `<img-card>`, and `<h1-card>` as native HTML elements. The ID extractor also treated `data-id` as an actual `id`.
+- Changed tag recognition to require an HTML tag-name delimiter (whitespace, slash or closing angle bracket) and made ID extraction require the actual `id` attribute boundary. Added regression tests for custom elements and `data-id`.
+- Competitor evidence checked 2026-12-29: [axe-core](https://github.com/dequelabs/axe-core) provides in-memory/static/browser integration and a broad rules engine; [Pa11y](https://pa11y.org/) and [Pa11y CI](https://github.com/pa11y/pa11y-ci) test rendered pages and URL/sitemap collections; [WAVE](https://wave.webaim.org/) evaluates rendered pages and supports browser extensions for local/dynamic content. AccessMap remains a small offline static-snapshot teaching aid, not a replacement for these tools.
+- Google Search Central's December 17, 2026 JavaScript guidance says canonical URLs should be consistent between source and rendered output; this code-only change does not alter page metadata or routes. No Search Console data is available.
+- Next: build a fixed differential fixture corpus against axe-core and Pa11y in a controlled browser runner; record agreement and mismatch classes before adding further rules.
