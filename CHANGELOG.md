@@ -124,3 +124,7 @@ Notable repository changes are recorded here. Individual project behavior and li
 
 ## 2026-12-28 — Qafla amount parsing
 - Qafla now recognizes unambiguous comma-grouped thousands such as `1,250` and mixed formats such as `1,250.50`, while retaining decimal-comma input and Arabic separators. Added malformed-grouping regression tests.
+
+
+## 2026-12-29 — Qafla non-cash report totals
+- Fixed the shift input adapter so card and digital payment amounts reach the report model instead of silently displaying as zero. They remain excluded from expected physical drawer cash.
