@@ -141,3 +141,9 @@
 - Competitor evidence checked 2026-12-29: [axe-core](https://github.com/dequelabs/axe-core) provides in-memory/static/browser integration and a broad rules engine; [Pa11y](https://pa11y.org/) and [Pa11y CI](https://github.com/pa11y/pa11y-ci) test rendered pages and URL/sitemap collections; [WAVE](https://wave.webaim.org/) evaluates rendered pages and supports browser extensions for local/dynamic content. AccessMap remains a small offline static-snapshot teaching aid, not a replacement for these tools.
 - Google Search Central's December 17, 2026 JavaScript guidance says canonical URLs should be consistent between source and rendered output; this code-only change does not alter page metadata or routes. No Search Console data is available.
 - Next: build a fixed differential fixture corpus against axe-core and Pa11y in a controlled browser runner; record agreement and mismatch classes before adding further rules.
+
+
+## 2026-12-29 — Qafla report integrity fix
+- Start-of-run main was `f2b76b87d5a7f7c16118a0fa70ff7d2f4feecd65`; its Quality and Pages runs both completed successfully. Source review found `readMovements()` omitted `cardSales` and `digitalSales`, although the UI collects them and the report displays those model fields. This caused entered non-cash totals to appear as zero. Fixed the adapter in `projects/qafla/app.js`.
+- The fix was committed directly to main as `02699bb37636b65109ff3d215550617f5c0b0fb4`. Quality and Pages workflows were queued at last inspection; do not count this revision as verified until both complete.
+- Public alternatives reviewed: Loyverse shift management, TillClosr, TIJAR Offline and DOKUNTAG Cash Close. They demonstrate that cash reconciliation and export/report workflows are established features. Qafla remains a local Arabic cash worksheet, not a POS replacement. No field validation or product-market-fit claim is made.
