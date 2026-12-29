@@ -1,0 +1,25 @@
+:root{--bg:#141b26;--card:#1c2534;--text:#e8edf4;--muted:#9fb0c4;--line:#31405a;--brand:#f5a623;--soft:#24324a;--err:#ff8a80;--ok:#7bd88f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{position:static;inset-inline-start:auto;background:var(--brand);color:#141b26;padding:.5rem 1rem}
+main{max-width:44rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+h1{font-size:1.6rem;margin:1.1rem 0 .2rem}
+.lead{color:var(--muted);margin:0 0 1.2rem}
+.stamp{display:inline-block;border:2px solid var(--brand);color:var(--brand);border-radius:999px;padding:.1rem .8rem;font-weight:700;margin:0 0 .6rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem}
+.field label{display:block;font-weight:600;font-size:.9rem}
+input{font:inherit;width:100%;margin-top:.25rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:8px;background:#0f1520;color:var(--text)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:.5rem}
+th,td{text-align:start;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+th{width:55%;color:var(--muted)}
+td{font-variant-numeric:tabular-nums;font-weight:700;color:var(--brand)}
+.verdict{font-weight:700;min-height:1.5rem;margin:.5rem 0}
+.verdict.ok{color:var(--ok)}.verdict.warn{color:var(--brand)}.verdict.bad{color:var(--err)}
+.err{color:var(--err);min-height:1.2rem;margin:0;font-weight:600}
+ul{padding-inline-start:1.2rem}
+.note{color:var(--muted);font-size:.88rem}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

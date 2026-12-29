@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مكتبي: فحص ذاتي لوضعية مكتب العمل المنزلي وفق إرشادات HSE لشاشات العرض — 9 بنود وقياسان، مع تعديلات محددة وتقرير قابل للطباعة، محليًا في متصفحك.">
+  <title>مكتبي — فحص مكتبك المنزلي</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">مكتبي</p>
+    <h1>مكتبك المنزلي يساعدك أم يتعيبك؟</h1>
+    <p class="lead">إحصاءات HSE البريطانية وثّقت ارتفاع اضطرابات العضلات والعظام المرتبطة بالعمل في السنوات الأخيرة، وإرشادات شاشات العرض (L26) تحدد وضعية جلوس سليمة. أجب عن 9 بنود وأدخل قياسين فتحصل على تقييم وتعديلات محددة.</p>
+    <div class="panel">
+      <h2>القياسان</h2>
+      <div class="grid">
+        <div class="field"><label for="distance">مسافة عينيك من الشاشة (سم)</label><input type="number" id="distance" min="20" max="150" step="1" value="60"></div>
+        <div class="field"><label for="break">تأخذ استراحة كل (دقيقة)</label><input type="number" id="break" min="1" max="240" step="1" value="45"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>تأمل وضعيتك الآن وأجب</h2>
+      <div id="checks" class="checks"></div>
+    </div>
+    <div class="panel">
+      <h2>النتيجة</h2>
+      <p id="result" class="verdict warn" aria-live="polite"></p>
+      <ol id="fixes"></ol>
+      <div class="actions">
+        <button id="print" class="ghost">طباعة التقرير</button>
+      </div>
+      <p class="note">الأداة تعليمية وفق إرشادات HSE (L26 وRR1205 — اطلاع 2026-12-26) وليست تقييمًا مهنيًا ولا تشخيصًا؛ مع ألم مستمر راجع مختصًا. مصادر: <a href="https://www.hse.gov.uk/pubns/books/l26.htm">HSE L26</a>، <a href="https://www.hse.gov.uk/Research/rrhtm/rr1205.htm">HSE RR1205</a>.</p>
+    </div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

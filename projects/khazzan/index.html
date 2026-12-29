@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="خزّان: كم لتر مياه تحتاج أسرتك عند انقطاع الإمداد؟ حساب المخزون وفق معيار WHO/Sphere (7.5-20 لتر للفرد يوميًا) بعدد العبوات والزجاجات وموعد تبديل التخزين — محليًا.">
+  <title>خزّان — مخزون المياه عند انقطاع الإمداد</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">خزّان</p>
+    <h1>كم لترًا تخزّن قبل الانقطاع؟</h1>
+    <p class="lead">تقول منظمة الصحة العالمية إن الحد الأدنى الفوري في الطوارئ 7.5 لتر للفرد يوميًا ثم 15 لترًا ASAP، وتسمح ملاحظات Sphere بمزيد في الحرارة ومع المرضى. أدخل أسرتك ومدة الانقطاع المتوقعة فتعرف اللترات وعدد العبوات.</p>
+    <div class="panel">
+      <h2>الاحتياج</h2>
+      <div class="grid">
+        <div class="field"><label for="persons">عدد الأفراد (1-30)</label><input type="number" id="persons" min="1" max="30" step="1" value="4"></div>
+        <div class="field"><label for="days">أيام الانقطاع المتوقعة (1-14)</label><input type="number" id="days" min="1" max="14" step="1" value="3"></div>
+      </div>
+      <fieldset class="field"><legend>مستوى الاستهلاك</legend>
+        <label><input type="radio" name="level" value="min"> الحد الفوري الأدنى (7.5 لتر/فرد/يوم)</label>
+        <label><input type="radio" name="level" value="std" checked> الحد القياسي (15 لترًا/فرد/يوم)</label>
+        <label><input type="radio" name="level" value="high"> ظروف قاسية: حرارة، مرضى، رُضّع (20 لترًا/فرد/يوم)</label>
+      </fieldset>
+      <p id="err" class="err" role="alert"></p>
+      <table aria-label="تفصيل الاحتياج">
+        <tbody>
+          <tr class="best"><th scope="row">الاحتياج الكلي</th><td id="liters">—</td></tr>
+        </tbody>
+      </table>
+      <p id="headline" class="note"></p>
+      <table aria-label="التفصيل">
+        <tbody id="breakdown"></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>عمر التخزين</h2>
+      <div class="field"><label for="lastfill">كم يومًا منذ آخر تعبئة؟</label><input type="number" id="lastfill" min="0" step="1" value="30"></div>
+      <p id="rotate-out" class="verdict ok" aria-live="polite"></p>
+      <div class="actions">
+        <button id="print" class="ghost">طباعة</button>
+      </div>
+      <ul>
+        <li>خزّن في عبوات نظيفة معتمة بغطاء محكم بعيدًا عن الشمس والمنظفات.</li>
+        <li>لا تخزّن ماء الشرب في عبوات مواد كيميائية سابقًا ولو مغسولة.</li>
+      </ul>
+      <p class="note">المعيار مرجع إنساني طارئ وليس توصية معيشية دائمة؛ احتياجك الفعلي يختلف بالمناخ والعادات والأجهزة. المصادر: WHO «Humanitarian Emergencies» وWHO Technical Notes 9 وSphere Handbook (اطلاع 2026-12-26).</p>
+    </div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

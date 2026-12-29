@@ -1,0 +1,34 @@
+:root{--bg:#f2f7f0;--card:#ffffff;--text:#1c2f22;--muted:#57705f;--line:#d3e4d5;--brand:#1e6f46;--soft:#e4f1e6;--err:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:1.05rem}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{position:static;inset-inline-start:auto;background:var(--brand);color:#fff;padding:.5rem 1rem}
+main{max-width:44rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+h1{font-size:1.7rem;margin:1.1rem 0 .2rem}
+.lead{color:var(--muted);margin:0 0 1.2rem}
+.stamp{display:inline-block;border:2px solid var(--brand);color:var(--brand);border-radius:999px;padding:.1rem .8rem;font-weight:700;margin:0 0 .6rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem}
+textarea{font:inherit;width:100%;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+.note{color:var(--muted);font-size:.9rem}
+code{background:var(--soft);padding:.05rem .35rem;border-radius:4px}
+.err{color:var(--err);font-weight:700;min-height:1.2rem}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+button{font:inherit;font-weight:700;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:.55rem 1rem;cursor:pointer}
+button.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.card-output ol{list-style:none;padding:0;margin:0}
+.card-output li{display:flex;gap:1rem;align-items:flex-start;border-bottom:1px solid var(--line);padding:.7rem 0}
+.time{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.5rem;color:var(--brand);min-width:4.2rem}
+.med{flex:1}
+.med strong{display:block;font-size:1.12rem}
+.food{color:var(--muted);font-size:.9rem}
+.missed{white-space:pre-wrap}
+.visually-hidden{position:absolute;inset-inline-start:-9999px}
+input:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+@media(max-width:600px){.card-output li{flex-direction:column;gap:.2rem}}
+@media print{
+  body{background:#fff;font-size:14pt}
+  .no-print,textarea,.actions,.skip{display:none}
+  .panel{border:0;padding:0;margin:0 0 1rem}
+  .time{font-size:20pt}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

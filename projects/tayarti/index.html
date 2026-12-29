@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="طيرتي: تأخرت رحلتك أو ألغيت أو ضاعت أمتعتك؟ اعرف أهليتك التقديرية للتعويض وفق لائحة الاتحاد الأوروبي 261/2004 وحد الأمتعة في اتفاقية مونتريال (1519 SDR) — محليًا وبدون إنترنت.">
+  <title>طيرتي — أهلية تعويض تأخير الرحلة والأمتعة</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">طيرتي</p>
+    <h1>تأخير أو إلغاء أو أمتعة مفقودة — ما حقوقك التقديرية؟</h1>
+    <p class="lead">لائحة الاتحاد الأوروبي 261/2004 تمنح تعويضًا نقديًا (250-600 يورو) للتأخير 3 ساعات فأكثر والإلغاء بإخطار قصير، واتفاقية مونتريال تحدد سقف مسؤولية الأمتعة بـ1519 حقوق سحب خاصة. أجب عن أسئلة الرحلة فتحصل على تقدير أهلية ومرجعيات للمطالبة.</p>
+    <div class="panel">
+      <h2>الرحلة</h2>
+      <fieldset class="field"><legend>نطاق الرحلة</legend>
+        <label><input type="radio" name="scope" value="from-eu" checked> منتقلت من مطار في الاتحاد الأوروبي</label>
+        <label><input type="radio" name="scope" value="to-eu"> هبطت في الاتحاد الأوروبي على ناقل أوروبي</label>
+        <label><input type="radio" name="scope" value="none"> خارج هذين النطاقين</label>
+      </fieldset>
+      <div class="grid">
+        <div class="field"><label for="distance">مسافة الرحلة (كم، مباشر أو مسار كامل بنفس الحجز)</label><input type="number" id="distance" min="1" max="20000" value="2000"></div>
+        <div class="field"><label for="delay">ساعات التأخير عند الوصول النهائي</label><input type="number" id="delay" min="0" max="72" value="0"></div>
+        <div class="field"><label for="delayMin">والمتبقي بالدقائق</label><input type="number" id="delayMin" min="0" max="59" value="0"></div>
+      </div>
+      <fieldset class="field"><legend>الإلغاء</legend>
+        <label><input type="checkbox" id="cancelled"> أُلغيت الرحلة</label>
+        <div class="field"><label for="notice">أيام الإخطار قبل الإقلاع</label><input type="number" id="notice" min="0" max="365" value="0"></div>
+      </fieldset>
+      <fieldset class="field"><legend>السبب المعلن</legend>
+        <label><input type="checkbox" id="extraordinary"> أعلنت الشركة ظرفًا استثنائيًا (طقس، مراقبة جوية، أمن)</label>
+      </fieldset>
+      <p id="err" class="err" role="alert"></p>
+      <p id="out" class="verdict ok" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <h2>الأمتعة</h2>
+      <div class="field"><label for="bagDays">كم يومًا تأخرت أمتعتك؟</label><input type="number" id="bagDays" min="0" max="365" value="3"></div>
+      <p id="bag-err" class="err" role="alert"></p>
+      <p id="baggage-out" class="verdict ok" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <h2>حدود هذا التقدير</h2>
+      <ul>
+        <li>تقدير تعليمي وفق نص اللائحة والاتفاقية، وليس استشارة قانونية ولا قرارًا — الشركات والمحاكم تحسم الحالات الفردية.</li>
+        <li>اللائحة تعمل أيضًا مع الرحلات من/إلى المملكة المتحدة والنرويج وآيسلندا وسويسرا بقوانين مماثلة — راجع نص القانون المحلي.</li>
+        <li>مسارات أكثر من 3500 كم قد تُخفض تعويضتها إلى 300 يورو إن كان التأخير النهائي بين 3 و4 ساعات (الأداة تطبق ذلك تلقائيًا).</li>
+        <li>احتفظ ببطاقة الصعود والإخطارات وإيصالات الضروريات؛ هي أساس أي مطالبة.</li>
+      </ul>
+      <p class="note">المصادر: لائحة 261/2004 على EUR-Lex، واتفاقية مونتريال 1999 (نص IATA الكامل)، ومراجعة ICAO لحدود المسؤولية — حد الأمتعة 1519 SDR (اطلاع 2026-12-26).</p>
+    </div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
