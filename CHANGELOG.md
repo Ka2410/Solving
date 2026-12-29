@@ -128,3 +128,9 @@ Notable repository changes are recorded here. Individual project behavior and li
 
 ## 2026-12-29 — Qafla non-cash report totals
 - Fixed the shift input adapter so card and digital payment amounts reach the report model instead of silently displaying as zero. They remain excluded from expected physical drawer cash.
+
+
+## 2026-12-29 — README catalog count integrity
+
+- Corrected the gallery shortcut from 124 to 127 products. The complete recursive Git tree contained 127 deployable project index pages, and README category totals independently summed to 127.
+- No application code or product behavior changed.

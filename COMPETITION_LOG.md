@@ -147,3 +147,13 @@
 - Start-of-run main was `f2b76b87d5a7f7c16118a0fa70ff7d2f4feecd65`; its Quality and Pages runs both completed successfully. Source review found `readMovements()` omitted `cardSales` and `digitalSales`, although the UI collects them and the report displays those model fields. This caused entered non-cash totals to appear as zero. Fixed the adapter in `projects/qafla/app.js`.
 - The fix was committed directly to main as `02699bb37636b65109ff3d215550617f5c0b0fb4`. Quality and Pages workflows were queued at last inspection; do not count this revision as verified until both complete.
 - Public alternatives reviewed: Loyverse shift management, TillClosr, TIJAR Offline and DOKUNTAG Cash Close. They demonstrate that cash reconciliation and export/report workflows are established features. Qafla remains a local Arabic cash worksheet, not a POS replacement. No field validation or product-market-fit claim is made.
+
+
+## 2026-12-29 — README catalog count correction
+
+- Start-of-run main: `837d99540bec4fd743ed1f678c7fe1302735ab8b`; latest commits included a Qafla report integrity correction and follow-up documentation commits. The latest Quality checks run #631 and Pages run #224 both succeeded on `837d99540bec4fd743ed1f678c7fe1302735ab8b`.
+- Complete recursive Git tree: 1,272 entries, not truncated; exactly 127 `projects/*/index.html` routes. README category totals sum to 127 (3 + 17 + 1 + 19 + 19 + 27 + 14 + 14 + 13). The introductory count and complete-gallery paragraph already said 127; the browse shortcut incorrectly said 124.
+- Shipped: changed only the stale README shortcut from 124 to 127 and recorded the source-of-truth method in DESIGN_AUDIT.md and DESIGN_SYSTEM.md. No product code, project assets, PR branch, gallery generator, or settings changed.
+- Open contributor PRs remain #44, #43, #41, #36, #34, #32 and #25; no competitor branch was modified. PR #43's visible title describes ten products (Dawaai, Luqahi, Kafein, Sleep Debt, BloodNext, RefArabi, Saqya, PocketBank, Shasha, Taghyeer); PR #41 describes ten products from the prior batch. Their visual artifacts were not browser-inspected in this run.
+- Pages gallery and deployed Qafla, AccessMap and ContrastLab URLs were inaccessible to the web page reader. Source inspection covered Qafla, AccessMap and ContrastLab. No live visual comparison, screenshot, viewport, keyboard, zoom, or contrast measurement is claimed.
+- Next challenge: reconcile generated gallery counts with README in CI and inspect PR #43's actual responsive layouts when browser access is available.

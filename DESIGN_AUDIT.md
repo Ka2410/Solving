@@ -115,3 +115,12 @@ Reviewed source pages: Qafla and AccessMap on current main; competitor artifacts
 **Checks and limitations:** added pure-state regression coverage for blank, whitespace, numeric zero, string zero and positive quantity. Existing 920/620/380px layout rules remain. Source review confirms state text is a real DOM span, not CSS generated content. CI is the authoritative project/full-repository test; no browser viewport, keyboard traversal, zoom, computed contrast, print preview, console, or screenshot was available in this run.
 
 **Screenshot inventory:** none. Live gallery, Qafla and AccessMap page-reader attempts failed; source only was inspected. Next visual challenger: after PR #43 is resolved by its owner, reassess Dawaai's medication schedule density at 320–390px and BloodNext's date/history hierarchy. No competitor branch was modified.
+
+
+## 2026-12-29 — README catalog count integrity
+
+**Starting main:** `837d99540bec4fd743ed1f678c7fe1302735ab8b`. GitHub's recursive tree response was complete (1,272 entries, not truncated); it contains 127 `projects/*/index.html` routes. README category headings total 127 (3 + 17 + 1 + 19 + 19 + 27 + 14 + 14 + 13), and the descriptive paragraph already said 127. The hero shortcut alone said “Browse all 124 products”.
+
+**Shipped:** corrected that stale shortcut to 127. No project, category, route, gallery generator, product UI, or competitor contribution changed. This is a catalog-integrity correction, not a visual redesign.
+
+**Verification limits:** exact counts were derived from the recursive tree and README category headings; the live gallery and deployed project pages could not be retrieved by the web page reader in this run. No screenshot or browser rendering claim. Next challenge: verify the generated gallery and README catalog remain synchronized in CI, then review the newest competitor PR artifacts in a browser.

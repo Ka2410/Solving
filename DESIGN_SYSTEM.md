@@ -43,3 +43,8 @@ Qafla keeps its dark green cash-counter identity, mint action color and tabular 
 ## 2026-12-28 — Qafla denomination state language
 
 Qafla's denomination grid now has two explicit row states: pending review uses a muted amber border/surface and the visible text “لم تُراجع”; entered review uses a forest-green border/surface and “تمت المراجعة”. An explicit zero counts as reviewed, matching the calculator's closeout rule. The aggregate progress panel mirrors the same pending/complete distinction, with mint retained for completion and amber reserved for incomplete work. The row state is rendered as actual text, not a pseudo-element or color-only cue. Grid columns, type scale, tabular figures, dark forest palette, no-image approach, and local-only CSP remain unchanged. No motion was added; existing reduced-motion rules disable transitions. This is a state-design extension, not a new product template.
+
+
+## 2026-12-29 — Catalog count integrity
+
+The README's gallery shortcut must use the count derived from deployable project entry points, not a stale manually typed number. On this review, the complete recursive Git tree contained 127 `projects/*/index.html` routes and the nine README category totals summed to 127. The shared product UI design system is unchanged; this entry records a repository-wide catalog consistency rule rather than introducing visual tokens.
