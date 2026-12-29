@@ -24,7 +24,7 @@ function renderDenominations(){
   denominationList.replaceChildren(fragment);
 }
 function readMovements(){
-  return Object.fromEntries(["openingCash","cashSales","cashRefunds","cashIn","cashOut","safeDrop"].map(id=>[id,$(id).value]));
+  return Object.fromEntries(["openingCash","cashSales","cashRefunds","cashIn","cashOut","safeDrop","cardSales","digitalSales"].map(id=>[id,$(id).value]));
 }
 function readCounts(){
   const counts={};
