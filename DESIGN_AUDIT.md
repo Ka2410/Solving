@@ -1,5 +1,9 @@
 
 
+## 2026-12-30 — VCard Check
+
+The address-card motif, purple accent and file-to-review flow support the contact import task. Compared with ReceiptVault Lite, the intended improvement is explicit batch selection and warnings alongside each record. Source checks confirm labels, visible focus, responsive stacking and reduced-motion rules. No rendered screenshots, contrast measurements or independent ranking are available. Product value and visual quality remain unranked.
+
 ## 2026-12-25 — Generated gallery keyboard entry
 
 **Starting main:** `9d9ecb2b9e1277545423028a02b8a96d5c2eca49`. Latest main included three independently built products in commit `61a66ea7ef44a8b5a123e11d9bf8a7193c59a868`: Basma EXIF (darkroom red/black), Bitaqati (warm kraft/Leitner cards), and Maqadi (chalkboard green/seating grid). Current open competitor PRs are #36, #34, #32 and #25; none was modified. Tree retrieval was complete (1,270 entries; not truncated). Live gallery and deployed Qafla/BillSplit pages were attempted but the page reader returned inaccessible for all three URLs. Source inspection covered generated gallery markup/CSS in `scripts/build-pages.mjs`, plus Qafla, CopyClean, Basma EXIF, Bitaqati and Maqadi HTML/CSS.
@@ -151,3 +155,7 @@ Evidence: AccessMap previously placed every finding in one undifferentiated vert
 **Responsive/accessibility source checks:** summary collapses to one column at the existing 480px breakpoint; progress is a native element with an accessible name; numeric counts remain visible independently of color; output remains in the existing polite live region; existing focus-visible rules and reduced-motion override remain. Node tests were added for all-pass, mixed, and empty summaries. No browser rendering at 320/390/1440px, zoom, keyboard traversal, computed WCAG contrast, screen-reader, console or screenshot is claimed.
 
 **Screenshot inventory:** no screenshots available; deployed gallery and app pages were inaccessible to the page reader. No live visual comparison or victory claim. Next challenger: Dawaai's daily-dose timeline versus BloodNext's eligibility result, after PR #43 is owner-reviewed and a browser path is available.
+
+## 2026-12-30 — Tarhal
+
+Selected the Arabic moving inventory workflow from PR #41. The blue label palette, crate artwork and printable inventory distinguish it from Waqt Mushtarak's timeline. Added backup validation, label printing and responsive table overflow. No independent visual ranking or browser screenshots were available.

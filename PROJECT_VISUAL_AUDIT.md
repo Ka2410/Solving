@@ -1,5 +1,9 @@
 # Project Visual Audit
 
+## 2026-12-30 — VCard Check
+
+Added an original purple address-card stack and a two-stage file/review composition. The review list uses native checkboxes with visible warning text. Source comparison with ReceiptVault Lite favors a batch selection hierarchy for this task. Mobile rendering, keyboard traversal and screenshots remain pending.
+
 ## 2026-12-29 — Waqt Mushtarak
 
 Added a local timeline illustration with a gold intersection band on a dark green grid. The form and results use separate surfaces, visible focus and responsive stacking. Compared with Jadwali's weekly recurrence workflow, the new layout emphasizes one-off overlap windows. Source review only. Desktop and mobile screenshots, contrast measurement and calendar import remain pending.
@@ -124,3 +128,7 @@ Not checked (same caveat as the rest of this file): sighted visual review, 390 p
 ## 2026-12-25 — DataPort source redesign
 
 Reviewed and redesigned DataPort's first screen and conversion workspace. New identity: a local data transfer manifest with paper, ink, route-blue source/direction and a restrained orange result marker. It improves on the previous generic dark gradient by giving CSV/JSON formats and source-to-result flow a task-specific visual map. It differs from CleanSheet's consumer worksheet direction. Skip navigation, visible focus, live status output, responsive source rules and reduced-motion support are present in source. Browser was unavailable; no screenshot, computed mobile overflow, contrast measurement or visual claim is made. Core test suite: 5 passing, including malformed-quote and row-width rejection; `node --check` passed. Independent visual judging remains pending.
+
+## 2026-12-30 — Tarhal
+
+Integrated the selected moving inventory workflow from PR #41. Its blue shipping-label identity uses a distinct crate illustration, dashed label details and a print-first inventory layout. Compared with Waqt Mushtarak, the intended improvement is clear paper output for a physical task. Added label printing and validated backup/restore. Source review only, with rendered print and mobile checks pending.

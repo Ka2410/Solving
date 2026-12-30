@@ -3,6 +3,12 @@
 
 # Changelog
 
+## 2026-12-30
+- Integrated Tarhal with printable labels and validated inventory backup/restore, based on PR #41.
+- Added VCard Check for local contact-file preflight and selected-card export.
+- DataPort invalidates stale downloads after edits and safely handles missing JSON fields.
+- Waqt Mushtarak rejects unknown time offsets and calendar dates outside the supported year range.
+
 ## 2026-12-29
 - Added Waqt Mushtarak, a local Arabic availability intersection tool with explicit time offsets and ICS export.
 
@@ -139,5 +145,6 @@ Notable repository changes are recorded here. Individual project behavior and li
 - No application code or product behavior changed.
 
 
-## 2026-12-30 — AccessMap scan summary
+## 2026-12-30
+- Integrated Tarhal with printable labels and validated inventory backup/restore, based on PR #41. — AccessMap scan summary
 - Added a concise passed/review count and labelled native progress bar above AccessMap findings. Counts remain visible without relying on color; no severity or WCAG score is implied. Added core tests for all-pass, mixed and empty summaries. No new dependencies, network calls, imagery or motion.
