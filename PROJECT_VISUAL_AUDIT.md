@@ -1,5 +1,9 @@
 # Project Visual Audit
 
+## 2026-12-29 — Waqt Mushtarak
+
+Added a local timeline illustration with a gold intersection band on a dark green grid. The form and results use separate surfaces, visible focus and responsive stacking. Compared with Jadwali's weekly recurrence workflow, the new layout emphasizes one-off overlap windows. Source review only. Desktop and mobile screenshots, contrast measurement and calendar import remain pending.
+
 Status: in progress. This is a work queue, not a claim that every project has already been redesigned.
 
 ## Portfolio-level work completed

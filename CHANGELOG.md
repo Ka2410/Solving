@@ -3,6 +3,9 @@
 
 # Changelog
 
+## 2026-12-29
+- Added Waqt Mushtarak, a local Arabic availability intersection tool with explicit time offsets and ICS export.
+
 ## 2026-12-27 (follow-up)
 - Corrected escaping in AccessMap's non-markup stripping regex after CI caught the first implementation. Regression suite remains the release gate.
 
