@@ -7,6 +7,7 @@ export function parseInstant(value) {
   const date = new Date(`${y}-${mo}-${d}T00:00:00Z`);
   if (+y < 1000 || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== `${y}-${mo}-${d}` || +h > 23 || +mi > 59 || +s > 59) throw new Error('التاريخ أو الوقت غير صالح.');
   if (zone !== 'Z') {
+    if (zone === '-00:00') throw new Error('الإزاحة غير معروفة. استخدم Z أو إزاحة محددة.');
     const zh = +zone.slice(1, 3), zm = +zone.slice(4);
     if (zh > 14 || zm > 59 || (zh === 14 && zm !== 0)) throw new Error('إزاحة المنطقة الزمنية غير صالحة.');
   }
@@ -61,7 +62,11 @@ export function sharedWindows(people, minutes) {
 
 export function calendarEvent(start, minutes, title = 'موعد مشترك') {
   if (!Number.isFinite(start) || !Number.isInteger(minutes) || minutes < 1 || minutes > 1440) throw new Error('موعد غير صالح.');
-  const format = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const format = t => {
+    const date = new Date(t);
+    if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() < 1000 || date.getUTCFullYear() > 9999) throw new Error('التاريخ خارج نطاق ملف التقويم.');
+    return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  };
   const escape = s => String(s).replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Solving//Waqt Mushtarak//AR', 'BEGIN:VEVENT', `UID:waqt-${start}-${minutes}@solving.local`, `DTSTAMP:${format(Date.now())}`, `DTSTART:${format(start)}`, `DTEND:${format(start + minutes * 60000)}`, `SUMMARY:${escape(title)}`, 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
 }

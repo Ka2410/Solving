@@ -25,3 +25,8 @@ test('rejects invalid duration and exports UTC calendar event', () => {
   assert.match(ics, /DTEND:20261230T083000Z\r\n/);
   assert.ok(ics.includes('SUMMARY:A\\, B\\; C'));
 });
+test('rejects unknown offsets and dates outside the calendar year range', () => {
+  assert.throws(() => parseInstant('2026-12-30T10:00-00:00'));
+  assert.throws(() => calendarEvent(Date.parse('9999-12-31T23:59:00Z'), 2));
+  assert.throws(() => calendarEvent(1e30, 1));
+});
