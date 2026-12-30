@@ -9,3 +9,7 @@ test("rejects malformed quotes and extra row cells instead of dropping data",()=
 });
 test("exports CSV with proper quoting",()=>assert.equal(toCsv([{a:"x,y",b:'say "hi"'}]),'a,b\r\n"x,y","say ""hi"""'));
 test("converts both directions",()=>assert.equal(JSON.parse(convertData("csv-json","a\n1"))[0].a,"1"));
+test("exports missing fields as empty even when a prototype has that name",()=>{
+  const records=JSON.parse('[{"toString":"literal"},{}]');
+  assert.equal(toCsv(records),'toString\r\nliteral\r\n');
+});

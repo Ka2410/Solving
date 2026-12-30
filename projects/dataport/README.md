@@ -34,6 +34,7 @@ The page has a restrictive Content Security Policy and makes no network requests
 ## Limitations
 
 CSV and JSON are supported. Nested JSON values are serialized into CSV cells; proprietary app exports and attachment migration are out of scope.
+Editing the source clears the previous result and requires conversion again before download. Review CSV before opening it in a spreadsheet, particularly when the input is untrusted.
 
 ## License
 

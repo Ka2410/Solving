@@ -36,7 +36,7 @@ function toCsv(records) {
     const text = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
     return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
   };
-  return [headers.map(quote).join(","), ...records.map(record => headers.map(header => quote(record[header])).join(","))].join("\r\n");
+  return [headers.map(quote).join(","), ...records.map(record => headers.map(header => quote(Object.hasOwn(record, header) ? record[header] : null)).join(","))].join("\r\n");
 }
 
 function convertData(mode, input) {
@@ -75,6 +75,10 @@ if (typeof document !== "undefined") {
   $("mode").addEventListener("change", () => {
     syncRoute(); result = ""; $("output").textContent = "Converted result appears here.";
     $("download").disabled = true; $("status").textContent = "Direction changed. Convert again to create a fresh result.";
+  });
+  $("input").addEventListener("input", () => {
+    result = ""; $("output").textContent = "Convert the edited source to see a fresh result.";
+    $("download").disabled = true; $("status").textContent = "Source changed. Convert again before downloading.";
   });
   $("convert").addEventListener("click", convert);
   $("sample").addEventListener("click", () => {
