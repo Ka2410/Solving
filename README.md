@@ -4,7 +4,7 @@
   <img src="assets/solving-social.svg" alt="Solving: an open-source product studio for researching real problems and building useful software together" width="100%">
 </p>
 
-<p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 128 deployable web apps, a daily product challenge, and evidence before hype.</p>
+<p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 130 deployable web apps, a daily product challenge, and evidence before hype.</p>
 
 <p align="center">
   <a href="https://ka2410.github.io/Solving/"><strong>Explore the live product gallery ↗</strong></a> &nbsp;·&nbsp;
@@ -25,7 +25,7 @@ Daily work is published directly to `main` after the required checks. The schedu
 
 ## The complete project gallery
 
-Every one of the 128 deployable projects is listed below with an illustration, a plain-language description, and links to its live app and source.
+Every one of the 130 deployable projects is listed below with an illustration, a plain-language description, and links to its live app and source.
 
 ### Design & accessibility · 3
 
@@ -63,16 +63,18 @@ Every one of the 128 deployable projects is listed below with an illustration, a
 <td width="50%"></td></tr>
 </table>
 
-### Everyday life · 2
+### Everyday life · 3
 
 <p>Practical help with recurring household tasks.</p>
 
 <table>
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/basketlog/"><img src="https://ka2410.github.io/Solving/assets/project-art/basketlog.svg" alt="Illustration for سلة الشهر BasketLog — تتبع أسعار سلة بقالتك الثابتة" width="100%"></a><h3><a href="projects/basketlog/">سلة الشهر BasketLog — تتبع أسعار سلة بقالتك الثابتة</a></h3><p>سلة الشهر أداة عربية تعمل في المتصفح: حدد سلة بقالتك الثابتة (زيت، أرز، سكر…)، وسجّل سعر كل صنف من كل محل بتاريخه، وتابع تغيّر سعر كل صنف بين أول تسجيل وآخر تسجيل، وأرخص محل لكل صنف، وتغيّر السلة ككل بنسبة مئوية.</p><p><a href="https://ka2410.github.io/Solving/projects/basketlog/">Open live app ↗</a> · <a href="projects/basketlog/">Source and details</a></p></td>
-<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/"><img src="https://ka2410.github.io/Solving/assets/project-art/waqt-mushtarak.svg" alt="Illustration for وقت مشترك — Waqt Mushtarak" width="100%"></a><h3><a href="projects/waqt-mushtarak/">وقت مشترك — Waqt Mushtarak</a></h3><p>أداة عربية محلية تجمع فترات التفرغ لعدة أشخاص بتوقيتات مختلفة، وتعرض التقاطع الذي يكفي لمدة الاجتماع، مع تنزيل أول موعد في كل فترة كملف تقويم.</p><p><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/">Open live app ↗</a> · <a href="projects/waqt-mushtarak/">Source and details</a></p></td></tr>
+<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/tarhal/"><img src="https://ka2410.github.io/Solving/assets/project-art/tarhal.svg" alt="Illustration for ترحال — Tarhal" width="100%"></a><h3><a href="projects/tarhal/">ترحال — Tarhal</a></h3><p>رقّم صناديق الانتقال حسب الغرفة، وسجّل محتوياتها وحالة تفريغها، واطبع قائمة الجرد أو ملصقات الصناديق. نزّل نسخة JSON لاستعادتها لاحقًا.</p><p><a href="https://ka2410.github.io/Solving/projects/tarhal/">Open live app ↗</a> · <a href="projects/tarhal/">Source and details</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/"><img src="https://ka2410.github.io/Solving/assets/project-art/waqt-mushtarak.svg" alt="Illustration for وقت مشترك — Waqt Mushtarak" width="100%"></a><h3><a href="projects/waqt-mushtarak/">وقت مشترك — Waqt Mushtarak</a></h3><p>أداة عربية محلية تجمع فترات التفرغ لعدة أشخاص بتوقيتات مختلفة، وتعرض التقاطع الذي يكفي لمدة الاجتماع، مع تنزيل أول موعد في كل فترة كملف تقويم.</p><p><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/">Open live app ↗</a> · <a href="projects/waqt-mushtarak/">Source and details</a></p></td>
+<td width="50%"></td></tr>
 </table>
 
-### Files & information · 19
+### Files & information · 20
 
 <p>Work with everyday data, documents, and text.</p>
 
@@ -96,7 +98,7 @@ Every one of the 128 deployable projects is listed below with an illustration, a
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/tanqih/"><img src="https://ka2410.github.io/Solving/assets/project-art/tanqih.svg" alt="Illustration for تنقيح (Tanqih)" width="100%"></a><h3><a href="projects/tanqih/">تنقيح (Tanqih)</a></h3><p>قلم تحرير محلي للنصوص العربية: يرصد أخطاء الترقيم والتنسيق الأكثر شيوعًا في المحتوى العربي المكتوب على الحاسوب، ويصلحها بضغطة واحدة دون إرسال النص لأي خادم.</p><p><a href="https://ka2410.github.io/Solving/projects/tanqih/">Open live app ↗</a> · <a href="projects/tanqih/">Source and details</a></p></td>
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/textdiff/"><img src="https://ka2410.github.io/Solving/assets/project-art/textdiff.svg" alt="Illustration for TextDiff" width="100%"></a><h3><a href="projects/textdiff/">TextDiff</a></h3><p>Compare two text or source snippets side by side with a readable line-level change list. Runs entirely in your browser.</p><p><a href="https://ka2410.github.io/Solving/projects/textdiff/">Open live app ↗</a> · <a href="projects/textdiff/">Source and details</a></p></td></tr>
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/timemark/"><img src="https://ka2410.github.io/Solving/assets/project-art/timemark.svg" alt="Illustration for طابع TimeMark — تحويل الطوابع الزمنية والتواريخ" width="100%"></a><h3><a href="projects/timemark/">طابع TimeMark — تحويل الطوابع الزمنية والتواريخ</a></h3><p>افتح طابع مباشرة</p><p><a href="https://ka2410.github.io/Solving/projects/timemark/">Open live app ↗</a> · <a href="projects/timemark/">Source and details</a></p></td>
-<td width="50%"></td></tr>
+<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/vcard-check/"><img src="https://ka2410.github.io/Solving/assets/project-art/vcard-check.svg" alt="Illustration for فحص جهات الاتصال — VCard Check" width="100%"></a><h3><a href="projects/vcard-check/">فحص جهات الاتصال — VCard Check</a></h3><p>راجع بطاقات VCF قبل نقلها بين التطبيقات. تعرض الأداة أسماء البطاقات وملاحظات البنية وUID المكرر داخل الملف، وتتيح تنزيل البطاقات المختارة التي اجتازت الفحص المبدئي.</p><p><a href="https://ka2410.github.io/Solving/projects/vcard-check/">Open live app ↗</a> · <a href="projects/vcard-check/">Source and details</a></p></td></tr>
 </table>
 
 ### Home & energy · 19
