@@ -167,3 +167,14 @@
 - Mainline contribution this run: reconciled the published project count and release evidence against the current main tree and Actions records, and recorded the contributor backlog with explicit validation gaps rather than treating proposed PR projects as live products.
 - Search guidance rechecked 2026-12-30: Google recommends helpful, people-first content, descriptive links, canonical URLs and sitemaps as discovery aids; none guarantees indexing or ranking. Sources: [Search Essentials](https://developers.google.com/search/docs/essentials), [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), and [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
 - Next competitive opportunity: review PR #43's final CI results and validate its health/medical-adjacent claims and date-sensitive Egypt vaccination content against primary sources before any owner-side merge decision. Keep the 127-project main catalog as the published baseline until then.
+
+
+## 2026-12-30 — AccessMap scan summary
+
+- Start-of-run main: abfe0798569b12c4fa996c98e5139b59b5c2492b; recursive tree complete (1,272 entries, 127 project directories and 127 deployable index pages). Latest main Quality checks passed on abfe0798569b12c4fa996c98e5139b59b5c2492b (run 52697301073); latest successful Pages run is 52572645117 on `718fa4ed`, not the current docs-only head.
+- Reviewed source: AccessMap, Qafla and ContrastLab on main; Dawaai and BloodNext source artifacts on the open PR #43 branch. Live gallery and app URLs could not be opened by the web page reader; no screenshot or live visual test is claimed.
+- Found a hierarchy gap in AccessMap: individual findings were shown without an at-a-glance count of passed checks versus items needing review. Shipped a compact summary strip with visible counts and a labelled native progress element above the findings list.
+- Palette and type remain AccessMap's paper/ink/blue/orange/teal, serif heading and monospace metadata. No external images, fonts, dependencies, or network requests added. Summary collapses at the existing 480px breakpoint and keeps numeric text so color is not the only status signal.
+- Added tests for all-pass, mixed, and empty summary data. Existing reduced-motion and focus-visible rules remain unchanged. Browser viewport, zoom, keyboard, screen-reader, contrast and console checks were unavailable.
+- Competitor backlog: PRs #43 (Dawaai, BloodNext and eight others), #41, #44, #36, #34, #32 and #25 remain open; no contributor branch was modified. Dawaai and BloodNext have different task structures but share a compact panel pattern. No winner declared.
+- Next challenge: compare Dawaai's dose timeline and BloodNext's eligibility result at narrow widths after owner review and actual browser access.

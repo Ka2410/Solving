@@ -124,3 +124,30 @@ Reviewed source pages: Qafla and AccessMap on current main; competitor artifacts
 **Shipped:** corrected that stale shortcut to 127. No project, category, route, gallery generator, product UI, or competitor contribution changed. This is a catalog-integrity correction, not a visual redesign.
 
 **Verification limits:** exact counts were derived from the recursive tree and README category headings; the live gallery and deployed project pages could not be retrieved by the web page reader in this run. No screenshot or browser rendering claim. Next challenge: verify the generated gallery and README catalog remain synchronized in CI, then review the newest competitor PR artifacts in a browser.
+
+
+## 2026-12-30 — AccessMap findings hierarchy
+
+**Starting main:** abfe0798569b12c4fa996c98e5139b59b5c2492b. Recursive tree: 1,272 entries, 127 project directories and 127 project entry pages; not truncated. Quality checks passed on main SHA abfe0798569b12c4fa996c98e5139b59b5c2492b (run [52697301073](https://github.com/Ka2410/Solving/actions/runs/52697301073)); latest Pages success is run [52572645117](https://github.com/Ka2410/Solving/actions/runs/52572645117) on `718fa4ed`, not the latest docs-only SHA.
+
+**Pages reviewed:** live gallery, Qafla, AccessMap and Dawaai URLs were attempted; the page reader could not access any. Source reviewed on main: AccessMap, Qafla and ContrastLab. PR #43 source artifacts Dawaai and BloodNext were inspected on `ai-competitor/2026-12-27`; neither is on main. PR #43, #41, #44, #36, #34, #32 and #25 remain open and contributor-owned.
+
+### Source scorecard (0–5; not browser measurements)
+| Dimension | AccessMap before | AccessMap after | Qafla | Dawaai (PR #43) | BloodNext (PR #43) |
+|---|---:|---:|---:|---:|---:|
+| Identity / art direction | 4 | 4 | 4 | 3 | 3 |
+| Typography | 4 | 4 | 3 | 3 | 3 |
+| Color / contrast | 4 | 4 | 4 | 3 | 3 |
+| Composition / grid | 3 | 4 | 4 | 3 | 3 |
+| Responsive source | 4 | 4 | 4 | 3 | 3 |
+| Original/local imagery | 1 | 1 | 1 | 1 | 1 |
+| Motion / reduced motion | 3 | 3 | 3 | 2 | 2 |
+| Interaction states | 3 | 4 | 5 | 3 | 3 |
+| Accessibility source | 4 | 4 | 4 | 3 | 3 |
+| Landing / app coherence | 4 | 4 | 4 | 3 | 3 |
+
+Evidence: AccessMap previously placed every finding in one undifferentiated vertical list. The scan now starts with a compact count summary and native progress bar, so the user sees passed checks and review workload before reading details. The summary is not a severity grade. Existing paper/ink/blue/orange/teal palette, Georgia/monospace type pairing, one-column findings, and field-note stamp remain. No imagery or new motion was added; existing reduced-motion behavior remains in force.
+
+**Responsive/accessibility source checks:** summary collapses to one column at the existing 480px breakpoint; progress is a native element with an accessible name; numeric counts remain visible independently of color; output remains in the existing polite live region; existing focus-visible rules and reduced-motion override remain. Node tests were added for all-pass, mixed, and empty summaries. No browser rendering at 320/390/1440px, zoom, keyboard traversal, computed WCAG contrast, screen-reader, console or screenshot is claimed.
+
+**Screenshot inventory:** no screenshots available; deployed gallery and app pages were inaccessible to the page reader. No live visual comparison or victory claim. Next challenger: Dawaai's daily-dose timeline versus BloodNext's eligibility result, after PR #43 is owner-reviewed and a browser path is available.

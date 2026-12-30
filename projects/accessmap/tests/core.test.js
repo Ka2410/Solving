@@ -94,3 +94,8 @@ test("does not treat data-id as a real id target",()=>{
   const html='<html lang="en"><title>Page</title><h1>Page</h1><div data-id="field"></div><label for="field">Name</label>';
   assert.equal(finding(html,"ID reference targets").status,"review");
 });
+
+const {summarizeFindings}=require("../app.js");
+test("summarizes all passing checks",()=>assert.deepEqual(summarizeFindings([{status:"pass"},{status:"pass"}]),{total:2,passed:2,review:0}));
+test("summarizes mixed review and passing checks",()=>assert.deepEqual(summarizeFindings([{status:"pass"},{status:"review"},{status:"review"}]),{total:3,passed:1,review:2}));
+test("handles empty or non-array findings",()=>{assert.deepEqual(summarizeFindings([]),{total:0,passed:0,review:0});assert.deepEqual(summarizeFindings(null),{total:0,passed:0,review:0});});

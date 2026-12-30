@@ -38,3 +38,7 @@ Static checks cover a small subset of accessibility issues. Keyboard, screen-rea
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Results overview
+
+After each scan, AccessMap places a compact summary above the individual findings. It reports the number of checks passed and the number that need review; it is a workload summary, not a severity score or a WCAG conformance rating. The native progress element has an accessible label, and the same counts are visible as text.

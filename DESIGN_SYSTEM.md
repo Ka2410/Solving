@@ -48,3 +48,8 @@ Qafla's denomination grid now has two explicit row states: pending review uses a
 ## 2026-12-29 — Catalog count integrity
 
 The README's gallery shortcut must use the count derived from deployable project entry points, not a stale manually typed number. On this review, the complete recursive Git tree contained 127 `projects/*/index.html` routes and the nine README category totals summed to 127. The shared product UI design system is unchanged; this entry records a repository-wide catalog consistency rule rather than introducing visual tokens.
+
+
+## AccessMap results hierarchy (2026-12-30)
+
+Use a restrained summary strip before detailed findings when a scan produces multiple independent checks. Keep the total, passed count, and review count as visible text; pair the count with a native labelled `progress` element. Do not imply severity, safety, or conformance from a simple pass/review ratio. Reuse AccessMap's paper, ink, teal and orange tokens; collapse the summary to one column at the existing narrow breakpoint. Avoid introducing decorative imagery or motion for static analysis status.

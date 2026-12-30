@@ -134,3 +134,7 @@ Notable repository changes are recorded here. Individual project behavior and li
 
 - Corrected the gallery shortcut from 124 to 127 products. The complete recursive Git tree contained 127 deployable project index pages, and README category totals independently summed to 127.
 - No application code or product behavior changed.
+
+
+## 2026-12-30 — AccessMap scan summary
+- Added a concise passed/review count and labelled native progress bar above AccessMap findings. Counts remain visible without relying on color; no severity or WCAG score is implied. Added core tests for all-pass, mixed and empty summaries. No new dependencies, network calls, imagery or motion.

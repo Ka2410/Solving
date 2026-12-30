@@ -66,11 +66,17 @@ function inspectAccessibility(html){
   push(/<title(?=[\s/>])[^>]*>\s*[^<\s][\s\S]*?<\/title>/i.test(source),"Document title","Give the page a concise, descriptive document title.");
   return findings;
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={inspectAccessibility};
+function summarizeFindings(findings){const total=Array.isArray(findings)?findings.length:0;const passed=Array.isArray(findings)?findings.filter(item=>item&&item.status==="pass").length:0;return {total,passed,review:total-passed};}
+if(typeof module!=="undefined"&&module.exports)module.exports={inspectAccessibility,summarizeFindings};
 if(typeof document!=="undefined"){
   const $=id=>document.getElementById(id);
   function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-  function run(){const r=inspectAccessibility($("html").value);$("output").innerHTML=r.map(x=>'<article class="finding '+x.status+'"><strong>'+esc(x.title)+'</strong><p>'+esc(x.detail)+'</p></article>').join("");}
+  function run(){
+    const findings=inspectAccessibility($("html").value),summary=summarizeFindings(findings);
+    const state=summary.review?"needs-review":"clear";
+    const summaryMarkup='<section class="scan-summary '+state+'" aria-label="Scan summary"><div class="summary-copy"><span class="summary-kicker">SCAN SUMMARY</span><strong>'+summary.passed+' / '+summary.total+' checks passed</strong><span class="summary-detail">'+summary.review+' need review</span></div><progress max="'+Math.max(summary.total,1)+'" value="'+summary.passed+'" aria-label="Checks passed"></progress></section>';
+    $("output").innerHTML=summaryMarkup+findings.map(x=>'<article class="finding '+x.status+'"><strong>'+esc(x.title)+'</strong><p>'+esc(x.detail)+'</p></article>').join("");
+  }
   $("scan").addEventListener("click",run);
   $("sample").addEventListener("click",()=>{$("html").value='<html lang="en"><head><title>Example</title></head><h1>Page</h1><img src="x"><button><svg></svg></button><input id="email"><label for="email">Email</label><h3>Skipped</h3></html>';run();});
 }
