@@ -1,0 +1,81 @@
+:root {
+  --bg: #171429;
+  --card: #211d3a;
+  --ink: #ece9f7;
+  --muted: #a89fc7;
+  --accent: #8b7ff2;
+  --accent-soft: #2c2850;
+  --warn: #e0a458;
+  --line: #37315e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.7;
+  padding: 0 16px 48px;
+}
+.skip {
+  position: absolute;
+  right: 16px;
+  top: -48px;
+  background: var(--accent);
+  color: #171429;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: top 0.2s;
+}
+.skip:focus { top: 8px; }
+header { max-width: 680px; margin: 24px auto 0; }
+.brand { color: var(--accent); font-weight: 700; margin: 0; }
+h1 { font-size: 1.6rem; margin: 4px 0 8px; }
+.lede { color: var(--muted); margin: 0; }
+main { max-width: 680px; margin: 0 auto; display: grid; gap: 16px; }
+section, aside {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+aside.disclaimer { border-inline-start: 4px solid var(--warn); }
+h2 { font-size: 1.1rem; margin: 0 0 10px; }
+form { display: grid; gap: 6px; }
+.night-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 70px;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+}
+label { font-size: 0.9rem; color: var(--muted); }
+input {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #1a1731;
+  color: var(--ink);
+}
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #171429;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+}
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; }
+.big { font-size: 1.5rem; font-weight: 700; color: var(--accent); margin: 4px 0; }
+#details { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; color: var(--muted); }
+#plan-line { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 480px) {
+  h1 { font-size: 1.3rem; }
+  .night-row { grid-template-columns: 90px 1fr 60px; }
+}

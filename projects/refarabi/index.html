@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>مرجعي — توليد مراجع APA 7 للمصادر العربية</title>
+<meta name="description" content="أداة عربية محلية تولّد مراجع APA 7 من حقول مصدرك: كتاب، دورية، موقع، رسالة — مع تحليل صحيح للأسماء العربية واقتباس داخل النص، بلا حساب.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header>
+  <p class="brand">مرجعي</p>
+  <h1>مرجع APA صحيح من حقولك، بالاسم العربي المحلَّل صح</h1>
+  <p class="lede">اختر نوع المصدر واملأ الحقول، فتحصل على المرجع الجاهز واقتباس داخل النص (العائلة، السنة)، واختياريًا نسخة لاتينية من رومنتك الخاصة.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="form-h">
+    <h2 id="form-h">بيانات المصدر</h2>
+    <form id="form">
+      <label for="f-type">نوع المصدر</label>
+      <select id="f-type">
+        <option value="book">كتاب</option>
+        <option value="journal">مقال دورية</option>
+        <option value="web">صفحة موقع</option>
+      </select>
+      <label for="f-authors">المؤلفون (افصل بفاصلة، بالترتيب)</label>
+      <input id="f-authors" placeholder="أحمد محمد سالم، منى عبد العزيز" required>
+      <div class="grid2">
+        <div><label for="f-year">السنة</label><input id="f-year" placeholder="2024"></div>
+        <div><label for="f-pages">الصفحات (للدورية)</label><input id="f-pages" placeholder="115-130"></div>
+      </div>
+      <label for="f-title">العنوان</label>
+      <input id="f-title" required>
+      <div class="grid2">
+        <div><label for="f-src">الناشر / الدورية / الموقع</label><input id="f-src"></div>
+        <div><label for="f-vol">المجلد (دورية)</label><input id="f-vol"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="f-issue">العدد</label><input id="f-issue"></div>
+        <div><label for="f-edition">الطبعة (كتاب)</label><input id="f-edition"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="f-url">الرابط (للموقع/الدورية الإلكترونية)</label><input id="f-url" placeholder="https://…"></div>
+        <div><label for="f-access">تاريخ الروجع</label><input id="f-access" type="date"></div>
+      </div>
+      <fieldset>
+        <legend>نسخة لاتينية اختيارية (من رومنتك)</legend>
+        <div class="grid2">
+          <div><label for="f-fam-en">اسم العائلة اللاتيني</label><input id="f-fam-en" placeholder="Salem"></div>
+          <div><label for="f-given-en">الأسماء اللاتينية</label><input id="f-given-en" placeholder="Ahmad Muhammad"></div>
+        </div>
+        <label for="f-title-en">العنوان اللاتيني</label>
+        <input id="f-title-en">
+        <label for="f-src-en">الناشر/الدورية اللاتينية</label>
+        <input id="f-src-en">
+      </fieldset>
+      <button type="submit">ولّد المرجع</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="out-h" id="out-box" hidden>
+    <h2 id="out-h">النتيجة</h2>
+    <p class="out-label">قائمة المراجع</p>
+    <p id="out-ref" class="out" dir="auto"></p>
+    <p class="out-label">اقتباس داخل النص</p>
+    <p id="out-intext" class="out"></p>
+    <div id="out-latin-box" hidden>
+      <p class="out-label">النسخة اللاتينية (اختيارية)</p>
+      <p id="out-latin" class="out" dir="ltr"></p>
+    </div>
+    <div class="actions">
+      <button type="button" id="btn-copy" class="ghost">انسخ المرجع</button>
+    </div>
+    <p id="copy-done" class="hint" hidden>نُسخ.</p>
+  </section>
+
+  <aside class="disclaimer">
+    <h2>تنبيه مهم</h2>
+    <p>الأداة تنسّق ما تدخله وفق قواعد APA 7 كما تشرحها أدلة توثيق المصادر العربية؛ وهي ليست سلطة رسمية على APA، وفيها تعميمات مشروعة (اسم العائلة = آخر مقطع ما لم يكن مركّبًا بـ«عبد»). تحقق من دليل جامعتك: بعض الأدلة تُبقي الاسم الأول كاملًا بدل الأحرف الأولى. الرومنة تختلف بين أنظمة (ALA-LC وغيرها) — لذلك نسخةك اللاتينية من إدخالك أنت.</p>
+  </aside>
+</main>
+<footer><p>مرجعي — جزء من مختبر Solving مفتوح المصدر. رخصة MIT.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

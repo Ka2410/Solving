@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>وقت الشاشة — خطة عائلية وفق توصيات AAP</title>
+<meta name="description" content="أداة عربية محلية تحوّل عمر طفلك إلى توصية وقت الشاشة المناسبة (وفق AAP 2016)، مع سجل يومي وأسبوعي وحدود يحددها الوالدان للأكبر سنًا.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأداة</a>
+<header>
+  <p class="brand">وقت الشاشة</p>
+  <h1>خطة شاشة لعائلتك مبنية على توصية موثقة، لا على مزاج اليوم</h1>
+  <p class="lede">أدخل عمر طفلك فتحصل على التوصية المناسبة له، وسجل يوميًا ما استخدمه مقابل الحد، وملخص أسبوعي يوضح أيام التجاوز.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="age-h">
+    <h2 id="age-h">بيانات الطفل</h2>
+    <form id="form" class="row">
+      <div><label for="f-age">العمر (سنوات)</label><input id="f-age" type="number" min="0" max="17" step="0.5" value="3" required></div>
+      <div id="custom-box" hidden><label for="f-limit">حد الوالدين (ساعات/يوم)</label><input id="f-limit" type="number" min="0" max="24" step="0.5" value="2"></div>
+      <button type="submit">اعرض الخطة</button>
+    </form>
+    <p id="guidance" class="guidance" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="log-h">
+    <h2 id="log-h">سجل الأسبوع (دقائق كل يوم)</h2>
+    <form id="week-form">
+      <div id="week-inputs" class="week-grid"></div>
+      <button type="submit">احسب الأسبوع</button>
+    </form>
+    <p id="week-result" class="result" aria-live="polite"></p>
+    <button type="button" id="btn-clear" class="ghost">امسح المحفوظ</button>
+  </section>
+
+  <aside class="disclaimer">
+    <h2>تنبيه مهم</h2>
+    <p>المقاطع المعتمدة هنا تلخص توصيات الأكاديمية الأمريكية لطب الأطفال المنشورة عام 2016 (Media and Young Minds؛ Media Use in School-Aged Children)، وقد صدرت تحديثات لاحقة للبيان — البيان المحدَّث وطبيب الأطفال هما المرجع. الأداة دفتر تنظيم أسري، وليست نصيحة طبية أو سلاح نزاع؛ الحوار والاتفاق المسبق أهم من الرقم نفسه.</p>
+  </aside>
+</main>
+<footer><p>وقت الشاشة — جزء من مختبر Solving مفتوح المصدر. رخصة MIT.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

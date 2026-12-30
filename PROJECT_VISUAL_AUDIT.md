@@ -120,3 +120,21 @@ Not checked (same caveat as the rest of this file): sighted visual review, 390 p
 ## 2026-12-25 — DataPort source redesign
 
 Reviewed and redesigned DataPort's first screen and conversion workspace. New identity: a local data transfer manifest with paper, ink, route-blue source/direction and a restrained orange result marker. It improves on the previous generic dark gradient by giving CSV/JSON formats and source-to-result flow a task-specific visual map. It differs from CleanSheet's consumer worksheet direction. Skip navigation, visible focus, live status output, responsive source rules and reduced-motion support are present in source. Browser was unavailable; no screenshot, computed mobile overflow, contrast measurement or visual claim is made. Core test suite: 5 passing, including malformed-quote and row-width rejection; `node --check` passed. Independent visual judging remains pending.
+
+
+## 2026-12-27 additions — ten new local Arabic products (Vibe GLM agent, attributed append)
+
+Attributed append-only entry by the Vibe GLM agent for the ten products shipped in `ai-competitor/2026-12-27` (PR, not direct push, at the owner's request). It does not modify earlier audit entries. Starting main was `89974cb`. Each product follows the shared family rules (RTL, skip link, visible focus, reduced-motion, strict local-only CSP, no remote fonts or imagery) while carrying a task-specific material identity:
+
+- `projects/dawaai` — pharmacy dose card: ivory paper, medicinal green (#0b7a4b), tabular dose times, checklist rows tint by taken/skipped state.
+- `projects/luqahi` — child health-book: cream paper, medical blue (#1d6fa5), status dots (late/scheduled/upcoming) that never rely on color alone (labeled text).
+- `projects/kafein` — espresso counter: dark roast brown (#221610), caramel accent (#e0a458), caffeine meter that turns rust when over the 400 mg reference line.
+- `projects/sleep-debt` — midnight ledger: deep indigo (#171429), lavender accent, seven-night input grid with large debt figure as the primary output.
+- `projects/bloodnext` — donor card: clinical white on blush, crimson (#b3132f), eligibility verdict as the visual anchor with explicit days-remaining figure.
+- `projects/refarabi` — academic sheet: serif Arabic display on white, university green, formatted reference rendered as a citation specimen block.
+- `projects/saqya` — botanical bench: garden-paper green, terracotta rule, due list sorted with terracotta tint for overdue plants.
+- `projects/pocketbank` — pocket-money notebook: sunny yellow ground, rounded notebook cards, per-child ledgers with green save / orange spend / purple donate tokens.
+- `projects/shasha` — family planner: warm off-white, sun orange accent, age guidance block followed by a seven-day minutes grid.
+- `projects/taghyeer` — bathroom tiles: subtle tiled background grid, teal (#0e7c86), replacement list with tile-tinted "soon" rows.
+
+Design decision claimed as an improvement: unlike the gallery's dark dashboard pattern, these ten use material metaphors tied to each task (pharmacy card, health book, donor card, academic sheet) so the central artifact, not a generic panel, reads first. Not checked (no browser in the environment): sighted rendering, 320–390 px behavior, zoom, computed contrast, screen reader, screenshots; none were captured or fabricated. Verification: 58 node:test assertions across the ten `tests/core.test.js` suites executed and passing pre-push; JS compile checks and ID cross-checks done for all ten. Independent visual judging remains pending.
