@@ -196,3 +196,15 @@
 - Corrected only that stale README count and recorded the reconciliation in CHANGELOG. No contributor branch or open PR was modified; PRs #43, #41, #36, #34, #32 and #25 remain unmerged and excluded from the published count.
 - Validation: Git tree enumeration confirmed 130 matching paths. Full local repository tests and a new deployment run were not triggered by this documentation-only correction; existing main commit `ccf7b2a` has successful Quality run 52919002258 and Pages run 52919002370.
 - Next: perform the full catalog generation and URL/metadata audit in a local Node 22+ checkout before claiming the generated gallery count or changing any product pages.
+
+
+## 2026-12-31 — Qafla keyboard entry
+
+- Start-of-run main: `35c6767dd9518a58c7b00e0b107d370ad4950e50`; latest commit before this change reconciled the README gallery count to 130. Latest push workflows Quality #644 and Pages #230 both completed successfully on this SHA.
+- Source pages reviewed: generated gallery source, Qafla, AccessMap and ContrastLab. Live gallery, Qafla and AccessMap URLs were attempted but inaccessible to the page reader; no live screenshot or visual inspection is claimed.
+- Current visible contributor additions include PR #43 (Dawaai, Luqahi, Kafein, Sleep Debt, BloodNext, RefArabi, Saqya, PocketBank, Shasha, Taghyeer) and PR #41 (WashSigns, FridgeSafe, Khazzan, Jaraati, Sarrafi, Maktabi, Tarhal, Hawwilt, Daghatti, Tayarti). Both remain open and untouched. Other open competitor PRs #36, #34 and #32 remain contributor-owned and untouched. PR #49's project-specific social-preview metadata is already merged in commit `ccf7b2a`.
+- Found a concrete keyboard-navigation gap in Qafla: the top navigation came before the main workspace and no skip link existed. AccessMap and ContrastLab already had explicit skip paths.
+- Shipped an Arabic focus-revealed skip link, a focusable `main#main` destination and high-contrast focus-visible treatment. No product palette, denomination layout, calculation, report, SEO metadata or external dependency changed.
+- Added `projects/qafla/tests/accessibility.test.js` with three checks for skip-link/target pairing, visible focus treatment and preservation of reduced-motion behavior. Tests are awaiting the repository Quality workflow; no local Node execution is claimed.
+- Source checks: target exists and is programmatically focusable; hidden link is positioned outside the layout until focus; target outline and link outline are explicit; existing reduced-motion rule remains. Browser keyboard traversal, 320/390/1440px rendering, zoom, computed contrast, screen-reader, console and screenshots unavailable.
+- Next challenger: Qafla's report panel at 320px; do not redesign until rendered evidence is available.

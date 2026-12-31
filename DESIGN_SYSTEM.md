@@ -53,3 +53,8 @@ The README's gallery shortcut must use the count derived from deployable project
 ## AccessMap results hierarchy (2026-12-30)
 
 Use a restrained summary strip before detailed findings when a scan produces multiple independent checks. Keep the total, passed count, and review count as visible text; pair the count with a native labelled `progress` element. Do not imply severity, safety, or conformance from a simple pass/review ratio. Reuse AccessMap's paper, ink, teal and orange tokens; collapse the summary to one column at the existing narrow breakpoint. Avoid introducing decorative imagery or motion for static analysis status.
+
+
+## 2026-12-31 — Qafla keyboard entry
+
+Qafla keeps its deep forest, mint and warm cash-review palette, dense denomination grid and tabular EGP figures. A small Arabic skip link now appears only when keyboard-focused and jumps directly to the shift workspace. The target is programmatically focusable and receives a mint focus outline. This adds no layout space when idle, no images, no dependencies, no network calls and no new motion. The existing reduced-motion rule continues to disable smooth scrolling and transitions.

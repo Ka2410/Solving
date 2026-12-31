@@ -10,3 +10,8 @@
 .count-progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#b8c9bd;font-size:10px}
 .count-progress-head strong{color:var(--mint);font:750 11px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
 .count-progress progress{display:block;width:100%;height:9px;accent-color:#d5b77d}.count-progress[data-state="complete"] progress{accent-color:var(--mint)}.report-verdict.incomplete{border:1px solid #6b5735;background:#2a2419;color:#f0d8a6}
+
+/* Keyboard entry: reveal a direct route to the shift workspace without changing layout. */
+.skip-link{position:absolute;top:12px;inset-inline-start:-9999px;z-index:30;padding:10px 14px;border:2px solid var(--mint);border-radius:8px;background:#f2fff5;color:#102017;font-size:12px;font-weight:850;text-decoration:none;box-shadow:0 5px 18px #0005}
+.skip-link:focus-visible{inset-inline-start:14px;outline:3px solid #fff;outline-offset:3px}
+#main:focus{outline:3px solid var(--mint);outline-offset:6px}

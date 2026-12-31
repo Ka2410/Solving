@@ -153,3 +153,7 @@ Notable repository changes are recorded here. Individual project behavior and li
 ## 2026-12-31 — Catalog count reconciliation
 - Corrected the root README gallery shortcut from 127 to 130. A recursive, non-truncated tree at main `ccf7b2a89c627ea8e89be82d4ca9fbfe1a5e3b47` contained exactly 130 `projects/<slug>/index.html` pages, matching the README's 130 deployable-app statement.
 - This is a catalog accuracy fix only; it does not add projects or imply that open PR products are published.
+
+
+## 2026-12-31 — Qafla keyboard entry
+- Added a keyboard-only skip link to the shift workspace, a focusable main target, and visible focus treatment. Added three source-contract tests; no calculation or report behavior changed.

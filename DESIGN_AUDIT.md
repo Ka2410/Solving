@@ -159,3 +159,8 @@ Evidence: AccessMap previously placed every finding in one undifferentiated vert
 ## 2026-12-30 — Tarhal
 
 Selected the Arabic moving inventory workflow from PR #41. The blue label palette, crate artwork and printable inventory distinguish it from Waqt Mushtarak's timeline. Added backup validation, label printing and responsive table overflow. No independent visual ranking or browser screenshots were available.
+
+
+## 2026-12-31 — Qafla keyboard entry
+
+Reviewed the current Qafla source alongside AccessMap and ContrastLab. The deployed gallery and project URLs were attempted but were not accessible to the page reader, so this is a source-based review only. Qafla's header preceded the main workspace and the page had no skip link, while AccessMap and ContrastLab already expose direct skip paths. Shipped a localized Arabic skip link before the header, a focusable `main#main` target, and a high-contrast focus-visible treatment. The cash-counter palette, denomination grid, reports, calculations, and existing reduced-motion behavior are unchanged. Added three node:test checks for the link/target contract, visible keyboard focus, and retained reduced-motion override. No screenshot, browser traversal, viewport, zoom, computed contrast, screen-reader, or console result is claimed. Next challenger: Qafla's report panel at 320px, once a real browser preview is available.
