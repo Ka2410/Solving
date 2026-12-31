@@ -62,3 +62,11 @@ Run all project tests, build the gallery, parse sitemap XML, verify every listed
 - Intent: Arabic website project handoff checklist / محضر تسليم مشروع موقع.
 - The initial HTML includes a unique title, meta description, canonical URL, Open Graph metadata, Arabic H1, workflow explanation, privacy boundary and direct project UI. No external scripts, fonts or network connections are required.
 - Limitations: no Search Console access or indexing evidence was available; no ranking or indexing claim is made. Gallery build and CI remain the verification gate.
+
+
+## 2026-12-31 — Per-project social preview completeness
+
+- The gallery generator now emits project-specific Open Graph artwork and complete Twitter large-image metadata (title, description, image) using the repository-generated artwork for each slug. Existing author-supplied image tags are preserved rather than overwritten.
+- This improves share-preview completeness and gives each project a distinct visual identity. It does not imply a Google ranking benefit. SVG artwork support varies across social crawlers, so representative platform rendering and raster fallbacks remain to be checked.
+- Regression coverage verifies absolute image URL, card type, title and description in generated project HTML.
+- Search Console ownership, sitemap submission, indexing and performance remain unverified.
