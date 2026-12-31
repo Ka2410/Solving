@@ -148,3 +148,8 @@ Notable repository changes are recorded here. Individual project behavior and li
 ## 2026-12-30
 - Integrated Tarhal with printable labels and validated inventory backup/restore, based on PR #41. — AccessMap scan summary
 - Added a concise passed/review count and labelled native progress bar above AccessMap findings. Counts remain visible without relying on color; no severity or WCAG score is implied. Added core tests for all-pass, mixed and empty summaries. No new dependencies, network calls, imagery or motion.
+
+
+## 2026-12-31 — Catalog count reconciliation
+- Corrected the root README gallery shortcut from 127 to 130. A recursive, non-truncated tree at main `ccf7b2a89c627ea8e89be82d4ca9fbfe1a5e3b47` contained exactly 130 `projects/<slug>/index.html` pages, matching the README's 130 deployable-app statement.
+- This is a catalog accuracy fix only; it does not add projects or imply that open PR products are published.

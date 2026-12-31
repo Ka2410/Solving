@@ -189,3 +189,10 @@
 - Search guidance checked 2026-12-31: useful unique pages, crawlable links and descriptive snippets are core practices; structured metadata does not guarantee indexing or ranking. Sources: https://developers.google.com/search/docs/fundamentals/seo-starter-guide and https://developers.google.com/search/docs/essentials.
 - Validation and deployment are pending CI. Live visual inspection and social-platform preview rendering were unavailable. SVG preview acceptance varies by platform; raster fallback remains an open compatibility check.
 - Next: validate representative share previews with platform debuggers and inspect live responsive gallery behavior; avoid adding more projects until existing landing-page quality is audited for thin or generic content.
+
+
+## 2026-12-31 — Published catalog count reconciliation
+- Start-of-change main: `ccf7b2a89c627ea8e89be82d4ca9fbfe1a5e3b47`. Recursive Git tree was complete (`truncated=false`) and contained 130 project directories with `index.html` (130 deployable project pages). The root README still linked to “Browse all 127 products”, contradicting its 130-app statement and the actual deployable count.
+- Corrected only that stale README count and recorded the reconciliation in CHANGELOG. No contributor branch or open PR was modified; PRs #43, #41, #36, #34, #32 and #25 remain unmerged and excluded from the published count.
+- Validation: Git tree enumeration confirmed 130 matching paths. Full local repository tests and a new deployment run were not triggered by this documentation-only correction; existing main commit `ccf7b2a` has successful Quality run 52919002258 and Pages run 52919002370.
+- Next: perform the full catalog generation and URL/metadata audit in a local Node 22+ checkout before claiming the generated gallery count or changing any product pages.
