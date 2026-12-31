@@ -78,7 +78,11 @@ for (const dir of dirs) {
       `<meta property="og:title" content="${esc(title)}">`,
       `<meta property="og:description" content="${esc(description)}">`,
       `<meta property="og:url" content="${esc(canonical)}">`,
-      `<meta name="twitter:card" content="summary">`,
+      `<meta property="og:image" content="${esc(`${siteUrl}/assets/project-art/${encodeURIComponent(dir.name)}.svg`)}">`,
+      `<meta name="twitter:card" content="summary_large_image">`,
+      `<meta name="twitter:title" content="${esc(title)}">`,
+      `<meta name="twitter:description" content="${esc(description)}">`,
+      `<meta name="twitter:image" content="${esc(`${siteUrl}/assets/project-art/${encodeURIComponent(dir.name)}.svg`)}">`,
       `<script type="application/ld+json">${jsonForHtml(structuredData)}</script>`,
     ];
     for (const tag of headTags) {
@@ -86,7 +90,11 @@ for (const dir of dirs) {
       if (tag.startsWith("<meta property=\"og:title\"") && /<meta[^>]+property=["']og:title["']/i.test(appHtml)) continue;
       if (tag.startsWith("<meta property=\"og:description\"") && /<meta[^>]+property=["']og:description["']/i.test(appHtml)) continue;
       if (tag.startsWith("<meta property=\"og:url\"") && /<meta[^>]+property=["']og:url["']/i.test(appHtml)) continue;
+      if (tag.startsWith("<meta property=\"og:image\"") && /<meta[^>]+property=["']og:image["']/i.test(appHtml)) continue;
       if (tag.startsWith("<meta name=\"twitter:card\"") && /<meta[^>]+name=["']twitter:card["']/i.test(appHtml)) continue;
+      if (tag.startsWith("<meta name=\"twitter:title\"") && /<meta[^>]+name=["']twitter:title["']/i.test(appHtml)) continue;
+      if (tag.startsWith("<meta name=\"twitter:description\"") && /<meta[^>]+name=["']twitter:description["']/i.test(appHtml)) continue;
+      if (tag.startsWith("<meta name=\"twitter:image\"") && /<meta[^>]+name=["']twitter:image["']/i.test(appHtml)) continue;
       if (tag.startsWith("<script type=\"application/ld+json\"") && /<script[^>]+type=["']application\/ld\+json["']/i.test(appHtml)) continue;
       appHtml = appHtml.replace(/<\/head>/i, `  ${tag}\n</head>`);
     }

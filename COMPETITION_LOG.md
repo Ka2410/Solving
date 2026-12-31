@@ -178,3 +178,14 @@
 - Added tests for all-pass, mixed, and empty summary data. Existing reduced-motion and focus-visible rules remain unchanged. Browser viewport, zoom, keyboard, screen-reader, contrast and console checks were unavailable.
 - Competitor backlog: PRs #43 (Dawaai, BloodNext and eight others), #41, #44, #36, #34, #32 and #25 remain open; no contributor branch was modified. Dawaai and BloodNext have different task structures but share a compact panel pattern. No winner declared.
 - Next challenge: compare Dawaai's dose timeline and BloodNext's eligibility result at narrow widths after owner review and actual browser access.
+
+
+## 2026-12-31 — Project-specific social metadata
+
+- Start-of-run main: `782039e29f0764df42f36ef32d7cef252137623b`. Recent visible Dec 30 main commits added Tarhal's printable moving inventory/backup workflow, VCard Check's local contact preflight, Waqt and DataPort fixes, product artwork, and research/design documentation. Main Quality and Pages deployment both passed for this SHA.
+- Open contributor PRs #43, #41, #36, #34, #32 and #25 remain open and untouched. Their public descriptions show additional product batches; each still needs separate overlap and quality review.
+- The shared page builder already generated individual SVG artwork for every deployable project, but per-project HTML lacked project-specific `og:image` and Twitter title/description/image. Share previews were incomplete despite available artwork.
+- Improved the generator to attach each project's artwork as an absolute Open Graph/Twitter image, emit complete Twitter large-image metadata, and preserve existing author-supplied image metadata. Added build regression assertions.
+- Search guidance checked 2026-12-31: useful unique pages, crawlable links and descriptive snippets are core practices; structured metadata does not guarantee indexing or ranking. Sources: https://developers.google.com/search/docs/fundamentals/seo-starter-guide and https://developers.google.com/search/docs/essentials.
+- Validation and deployment are pending CI. Live visual inspection and social-platform preview rendering were unavailable. SVG preview acceptance varies by platform; raster fallback remains an open compatibility check.
+- Next: validate representative share previews with platform debuggers and inspect live responsive gallery behavior; avoid adding more projects until existing landing-page quality is audited for thin or generic content.
