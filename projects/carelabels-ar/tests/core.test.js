@@ -54,7 +54,7 @@ test("المدخلات الرديئة ترفض", () => {
   assert.throws(() => dryInstruction("xx"), /التجفيف/);
   assert.throws(() => ironInstruction(4), /نقاط/);
   assert.throws(() => dryCleanInstruction(""), /الجاف/);
-  assert.throws(() => careSummary({}), /واحد على الأقل/);
+  assert.throws(() => careSummary({}), /واحدًا على الأقل/);
   assert.throws(() => careSummary(null), /كائن/);
 });
 

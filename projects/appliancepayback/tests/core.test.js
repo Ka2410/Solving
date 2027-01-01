@@ -35,7 +35,7 @@ test("المدخلات الرديئة ترفض", () => {
   assert.throws(() => annualKwh("", 8), /القدرة/);
   assert.throws(() => annualCost(100, -1, 2), /التشغيل/);
   assert.throws(() => annualSavingsEgp(250, 150, 8, 0), /الكيلووات/);
-  assert.throws(() => paybackYears(-1, 100), /الفرق/);
+  assert.throws(() => paybackYears(-1, 100), /فرق السعر/);
   assert.throws(() => verdict(3, 0), /عتبة/);
 });
 

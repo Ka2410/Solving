@@ -43,7 +43,7 @@ test("المدخلات الرديئة ترفض", () => {
   assert.throws(() => requiredFinal(78, "", 40), /المستهدفة/);
   assert.throws(() => requiredFinal(78, 85, 0), /أكبر من صفر/);
   assert.throws(() => projectedFinal(78, 95, 101), /بين 0 و100/);
-  assert.throws(() => weightedTotal([]), /واحد على الأقل/);
+  assert.throws(() => weightedTotal([]), /واحدًا على الأقل/);
   assert.throws(() => weightedTotal([{ score: "", weight: 100 }]), /المكونات/);
 });
 
