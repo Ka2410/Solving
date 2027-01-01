@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="مولّد توقيع بريد إلكتروني عربي يعمل محليًا: كود HTML متوافق مع Outlook وGmail، بلا حساب وبلا تتبع وبلا خادم."><title>توقيعي | Solving</title><link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script></head>
+<body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header><a href="../../">Solving / مختبر الأدوات</a><span>أداة محلية · هوية مهنية</span></header>
+<main id="main">
+<section class="intro"><div><p class="eyebrow">توقيع بريد / بطاقة عمل</p><h1>توقيعي</h1><p>ابنِ توقيع بريد إلكتروني عربي جاهزًا للصق في Gmail وOutlook. كل شيء يُولّد في متصفحك: اسمك ورقمك لا يغادران الصفحة، ولا بكسلات تتبع في الكود الناتج.</p></div></section>
+<section class="panel"><h2>١ · بياناتك</h2>
+<div class="grid">
+<div><label for="name">الاسم *</label><input id="name" type="text" maxlength="60"></div>
+<div><label for="title">المسمى الوظيفي</label><input id="title" type="text" maxlength="60"></div>
+<div><label for="company">الشركة أو الجهة</label><input id="company" type="text" maxlength="60"></div>
+<div><label for="email">البريد الإلكتروني</label><input id="email" type="email" maxlength="80" dir="ltr"></div>
+<div><label for="phone">الهاتف</label><input id="phone" type="tel" maxlength="20" dir="ltr"></div>
+<div><label for="site">الموقع (يبدأ بـ https://)</label><input id="site" type="url" maxlength="100" dir="ltr"></div>
+<div><label for="accent">اللون</label><select id="accent"></select></div>
+<div><label for="dir">اتجاه التوقيع</label><select id="dir"><option value="rtl">من اليمين</option><option value="ltr">من اليسار</option></select></div>
+</div>
+<div style="margin-top:.8rem;"><label for="tagline">عبارة أسفل التوقيع (اختياري)</label><input id="tagline" type="text" maxlength="120"></div>
+<div class="actions"><button id="copyHtml" type="button">انسخ كود HTML</button><button id="copyText" class="secondary" type="button">انسخ النص البسيط</button></div>
+<p id="error" role="alert"></p><p id="status" role="status" aria-live="polite"></p></section>
+<section class="panel"><h2>٢ · المعاينة الحية</h2><div id="preview" class="preview" aria-live="polite"></div></section>
+<section class="panel"><h2>٣ · الكود الناتج</h2>
+<label for="code">HTML الجاهز للصق</label><textarea id="code" rows="6" readonly dir="ltr"></textarea>
+<label for="textout">نسخة نصية بديلة</label><textarea id="textout" rows="3" readonly></textarea>
+<p class="note">الكود يستخدم جداول HTML وأنماطًا مدمجة لأنه أكثر توافقًا مع محرك عرض Outlook. القيم تُدرج مهرّبة لمنع أي كود خارجي، وروابط الموقع تُقبل بصيغة http/https فقط.</p></section>
+</main>
+<footer>يعمل المولّد داخل متصفحك بالكامل: لا حساب، لا خادم، ولا أي طلب شبكة، والتوقيع الناتج خالٍ من أي عناصر تتبع.</footer></body></html>
