@@ -5,7 +5,7 @@ export const categoryGroups = {
     "launchcheck", "opsrunbook", "queryguard", "raqamcheck", "regexsafe", "restoreproof",
     "schemasentry", "sirrqawi", "tokenlens", "trustcheck", "zipsharecheck",
   ],
-  "Everyday life": ["basketlog", "tarhal", "waqt-mushtarak"],
+  "Everyday life": ["awraqi", "nawba", "wasfa", "basketlog", "tarhal", "waqt-mushtarak"],
   "Files & information": [
     "arabic-rescue", "basma-exif", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport",
     "json-lens", "policydiff", "printcount", "receiptvault-lite", "smsqisma", "stamp-my-copy",
@@ -19,18 +19,16 @@ export const categoryGroups = {
   "Money & work": [
     "bankstep", "billsplit", "buildingfund", "chequebook", "claimflow", "contract-check",
     "debtplan-ar", "exit-rights", "extra-hour", "gameya", "goldscale", "iou-receipt",
-    "latepay", "leave-ledger", "lendkeep", "mokafa-eg", "mortgage-eg", "old-rent",
+    "latepay", "leave-ledger", "lendkeep", "mizan-offers", "mokafa-eg", "mortgage-eg", "old-rent",
     "paycheck-eg", "real-installment", "rentview", "sa3a", "savingcert", "shiftlog",
     "true-rate", "tasleem", "zakat",
   ],
   "Small business": [
     "carkeep", "cashrecon", "dishcost", "fixdesk", "hagm-weight", "hassalty", "jobpipe",
-    "packvalue", "print3d-cost", "qafla", "quotekit", "reorder-ar", "shoppilot", "shelfprice",
-  ],
+    "packvalue", "print3d-cost", "qafla", "quotekit", "reorder-ar", "shoppilot", "shelfprice", "tawqie"],
   "Study & planning": [
-    "arabic-plurals", "bitaqati", "cv-match", "dawri", "examtime", "finalneed", "ghiyab", "hafla",
-    "jadwali", "khutba", "maqadi", "momayaz", "revision-plan", "shanta",
-  ],
+    "arabic-plurals", "bitaqati", "cv-match", "darajati", "dawri", "examtime", "finalneed", "ghiyab", "hafla",
+    "hodour", "jadwali", "khatma", "khutba", "majmoo3at", "maqadi", "momayaz", "revision-plan", "shanta", "waraqa"],
   "Travel & public services": [
     "accidentpack", "commute-eg", "date-label-guide", "datebridge", "gemvisit", "holidays-eg",
     "networktrail", "passport-eg", "qibla-ar", "schengen-ar", "train-eg", "umrah-fund", "usedcarcheck",

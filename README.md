@@ -4,7 +4,7 @@
   <img src="assets/solving-social.svg" alt="Solving: an open-source product studio for researching real problems and building useful software together" width="100%">
 </p>
 
-<p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 130 deployable web apps, a daily product challenge, and evidence before hype.</p>
+<p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 140 deployable web apps, a daily product challenge, and evidence before hype.</p>
 
 <p align="center">
   <a href="https://ka2410.github.io/Solving/"><strong>Explore the live product gallery ↗</strong></a> &nbsp;·&nbsp;
@@ -63,7 +63,7 @@ Every one of the 130 deployable projects is listed below with an illustration, a
 <td width="50%"></td></tr>
 </table>
 
-### Everyday life · 3
+### Everyday life · 6
 
 <p>Practical help with recurring household tasks.</p>
 
@@ -71,7 +71,9 @@ Every one of the 130 deployable projects is listed below with an illustration, a
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/basketlog/"><img src="https://ka2410.github.io/Solving/assets/project-art/basketlog.svg" alt="Illustration for سلة الشهر BasketLog — تتبع أسعار سلة بقالتك الثابتة" width="100%"></a><h3><a href="projects/basketlog/">سلة الشهر BasketLog — تتبع أسعار سلة بقالتك الثابتة</a></h3><p>سلة الشهر أداة عربية تعمل في المتصفح: حدد سلة بقالتك الثابتة (زيت، أرز، سكر…)، وسجّل سعر كل صنف من كل محل بتاريخه، وتابع تغيّر سعر كل صنف بين أول تسجيل وآخر تسجيل، وأرخص محل لكل صنف، وتغيّر السلة ككل بنسبة مئوية.</p><p><a href="https://ka2410.github.io/Solving/projects/basketlog/">Open live app ↗</a> · <a href="projects/basketlog/">Source and details</a></p></td>
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/tarhal/"><img src="https://ka2410.github.io/Solving/assets/project-art/tarhal.svg" alt="Illustration for ترحال — Tarhal" width="100%"></a><h3><a href="projects/tarhal/">ترحال — Tarhal</a></h3><p>رقّم صناديق الانتقال حسب الغرفة، وسجّل محتوياتها وحالة تفريغها، واطبع قائمة الجرد أو ملصقات الصناديق. نزّل نسخة JSON لاستعادتها لاحقًا.</p><p><a href="https://ka2410.github.io/Solving/projects/tarhal/">Open live app ↗</a> · <a href="projects/tarhal/">Source and details</a></p></td></tr>
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/"><img src="https://ka2410.github.io/Solving/assets/project-art/waqt-mushtarak.svg" alt="Illustration for وقت مشترك — Waqt Mushtarak" width="100%"></a><h3><a href="projects/waqt-mushtarak/">وقت مشترك — Waqt Mushtarak</a></h3><p>أداة عربية محلية تجمع فترات التفرغ لعدة أشخاص بتوقيتات مختلفة، وتعرض التقاطع الذي يكفي لمدة الاجتماع، مع تنزيل أول موعد في كل فترة كملف تقويم.</p><p><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/">Open live app ↗</a> · <a href="projects/waqt-mushtarak/">Source and details</a></p></td>
-<td width="50%"></td></tr>
+<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/awraqi/"><img src="https://ka2410.github.io/Solving/assets/project-art/awraqi.svg" alt="Illustration for أوراقي (Awraqi)" width="100%"></a><h3><a href="projects/awraqi/">أوراقي (Awraqi)</a></h3><p>تتبّع انتهاء وثائق العائلة (جوازات وهويات ورخص) بحالات منتهي/قريب/سارٍ ومدى إنذار لكل نوع، مع فرز وتصدير واستيراد JSON — محليًا وبدون إرسال بيانات.</p><p><a href="https://ka2410.github.io/Solving/projects/awraqi/">Open live app ↗</a> · <a href="projects/awraqi/">Source and details</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/nawba/"><img src="https://ka2410.github.io/Solving/assets/project-art/nawba.svg" alt="Illustration for نوبة (Nawba)" width="100%"></a><h3><a href="projects/nawba/">نوبة (Nawba)</a></h3><p>نوبة أعمال منزلية عادلة: دوران حتمي بين أفراد البيت على أسابيع قابلة للطباعة، بضمان عدالة لا يختلف فيها عبء شخصين بأكثر من مهمة واحدة.</p><p><a href="https://ka2410.github.io/Solving/projects/nawba/">Open live app ↗</a> · <a href="projects/nawba/">Source and details</a></p></td>
+<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/wasfa/"><img src="https://ka2410.github.io/Solving/assets/project-art/wasfa.svg" alt="Illustration for وصفة (Wasfa)" width="100%"></a><h3><a href="projects/wasfa/">وصفة (Wasfa)</a></h3><p>كبّر مقادير أي وصفة حسب عدد الحصص: يفهم «٣ أكواب دقيق» بالأرقام العربية والهندية، ويعرض كسورًا مقروءة وتحويلات مليلتر وتقريبًا للبيض وملاحظات توابل.</p><p><a href="https://ka2410.github.io/Solving/projects/wasfa/">Open live app ↗</a> · <a href="projects/wasfa/">Source and details</a></p></td></tr>
 </table>
 
 ### Files & information · 20
@@ -128,7 +130,7 @@ Every one of the 130 deployable projects is listed below with an illustration, a
 <td width="50%"></td></tr>
 </table>
 
-### Money & work · 27
+### Money & work · 28
 
 <p>Make routine financial and work tasks easier to follow.</p>
 
@@ -160,10 +162,10 @@ Every one of the 130 deployable projects is listed below with an illustration, a
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/tasleem/"><img src="https://ka2410.github.io/Solving/assets/project-art/tasleem.svg" alt="Illustration for تسليم (Tasleem)" width="100%"></a><h3><a href="projects/tasleem/">تسليم (Tasleem)</a></h3><p>محضر تسليم عملي لمطوري الويب والمستقلين: راجع النطاق، الملفات، ملكية الحسابات، التشغيل، الدعم، والعناصر المفتوحة. علّم ما تم، ثم صدّر تقرير Markdown قابلًا للمشاركة.</p><p><a href="https://ka2410.github.io/Solving/projects/tasleem/">Open live app ↗</a> · <a href="projects/tasleem/">Source and details</a></p></td>
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/true-rate/"><img src="https://ka2410.github.io/Solving/assets/project-art/true-rate.svg" alt="Illustration for ساعتك كم؟ (True Rate)" width="100%"></a><h3><a href="projects/true-rate/">ساعتك كم؟ (True Rate)</a></h3><p>حاسبة الأجر الفعلي للمستقل: تدخل أتعاب المشروع، الساعات القابلة للفوترة، والساعات المخفية (اجتماعات، مراسلات، مراجعات، إدارة)، ومصروفاتك ودخلك المستهدف وأيام عملك؛ فتحسب الأجر الفعلي لكل ساعة حقيقية، وأرضيتك الدنيا، والف</p><p><a href="https://ka2410.github.io/Solving/projects/true-rate/">Open live app ↗</a> · <a href="projects/true-rate/">Source and details</a></p></td></tr>
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/zakat/"><img src="https://ka2410.github.io/Solving/assets/project-art/zakat.svg" alt="Illustration for زكاتي Zakat — حاسبة زكاة المال والنصاب" width="100%"></a><h3><a href="projects/zakat/">زكاتي Zakat — حاسبة زكاة المال والنصاب</a></h3><p>افتح زكاتي مباشرة</p><p><a href="https://ka2410.github.io/Solving/projects/zakat/">Open live app ↗</a> · <a href="projects/zakat/">Source and details</a></p></td>
-<td width="50%"></td></tr>
+<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/mizan-offers/"><img src="https://ka2410.github.io/Solving/assets/project-art/mizan-offers.svg" alt="Illustration for ميزان العروض (Mizan Offers)" width="100%"></a><h3><a href="projects/mizan-offers/">ميزان العروض (Mizan Offers)</a></h3><p>قارن عرضي عمل بالقيمة الشهرية الفعلية: الصافي والبدلات والمزايا والمواصلات ونصيب المكافأة، مع تفصيل لكل عرض وفارق رقمي ونسبة وقراءة صريحة للتعادل.</p><p><a href="https://ka2410.github.io/Solving/projects/mizan-offers/">Open live app ↗</a> · <a href="projects/mizan-offers/">Source and details</a></p></td></tr>
 </table>
 
-### Small business · 14
+### Small business · 15
 
 <p>Straightforward tools for shops and independent work.</p>
 
@@ -182,9 +184,11 @@ Every one of the 130 deployable projects is listed below with an illustration, a
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/reorder-ar/"><img src="https://ka2410.github.io/Solving/assets/project-art/reorder-ar.svg" alt="Illustration for نقطة الطلب (Reorder AR)" width="100%"></a><h3><a href="projects/reorder-ar/">نقطة الطلب (Reorder AR)</a></h3><p>متى تعيد طلب الصنف؟ احسب نقطة إعادة الطلب (ROP) ومخزون الأمان بطريقتين — المتوسط-الأقصى البسيطة، ومستوى الخدمة z الأدق — محليًا وبدون نظام جرد كامل.</p><p><a href="https://ka2410.github.io/Solving/projects/reorder-ar/">Open live app ↗</a> · <a href="projects/reorder-ar/">Source and details</a></p></td></tr>
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/shelfprice/"><img src="https://ka2410.github.io/Solving/assets/project-art/shelfprice.svg" alt="Illustration for سعر على الرف ShelfPrice — بطاقات أسعار عربية جاهزة للطباعة" width="100%"></a><h3><a href="projects/shelfprice/">سعر على الرف ShelfPrice — بطاقات أسعار عربية جاهزة للطباعة</a></h3><p>أداة عربية للمحلات الصغيرة: أدخل المنتجات والأسعار مرة واحدة، واحصل على بطاقات أسعار نظيفة لمقاسات الرف الشائعة، مع حساب سعر الكيلو أو اللتر أو القطعة من حجم العبوة، وقائمة أسعار نصية جاهزة للمشاركة. تعمل داخل المتصفح با</p><p><a href="https://ka2410.github.io/Solving/projects/shelfprice/">Open live app ↗</a> · <a href="projects/shelfprice/">Source and details</a></p></td>
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/shoppilot/"><img src="https://ka2410.github.io/Solving/assets/project-art/shoppilot.svg" alt="Illustration for ShopPilot" width="100%"></a><h3><a href="projects/shoppilot/">ShopPilot</a></h3><p>Local-first inventory MVP. Add products with SKU, quantity, cost, price and low-stock threshold. Record sales, update stock and export CSV.</p><p><a href="https://ka2410.github.io/Solving/projects/shoppilot/">Open live app ↗</a> · <a href="projects/shoppilot/">Source and details</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/tawqie/"><img src="https://ka2410.github.io/Solving/assets/project-art/tawqie.svg" alt="Illustration for توقيعي (Tawqie)" width="100%"></a><h3><a href="projects/tawqie/">توقيعي (Tawqie)</a></h3><p>مولّد توقيع بريد عربي جاهز للصق في Outlook وغيره: جدول HTML متوافق ونسخة نصية، بتهريب HTML صارم وتحقق من البريد والهاتف — بلا تسجيل ولا إرسال بيانات.</p><p><a href="https://ka2410.github.io/Solving/projects/tawqie/">Open live app ↗</a> · <a href="projects/tawqie/">Source and details</a></p></td>
+<td width="50%"></td></tr>
 </table>
 
-### Study & planning · 14
+### Study & planning · 19
 
 <p>Plan learning, teaching, and personal schedules.</p>
 
@@ -203,6 +207,12 @@ Every one of the 130 deployable projects is listed below with an illustration, a
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/momayaz/"><img src="https://ka2410.github.io/Solving/assets/project-art/momayaz.svg" alt="Illustration for مُميَّز (Momayaz)" width="100%"></a><h3><a href="projects/momayaz/">مُميَّز (Momayaz)</a></h3><p>افهم بنيتى الرقم القومي المصري: تاريخ الميلاد، محافظة الميلاد، والنوع — محليًا في متصفحك ودون إرسال أي بيانات.</p><p><a href="https://ka2410.github.io/Solving/projects/momayaz/">Open live app ↗</a> · <a href="projects/momayaz/">Source and details</a></p></td></tr>
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/revision-plan/"><img src="https://ka2410.github.io/Solving/assets/project-art/revision-plan.svg" alt="Illustration for خطة مراجعة Revision Plan — جدول مذاكرة موزعة قبل الامتحان" width="100%"></a><h3><a href="projects/revision-plan/">خطة مراجعة Revision Plan — جدول مذاكرة موزعة قبل الامتحان</a></h3><p>خطة مراجعة أداة عربية محلية للطلبة: أدخل موادك وعدد دروسها وتاريخ الامتحان ودقائق مذاكرتك اليومية، واحصل على جدول يومي يوزع الدروس الأولى بتناوب بين المواد، ثم يعيد مراجعة كل درس على فترات متباعدة (بعد يومين ثم بعد أسبوع</p><p><a href="https://ka2410.github.io/Solving/projects/revision-plan/">Open live app ↗</a> · <a href="projects/revision-plan/">Source and details</a></p></td>
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/shanta/"><img src="https://ka2410.github.io/Solving/assets/project-art/shanta.svg" alt="Illustration for شَنطة (Shanta)" width="100%"></a><h3><a href="projects/shanta/">شَنطة (Shanta)</a></h3><p>هل حقيبة مدرسة طفلك أثقل من الحد الموصى به؟ أدخل وزن الطفل ووزن الحقيبة فتحصل على النسبة من وزن الجسم والحد الموصى به بالكيلوجرام وحكم واضح.</p><p><a href="https://ka2410.github.io/Solving/projects/shanta/">Open live app ↗</a> · <a href="projects/shanta/">Source and details</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/darajati/"><img src="https://ka2410.github.io/Solving/assets/project-art/darajati.svg" alt="Illustration for درجاتي (Darajati)" width="100%"></a><h3><a href="projects/darajati/">درجاتي (Darajati)</a></h3><p>أدخل بنود تقييمك بأوزانها وهدفك فتحصل على المعدل الحالي، والدرجة المطلوبة في النهائي بمعادلة معكوسة، ومؤشرات مضمون/ممكن/مستحيل وإسقاطات.</p><p><a href="https://ka2410.github.io/Solving/projects/darajati/">Open live app ↗</a> · <a href="projects/darajati/">Source and details</a></p></td>
+<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/hodour/"><img src="https://ka2410.github.io/Solving/assets/project-art/hodour.svg" alt="Illustration for حضور (Hodour)" width="100%"></a><h3><a href="projects/hodour/">حضور (Hodour)</a></h3><p>سجل حضور شهري قابل للطباعة: شبكة الشهر على أيام محددة، قائمة حتى 60 طالبًا، علامات خمس حالات، وإجماليات لكل طالب ولكل يوم.</p><p><a href="https://ka2410.github.io/Solving/projects/hodour/">Open live app ↗</a> · <a href="projects/hodour/">Source and details</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/khatma/"><img src="https://ka2410.github.io/Solving/assets/project-art/khatma.svg" alt="Illustration for ختمة (Khatma)" width="100%"></a><h3><a href="projects/khatma/">ختمة (Khatma)</a></h3><p>خطة ختم قرآن موزعة على أيام الأسبوع التي تختارها، مع خطة تعويض واضحة عند التأخير — بلا حدود أجزاء تقريبية وبدون أي إرسال بيانات.</p><p><a href="https://ka2410.github.io/Solving/projects/khatma/">Open live app ↗</a> · <a href="projects/khatma/">Source and details</a></p></td>
+<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/majmoo3at/"><img src="https://ka2410.github.io/Solving/assets/project-art/majmoo3at.svg" alt="Illustration for مجموعاتي (Majmoo3at)" width="100%"></a><h3><a href="projects/majmoo3at/">مجموعاتي (Majmoo3at)</a></h3><p>قسّم الطلاب مجموعات متوازنة بعدد المجموعات أو حجمها، مع قائد بعلامة * وسطر قوائم جاهز للنسخ، وببذرة تعيد نفس التقسيم تمامًا.</p><p><a href="https://ka2410.github.io/Solving/projects/majmoo3at/">Open live app ↗</a> · <a href="projects/majmoo3at/">Source and details</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/waraqa/"><img src="https://ka2410.github.io/Solving/assets/project-art/waraqa.svg" alt="Illustration for ورقة (Waraqa)" width="100%"></a><h3><a href="projects/waraqa/">ورقة (Waraqa)</a></h3><p>مولّد أوراق عمل «وصِل»: أدخل أزواج مصطلح|تعريف فتحصل على حتى 4 نسخ مبعثرة ببذرة ثابتة ومفتاح تصحيح لكل نسخة، جاهزة للطباعة.</p><p><a href="https://ka2410.github.io/Solving/projects/waraqa/">Open live app ↗</a> · <a href="projects/waraqa/">Source and details</a></p></td>
+<td width="50%"></td></tr>
 </table>
 
 ### Travel & public services · 13
