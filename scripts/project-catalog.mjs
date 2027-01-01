@@ -7,7 +7,7 @@ export const categoryGroups = {
   ],
   "Everyday life": ["basketlog", "lamma", "tarhal", "waqt-mushtarak"],
   "Files & information": [
-    "arabic-rescue", "basma-exif", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport",
+    "arabic-rescue", "basma-exif", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport", "filename-check",
     "json-lens", "policydiff", "printcount", "receiptvault-lite", "smsqisma", "stamp-my-copy",
     "subsync", "subwatch", "tableforge", "tanqih", "textdiff", "timemark", "vcard-check",
   ],
@@ -29,7 +29,7 @@ export const categoryGroups = {
   ],
   "Study & planning": [
     "arabic-plurals", "bitaqati", "cv-match", "dawri", "examtime", "finalneed", "ghiyab", "hafla",
-    "jadwali", "khutba", "maqadi", "momayaz", "revision-plan", "shanta",
+    "jadwali", "khutba", "maqadi", "momayaz", "revision-plan", "shanta", "week-compare",
   ],
   "Travel & public services": [
     "accidentpack", "commute-eg", "date-label-guide", "datebridge", "gemvisit", "holidays-eg",
