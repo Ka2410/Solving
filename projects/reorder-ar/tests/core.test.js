@@ -62,6 +62,10 @@ test("الحقول الفارغة لا تتحول إلى صفر", () => {
   assert.throws(() => safetyAvgMax({ avgDaily: "", avgLead: 1, maxDaily: 2, maxLead: 2 }));
 });
 
+test("يرفض تجاوز النطاق العددي", () => {
+  assert.throws(() => safetyAvgMax({ avgDaily: 1e200, avgLead: 1, maxDaily: 1e200, maxLead: 1e200 }));
+});
+
 test("قيمة z الفارغة ليست مستوى خدمة صفريًا", () => {
   assert.throws(() => safetyServiceLevel({avgDaily:1,leadDays:1,sigmaDaily:1,sigmaLead:1,z:""}));
 });

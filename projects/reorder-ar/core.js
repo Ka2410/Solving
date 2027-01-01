@@ -16,6 +16,7 @@ export function safetyAvgMax({ avgDaily, avgLead, maxDaily, maxLead }) {
   const dmax = positive(maxDaily, "أقصى طلب يومي");
   const lmax = positive(maxLead, "أقصى مدة توريد");
   const safety = Math.max(0, dmax * lmax - d * l);
+  if (!Number.isFinite(safety) || !Number.isFinite((d * l + safety) * 100)) throw new RangeError("القيم كبيرة جدًا للحساب.");
   return { safety: Math.round(safety * 100) / 100, rop: Math.round((d * l + safety) * 100) / 100 };
 }
 
@@ -27,6 +28,7 @@ export function safetyServiceLevel({ avgDaily, leadDays, sigmaDaily, sigmaLead, 
   z = positive(z, "قيمة z");
   if (!(z >= 0 && z <= 4)) throw new RangeError("قيمة z بين 0 و4 (1.65 ≈ 95%، 2.33 ≈ 99%).");
   const safety = z * Math.sqrt(L * sd * sd + d * d * sl * sl);
+  if (!Number.isFinite(safety) || !Number.isFinite((d * L + safety) * 100)) throw new RangeError("القيم كبيرة جدًا للحساب.");
   return { safety: Math.round(safety * 100) / 100, rop: Math.round((d * L + safety) * 100) / 100 };
 }
 
