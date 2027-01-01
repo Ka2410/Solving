@@ -32,7 +32,7 @@ export const categoryGroups = {
     "carkeep", "cashrecon", "dishcost", "fixdesk", "hagm-weight", "hassalty", "jobpipe",
     "packvalue", "print3d-cost", "qafla", "quotekit", "reorder-ar", "shoppilot", "shelfprice",
   ],
-  "Study & planning": [
+  "Study & planning": ["majmoo3at",
     "arabic-plurals", "bitaqati", "cv-match", "dawri", "examtime", "finalneed", "ghiyab", "hafla",
     "jadwali", "khutba", "maqadi", "momayaz", "revision-plan", "shanta", "week-compare",
     "repeat-clock", "interval-board", "org-tree-review", "listening-time"
