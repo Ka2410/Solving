@@ -5,7 +5,7 @@ export const categoryGroups = {
     "launchcheck", "opsrunbook", "queryguard", "raqamcheck", "regexsafe", "restoreproof",
     "schemasentry", "sirrqawi", "tokenlens", "trustcheck", "zipsharecheck",
   ],
-  "Everyday life": ["basketlog"],
+  "Everyday life": ["baqati", "kobgram", "naom", "shabakati", "basketlog"],
   "Files & information": [
     "arabic-rescue", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport",
     "json-lens", "policydiff", "printcount", "receiptvault-lite", "smsqisma", "stamp-my-copy",
@@ -23,7 +23,7 @@ export const categoryGroups = {
     "paycheck-eg", "real-installment", "rentview", "sa3a", "savingcert", "shiftlog",
     "true-rate", "zakat",
   ],
-  "Small business": [
+  "Small business": ["qaa",
     "carkeep", "cashrecon", "dishcost", "fixdesk", "hagm-weight", "hassalty", "jobpipe",
     "packvalue", "print3d-cost", "qafla", "quotekit", "reorder-ar", "shoppilot", "shelfprice",
   ],
@@ -31,7 +31,7 @@ export const categoryGroups = {
     "arabic-plurals", "cv-match", "dawri", "examtime", "finalneed", "ghiyab", "hafla",
     "jadwali", "khutba", "momayaz", "revision-plan", "shanta",
   ],
-  "Travel & public services": [
+  "Travel & public services": ["safarfee",
     "accidentpack", "commute-eg", "date-label-guide", "datebridge", "gemvisit", "holidays-eg",
     "networktrail", "passport-eg", "qibla-ar", "schengen-ar", "train-eg", "umrah-fund", "usedcarcheck",
   ],
