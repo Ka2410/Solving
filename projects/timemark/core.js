@@ -13,6 +13,15 @@ export function parseTimestamp(input) {
     if (Number.isNaN(d.getTime())) throw new RangeError("الطابع الزمني خارج النطاق المدعوم.");
     return d;
   }
+  const m = /^(\d{4}-\d{2}-\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2}))?$/.exec(s);
+  if (!m) throw new RangeError("تعذر تحليل التاريخ. استخدم ISO مع إزاحة زمنية أو Z.");
+  const calendar = new Date(m[1] + "T00:00:00Z");
+  if (!Number.isFinite(calendar.getTime()) || calendar.toISOString().slice(0,10) !== m[1] ||
+      +(m[2] || 0) > 23 || +(m[3] || 0) > 59 || +(m[4] || 0) > 59) throw new RangeError("تعذر تحليل تاريخ غير صالح.");
+  if (m[5] && m[5] !== "Z") {
+    const h = +m[5].slice(1,3), min = +m[5].slice(4);
+    if (h > 14 || min > 59 || (h === 14 && min !== 0) || m[5] === "-00:00") throw new RangeError("تعذر تحليل الإزاحة الزمنية.");
+  }
   const d = new Date(s);
   if (Number.isNaN(d.getTime())) throw new RangeError("تعذر تحليل المدخل — استخدم طابع Unix أو تاريخ ISO 8601 مثل 2026-12-17T10:00:00Z.");
   return d;
