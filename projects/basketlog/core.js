@@ -33,14 +33,16 @@ export function addItem(basket, name, unit = "") {
 }
 
 export function recordPrice(log, itemId, { date, shop, price }) {
-  if (!log.entries) log.entries = [];
-  if (!Number.isInteger(itemId)) throw new TypeError("Item id must be an integer.");
+  if (!Number.isInteger(itemId) || itemId < 1) throw new TypeError("Item id must be an integer.");
   const iso = normalizeDigits(date).trim();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) throw new TypeError("Date must use the YYYY-MM-DD form.");
+  const dateValue = new Date(iso + "T00:00:00Z");
+  if (!Number.isFinite(dateValue.getTime()) || dateValue.toISOString().slice(0, 10) !== iso) throw new RangeError("Date is not a valid calendar day.");
   const shopName = String(shop ?? "").trim();
   if (!shopName) throw new TypeError("Shop must not be empty.");
   const pricePiastres = parsePrice(price, "Price");
   const entry = { itemId, date: iso, shop: shopName, pricePiastres };
+  if (!log.entries) log.entries = [];
   log.entries.push(entry);
   return entry;
 }
