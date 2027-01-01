@@ -82,10 +82,11 @@ export function ageBetween(birthIso, onIso) {
   const [by, bm, bd] = b.split("-").map(Number);
   const [oy, om, od] = o.split("-").map(Number);
   let years = oy - by, months = om - bm, days = od - bd;
-  if (days < 0) {
-    const prevMonthDays = new Date(Date.UTC(oy, om - 1, 0, 12)).getUTCDate();
-    days += prevMonthDays;
+  let borrowMonth = om - 1;
+  while (days < 0) {
+    days += new Date(Date.UTC(oy, borrowMonth, 0, 12)).getUTCDate();
     months -= 1;
+    borrowMonth -= 1;
   }
   if (months < 0) { months += 12; years -= 1; }
   return { years, months, days };
