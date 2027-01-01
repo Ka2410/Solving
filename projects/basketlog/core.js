@@ -16,7 +16,9 @@ export function parsePrice(value, label = "Price") {
   else if (raw.includes(",")) raw = raw.replace(",", ".");
   if (!/^\d+(\.\d{1,2})?$/.test(raw)) throw new TypeError(`${label} must be a non-negative price with up to two decimals.`);
   const [whole, fraction = ""] = raw.split(".");
-  return Number(whole) * 100 + Number((fraction + "00").slice(0, 2));
+  const cents = Number(whole) * 100 + Number((fraction + "00").slice(0, 2));
+  if (!Number.isSafeInteger(cents) || cents > 1e9) throw new RangeError(label + " is too large.");
+  return cents;
 }
 
 export function addItem(basket, name, unit = "") {
