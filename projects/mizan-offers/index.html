@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="قارن عرضي عمل بالقيمة الشهرية الفعلية: الصافي والبدلات والمزايا والمواصلات والمكافأة السنوية، مع بيان تفصيلي وقراءة صريحة للفارق. يعمل محليًا."><title>ميزان العروض | Solving</title><link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script></head>
+<body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header><a href="../../">Solving / مختبر الأدوات</a><span>أداة محلية · قرارات مهنية</span></header>
+<main id="main">
+<section class="intro"><div><p class="eyebrow">عروض عمل / ميزان</p><h1>ميزان العروض</h1><p>الراتب المكتوب في العرض ليس كل القصة: بدلات ومزايا ومواصلات ومكافأة سنوية تغيّر المعادلة. أدخل عرضين فتحصل على القيمة الشهرية الفعلية لكل منهما والفارق بوضوح.</p></div><div class="scale" aria-hidden="true"><span></span><i></i><span></span></div></section>
+<section class="panel"><h2>١ · العرضان</h2>
+<div class="offers">
+<div class="offer"><h3>العرض الأول</h3>
+<label for="a-name">اسم العرض/الشركة</label><input id="a-name" type="text" maxlength="40" value="عرض في المدينة">
+<label for="a-net">الراتب الصافي الشهري</label><input id="a-net" type="number" min="0" step="any" value="10000">
+<label for="a-allowances">بدلات شهرية (سكن/مواصلات ممنوحة)</label><input id="a-allowances" type="number" min="0" step="any" value="1500">
+<label for="a-benefits">قيمة مزايا شهرية (تأمين/جوال)</label><input id="a-benefits" type="number" min="0" step="any" value="400">
+<label for="a-commute">تكلفة مواصلاتك الشهرية</label><input id="a-commute" type="number" min="0" step="any" value="600">
+<label for="a-bonusMonths">أشهر مكافأة سنويًا (0-12)</label><input id="a-bonusMonths" type="number" min="0" max="12" step="1" value="1">
+</div>
+<div class="offer"><h3>العرض الثاني</h3>
+<label for="b-name">اسم العرض/الشركة</label><input id="b-name" type="text" maxlength="40" value="عرض عن بُعد">
+<label for="b-net">الراتب الصافي الشهري</label><input id="b-net" type="number" min="0" step="any" value="12000">
+<label for="b-allowances">بدلات شهرية (سكن/مواصلات ممنوحة)</label><input id="b-allowances" type="number" min="0" step="any" value="0">
+<label for="b-benefits">قيمة مزايا شهرية (تأمين/جوال)</label><input id="b-benefits" type="number" min="0" step="any" value="200">
+<label for="b-commute">تكلفة مواصلاتك الشهرية</label><input id="b-commute" type="number" min="0" step="any" value="300">
+<label for="b-bonusMonths">أشهر مكافأة سنويًا (0-12)</label><input id="b-bonusMonths" type="number" min="0" max="12" step="1" value="2">
+</div>
+</div>
+<div class="actions"><button id="compute" type="button">اوزن العرضين</button></div>
+<p class="note">الأداة لا تحسب الضرائب والتأمينات الرسمية؛ أدخل الصافي المتوقع بعد الخصومات القانونية إن عرفته. الأرقام تقدير قرار وليست التزامًا تعاقديًا.</p>
+<p id="error" role="alert"></p></section>
+<section class="panel" id="result" hidden><h2>٢ · النتيجة</h2>
+<p id="verdict" role="status" aria-live="polite"></p>
+<div class="breakdowns"><div><h3>تفصيل العرض الأول</h3><ul id="a-breakdown"></ul></div><div><h3>تفصيل العرض الثاني</h3><ul id="b-breakdown"></ul></div></div>
+<p class="note">القرار النهائي عوامل أخرى فيه: النمو والفريق والمسافة واستقرار الجهة؛ الميزان يوازن المال فقط.</p></section>
+</main>
+<footer>أرقامك تُعالج في متصفحك وتُحفظ محليًا فقط، ولا تُرسل إلى أي خادم.</footer></body></html>
