@@ -1,4 +1,4 @@
-import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,denominationEntryProgress,denominationEntryState} from "./core.js";
+import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,denominationEntryProgress,denominationEntryState,hasCloseoutInputs} from "./core.js";
 const $=id=>document.getElementById(id);
 const denominationList=$("denominationList"),reportPreview=$("reportPreview"),status=$("status");
 const countProgress=$("countProgress"),countProgressText=$("countProgressText");
@@ -32,9 +32,7 @@ function readCounts(){
   return counts;
 }
 function hasFinancialInputs(){
-  const amountIds=["openingCash","cashSales","cashRefunds","cashIn","cashOut","safeDrop"];
-  return amountIds.some(id=>$(id).value.trim()!=="")||
-    [...denominationList.querySelectorAll("[data-denomination]")].some(input=>input.value.trim()!=="");
+  return hasCloseoutInputs(readMovements(),readCounts());
 }
 function showStatus(message,isError=false){status.textContent=message;status.dataset.error=String(isError);}
 function addReportRow(parent,label,value){

@@ -157,3 +157,9 @@ Notable repository changes are recorded here. Individual project behavior and li
 
 ## 2026-12-31 — Qafla keyboard entry
 - Added a keyboard-only skip link to the shift workspace, a focusable main target, and visible focus treatment. Added three source-contract tests; no calculation or report behavior changed.
+
+
+
+## 2027-01-01 — Qafla non-cash-only shift visibility
+- Fixed the empty-state gate so entering only card or digital payments still produces the shift summary. Non-cash totals remain excluded from expected physical drawer cash; blank fields still do not count as input.
+- Extracted the input-presence rule into pure core logic and added regression coverage for card-only, digital-only, explicit zero and invalid containers.

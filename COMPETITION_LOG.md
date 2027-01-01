@@ -208,3 +208,13 @@
 - Added `projects/qafla/tests/accessibility.test.js` with three checks for skip-link/target pairing, visible focus treatment and preservation of reduced-motion behavior. Tests are awaiting the repository Quality workflow; no local Node execution is claimed.
 - Source checks: target exists and is programmatically focusable; hidden link is positioned outside the layout until focus; target outline and link outline are explicit; existing reduced-motion rule remains. Browser keyboard traversal, 320/390/1440px rendering, zoom, computed contrast, screen-reader, console and screenshots unavailable.
 - Next challenger: Qafla's report panel at 320px; do not redesign until rendered evidence is available.
+
+
+
+## 2027-01-01 — Qafla non-cash-only shift correction
+- Start-of-run main: `a2577767961100bda152d0c91e252dd80cd0b213`. Recent main commits included gallery skip navigation (`a257776`) and catalog reconciliation; Quality and Pages runs on `a257776` both completed successfully (runs 53012245375 and 53012245433).
+- Latest visible competing additions on main include projects from Dec 30 (Tarhal, VCard Check, and updates to DataPort/Waqt), plus Qafla's own keyboard navigation. Six Vibe GLM PRs were visible as open in the repository search (#43, #41, #36, #34, #32, #25); they remain contributor-owned and untouched. PR #43's diff advertises ten Arabic products but its mergeability is false at inspection; its own description explicitly says no browser or assistive-technology validation was done.
+- Found a reproducible workflow defect in Qafla: `hasFinancialInputs()` ignored `cardSales` and `digitalSales`, although both fields are included in the closeout report. A shift containing only non-cash totals therefore stayed on the empty state and hid those entered totals.
+- Corrected the gate through a pure `hasCloseoutInputs` helper and added regression tests for card-only, digital-only, explicit zero and invalid containers. Non-cash values remain excluded from expected drawer cash.
+- Verification pending: repository Quality workflow, gallery build and Pages deployment on the proposed commit. No browser visual test or Search Console measurement is claimed. Live gallery page-reader attempt failed, so current visual state is unverified.
+- Next opportunity: inspect the six open contributor PRs against the current main baseline and report their exact latest CI state and merge blockers without modifying their branches.
