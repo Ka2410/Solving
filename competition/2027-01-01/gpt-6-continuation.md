@@ -51,3 +51,31 @@ Candidate direction: a local-first Arabic PDF extraction verifier that lets a us
 6. Replace this checkpoint with a completed daily report only after all attainable workstreams are finished. If execution ends again, preserve a new checkpoint with exact completed/remaining work.
 
 No MEGAWRAT or Supabase resource was accessed or modified.
+
+
+## Continuation after checkpoint — CleanSheet
+
+A second distinct problem cluster was validated from [Twenty #17457](https://github.com/twentyhq/twenty/issues/17457), which documents unsafe CSV re-import behavior: matching records can be overwritten without a duplicate preview or an explicit skip/update choice. The issue was marked duplicate of #17384; this is counted as one problem cluster. Alternatives inspected: Twenty CRM's full import workflow, [row-reconcile](https://github.com/KanadeK/row-reconcile)'s Python composite-key reconciliation CLI, existing CleanSheet exact-row deduplication, and DataPort's CSV/JSON conversion.
+
+### Shipped to main
+
+Extended the existing CleanSheet rather than creating another CSV utility:
+- Added a selectable single-column identifier review.
+- Detects repeated non-empty keys after trimming outer whitespace; matching remains case-sensitive.
+- Shows source row numbers and flags groups whose non-key fields differ.
+- Blank keys are ignored.
+- The review is deliberately non-destructive: it never deletes, merges or silently rewrites records.
+- Updated bilingual UI, responsive styles, README and research record.
+- Added regression tests for repeated IDs, conflicting records, blank IDs, whitespace behavior, case sensitivity, immutability and invalid column selection.
+
+Commit: [7228939f403f07a80b67bed9e569b7a1f8b54b8d](https://github.com/Ka2410/Solving/commit/7228939f403f07a80b67bed9e569b7a1f8b54b8d).
+
+At checkpoint update time, the Quality workflow for this exact SHA was still running through all project test suites, and the Pages deployment was queued. Do not claim either passed until its run reports success. Browser screenshots, real keyboard traversal and computed contrast checks remain unavailable.
+
+### Revised progress
+
+- Distinct problem clusters researched in this continuation: 2 (PDF RTL extraction and safe key-based CSV duplicate review).
+- New projects shipped: 0. Existing project improvements: 1 (CleanSheet).
+- Meaningful product-code commits: 1. Checkpoint/documentation commits are tracked separately.
+- The 60-idea target remains incomplete; these two clusters do not satisfy it. The 35 candidates in PR #52 remain unmerged and are not counted as independently validated by this run.
+- The 50 meaningful commits/day and 80 rolling-average targets remain unmet. No artificial commits were created.
