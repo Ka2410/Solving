@@ -30,3 +30,9 @@ test('rejects unknown offsets and dates outside the calendar year range', () => 
   assert.throws(() => calendarEvent(Date.parse('9999-12-31T23:59:00Z'), 2));
   assert.throws(() => calendarEvent(1e30, 1));
 });
+
+test("folds long Unicode calendar lines by UTF-8 octets", () => {
+  const title = "موعد ".repeat(30), text = calendarEvent(0, 30, title);
+  for (const line of text.split("\r\n")) assert.ok(Buffer.byteLength(line, "utf8") <= 75);
+  assert.ok(text.replace(/\r\n /g, "").includes("SUMMARY:" + title));
+});

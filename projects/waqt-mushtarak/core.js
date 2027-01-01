@@ -67,6 +67,15 @@ export function calendarEvent(start, minutes, title = 'موعد مشترك') {
     if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() < 1000 || date.getUTCFullYear() > 9999) throw new Error('التاريخ خارج نطاق ملف التقويم.');
     return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   };
+  const fold = line => {
+    const encoder = new TextEncoder(); let out = '', part = '', bytes = 0;
+    for (const ch of line) {
+      const size = encoder.encode(ch).length;
+      if (bytes + size > 75) { out += part + '\r\n'; part = ' '; bytes = 1; }
+      part += ch; bytes += size;
+    }
+    return out + part;
+  };
   const escape = s => String(s).replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Solving//Waqt Mushtarak//AR', 'BEGIN:VEVENT', `UID:waqt-${start}-${minutes}@solving.local`, `DTSTAMP:${format(Date.now())}`, `DTSTART:${format(start)}`, `DTEND:${format(start + minutes * 60000)}`, `SUMMARY:${escape(title)}`, 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Solving//Waqt Mushtarak//AR', 'BEGIN:VEVENT', `UID:waqt-${start}-${minutes}@solving.local`, `DTSTAMP:${format(Date.now())}`, `DTSTART:${format(start)}`, `DTEND:${format(start + minutes * 60000)}`, `SUMMARY:${escape(title)}`, 'END:VEVENT', 'END:VCALENDAR', ''].map(fold).join('\r\n');
 }
