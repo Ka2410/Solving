@@ -87,7 +87,7 @@ export function buildRecipe(lines, baseServings, targetServings) {
     };
   });
   const notes = [];
-  if (factor > 3 || factor < 0.34) notes.push('التكبير كبير جدًا؛ أعد الاست privateKeyات وتذوّق التوابيل قبل إضافتها كلها.');
+  if (factor > 3 || factor < 0.34) notes.push('التكبير كبير جدًا؛ راجع توازن السوائل والجافات وذق قبل إضافة كل شيء.');
   notes.push('التوابيل والملح والبهارات لا تتضاعف دائمًا؛ ابدأ بثلاثة أرباع الكمية وذق.');
   notes.push('أوقات الطهي لا تتغير بنفس نسبة المقادير؛ راقب الطعام لا الساعة.');
   return { factor: Math.round(factor * 100) / 100, items, notes };
