@@ -34,6 +34,9 @@ await mkdir(path.join(out, "assets"), { recursive: true });
 await mkdir(path.join(out, "assets", "project-art"), { recursive: true });
 await mkdir(path.join(out, "docs"), { recursive: true });
 await cp(path.join(sharedAssets, "solving-ui.css"), path.join(out, "assets", "solving-ui.css"));
+for (const name of ["utility-core.js", "utility-kit.js", "utility-kit.css"]) {
+  await cp(path.join(sharedAssets, name), path.join(out, "assets", name));
+}
 await cp(path.join(sharedAssets, "solving-social.svg"), path.join(out, "assets", "solving-social.svg"));
 await cp(path.join(sharedAssets, "solving-gallery-art.svg"), path.join(out, "assets", "solving-gallery-art.svg"));
 await cp(path.join(repositoryRoot, "docs", "AGENT_PLAYBOOK.md"), path.join(out, "docs", "AGENT_PLAYBOOK.md"));
@@ -98,7 +101,7 @@ for (const dir of dirs) {
       if (tag.startsWith("<script type=\"application/ld+json\"") && /<script[^>]+type=["']application\/ld\+json["']/i.test(appHtml)) continue;
       appHtml = appHtml.replace(/<\/head>/i, `  ${tag}\n</head>`);
     }
-    if (!/assets\/solving-ui\.css/.test(appHtml)) {
+    if (!/assets\/solving-ui\.css|assets\/utility-kit\.css|data-utility-kit/.test(appHtml)) {
       appHtml = appHtml.replace(/<\/head>/i, '  <link rel="stylesheet" href="../../assets/solving-ui.css">\n</head>');
     }
     appHtml = appHtml.replace(/<body\b([^>]*)>/i, (tag, attrs) =>
