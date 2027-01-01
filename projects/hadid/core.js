@@ -19,7 +19,7 @@ export function rebarWeight({ diameterMm, lengthM = 12, count = 1 }) {
   if (!Number.isInteger(c) || c > 100000) throw new RangeError("العدد: عدد صحيح حتى 100000.");
   const kgPerM = Math.round(((d * d) / 162) * 1000) / 1000;
   const perBar = Math.round(kgPerM * L * 100) / 100;
-  const total = Math.round(perBar * c * 100) / 100;
+  const total = Math.round(kgPerM * L * c * 100) / 100;
   return { kgPerM, perBar, total };
 }
 

@@ -36,7 +36,7 @@ test("جدول الأقطار الشائعة: 9 أقطار وقيم معروفة
 test("الوزن يتناسب خطيًا مع العدد", () => {
   const a = rebarWeight({ diameterMm: 12, lengthM: 12, count: 1 });
   const b = rebarWeight({ diameterMm: 12, lengthM: 12, count: 7 });
-  assert.equal(b.total, Math.round(a.perBar * 7 * 100) / 100);
+  assert.equal(b.total, Math.round(a.kgPerM * 12 * 7 * 100) / 100);
 });
 
 test("رفض القطر خارج 5-50", () => {
