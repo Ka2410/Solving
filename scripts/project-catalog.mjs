@@ -4,12 +4,16 @@ export const categoryGroups = {
     "bugpack", "commitsmith", "cronpilot", "envdoctor", "envshield", "ibancheck",
     "launchcheck", "opsrunbook", "queryguard", "raqamcheck", "regexsafe", "restoreproof",
     "schemasentry", "sirrqawi", "tokenlens", "trustcheck", "zipsharecheck",
+    "hls-master-review", "cors-response-review", "url-template-preview", "stock-id-labels"
   ],
-  "Everyday life": ["basketlog", "lamma", "tarhal", "waqt-mushtarak"],
+  "Everyday life": ["basketlog", "lamma", "tarhal", "waqt-mushtarak",
+    "notification-age", "battery-rotation", "partial-purchase", "open-pack-queue", "shopping-state-review", "recipe-change-review", "dual-scale"
+  ],
   "Files & information": [
     "arabic-rescue", "basma-exif", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport", "filename-check",
     "json-lens", "policydiff", "printcount", "receiptvault-lite", "smsqisma", "stamp-my-copy",
     "subsync", "subwatch", "tableforge", "tanqih", "textdiff", "timemark", "vcard-check",
+    "shared-link-extract", "bookmark-csv-review", "srcset-review", "read-state-diff", "epub-description-xml", "attendee-role-review", "alarm-count-review", "media-manifest-diff", "card-transition", "preset-impact", "contact-field-match", "multipart-index", "ocr-query-preview"
   ],
   "Home & energy": [
     "acsize-eg", "batri", "brickcalc-ar", "butagaz-eg", "cookpower", "ev-km", "flatcompare",
@@ -22,6 +26,7 @@ export const categoryGroups = {
     "latepay", "leave-ledger", "lendkeep", "mokafa-eg", "mortgage-eg", "old-rent",
     "paycheck-eg", "real-installment", "rentview", "sa3a", "savingcert", "shiftlog",
     "true-rate", "tasleem", "zakat",
+    "budget-periods", "date-entry-preview"
   ],
   "Small business": [
     "carkeep", "cashrecon", "dishcost", "fixdesk", "hagm-weight", "hassalty", "jobpipe",
@@ -30,6 +35,7 @@ export const categoryGroups = {
   "Study & planning": [
     "arabic-plurals", "bitaqati", "cv-match", "dawri", "examtime", "finalneed", "ghiyab", "hafla",
     "jadwali", "khutba", "maqadi", "momayaz", "revision-plan", "shanta", "week-compare",
+    "repeat-clock", "interval-board", "org-tree-review", "listening-time"
   ],
   "Travel & public services": [
     "accidentpack", "commute-eg", "date-label-guide", "datebridge", "gemvisit", "holidays-eg",
