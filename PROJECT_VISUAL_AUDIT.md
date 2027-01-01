@@ -136,3 +136,8 @@ Integrated the selected moving inventory workflow from PR #41. Its blue shipping
 ## 2027-01-01 — Lamma and VCard Check
 
 Added a kitchen ledger layout with an original bowl illustration to Lamma. Compared with DishCost, its result emphasizes required quantities and available stock. VCard Check now lists notices outside cards with line numbers. Browser screenshots, contrast measurements and real-user testing remain pending.
+
+
+## 2027-01-01 — PackValue count-unit comparison state
+
+Batch A source review identified a misleading result state: item, sheet, load and use each had factor 1 and could be ranked together. The source now blocks the winner state for mixed count units, shows each independent unit price without a ranking bar, and provides a bilingual explanation. Same-unit count comparisons remain available. The existing cream/green/orange identity, responsive breakpoints, focus rules, RTL support, strict local-only CSP and reduced-motion behavior are retained. This is a source-only review; no live browser screenshots, mobile overflow measurement, keyboard traversal, contrast computation or screen-reader test is claimed. Evidence: NIST SP 1181 (June 2025) recommends consistent units within a product category and rejects “loads” and “uses” as unit-pricing measures: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1181e2025/NIST.SP.1181e2025.html.

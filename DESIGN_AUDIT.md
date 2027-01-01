@@ -168,3 +168,8 @@ Reviewed the current Qafla source alongside AccessMap and ContrastLab. The deplo
 ## 2027-01-01 — Lamma and VCard Check
 
 Lamma uses a warm kitchen ledger, olive accents and a measuring-bowl mark. Compared with DishCost, the result is a shopping list grouped by ingredient rather than a price card. VCard Check now displays the line-level notices outside cards, so users can find text that will be excluded from exports. Source review covers RTL, native labels, focus and reduced-motion rules. Rendered mobile and desktop checks remain pending.
+
+
+## 2027-01-01 — PackValue count-unit safety
+
+Source review found that PackValue normalized every count label with factor 1, then ranked unlike units such as sheets, laundry loads and uses. The revised result state blocks a winner claim for mixed count units, explains the incompatibility in English and Arabic, and lists each price per its own unit without a comparative bar or “best value” label. Same-unit count comparisons remain rankable. The warning is differentiated with a restrained amber state inside the existing warm-paper/green identity. This is a source-level correctness and interaction review only: no browser rendering, viewport screenshot, keyboard traversal, computed contrast or assistive-technology check is claimed. NIST SP 1181 (June 2025) supports consistent measurement units within product categories and explicitly rejects “loads” and “uses” as unit-pricing measures: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1181e2025/NIST.SP.1181e2025.html.

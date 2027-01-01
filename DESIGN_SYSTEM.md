@@ -58,3 +58,8 @@ Use a restrained summary strip before detailed findings when a scan produces mul
 ## 2026-12-31 — Qafla keyboard entry
 
 Qafla keeps its deep forest, mint and warm cash-review palette, dense denomination grid and tabular EGP figures. A small Arabic skip link now appears only when keyboard-focused and jumps directly to the shift workspace. The target is programmatically focusable and receives a mint focus outline. This adds no layout space when idle, no images, no dependencies, no network calls and no new motion. The existing reduced-motion rule continues to disable smooth scrolling and transitions.
+
+
+## 2027-01-01 — PackValue comparability warning
+
+PackValue retains its warm cream, ink-green and orange shopping-ledger identity. A mixed-count-unit state uses a restrained amber warning surface, distinct from the green winner treatment. In that state, offer prices appear individually with their own unit labels and without ranking bars or a winner badge. The warning is bilingual and text-led; no motion or external assets are introduced. This is a product-specific state extension, not a shared dashboard template.
