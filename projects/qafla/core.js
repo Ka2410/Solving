@@ -18,6 +18,13 @@ export function denominationEntryProgress(counts={},denominations=DEFAULT_DENOMI
   const count=denominations.reduce((total,item)=>total+(denominationEntryState(counts[item.id])==="entered"?1:0),0);
   return Object.freeze({count,total:denominations.length});
 }
+export function hasCloseoutInputs(movements={},counts={}) {
+  if(!movements||typeof movements!=="object"||Array.isArray(movements))throw new TypeError("Movements must be an object.");
+  if(!counts||typeof counts!=="object"||Array.isArray(counts))throw new TypeError("Counts must be an object.");
+  const movementKeys=["openingCash","cashSales","cashRefunds","cashIn","cashOut","safeDrop","cardSales","digitalSales"];
+  return movementKeys.some(key=>String(movements[key]??"").trim()!=="")||
+    Object.values(counts).some(value=>denominationEntryState(value)==="entered");
+}
 export function normalizeDigits(value){
   return String(value??"").replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x0660))
     .replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x06f0)).replace(/٫/g,".").replace(/٬/g,",");
