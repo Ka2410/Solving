@@ -107,7 +107,7 @@ export function extractDates(text) {
     const iso = `${y}-${pad(m)}-${pad(d)}`;
     if (isValidIsoDate(iso)) out.push({ raw, iso, kind });
   };
-  const isoRe = /(\d{4})-(\d{1,2})-(\d{1,2})/g;
+  const isoRe = /(?<![\d-])(\d{4})-(\d{1,2})-(\d{1,2})(?![\d-])/g;
   let m;
   while ((m = isoRe.exec(t))) push(m[0], Number(m[1]), Number(m[2]), Number(m[3]), "iso");
   const dmyRe = /(?<![\d\/.\-])(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2,4})(?![\d\/.\-])/g;
