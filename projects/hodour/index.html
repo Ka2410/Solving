@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="سجل حضور شهري عربي قابل للطباعة: قائمة طلاب، أيام الدراسة التي تختارها، ورموز حضور بضغطة واحدة على كل خانة. يعمل محليًا."><title>حضوري | Solving</title><link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script></head>
+<body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header><a href="../../">Solving / مختبر الأدوات</a><span>أداة محلية · دفتر حضور</span></header>
+<main id="main">
+<section class="intro"><div><p class="eyebrow">حضور وغياب / دفتر سجل</p><h1>حضوري</h1><p>ابنِ ورقة حضور شهرية لفصلك: أسماء الطلاب وأيام الدراسة التي تختارها، وعلّم الحضور بضغطة واحدة على كل خانة، ثم اطبع الورقة لدفترك.</p></div><div class="badge" aria-hidden="true"><span>سجل الحضور</span></div></section>
+<section class="panel"><h2>١ · إعداد الورقة</h2>
+<div class="grid">
+<div><label for="month">الشهر</label><input id="month" type="number" min="1" max="12" step="1" value="1"></div>
+<div><label for="year">السنة</label><input id="year" type="number" min="1900" max="2100" step="1" value="2027"></div>
+</div>
+<fieldset><legend>أيام الدراسة</legend><div id="weekdays" class="days"></div></fieldset>
+<div style="margin-top:.8rem;"><label for="roster">أسماء الطلاب (اسم في كل سطر، حتى 60)</label><textarea id="roster" rows="5"></textarea></div>
+<div class="actions"><button id="generate" type="button">ابنِ الورقة</button><button id="print" class="secondary" type="button">اطبع</button></div>
+<p id="error" role="alert"></p></section>
+<section class="panel"><h2>٢ · ورقة الحضور</h2>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="legend">الرموز: ✓ حاضر · غ غائب · ت متأخر · ع بعذر</div>
+<div class="scroll"><table id="table" hidden><thead id="thead"></thead><tbody id="rows"></tbody></table></div>
+<p class="note">الأوراق المطبوعة تحتوي أسماء طلاب؛ احفظها في مكان مغلق ولا تعلقها في مكان ظاهر. البيانات تُحفظ في متصفحك فقط.</p></section>
+</main>
+<footer>يعمل السجل داخل متصفحك ولا يُرسل أسماء الطلاب إلى أي خادم. مسح بيانات المتصفح يمسح العلامات.</footer></body></html>

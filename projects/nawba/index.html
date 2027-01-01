@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="موزّع مهام منزلية بالتناوب العادل: أشخاص ومهام وعدد أسابيع، فجدول أسبوعي قابل للطباعة يقوم فيه كل شخص بكل مهمة بالتساوي. يعمل محليًا."><title>نوبة | Solving</title><link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script></head>
+<body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header><a href="../../">Solving / مختبر الأدوات</a><span>أداة محلية · لوحة مهام</span></header>
+<main id="main">
+<section class="intro"><div><p class="eyebrow">مهام منزلية / لوحة تثبيت</p><h1>نوبة</h1><p>وزّع مهام المنزل على أفراد العائلة أو زملاء السكن بالتناوب: كل أسبوع جدول جديد، وكل شخص يمر بكل مهمة بالتساوي فلا مجال لشكوى «أنا دائمًا».</p></div><div class="pin" aria-hidden="true"><span>جدولنا</span></div></section>
+<section class="panel"><h2>١ · الأشخاص والمهام</h2>
+<div class="grid">
+<div><label for="people">الأشخاص (2-12، اسم في كل سطر)</label><textarea id="people" rows="5"></textarea></div>
+<div><label for="chores">المهام (حتى 20، مهمة في كل سطر)</label><textarea id="chores" rows="5"></textarea></div>
+<div><label for="weeks">عدد الأسابيع (1-52)</label><input id="weeks" type="number" min="1" max="52" step="1" value="6"></div>
+</div>
+<div class="actions"><button id="build" type="button">ابنِ الجدول</button><button id="print" class="secondary" type="button">اطبع الجدول</button></div>
+<p class="note">التوزيع تدوير ثابت لا عشوائية، حتى يعرف الجميع نوبتهم القادمة سلفًا. لتغيير الترتيب غيّب ترتيب الأسماء أو المهام.</p>
+<p id="error" role="alert"></p><p id="status" role="status" aria-live="polite"></p></section>
+<section class="panel"><h2>٢ · جدول الأسابيع</h2><div id="out" aria-live="polite"></div></section>
+</main>
+<footer>يعمل الجدول داخل متصفحك، والإعدادات تُحفظ محليًا فقط ولا تُرسل الأسماء لأي خادم.</footer></body></html>

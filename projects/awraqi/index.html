@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="سجل محلي لتواريخ انتهاء مستندات العائلة: جوازات، هويات، تأمينات وتأشيرات، مع تنبيه مسبق قابل للتعديل وطباعة ملخص. بلا حساب وبلا خادم."><title>أوراقي | Solving</title><link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script></head>
+<body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header><a href="../../">Solving / مختبر الأدوات</a><span>أداة محلية · أرشيف منزلي</span></header>
+<main id="main">
+<section class="intro"><div><p class="eyebrow">مستندات / أرشيف عائلي</p><h1>أوراقي</h1><p>سجّل تواريخ انتهاء جوازات العائلة وبطاقاتها وتأميناتها في مكان واحد، وشاهد ما ينتهي قريبًا قبل أن تفاجئك رحلة أو معاملة. كل شيء يبقى في متصفحك.</p></div><div class="stamp" aria-hidden="true"><span>أرشيف</span></div></section>
+<section class="panel"><h2>١ · إضافة مستند</h2>
+<div class="grid">
+<div><label for="type">النوع</label><select id="type"></select></div>
+<div><label for="holder">اسم صاحبه</label><input id="holder" type="text" maxlength="60"></div>
+<div><label for="expiry">تاريخ الانتهاء</label><input id="expiry" type="date"></div>
+<div><label for="lead">التنبيه قبل (أيام)</label><input id="lead" type="number" min="0" max="365" step="1" value="60"></div>
+</div>
+<div class="actions"><button id="add" type="button">أضف المستند</button><button id="print" class="secondary" type="button">اطبع الملخص</button></div>
+<p class="note">لا تدخل أرقام المستندات نفسها: الاسم والتاريخ يكفيان للتنبيه، وهذا يبقي السجل بلا معلومات حساسة.</p>
+<p id="error" role="alert"></p></section>
+<section class="panel"><h2>٢ · السجل</h2>
+<p id="counts" role="status" aria-live="polite"></p>
+<div><label for="filter">تصفية</label><select id="filter"><option value="all">الكل</option><option value="valid">الساري</option><option value="soon">قريب الانتهاء</option><option value="expired">المنتهي</option></select></div>
+<table id="table" hidden><thead><tr><th scope="col">النوع</th><th scope="col">صاحبه</th><th scope="col">ينتهي في</th><th scope="col">الحالة</th><th scope="col">إجراء</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="status" aria-live="polite"></p></section>
+<section class="panel"><h2>٣ · نسخ احتياطي</h2>
+<label for="transfer">نص JSON للتصدير أو الاستيراد</label><textarea id="transfer" rows="5" dir="ltr" spellcheck="false"></textarea>
+<div class="actions"><button id="export" class="secondary" type="button">صدّر إلى المربع</button><button id="import" class="secondary" type="button">استورد من المربع</button></div>
+<p class="note">للمزامنة بين جهازين: انسخ النص إلى ملف أو رسالة لنفسك، ثم الصقه هنا على الجهاز الآخر. لا يوجد رفع لأي خادم.</p></section>
+</main>
+<footer>السجل يعيش في متصفحك (تخزين محلي) ولا يُرسل شيئًا لأي خادم. مسح بيانات المتصفح يمسح السجل، فصدّر نسخة دوريًا.</footer></body></html>

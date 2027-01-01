@@ -1,0 +1,24 @@
+:root{--card:#f5f2ea;--panel:#ffffff;--ink:#1c2532;--muted:#66707d;--navy:#1d3557;--brass:#a5791f;--line:#dfe2e8;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--card);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;}
+.skip{position:absolute;right:-999px;top:0;background:var(--navy);color:#fff;padding:.5rem 1rem;z-index:10;}.skip:focus{right:1rem;}
+header{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.2rem;background:var(--navy);color:#fff;}header a{color:#fff;text-decoration:none;font-weight:700;}header span{font-size:.85rem;opacity:.8;}
+main{max-width:64rem;margin:0 auto;padding:1rem;}
+.eyebrow{color:var(--brass);font-size:.8rem;letter-spacing:.12em;margin:0;font-weight:700;}
+h1{font-size:1.9rem;margin:.1rem 0 .4rem;}.intro p{max-width:36rem;margin:.2rem 0;}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem;margin:1rem 0;}
+h2{font-size:1.1rem;margin:0 0 .7rem;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem;}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:.25rem;font-weight:700;}
+input,select,textarea{width:100%;padding:.5rem .6rem;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink);}
+textarea{font-family:Consolas,Menlo,monospace;font-size:.8rem;resize:vertical;}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-offset:1px;}
+.actions{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap;}
+button{font:inherit;font-weight:700;padding:.55rem 1.1rem;border-radius:6px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;}
+button.secondary{background:transparent;color:var(--navy);}
+#error{color:#8c2f1b;font-weight:700;min-height:1.2rem;}#status{color:var(--muted);min-height:1.2rem;}
+.preview{background:#fbfaf7;border:1px dashed var(--line);border-radius:8px;padding:1rem;min-height:3rem;overflow-x:auto;}
+.note{color:var(--muted);font-size:.85rem;}
+footer{padding:1rem;border-top:2px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center;}
+@media (max-width:640px){h1{font-size:1.5rem;}.grid{grid-template-columns:1fr;}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important;}}

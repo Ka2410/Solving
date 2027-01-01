@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="حاسبة درجات موزونة عربية محلية: اعرف نسبتك الحالية والدرجة اللازمة في الامتحان النهائي للوصول إلى هدفك، مع سيناريوهات جاهزة."><title>درجاتي | Solving</title><link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script></head>
+<body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header><a href="../../">Solving / مختبر الأدوات</a><span>أداة محلية · درجات</span></header>
+<main id="main">
+<section class="intro"><div><p class="eyebrow">تقدير درجات / ورقة مربعات</p><h1>درجاتي</h1><p>أدخل عناصر تقديرك (أعمال، اختبارات، نهائي) بأوزانها من منهجك، فتحسب الأداة نسبتك الحالية والدرجة التي تحتاجها في النهائي للوصول إلى هدفك.</p></div></section>
+<section class="panel"><h2>١ · عناصر التقدير</h2>
+<div id="rows" class="rows"></div>
+<div class="actions"><button id="add" type="button">أضف عنصرًا</button><button id="compute" type="button">احسب</button></div>
+<p class="note">اترك سطر الامتحان النهائي بلا درجة، وتأكد أن مجموع الأوزان 100%. لكل عنصر: درجتك ÷ الدرجة العظمى × وزنه.</p>
+<p id="error" role="alert"></p></section>
+<section class="panel"><h2>٢ · الهدف والنتيجة</h2>
+<div class="grid">
+<div><label for="target">هدفي (%)</label><input id="target" type="number" min="0" max="100" step="any" value="85"></div>
+<div><label for="finalw">وزن النهائي (%)</label><input id="finalw" type="number" min="1" max="99" step="any" value="40"></div>
+</div>
+<div id="result" hidden><p>نسبتك الحالية: <strong id="current"></strong> <span id="covered" class="muted"></span></p><p id="needed" role="status" aria-live="polite"></p><h3>سيناريوهات النهائي</h3><ul id="scenarios"></ul></div>
+<p class="note">هذه معادلة تقدير وفق أوزان منهجك كما أدخلتها، وليست درجة رسمية ولا بديلًا عن سجلات جهة التعليم.</p></section>
+</main>
+<footer>الحساب داخل متصفحك ولا يُرسل درجاتك إلى أي خادم، ولا تُحفظ في أي مكان بعد إغلاق الصفحة.</footer></body></html>
