@@ -31,7 +31,8 @@ $('inspect').addEventListener('click', () => {
   try {
     const result = inspectVcards($('paste').value); cards = result.cards;
     const good = cards.filter(c => !c.problems.length).length;
-    $('status').textContent = `${cards.length} بطاقة، ${good} بلا ملاحظات في الفحص المبدئي.` + (result.notices.length ? ` توجد ${result.notices.length} ملاحظة خارج البطاقات.` : '');
+    $('status').textContent = `${cards.length} بطاقة، ${good} بلا ملاحظات في الفحص المبدئي.` + (result.notices.length ? ` توجد ${result.noticeCount} ملاحظة خارج البطاقات.` : '');
+    if (result.noticeCount > result.notices.length) $('status').textContent += ' تظهر أول ' + result.notices.length + ' ملاحظة فقط.';
     for (const notice of result.notices) {
       const li = document.createElement('li'); li.textContent = notice; $('notices').append(li);
     }

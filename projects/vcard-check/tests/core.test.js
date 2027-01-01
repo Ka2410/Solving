@@ -40,7 +40,7 @@ test('rejects empty and oversized input', () => {
 
 test('keeps outside-card notices with source line numbers and bounds their count', () => {
   const r = inspectVcards('outside\n'.repeat(120) + card('Good'));
-  assert.equal(r.notices.length, 100);
+  assert.equal(r.notices.length, 100); assert.equal(r.noticeCount, 120);
   assert.match(r.notices[0], /1/);
   assert.deepEqual(r.cards[0].problems, []);
 });

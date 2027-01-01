@@ -21,8 +21,8 @@ export function inspectVcards(input) {
   if (typeof input !== 'string' || input.length > MAX_CHARS) throw new Error('الحد الأقصى للنص 5 ميجابايت تقريبًا.');
   const lines = input.replace(/^\uFEFF/, '').replace(/\r\n|\r/g, '\n').split('\n');
   if (lines.length > 100000) throw new Error('الحد الأقصى 100000 سطر.');
-  const cards = [], notices = []; let current = null;
-  const notice = message => { if (notices.length < 100) notices.push(message); };
+  const cards = [], notices = []; let current = null, noticeCount = 0;
+  const notice = message => { noticeCount++; if (notices.length < 100) notices.push(message); };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (/^BEGIN:VCARD$/i.test(line)) {
@@ -58,7 +58,7 @@ export function inspectVcards(input) {
     return { index, line: card.line, name: displayText(names[0] || ''), uid, version: versions[0] || '', problems: card.problems, raw: card.raw.join('\r\n') };
   });
   for (const indexes of uidMap.values()) if (indexes.length > 1) for (const i of indexes) result[i].problems.push('UID مكرر في الملف');
-  return { cards: result, notices };
+  return { cards: result, notices, noticeCount };
 }
 
 export function exportCards(cards, indexes) {
