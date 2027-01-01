@@ -34,6 +34,14 @@ test("reports a shortage and a surplus with the right sign",()=>{
   const surplus=calculateCashCloseout(movements,{"100":13});
   assert.equal(surplus.differencePiastres,10000);assert.equal(closeoutStatus(surplus.differencePiastres),"surplus");
 });
+test("summarizes gross sales across cash, card and digital payments without changing drawer cash",()=>{
+  const result=calculateCashCloseout({openingCash:"500",cashSales:"2400",cardSales:"680",digitalSales:"420",cashRefunds:"100"});
+  assert.equal(result.totalSalesPiastres,350000);
+  assert.equal(result.expectedPiastres,280000);
+  assert.equal(result.movements.cardSales,68000);
+  assert.equal(result.movements.digitalSales,42000);
+});
+
 test("cashless payments do not change expected cash",()=>{
   const baseline=calculateCashCloseout({openingCash:100,cashSales:50});
   const digital=calculateCashCloseout({openingCash:100,cashSales:50,cardSales:50000,digitalSales:90000});

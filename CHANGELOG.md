@@ -1,3 +1,8 @@
+## 2027-01-01 — Qafla gross sales visibility
+- Added a distinct gross-sales total combining cash, card and digital sales before cash refunds.
+- Kept expected drawer cash strictly separate; non-cash payments remain report-only and do not inflate the physical drawer balance.
+- Added a regression test covering the gross-sales total and the unchanged cash-closeout equation.
+
 ## 2026-12-28 — Qafla denomination review states
 - Added visible per-denomination “pending review” / “reviewed” states. An explicit zero is treated as reviewed, matching the existing closeout gate. The aggregate progress and preliminary report use a restrained amber pending state and the existing mint completion state. No calculation, print/export, network, dependency, or responsive breakpoint behavior changed.
 

@@ -63,6 +63,7 @@ function buildReport(result){
   addReportRow(rows,"التوريد للخزنة",formatEGP(result.movements.safeDrop));
   addReportRow(rows,"مدفوعات البطاقات",formatEGP(result.movements.cardSales));
   addReportRow(rows,"المحافظ والتحويلات",formatEGP(result.movements.digitalSales));
+  addReportRow(rows,"إجمالي المبيعات قبل المرتجعات",formatEGP(result.totalSalesPiastres));
   const details=makeElement("div","report-meta"),parts=[];
   if(meta.storeName)parts.push("المحل: "+meta.storeName);
   if(meta.cashierName)parts.push("الكاشير: "+meta.cashierName);

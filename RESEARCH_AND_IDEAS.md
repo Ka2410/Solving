@@ -706,3 +706,59 @@ Competitor evidence checked 2026-12-29: [Loyverse shift management](https://help
 Thirty fresh opportunity hypotheses reviewed across consumer, small-business, education, household/admin, personal finance, privacy and accessibility: warranty register; rental handover checklist; freezer expiry rotation; household meter handover; recurring bill calendar; school consent pack; Arabic spelling drills; spaced-recall planner; tutor attendance slips; supplier delivery discrepancy log; reusable-container deposit ledger; repair intake tickets; tailoring measurement card; market-stall margin sheet; freelancer irregular-income planner; invoice due-date tracker; subscription cancellation checklist; bank CSV column mapper; privacy-safe file renamer; local document redaction checklist; personal-data export manifest; accessible form label checker; keyboard-flow recorder; contrast token linter; caption QA checklist; plain-language PDF checker; offline medication list template; family document expiry tracker; shared household inventory; volunteer rota planner. These remain hypotheses and were not shipped without stronger user evidence.
 
 Google Search Central checked 2026-12-29: create people-first content and use crawlable descriptive links; avoid search-first thin pages. [Helpful content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) and [link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable).
+
+
+# Fresh opportunity screen — 2027-01-01
+
+This pass screened 30 small, bounded opportunities across consumer, small-business, education, household, finance, privacy and accessibility workflows. They are hypotheses, not validated demand. The screen was used to avoid duplicating existing Solving products and the ten candidates currently visible in open PR #52.
+
+| # | Opportunity hypothesis | Audience / intent | Screen decision |
+|---:|---|---|---|
+| 1 | Gross sales roll-up across cash/card/wallet at shift close | Egyptian shop cashier; Arabic cash close report | Shipped as a Qafla report enhancement; no new app |
+| 2 | Supplier quote normalization by unit and delivery cost | Small retailers; compare supplier quotations | Defer; adjacent quote-comparison SaaS is established and scope needs real sample quotes |
+| 3 | Delivery short/overage evidence sheet | Small shops; record supplier delivery mismatch | Explore; distinguish from invoice/accounting suites with a printable offline proof sheet |
+| 4 | Customer-credit ageing by promised date | Neighborhood shops; track informal receivables | Defer; overlaps accounting/credit-ledger products and needs privacy safeguards |
+| 5 | Perishable batch expiry board | Grocers; expiry date and FIFO reminder | Explore only with real inventory workflow evidence; avoid duplicating stock tools |
+| 6 | Petty-cash voucher pack | Microbusinesses; printable petty cash log | Defer; generic forms are easy to copy and low differentiation |
+| 7 | Repair intake and device condition handover | Phone repair shops; intake checklist | Explore; requires field interviews and evidence of dispute frequency |
+| 8 | Supplier statement discrepancy checklist | Bookkeepers; reconcile supplier statements | Defer; higher accounting correctness and CSV-format burden |
+| 9 | Shift handover exceptions board | Small retail teams; record unresolved shift issues | Defer; overlaps handover and shop operations tools |
+| 10 | Daily gross-margin snapshot from manual inputs | Small merchants; calculate sales less cost | Defer; avoid presenting unaudited inputs as accounting truth |
+| 11 | Oral-reading practice log | Arabic teachers/parents; track reading fluency | Explore; needs careful child privacy and no diagnosis claims |
+| 12 | Classroom accommodation handoff sheet | Teachers; communicate non-sensitive learning supports | Explore cautiously; avoid collecting sensitive student health data |
+| 13 | Exam seating plan with accessibility constraints | Schools; printable seating arrangement | Defer; existing classroom/attendance products and complex constraints |
+| 14 | Lab equipment checkout sheet | School labs; track borrowed equipment | Explore; narrow paper-to-digital gap, validate school process |
+| 15 | Parent trip-consent pack | Schools; bilingual printable consent forms | Defer; legal wording varies by jurisdiction |
+| 16 | Lesson timing and materials checklist | Tutors; plan a class session | Reject as low differentiation without a specific teaching workflow |
+| 17 | Family appliance maintenance calendar | Households; filter/service interval tracker | Explore; adjacent home-maintenance products exist, needs offline-simple wedge |
+| 18 | Moving-day utility meter handover log | Renters; document readings and photos | Explore; local utility process and evidence requirements need validation |
+| 19 | Emergency household contact card | Families; printable emergency contact sheet | Defer; sensitive data and many existing templates |
+| 20 | Warranty claim evidence bundle | Consumers; organize receipt/date/serial/evidence | Defer; overlaps receipt/claim products already in Solving |
+| 21 | Subscription renewal cost calendar | Households; identify upcoming recurring charges | Defer; overlaps finance trackers and bank-linked budget apps |
+| 22 | Envelope budget closeout without bank sync | Privacy-focused households; offline cash envelope review | Defer; crowded category with Actual Budget, Goodbudget and GnuCash |
+| 23 | Irregular-income bill buffer planner | Freelancers; allocate volatile income to due bills | Explore; local currency and irregular-pay assumptions need interviews |
+| 24 | Shared household savings milestone sheet | Couples/families; offline goal contributions | Defer; needs collaboration/sync or careful single-device boundary |
+| 25 | Bank CSV category-mapping preflight | Personal finance users; clean export before import | Explore; support only documented formats and keep files local |
+| 26 | Contact export duplicate/field-loss preview | Migrating users; inspect VCF/CSV before import | Defer; overlaps VCard Check and DataPort |
+| 27 | File-manifest portability verifier | Privacy-conscious users; verify exported files by hashes | Defer; overlaps RestoreProof and existing checksum tools |
+| 28 | Local PDF redaction preflight | Freelancers; check visible/metadata leakage | Explore only if true redaction can be performed safely; avoid false security claims |
+| 29 | Plain-language Arabic form explainer | Public-service applicants; understand form fields | Explore; source-specific accuracy and frequent form changes create maintenance cost |
+| 30 | Keyboard-only interaction rehearsal checklist | Small web teams; manually verify focus order and dialogs | Defer; overlaps AccessMap and established tools such as Silktide/WAVE/axe |
+
+## Finalist validation and build choice
+
+The most defensible immediate improvement was not a new standalone product. Qafla already captures cash, card and digital sales separately, but its closeout report did not present the combined gross-sales total. The narrow upgrade adds that total without changing the physical-cash equation.
+
+Public competitor evidence checked 2027-01-01:
+
+- [TillClosr](https://tillclosr.com/): denomination counts, over/short checks, deposit log and multi-drawer plans; stronger multi-drawer workflow, subscription pricing, not an Arabic no-account single-tab utility.
+- [TIJAR Offline](https://tijar.app/en/features/shift-close-cash-count): offline POS editions and shift cash counting; broader POS workflow and paid one-time licence, not a minimal independent browser closeout sheet.
+- [CounterClose](https://apps.apple.com/us/app/counterclose/id6832674644): offline cash/card ledger, credit balances and daily closes; iPhone-focused app rather than a lightweight Arabic web report.
+- [CashClerk](https://getcashclerk.com/): multi-account cashbook, receivables/payables, recurring items and exports; broader account-based business ledger.
+- [Loyverse shift management](https://help.loyverse.com/help/shift-management-loyverse-pos): POS shift and cash-management workflow; requires adopting its POS environment.
+
+These are feature comparisons from public descriptions, not hands-on tests or evidence of competitor defects. No competitor is claimed to lack a feature unless the public source makes that absence clear. Egyptian demand remains unvalidated; the U.S. SMB survey cited in the competition log is directional context only.
+
+## Google Search guidance checked 2027-01-01
+
+Reviewed [Google Search Essentials](https://developers.google.com/search/docs/essentials), [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), and [sitemap best practices](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap). This product enhancement does not create a thin SEO landing page or alter canonical/robots/sitemap rules. Search visibility is not guaranteed by technical readiness.
