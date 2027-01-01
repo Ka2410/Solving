@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="كبّر أو صغّر مقادير أي وصفة حسب عدد الحصص: اكتب المكوّنات سطرًا سطرًا وتحصل على الكميات الجديدة مع تحويلات الكوب والملعقة بالمليلتر وملاحظات البيض والتوابيل. يعمل محليًا."><title>وصفة | Solving</title><link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script></head>
+<body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header><a href="../../">Solving / مختبر الأدوات</a><span>أداة محلية · مطبخ</span></header>
+<main id="main">
+<section class="intro"><div><p class="eyebrow">مطبخ / مقادير</p><h1>وصفة</h1><p>وصفة لأربعة وضيوفك ثمانية؟ اكتب المكوّنات سطرًا سطرًا بالصيغة «٣ أكواب دقيق» وحدد عدد الحصص، فتحصل على المقادير الجديدة بأكسار مقروءة، مع تحويل الأكواب والملاعقة إلى مليلتر وتنبيهات البيض والتوابيل.</p></div><div class="card" aria-hidden="true"><span>٣ أكواب دقيق</span><span>١ كوب حليب</span><span>٢ حبات بيض</span></div></section>
+<section class="panel"><h2>١ · المكوّنات والحصص</h2>
+<label for="ingredients">المكوّنات (سطر لكل مكوّن، بصيغة: الكمية ثم الوحدة ثم الاسم)</label>
+<textarea id="ingredients" rows="7" spellcheck="false">3 أكواب دقيق</textarea>
+<p class="hint">وحدات مفهومة: كوب، ملعقة كبيرة، ملعقة صغيرة، غرام، كيلوغرام، لتر، مل، حبة، قطعة. الأرقام العربية والهندية (٣ أو 3) والتقريبات ½ ¼ ¾ مقبولة.</p>
+<div class="servings">
+<div><label for="base">الحصص في الوصفة الأصلية</label><input id="base" type="number" min="1" max="100" step="1" value="4"></div>
+<div><label for="target">الحصص المطلوبة</label><input id="target" type="number" min="1" max="200" step="1" value="8"></div>
+</div>
+<div class="actions"><button id="scale" type="button">كبّر المقادير</button></div>
+<p id="error" role="alert"></p></section>
+<section class="panel" id="result" hidden><h2>٢ · المقادير الجديدة</h2>
+<p id="factor" role="status" aria-live="polite"></p>
+<ul id="items"></ul>
+<h3>ملاحظات قبل أن تبدأ</h3><ul id="notes" class="notes"></ul></section>
+</main>
+<footer>الوصفة تُعالج في متصفحك وتُحفظ محليًا فقط، ولا تُرسل إلى أي خادم.</footer></body></html>
