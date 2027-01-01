@@ -5,18 +5,18 @@ export const categoryGroups = {
     "launchcheck", "opsrunbook", "queryguard", "raqamcheck", "regexsafe", "restoreproof",
     "schemasentry", "sirrqawi", "tokenlens", "trustcheck", "zipsharecheck",
   ],
-  "Everyday life": ["basketlog"],
+  "Everyday life": ["khabz", "nafas", "shahen", "basketlog"],
   "Files & information": [
     "arabic-rescue", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport",
     "json-lens", "policydiff", "printcount", "receiptvault-lite", "smsqisma", "stamp-my-copy",
     "subsync", "subwatch", "tableforge", "tanqih", "textdiff", "timemark",
   ],
-  "Home & energy": [
+  "Home & energy": ["balat", "hadid", "sahreej",
     "acsize-eg", "batri", "brickcalc-ar", "butagaz-eg", "cookpower", "ev-km", "flatcompare",
     "fuelline", "gasbill-eg", "generator-eg", "handover", "heatindex-ar", "homecare",
     "kilowatt-lab", "land-units", "meterproof", "paintcalc-ar", "waterbill-eg",
   ],
-  "Money & work": [
+  "Money & work": ["hamesh", "ijtima3", "sprint",
     "bankstep", "billsplit", "buildingfund", "chequebook", "claimflow", "contract-check",
     "debtplan-ar", "exit-rights", "extra-hour", "gameya", "goldscale", "iou-receipt",
     "latepay", "leave-ledger", "lendkeep", "mokafa-eg", "mortgage-eg", "old-rent",
@@ -27,7 +27,7 @@ export const categoryGroups = {
     "carkeep", "cashrecon", "dishcost", "fixdesk", "hagm-weight", "hassalty", "jobpipe",
     "packvalue", "print3d-cost", "qafla", "quotekit", "reorder-ar", "shoppilot", "shelfprice",
   ],
-  "Study & planning": [
+  "Study & planning": ["jabr",
     "arabic-plurals", "cv-match", "dawri", "examtime", "finalneed", "ghiyab", "hafla",
     "jadwali", "khutba", "momayaz", "revision-plan", "shanta",
   ],
