@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="موزّع طلاب على مجموعات متوازنة ببذرة قابلة للتوثيق: اختر عدد المجموعات أو حجمها، ووزّع القادة أولًا، واطبع النتيجة. يعمل محليًا."><title>مجموعاتي | Solving</title><link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script></head>
+<body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header><a href="../../">Solving / مختبر الأدوات</a><span>أداة محلية · تقسيم مجموعات</span></header>
+<main id="main">
+<section class="intro"><div><p class="eyebrow">فصل دراسي / تقسيم مجموعات</p><h1>مجموعاتي</h1><p>الصق أسماء الطلاب فتوزّعهم على مجموعات متوازنة العدد، مع تثبيت قائد لكل مجموعة إن حددته بعلامة، وبذرة تقسيم تحفظها لتثبت النتيجة أو تزيدها للتجديد.</p></div></section>
+<section class="panel"><h2>١ · القائمة والإعدادات</h2>
+<label for="students">أسماء الطلاب (اسم في كل سطر، وضع * قبل اسم القائد، حتى 120)</label><textarea id="students" rows="6"></textarea>
+<div class="grid">
+<div><label for="mode">التقسيم بـ</label><select id="mode"><option value="count">عدد المجموعات</option><option value="size">حجم المجموعة</option></select></div>
+<div><label for="count">عدد المجموعات (2-20)</label><input id="count" type="number" min="2" max="20" step="1" value="4"></div>
+<div><label for="size">حجم المجموعة (2 أو أكثر)</label><input id="size" type="number" min="2" step="1" value="4" disabled></div>
+<div><label for="seed">بذرة التقسيم</label><input id="seed" type="number" min="1" max="2147483647" step="1"></div>
+</div>
+<div class="actions"><button id="build" type="button">وزّع</button><button id="shuffle" class="secondary" type="button">بذرة جديدة ووزّع</button><button id="print" class="secondary" type="button">اطبع</button></div>
+<p class="note">التقسيم عشوائي لكنه قابل للإعادة: البذرة نفسها تعطي المجموعات نفسها دائمًا، فتستطيع تبرير النتيجة أمام الطلاب أو استرجاعها بعد أيام.</p>
+<p id="error" role="alert"></p><p id="status" role="status" aria-live="polite"></p></section>
+<section class="panel"><h2>٢ · المجموعات</h2><div id="out" class="groups" aria-live="polite"></div></section>
+</main>
+<footer>الأسماء تُعالج داخل متصفحك ولا تُرسل إلى أي خادم، والإعدادات تُحفظ محليًا فقط.</footer></body></html>
