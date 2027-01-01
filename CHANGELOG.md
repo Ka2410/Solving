@@ -8,6 +8,10 @@
 
 # Changelog
 
+## 2027-01-01 — Utility batch
+- Added 30 local review and calculation tools with original artwork and source-linked research.
+- Fixed date, numeric, CSV and calendar export edge cases in existing tools.
+
 ## 2027-01-01 — Second round
 - Added Filename Check and Week Compare for local path review and week-year comparison.
 - VCard Check reports the full notice count when its displayed list is capped.
@@ -48,6 +52,10 @@
 - **CopyClean:** fixed the empty-input/retry flow so validation no longer removes the result controls; stale results are cleared, and clipboard fallback selects the result with instructions. Converted source references into crawlable HTML links and added canonical/social metadata.
 
 # Changelog
+
+## 2027-01-01 — Utility batch
+- Added 30 local review and calculation tools with original artwork and source-linked research.
+- Fixed date, numeric, CSV and calendar export edge cases in existing tools.
 
 ## 2027-01-01 — Second round
 - Added Filename Check and Week Compare for local path review and week-year comparison.

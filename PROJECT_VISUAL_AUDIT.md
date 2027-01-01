@@ -145,3 +145,7 @@ Batch A source review identified a misleading result state: item, sheet, load an
 ## 2027-01-01 — Filename Check and Week Compare
 
 Added separate typographic path sheets and paired calendar cards. Filename Check emphasizes potentially colliding names, while Week Compare emphasizes the year attached to each week number. VCard Check reports truncated notice lists explicitly. Keyboard skip targets are focusable. Rendered screenshots and measured contrast remain pending.
+
+## 2027-01-01 — Utility batch
+
+Added original symbols and four layouts for local review tools. The ledger emphasizes records, the console emphasizes technical text, the timeline emphasizes ordered results, and cards emphasize distinct answers. Compared with the earlier single-purpose pages, the shared controls make validation and report downloads consistent. Source review only. Desktop and mobile screenshots remain pending.

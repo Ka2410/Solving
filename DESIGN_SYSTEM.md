@@ -63,3 +63,7 @@ Qafla keeps its deep forest, mint and warm cash-review palette, dense denominati
 ## 2027-01-01 — PackValue comparability warning
 
 PackValue retains its warm cream, ink-green and orange shopping-ledger identity. A mixed-count-unit state uses a restrained amber warning surface, distinct from the green winner treatment. In that state, offer prices appear individually with their own unit labels and without ranking bars or a winner badge. The warning is bilingual and text-led; no motion or external assets are introduced. This is a product-specific state extension, not a shared dashboard template.
+
+## 2027-01-01 — Utility layouts
+
+The shared utility kit supports ledger, console, timeline and card compositions. Each project supplies its own fields, calculation, original mark and accent. Keep inputs labeled, preserve visible keyboard focus, avoid network access, and invalidate reports when inputs change. Layout and accessibility checks require a rendered browser review before making visual quality claims.

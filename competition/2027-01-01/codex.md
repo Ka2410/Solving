@@ -19,3 +19,11 @@ Reused the [35 dated directions](IDEAS.md) from the earlier scan and reviewed th
 Filename Check was selected provisionally for a bounded cross-device review. ZipShareCheck already handles archive paths, while Syncthing handles synchronization. Week Compare complements full calendar applications and Excel's WEEKNUM. Neither has user-trial evidence. No independent design winner was selected.
 
 VCard Check now reports the full number of outside-card notices when only the first 100 are displayed. Skip-link targets in both new tools, Lamma and VCard Check are programmatically focusable. Tests cover the notice limit, name collisions and year boundaries. Browser screenshots and real filesystem behavior remain unverified. The next design pass should inspect the path list and week cards on narrow screens.
+
+## Batch continuation — local tools
+
+Implemented 30 local previews covering household stock, recipes, dates, media, contacts, calendar events and developer data. [Research and comparison](BATCH_RESEARCH.md) links the selected reports and documents limits. Each tool has a tested calculation, original symbol, local report export and a source-linked README.
+
+Maintenance also addressed price bounds and calendar dates in BasketLog, ISO parsing and early-year weeks in TimeMark, invalid inputs in Reorder AR, short-month age calculations and date extraction in DateBridge, multiline delimiter detection in CSV Sentinel, and UTF-8 line folding in Waqt Mushtarak. No external accounts or source applications are modified.
+
+The four layouts were reviewed in source. Browser screenshots and real integrations remain unverified. The next pass should inspect narrow-screen forms and keyboard focus. No independent judge selected a design or product winner.

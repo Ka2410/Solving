@@ -177,3 +177,9 @@ Source review found that PackValue normalized every count label with factor 1, t
 ## 2027-01-01 — Filename Check and Week Compare
 
 Filename Check uses blue typographic sheets for relative-path comparison. Compared with ZipShareCheck, the intended improvement is direct review of folder names without opening an archive. Week Compare uses paired calendar cards and distinct week-system labels. Compared with DateBridge, the result emphasizes week-year boundaries. VCard Check now explains its notice display limit. Skip-link targets are focusable in the reviewed tools. Source review only, with desktop and mobile screenshots and contrast measurement pending.
+
+## 2027-01-01 — Local utility batch
+
+Thirty bounded tools use four reading layouts. Ledger pages pair input and result at wide widths. Console pages use a dark surface and monospace output. Timeline pages number results, and card pages group compact answers. Each tool has its own original symbol and accent. The shared keyboard focus and reduced-motion treatment remains available in all modes.
+
+Source review and automated tests cover input validation and result rendering contracts. Real desktop and mobile screenshots, contrast measurements, and user trials remain pending. The provisional product and visual assessments are recorded separately in competition/2027-01-01/BATCH_RESEARCH.md.
