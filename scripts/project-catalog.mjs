@@ -5,7 +5,7 @@ export const categoryGroups = {
     "launchcheck", "opsrunbook", "queryguard", "raqamcheck", "regexsafe", "restoreproof",
     "schemasentry", "sirrqawi", "tokenlens", "trustcheck", "zipsharecheck",
   ],
-  "Everyday life": ["basketlog"],
+  "Everyday life": ["tayar", "shams", "safar-volt", "quwwa", "qadd", "makhzan", "khatma", "ghaseel", "dawapack", "caffeine-ar", "basketlog"],
   "Files & information": [
     "arabic-rescue", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport",
     "json-lens", "policydiff", "printcount", "receiptvault-lite", "smsqisma", "stamp-my-copy",
