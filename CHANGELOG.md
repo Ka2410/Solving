@@ -8,6 +8,11 @@
 
 # Changelog
 
+## 2027-01-01 — Second round
+- Added Filename Check and Week Compare for local path review and week-year comparison.
+- VCard Check reports the full notice count when its displayed list is capped.
+- Made skip-link targets focusable in the reviewed tools.
+
 ## 2027-01-01
 - Added Lamma for combining ingredient quantities and subtracting stock locally.
 - VCard Check now displays line-level notices outside contact cards.
@@ -43,6 +48,11 @@
 - **CopyClean:** fixed the empty-input/retry flow so validation no longer removes the result controls; stale results are cleared, and clipboard fallback selects the result with instructions. Converted source references into crawlable HTML links and added canonical/social metadata.
 
 # Changelog
+
+## 2027-01-01 — Second round
+- Added Filename Check and Week Compare for local path review and week-year comparison.
+- VCard Check reports the full notice count when its displayed list is capped.
+- Made skip-link targets focusable in the reviewed tools.
 
 ## 2027-01-01
 - Added Lamma for combining ingredient quantities and subtracting stock locally.
