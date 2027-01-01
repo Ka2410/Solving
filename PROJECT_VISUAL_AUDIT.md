@@ -132,3 +132,7 @@ Reviewed and redesigned DataPort's first screen and conversion workspace. New id
 ## 2026-12-30 — Tarhal
 
 Integrated the selected moving inventory workflow from PR #41. Its blue shipping-label identity uses a distinct crate illustration, dashed label details and a print-first inventory layout. Compared with Waqt Mushtarak, the intended improvement is clear paper output for a physical task. Added label printing and validated backup/restore. Source review only, with rendered print and mobile checks pending.
+
+## 2027-01-01 — Lamma and VCard Check
+
+Added a kitchen ledger layout with an original bowl illustration to Lamma. Compared with DishCost, its result emphasizes required quantities and available stock. VCard Check now lists notices outside cards with line numbers. Browser screenshots, contrast measurements and real-user testing remain pending.

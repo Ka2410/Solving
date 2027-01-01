@@ -8,6 +8,10 @@
 
 # Changelog
 
+## 2027-01-01
+- Added Lamma for combining ingredient quantities and subtracting stock locally.
+- VCard Check now displays line-level notices outside contact cards.
+
 ## 2026-12-30
 - Integrated Tarhal with printable labels and validated inventory backup/restore, based on PR #41.
 - Added VCard Check for local contact-file preflight and selected-card export.
@@ -39,6 +43,10 @@
 - **CopyClean:** fixed the empty-input/retry flow so validation no longer removes the result controls; stale results are cleared, and clipboard fallback selects the result with instructions. Converted source references into crawlable HTML links and added canonical/social metadata.
 
 # Changelog
+
+## 2027-01-01
+- Added Lamma for combining ingredient quantities and subtracting stock locally.
+- VCard Check now displays line-level notices outside contact cards.
 
 ## 2026-12-16
 - **BillSplit:** cleared or whitespace-only amount and percentage fields now produce validation errors instead of silently becoming zero. Added regression coverage; omitted optional rates remain zero.
