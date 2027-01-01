@@ -4,7 +4,7 @@
   <img src="assets/solving-social.svg" alt="Solving: an open-source product studio for researching real problems and building useful software together" width="100%">
 </p>
 
-<p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 130 deployable web apps, a daily product challenge, and evidence before hype.</p>
+<p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 131 deployable web apps, a daily product challenge, and evidence before hype.</p>
 
 <p align="center">
   <a href="https://ka2410.github.io/Solving/"><strong>Explore the live product gallery ↗</strong></a> &nbsp;·&nbsp;
@@ -25,7 +25,7 @@ Daily work is published directly to `main` after the required checks. The schedu
 
 ## The complete project gallery
 
-Every one of the 130 deployable projects is listed below with an illustration, a plain-language description, and links to its live app and source.
+Every one of the 131 deployable projects is listed below with an illustration, a plain-language description, and links to its live app and source.
 
 ### Design & accessibility · 3
 
@@ -63,15 +63,15 @@ Every one of the 130 deployable projects is listed below with an illustration, a
 <td width="50%"></td></tr>
 </table>
 
-### Everyday life · 3
+### Everyday life · 4
 
 <p>Practical help with recurring household tasks.</p>
 
 <table>
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/basketlog/"><img src="https://ka2410.github.io/Solving/assets/project-art/basketlog.svg" alt="Illustration for سلة الشهر BasketLog — تتبع أسعار سلة بقالتك الثابتة" width="100%"></a><h3><a href="projects/basketlog/">سلة الشهر BasketLog — تتبع أسعار سلة بقالتك الثابتة</a></h3><p>سلة الشهر أداة عربية تعمل في المتصفح: حدد سلة بقالتك الثابتة (زيت، أرز، سكر…)، وسجّل سعر كل صنف من كل محل بتاريخه، وتابع تغيّر سعر كل صنف بين أول تسجيل وآخر تسجيل، وأرخص محل لكل صنف، وتغيّر السلة ككل بنسبة مئوية.</p><p><a href="https://ka2410.github.io/Solving/projects/basketlog/">Open live app ↗</a> · <a href="projects/basketlog/">Source and details</a></p></td>
-<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/tarhal/"><img src="https://ka2410.github.io/Solving/assets/project-art/tarhal.svg" alt="Illustration for ترحال — Tarhal" width="100%"></a><h3><a href="projects/tarhal/">ترحال — Tarhal</a></h3><p>رقّم صناديق الانتقال حسب الغرفة، وسجّل محتوياتها وحالة تفريغها، واطبع قائمة الجرد أو ملصقات الصناديق. نزّل نسخة JSON لاستعادتها لاحقًا.</p><p><a href="https://ka2410.github.io/Solving/projects/tarhal/">Open live app ↗</a> · <a href="projects/tarhal/">Source and details</a></p></td></tr>
-<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/"><img src="https://ka2410.github.io/Solving/assets/project-art/waqt-mushtarak.svg" alt="Illustration for وقت مشترك — Waqt Mushtarak" width="100%"></a><h3><a href="projects/waqt-mushtarak/">وقت مشترك — Waqt Mushtarak</a></h3><p>أداة عربية محلية تجمع فترات التفرغ لعدة أشخاص بتوقيتات مختلفة، وتعرض التقاطع الذي يكفي لمدة الاجتماع، مع تنزيل أول موعد في كل فترة كملف تقويم.</p><p><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/">Open live app ↗</a> · <a href="projects/waqt-mushtarak/">Source and details</a></p></td>
-<td width="50%"></td></tr>
+<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/lamma/"><img src="https://ka2410.github.io/Solving/assets/project-art/lamma.svg" alt="Illustration for لمّة المقادير — Lamma" width="100%"></a><h3><a href="projects/lamma/">لمّة المقادير — Lamma</a></h3><p>افتح لمّة المقادير</p><p><a href="https://ka2410.github.io/Solving/projects/lamma/">Open live app ↗</a> · <a href="projects/lamma/">Source and details</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/tarhal/"><img src="https://ka2410.github.io/Solving/assets/project-art/tarhal.svg" alt="Illustration for ترحال — Tarhal" width="100%"></a><h3><a href="projects/tarhal/">ترحال — Tarhal</a></h3><p>رقّم صناديق الانتقال حسب الغرفة، وسجّل محتوياتها وحالة تفريغها، واطبع قائمة الجرد أو ملصقات الصناديق. نزّل نسخة JSON لاستعادتها لاحقًا.</p><p><a href="https://ka2410.github.io/Solving/projects/tarhal/">Open live app ↗</a> · <a href="projects/tarhal/">Source and details</a></p></td>
+<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/"><img src="https://ka2410.github.io/Solving/assets/project-art/waqt-mushtarak.svg" alt="Illustration for وقت مشترك — Waqt Mushtarak" width="100%"></a><h3><a href="projects/waqt-mushtarak/">وقت مشترك — Waqt Mushtarak</a></h3><p>أداة عربية محلية تجمع فترات التفرغ لعدة أشخاص بتوقيتات مختلفة، وتعرض التقاطع الذي يكفي لمدة الاجتماع، مع تنزيل أول موعد في كل فترة كملف تقويم.</p><p><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/">Open live app ↗</a> · <a href="projects/waqt-mushtarak/">Source and details</a></p></td></tr>
 </table>
 
 ### Files & information · 20
