@@ -5,18 +5,18 @@ export const categoryGroups = {
     "launchcheck", "opsrunbook", "queryguard", "raqamcheck", "regexsafe", "restoreproof",
     "schemasentry", "sirrqawi", "tokenlens", "trustcheck", "zipsharecheck",
   ],
-  "Everyday life": ["washsigns", "tayarti", "tarhal", "sarrafi", "maktabi", "khazzan", "jaraati", "hawwilt", "fridgesafe", "daghatti", "basketlog"],
+  "Everyday life": ["daghatti", "jaraati", "tarhal", "washsigns", "basketlog"],
   "Files & information": [
     "arabic-rescue", "basma-exif", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport",
     "json-lens", "policydiff", "printcount", "receiptvault-lite", "smsqisma", "stamp-my-copy",
     "subsync", "subwatch", "tableforge", "tanqih", "textdiff", "timemark",
   ],
-  "Home & energy": [
+  "Home & energy": ["fridgesafe", "khazzan",
     "acsize-eg", "batri", "brickcalc-ar", "butagaz-eg", "cookpower", "ev-km", "flatcompare",
     "fuelline", "gasbill-eg", "generator-eg", "handover", "heatindex-ar", "homecare",
     "kilowatt-lab", "land-units", "meterproof", "paintcalc-ar", "scopebook", "waterbill-eg",
   ],
-  "Money & work": [
+  "Money & work": ["hawwilt", "sarrafi",
     "bankstep", "billsplit", "buildingfund", "chequebook", "claimflow", "contract-check",
     "debtplan-ar", "exit-rights", "extra-hour", "gameya", "goldscale", "iou-receipt",
     "latepay", "leave-ledger", "lendkeep", "mokafa-eg", "mortgage-eg", "old-rent",
@@ -27,11 +27,11 @@ export const categoryGroups = {
     "carkeep", "cashrecon", "dishcost", "fixdesk", "hagm-weight", "hassalty", "jobpipe",
     "packvalue", "print3d-cost", "qafla", "quotekit", "reorder-ar", "shoppilot", "shelfprice",
   ],
-  "Study & planning": [
+  "Study & planning": ["maktabi",
     "arabic-plurals", "bitaqati", "cv-match", "dawri", "examtime", "finalneed", "ghiyab", "hafla",
     "jadwali", "khutba", "maqadi", "momayaz", "revision-plan", "shanta",
   ],
-  "Travel & public services": [
+  "Travel & public services": ["tayarti",
     "accidentpack", "commute-eg", "date-label-guide", "datebridge", "gemvisit", "holidays-eg",
     "networktrail", "passport-eg", "qibla-ar", "schengen-ar", "train-eg", "umrah-fund", "usedcarcheck",
   ],
