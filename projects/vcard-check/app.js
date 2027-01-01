@@ -2,7 +2,7 @@ import { inspectVcards, exportCards } from './core.js';
 const $ = id => document.getElementById(id);
 let cards = [], readVersion = 0;
 function reset() {
-  cards = []; $('cards').replaceChildren(); $('error').textContent = '';
+  cards = []; $('cards').replaceChildren(); $('notices').replaceChildren(); $('error').textContent = '';
   $('status').textContent = 'افحص النص الحالي لعرض النتائج.';
   $('select').disabled = true; $('download').disabled = true;
 }
@@ -32,6 +32,9 @@ $('inspect').addEventListener('click', () => {
     const result = inspectVcards($('paste').value); cards = result.cards;
     const good = cards.filter(c => !c.problems.length).length;
     $('status').textContent = `${cards.length} بطاقة، ${good} بلا ملاحظات في الفحص المبدئي.` + (result.notices.length ? ` توجد ${result.notices.length} ملاحظة خارج البطاقات.` : '');
+    for (const notice of result.notices) {
+      const li = document.createElement('li'); li.textContent = notice; $('notices').append(li);
+    }
     for (const card of cards) {
       const li = document.createElement('li'), label = document.createElement('label'), box = document.createElement('input'), detail = document.createElement('span');
       box.type = 'checkbox'; box.value = String(card.index); box.disabled = !!card.problems.length;
