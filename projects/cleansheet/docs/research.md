@@ -39,3 +39,17 @@ CleanSheet is not a replacement for OpenRefine, Power Query, or a spreadsheet. I
 ## Research limitation
 
 This is desk research, not customer interviews or a market-size study. Existing alternatives are strong. The intended value is a small, auditable, dependency-light workflow, not a claim that CSV cleaning is an underserved category.
+
+## 2027-01-01 — Key-based duplicate review
+
+A user report in Twenty CRM described re-importing the same CSV and silently overwriting matching records without a preview, duplicate warning, or choice to skip/update. The request was tracked as [Twenty #17457](https://github.com/twentyhq/twenty/issues/17457) and marked as a duplicate of [#17384](https://github.com/twentyhq/twenty/issues/17384); the maintainer response said an import refactor was not planned in the following months and suggested using the API for advanced cases. This is one corroborated problem cluster, not two independent demand counts.
+
+Existing alternatives reviewed:
+- [CleanSheet's prior exact-row dedupe](../README.md) only removes identical complete rows; it cannot identify two records sharing an email/order identifier while other fields differ.
+- [Twenty CRM](https://github.com/twentyhq/twenty) is a full CRM import workflow, not a small local review utility.
+- [row-reconcile](https://github.com/KanadeK/row-reconcile) performs strict CSV-to-CSV reconciliation using composite keys, but is a Python CLI rather than an in-browser review for non-technical users.
+- [DataPort](../../dataport/) converts CSV and JSON but does not inspect duplicate business identifiers.
+
+Decision: extend CleanSheet with a non-destructive, single-column key review. It matches exact non-empty keys after trimming outer whitespace, stays case-sensitive, displays source row numbers, and flags groups whose other fields differ. It deliberately does not auto-delete, merge, normalize case, or infer identity. This avoids turning a possible duplicate into silent data loss. It is not a full CRM import simulator and does not support composite keys or fuzzy matching.
+
+Source: https://github.com/twentyhq/twenty/issues/17457 (opened 2026-01-26; reviewed 2027-01-01).
