@@ -27,11 +27,15 @@ export function parseTimestamp(input) {
   return d;
 }
 
+function utcDate(year, month, day) {
+  const d = new Date(0); d.setUTCFullYear(year, month, day); d.setUTCHours(0, 0, 0, 0); return d;
+}
+
 export function isoWeek(date) {
-  const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  const d = utcDate(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
   const dayNum = (d.getUTCDay() + 6) % 7;
   d.setUTCDate(d.getUTCDate() - dayNum + 3);
-  const firstThursday = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  const firstThursday = utcDate(d.getUTCFullYear(), 0, 4);
   const fDay = (firstThursday.getUTCDay() + 6) % 7;
   firstThursday.setUTCDate(firstThursday.getUTCDate() - fDay + 3);
   return 1 + Math.round((d.getTime() - firstThursday.getTime()) / (7 * 86400000));

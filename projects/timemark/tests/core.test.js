@@ -48,3 +48,7 @@ test("rejects rolled dates and ambiguous local timestamps", () => {
   for (const s of ["2026-02-30", "2026-01-01T24:00Z", "01/02/2026", "2026-01-01T10:00"]) assert.throws(() => parseTimestamp(s));
   assert.equal(parseTimestamp("2026-01-01T10:00+02:00").toISOString(), "2026-01-01T08:00:00.000Z");
 });
+
+test("ISO weeks preserve years below 100", () => {
+  assert.equal(isoWeek(parseTimestamp("0099-01-01")), 1);
+});
