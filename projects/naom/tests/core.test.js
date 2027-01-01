@@ -34,7 +34,8 @@ test("نوم 23:00 مع 6 دورات: استيقظ 08:15", () => {
 
 test("الالتفاف حول منتصف الليل صحيح", () => {
   const r = bedtimesForWake('05:00', [3]);
-  assert.equal(r[0].bedtime, '01:15');
+  assert.equal(r[0].bedtime, '00:15');
+  assert.equal(bedtimesForWake('00:30', [3])[0].bedtime, '19:45');
 });
 
 test("parseTime وfmtTime عكسان", () => {
