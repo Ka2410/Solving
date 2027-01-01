@@ -61,3 +61,10 @@ test("accepts an image submit control with an explicit accessible label",()=>{
   const html='<html lang="en"><title>X</title><h1>A</h1><input type="image" src="send.png" aria-label="Send form">';
   assert.equal(finding(html,"Form control labels").status,"pass");
 });
+
+test("ignores markup inside scripts, styles and comments", () => {
+  const html = '<html lang="en"><title>Page</title><h1>Page</h1><!-- <img src="x"> --><script>const sample = "<button></button>";</script><style>/* <input> */</style></html>';
+  assert.equal(finding(html, "Image text alternatives").status, "pass");
+  assert.equal(finding(html, "Button names").status, "pass");
+  assert.equal(finding(html, "Form control labels").status, "pass");
+});

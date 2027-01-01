@@ -4,7 +4,7 @@ function attr(tag,name){
 }
 function tags(source,name){return [...String(source).matchAll(new RegExp("<"+name+"\\b[^>]*>","gi"))].map(match=>match[0]);}
 function inspectAccessibility(html){
-  const source=String(html??""), findings=[];
+  const source=String(html??"").replace(/<!--[\s\S]*?-->/g,"").replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,""), findings=[];
   const push=(ok,title,detail)=>findings.push({status:ok?"pass":"review",title,detail});
   const imgs=tags(source,"img");
   push(imgs.every(tag=>/\balt\s*=/i.test(tag)),"Image text alternatives","Check each image: informative images need meaningful alt text; decorative images need alt=\"\".");
