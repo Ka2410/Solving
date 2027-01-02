@@ -20,3 +20,5 @@
 Wallabag retrieves images. This checker reviews simple HTTP srcset candidates without downloading them.
 
 Data URLs and commas inside URLs are unsupported. Browser source selection is not simulated.
+
+The checker rejects non-finite densities and widths outside the safe integer range.

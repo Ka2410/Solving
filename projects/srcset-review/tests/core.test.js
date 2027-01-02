@@ -12,3 +12,9 @@ test('calculation is deterministic and does not modify input', () => {
 });
 
 test('handles a boundary case', () => { assert.throws(() => solve({...sample, ...{"src": "https://example.org/a.jpg nonsense"}})); });
+
+test("rejects non-finite densities and unsafe integer widths", () => {
+  for (const descriptor of ["9".repeat(400) + "x", "9007199254740992w"]) {
+    assert.throws(() => solve({ src: "https://example.org/a.jpg " + descriptor }));
+  }
+});
