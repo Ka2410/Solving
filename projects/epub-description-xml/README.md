@@ -20,3 +20,5 @@
 Komga reads EPUB metadata. This escapes plain description text into a dc:description element.
 
 It does not edit EPUB files or declare the dc namespace.
+
+XML 1.0 control characters and unpaired surrogates are rejected before generating the fragment.

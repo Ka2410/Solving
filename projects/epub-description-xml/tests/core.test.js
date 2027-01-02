@@ -12,3 +12,8 @@ test('calculation is deterministic and does not modify input', () => {
 });
 
 test('handles a boundary case', () => { assert.deepEqual(solve({...sample, ...{"text": "<&"}})[0], ["عنصر الوصف", "<dc:description>&lt;&amp;</dc:description>"]); });
+
+test("rejects XML control characters and lone surrogates while preserving emoji", () => {
+  for (const text of ["a\u0000b", "\u000B", "\uD800", "\uFFFF"]) assert.throws(() => solve({ text }));
+  assert.match(solve({ text: "كتاب 📚" })[0][1], /📚/u);
+});
