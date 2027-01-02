@@ -61,7 +61,7 @@ export function describe(input, now) {
   else if (abs < 2629800000) { value = Math.round(abs / 604800000); unit = { one: "أسبوع", two: "أسبوعين", many: "أسابيع" }; }
   else if (abs < 31557600000) { value = Math.round(abs / 2629800000); unit = { one: "شهر", two: "شهرين", many: "أشهر" }; }
   else { value = Math.round(abs / 31557600000); unit = { one: "سنة", two: "سنتين", many: "سنوات" }; }
-  const relative = (diffMs >= 0 ? "بعد " : "منذ ") + arabicCount(value, unit.one, unit.two, unit.many);
+  const relative = value === 0 ? "الآن" : (diffMs >= 0 ? "بعد " : "منذ ") + arabicCount(value, unit.one, unit.two, unit.many);
   return {
     epochSec: Math.floor(d.getTime() / 1000),
     epochMs: d.getTime(),

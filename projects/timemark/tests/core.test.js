@@ -52,3 +52,8 @@ test("rejects rolled dates and ambiguous local timestamps", () => {
 test("ISO weeks preserve years below 100", () => {
   assert.equal(isoWeek(parseTimestamp("0099-01-01")), 1);
 });
+
+test("equal and sub-second timestamps do not report zero seconds in the future", () => {
+  assert.equal(describe("2026-01-01T00:00:00Z", "2026-01-01T00:00:00Z").relative, "الآن");
+  assert.equal(describe("2026-01-01T00:00:00.100Z", "2026-01-01T00:00:00Z").relative, "الآن");
+});
