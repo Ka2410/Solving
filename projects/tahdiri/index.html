@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحضيري</title>
+<meta name="description" content="محضر تحضير درس عربي بفحص وقت المراحل وطباعة نظيفة">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<header>
+<h1>تحضيري</h1>
+<p>محضر تحضير درس عربي بفحص وقت المراحل وطباعة نظيفة</p>
+</header>
+<main id="main">
+<section>
+<h2>بيانات الحصة</h2>
+<form id="lesson-form">
+<label for="l-subject">المادة</label>
+<input id="l-subject" maxlength="60" required>
+<label for="l-grade">الصف</label>
+<input id="l-grade" maxlength="40" required>
+<label for="l-date">التاريخ</label>
+<input id="l-date" type="date">
+<label for="l-duration">مدة الحصة (دقيقة، 20 إلى 180)</label>
+<input id="l-duration" type="number" min="20" max="180" value="45" required>
+<label for="l-objectives">الأهداف التعليمية (هدف في كل سطر)</label>
+<textarea id="l-objectives" rows="3" placeholder="مثال: يحل الطالب مسألتين من مسائل القسمة مطولة"></textarea>
+</form>
+</section>
+<section>
+<h2>مراحل الحصة</h2>
+<div id="phases"></div>
+<button id="add-phase" type="button" class="secondary">أضف مرحلة</button>
+<p id="fit-out" class="hint" role="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>وسائل وتقويم وواجب</h2>
+<label for="l-materials">الوسائل التعليمية</label>
+<input id="l-materials" maxlength="200">
+<label for="l-assessment">التقويم</label>
+<input id="l-assessment" maxlength="200">
+<label for="l-homework">الواجب المنزلي</label>
+<input id="l-homework" maxlength="200">
+<p id="msg" class="hint" role="status" aria-live="polite"></p>
+<button id="save-btn">حفظ</button>
+<button id="export-btn" class="secondary">نزّل نص التحضير</button>
+<p class="hint">للحصول على نسخة ورقية اضغط حفظ ثم اطبع الصفحة، أو استخدم زر التنزيل.</p>
+</section>
+<section>
+<h2>معاينة التحضير</h2>
+<pre id="preview" style="white-space:pre-wrap;font:inherit;margin:0"></pre>
+</section>
+</main>
+<footer>
+<p>تُعالَج بياناتك في متصفحك فقط ولا تُرسَل إلى أي خادم. <a href="../../../">معرض المشاريع</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
