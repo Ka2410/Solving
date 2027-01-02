@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img"><rect width="640" height="360" rx="24" fill="#1b2935"/><path d="M32 65h576M32 295h576" stroke="#5c7180" stroke-width="3"/><g fill="#94b5c4"><circle cx="53" cy="45" r="6"/><circle cx="73" cy="45" r="6"/><circle cx="93" cy="45" r="6"/></g><g transform="translate(195 75) scale(4)" fill="none" stroke="#b7d6e5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 38h30l-5-7v-7a10 10 0 00-20 0v7zM23 42a5 5 0 0010 0M28 9v5"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="t d">
+<title id="t">Calendar alarm count review</title>
+<desc id="d">Three alarm records, one with its trigger missing.</desc>
+<rect width="640" height="360" rx="24" fill="#eee8ef"/>
+<path d="M36 66H604M36 298H604" stroke="#c6b6c9" stroke-width="2"/>
+<text x="36" y="48" font-family="system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#63465d">ALARM / TRIGGER REVIEW</text>
+<g transform="translate(44 104)">
+<rect width="166" height="160" rx="10" fill="#fff9fd" stroke="#b7a5bb" stroke-width="2"/>
+<circle cx="83" cy="55" r="25" fill="none" stroke="#74546a" stroke-width="4"/>
+<path d="M83 39v17l12 8" fill="none" stroke="#74546a" stroke-width="4" stroke-linecap="round"/>
+<text x="83" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#63465d">TRIGGER 01</text>
+</g>
+<g transform="translate(237 104)">
+<rect width="166" height="160" rx="10" fill="#fff9fd" stroke="#b7a5bb" stroke-width="2"/>
+<circle cx="83" cy="55" r="25" fill="none" stroke="#74546a" stroke-width="4"/>
+<path d="M83 39v17l-14 8" fill="none" stroke="#74546a" stroke-width="4" stroke-linecap="round"/>
+<text x="83" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#63465d">TRIGGER 02</text>
+</g>
+<g transform="translate(430 104)">
+<rect width="166" height="160" rx="10" fill="#f8e7d7" stroke="#9b5934" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M83 29l28 51H55z" fill="none" stroke="#894523" stroke-width="4" stroke-linejoin="round"/>
+<path d="M83 45v16m0 9v2" stroke="#894523" stroke-width="4" stroke-linecap="round"/>
+<text x="83" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#894523">MISSING</text>
+</g>
+<text x="36" y="329" font-family="system-ui,sans-serif" font-size="15" fill="#63465d">PER-EVENT ALARM INVENTORY</text>
+</svg>

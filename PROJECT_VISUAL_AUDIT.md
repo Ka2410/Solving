@@ -149,3 +149,7 @@ Added separate typographic path sheets and paired calendar cards. Filename Check
 ## 2027-01-01 — Utility batch
 
 Added original symbols and four layouts for local review tools. The ledger emphasizes records, the console emphasizes technical text, the timeline emphasizes ordered results, and cards emphasize distinct answers. Compared with the earlier single-purpose pages, the shared controls make validation and report downloads consistent. Source review only. Desktop and mobile screenshots remain pending.
+
+## 2027-01-02 — Calendar tools
+
+Calendar Exception Review adds an original indigo and amber timeline and a responsive pair of input panels. Compared with Alarm Count Review, it makes the relationship between two versions explicit. Alarm Count Review now uses a mauve trigger inventory illustration and rejects incomplete component structures. Folded and lowercase trigger cases are covered by tests. Source review checked labels, status announcements, focus rules, RTL and narrow-screen CSS. Browser preview attachment failed. No screenshots or rendered contrast and keyboard measurements were obtained.

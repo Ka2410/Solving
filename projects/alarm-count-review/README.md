@@ -20,3 +20,7 @@
 Fossify Calendar manages reminders. This counts VALARM blocks and checks for a trigger in pasted events.
 
 It does not validate trigger durations or import the event.
+
+## حدود تحليل المكونات
+
+تقبل الأداة نص أحداث مكتملة، وتفك طي الأسطر وتتعرف على أسماء المكونات بغض النظر عن حالة الأحرف. ترفض النهايات غير المتطابقة والتذكيرات خارج الأحداث. يُحسب وجود TRIGGER غير فارغ دون التحقق من صحة مدته أو موعده الفعلي.

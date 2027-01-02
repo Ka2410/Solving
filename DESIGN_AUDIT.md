@@ -183,3 +183,7 @@ Filename Check uses blue typographic sheets for relative-path comparison. Compar
 Thirty bounded tools use four reading layouts. Ledger pages pair input and result at wide widths. Console pages use a dark surface and monospace output. Timeline pages number results, and card pages group compact answers. Each tool has its own original symbol and accent. The shared keyboard focus and reduced-motion treatment remains available in all modes.
 
 Source review and automated tests cover input validation and result rendering contracts. Real desktop and mobile screenshots, contrast measurements, and user trials remain pending. The provisional product and visual assessments are recorded separately in competition/2027-01-01/BATCH_RESEARCH.md.
+
+## 2027-01-02 — Calendar Exception Review and Alarm Count Review
+
+The new calendar review uses paired input panels and a timeline illustration to explain before/after comparison. Alarm Count Review previously used a single bell graphic. Its revised mauve illustration now shows separate triggers and a missing trigger. The new interface is the provisional design selection for its clearer comparison hierarchy. Calendar Exception Review is also the provisional product selection for this cycle, based on a documented recurrence-loss report and a testable local workflow. These are source-review judgments without an independent design judge. Browser preview attachment failed, so rendered appearance, contrast measurements, screen-reader behavior and mobile screenshots remain unverified.

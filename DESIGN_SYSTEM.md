@@ -67,3 +67,7 @@ PackValue retains its warm cream, ink-green and orange shopping-ledger identity.
 ## 2027-01-01 — Utility layouts
 
 The shared utility kit supports ledger, console, timeline and card compositions. Each project supplies its own fields, calculation, original mark and accent. Keep inputs labeled, preserve visible keyboard focus, avoid network access, and invalidate reports when inputs change. Layout and accessibility checks require a rendered browser review before making visual quality claims.
+
+## 2027-01-02 — Calendar Exception Review
+
+Use an indigo calendar timeline, warm paper inputs and amber markers for structural changes. The paired source panels follow the before/after task. The original timeline illustration depicts a missing exception. Keep literal property values readable in left-to-right text areas within the Arabic interface. At narrow widths the panels stack. Focus outlines and reduced-motion rules remain explicit.
