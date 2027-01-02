@@ -21,3 +21,5 @@
 Anki imports media. This compares supplied names, byte counts and optional hashes before import.
 
 Equal sizes alone do not prove equal content. Files are not read.
+
+The comparison also lists names present only in the current manifest. Their absence from the incoming list does not imply deletion. Byte counts may use Arabic or Western digits.

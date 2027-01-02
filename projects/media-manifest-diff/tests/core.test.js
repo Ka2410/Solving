@@ -12,3 +12,9 @@ test('calculation is deterministic and does not modify input', () => {
 });
 
 test('handles a boundary case', () => { assert.throws(() => solve({...sample, ...{"before": "A | 1 | x\nA | 2 | y"}})); });
+
+test("compares Arabic byte counts and reports entries absent from the incoming list", () => {
+  assert.deepEqual(solve({ before: "A | ١٠ | abc\nB | 20 | def", after: "A | 10 | abc" }), [
+    ["A", "بصمتان متطابقتان"], ["B", "غير موجود في القائمة الواردة"]
+  ]);
+});

@@ -1,6 +1,21 @@
-import { lines, num, integer, day, isoDay, norm, fmt, uniqueMap, safeUrl } from '../../assets/utility-core.js';
+import { lines, integer, uniqueMap } from "../../assets/utility-core.js";
 
-export function solve(v){
- const parse=s=>{const m=uniqueMap(lines(s,3));for(const [,r] of m)integer(r[0],0,1e12);return m;};const a=parse(v.before),b=parse(v.after);
- return [...b].map(([n,[size,hash]])=>{const old=a.get(n);return [n,!old?"جديد":Number(old[0])!==Number(size)||old[1]&&hash&&old[1]!==hash?"تعارض محتمل":old[1]&&hash?"بصمتان متطابقتان":"الحجم متطابق · البصمة غير مؤكدة"];});
+function parseManifest(source) {
+  const rows = uniqueMap(lines(source, 3));
+  return new Map([...rows].map(([name, [size, hash]]) => [name, { size: integer(size, 0, 1e12), hash }]));
+}
+
+export function solve(value) {
+  const before = parseManifest(value.before), after = parseManifest(value.after);
+  const results = [];
+  for (const [name, item] of after) {
+    const old = before.get(name);
+    const status = !old ? "جديد"
+      : old.size !== item.size || (old.hash && item.hash && old.hash !== item.hash) ? "تعارض محتمل"
+      : old.hash && item.hash ? "بصمتان متطابقتان"
+      : "الحجم متطابق · البصمة غير مؤكدة";
+    results.push([name, status]);
+  }
+  for (const name of before.keys()) if (!after.has(name)) results.push([name, "غير موجود في القائمة الواردة"]);
+  return results;
 }
