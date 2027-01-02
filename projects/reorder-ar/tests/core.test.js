@@ -30,8 +30,8 @@ test("القيم السالبة مرفوضة", () => {
   assert.throws(() => safetyServiceLevel({ avgDaily: 15, leadDays: 10, sigmaDaily: -1, sigmaLead: 0, z: 1 }), RangeError);
 });
 
-test("مخزون أمان سالب يُقص إلى صفر (طلب مستقر)", () => {
-  const r = safetyAvgMax({ avgDaily: 25, avgLead: 14, maxDaily: 15, maxLead: 10 });
+test("مخزون الأمان صفر عندما يساوي الحد الأقصى المتوسط", () => {
+  const r = safetyAvgMax({ avgDaily: 25, avgLead: 14, maxDaily: 25, maxLead: 14 });
   assert.equal(r.safety, 0);
   assert.equal(r.rop, 350);
 });
@@ -68,4 +68,10 @@ test("يرفض تجاوز النطاق العددي", () => {
 
 test("قيمة z الفارغة ليست مستوى خدمة صفريًا", () => {
   assert.throws(() => safetyServiceLevel({avgDaily:1,leadDays:1,sigmaDaily:1,sigmaLead:1,z:""}));
+});
+
+test("rejects inconsistent maxima and overflowing coverage", () => {
+  assert.throws(() => safetyAvgMax({ avgDaily: 10, avgLead: 2, maxDaily: 9, maxLead: 3 }));
+  assert.throws(() => safetyAvgMax({ avgDaily: 10, avgLead: 2, maxDaily: 12, maxLead: 1 }));
+  assert.throws(() => daysOfCover(1e308, 1e-308));
 });

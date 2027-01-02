@@ -15,6 +15,7 @@ export function safetyAvgMax({ avgDaily, avgLead, maxDaily, maxLead }) {
   const l = positive(avgLead, "متوسط مدة التوريد");
   const dmax = positive(maxDaily, "أقصى طلب يومي");
   const lmax = positive(maxLead, "أقصى مدة توريد");
+  if (dmax < d || lmax < l) throw new RangeError("القيمة القصوى لا يمكن أن تقل عن المتوسط المقابل.");
   const safety = Math.max(0, dmax * lmax - d * l);
   if (!Number.isFinite(safety) || !Number.isFinite((d * l + safety) * 100)) throw new RangeError("القيم كبيرة جدًا للحساب.");
   return { safety: Math.round(safety * 100) / 100, rop: Math.round((d * l + safety) * 100) / 100 };
@@ -36,5 +37,7 @@ export function daysOfCover(rop, avgDaily) {
   const r = positive(rop, "نقطة الطلب");
   const d = positive(avgDaily, "متوسط الطلب اليومي");
   if (d === 0) throw new RangeError("متوسط الطلب اليومي يجب أن يكون أكبر من صفر لهذا الحساب.");
-  return Math.round((r / d) * 100) / 100;
+  const days = (r / d) * 100;
+  if (!Number.isFinite(days)) throw new RangeError("القيم كبيرة جدًا للحساب.");
+  return Math.round(days) / 100;
 }
