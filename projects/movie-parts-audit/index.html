@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="راجع أسماء أجزاء الأفلام ومجلدات الإضافات قبل تنظيم مكتبة Jellyfin محليًا.">
+  <link rel="stylesheet" href="./styles.css">
+  <title>مراجعة أجزاء الأفلام | Solving</title>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">SOLVING / MEDIA LIBRARY</p>
+      <h1>مراجعة أجزاء الأفلام</h1>
+      <p>راجع تسلسل الأجزاء ومجلدات الإضافات قبل إعادة تنظيم مكتبتك.</p>
+      <img src="./mark.svg" alt="شريط فيلم مقسم إلى أجزاء متتابعة" width="640" height="220">
+    </header>
+    <section>
+      <h2>مسارات المكتبة</h2>
+      <label for="paths">مسار نسبي واحد في كل سطر</label>
+      <textarea id="paths" dir="ltr" rows="10" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="audit" type="button">راجع المسارات</button>
+        <button id="sample" class="secondary" type="button">مثال</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">قائمة المراجعة</h2>
+      <ul id="entries"></ul>
+    </section>
+    <footer>الأداة لا تفتح الملفات أو تعيد تسميتها. لا يمكن استنتاج الجزء الأخير من الأسماء وحدها. <a href="../../">معرض المشاريع</a></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

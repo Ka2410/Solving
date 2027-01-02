@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="t d">
+<title id="t">Movie parts</title><desc id="d">Three film sections with a highlighted gap in the sequence.</desc>
+<rect width="640" height="220" rx="16" fill="#151e2a"/>
+<text x="28" y="33" fill="#f2bb73" font-family="system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing="2">FILM / PART INVENTORY</text>
+<g stroke-width="3">
+<rect x="28" y="57" width="180" height="132" rx="9" fill="#3d5267" stroke="#9bb1c4"/>
+<rect x="230" y="57" width="180" height="132" rx="9" fill="#302b29" stroke="#f2bb73" stroke-dasharray="9 7"/>
+<rect x="432" y="57" width="180" height="132" rx="9" fill="#3d5267" stroke="#9bb1c4"/>
+</g>
+<g fill="#f4f0e8" font-family="system-ui,sans-serif" font-size="21" text-anchor="middle">
+<text x="118" y="130">PART 1</text><text x="320" y="130" fill="#f2bb73">PART 2</text><text x="522" y="130">PART 3</text>
+</g>
+</svg>

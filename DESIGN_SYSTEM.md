@@ -83,3 +83,7 @@ Use restrained amber for light and slate for the room diagram. Keep calculation 
 ## 2027-01-02 — Settlement paths
 
 Use slate for the working surface, teal for a direct route and amber for the alternative. Keep signed balances separate from path differences, with paired inputs stacking on narrow screens. Preserve visible focus and text-based result states.
+
+## 2027-01-02 — Movie parts
+
+Use slate film frames with amber outlines for missing sequence numbers. Keep actual paths readable left-to-right and show findings as text. Preserve visible focus and reduced-motion rules.

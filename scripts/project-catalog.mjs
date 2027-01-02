@@ -13,7 +13,7 @@ export const categoryGroups = {
     "arabic-rescue", "basma-exif", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport", "filename-check",
     "json-lens", "policydiff", "printcount", "receiptvault-lite", "smsqisma", "stamp-my-copy",
     "subsync", "subwatch", "tableforge", "tanqih", "textdiff", "timemark", "vcard-check",
-    "shared-link-extract", "bookmark-csv-review", "srcset-review", "read-state-diff", "epub-description-xml", "attendee-role-review", "alarm-count-review", "media-manifest-diff", "card-transition", "preset-impact", "contact-field-match", "multipart-index", "ocr-query-preview"
+    "movie-parts-audit", "shared-link-extract", "bookmark-csv-review", "srcset-review", "read-state-diff", "epub-description-xml", "attendee-role-review", "alarm-count-review", "media-manifest-diff", "card-transition", "preset-impact", "contact-field-match", "multipart-index", "ocr-query-preview"
   ],
   "Home & energy": [
     "idaha", "acsize-eg", "batri", "brickcalc-ar", "butagaz-eg", "cookpower", "ev-km", "flatcompare",

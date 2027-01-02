@@ -167,3 +167,7 @@ Adapted the contributor's responsive lighting planner and added original room ar
 ## 2027-01-02 — Settlement Path Review
 
 Added an original route diagram and paired input panels. Compared with BillSplit's single calculation, this layout emphasizes version differences. Source review covered labels, keyboard focus, RTL and narrow-screen rules. Screenshots and measured contrast remain pending. BillSplit and Partial Purchase received precision validation fixes, and shared row errors now preserve physical line numbers.
+
+## 2027-01-02 — Movie Parts Audit
+
+Added an original film-strip illustration and a responsive path review. Compared with Media Manifest Diff, the sequence emphasizes missing parts. Source review checked labels, focus, RTL and narrow-screen rules. Screenshots and rendered contrast remain unverified. Media Manifest Diff now reports missing incoming entries and parses Arabic byte counts. Srcset Review rejects unsafe numeric descriptors.

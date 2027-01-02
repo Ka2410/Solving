@@ -201,3 +201,7 @@ Idaha uses warm amber lighting against a slate room diagram. The visual directio
 ## 2027-01-02 — Settlement Path Review / batch 3
 
 The slate and teal path diagram contrasts a direct payment with a routed payment. Compared with BillSplit, paired JSON panels make the before/after relationship explicit. The provisional design selection remains Calendar Exception Review for its timeline hierarchy. Settlement Path Review is this batch's provisional product selection based on a documented cross-client discrepancy. The report does not establish the cause, and there is no independent judge. Source review covers RTL, focus, narrow layouts and reduced motion. Rendered contrast and screenshots remain pending.
+
+## 2027-01-02 — Movie Parts Audit / batch 4
+
+The film-strip illustration uses a dashed amber frame for a missing part against slate. Compared with Media Manifest Diff's console layout, the sequence gives the reader a visual explanation of gaps. Calendar Exception Review remains the provisional design selection for its timeline hierarchy. Movie Parts Audit is this batch's provisional product selection for its bounded filename workflow. Source review covered RTL, focus and narrow layouts. Rendered contrast, screenshots and assistive-technology checks remain pending. Media Manifest Diff and Srcset Review received functional validation fixes.
