@@ -49,3 +49,7 @@ Run tests with Node.js 22+:
 - go-safe-csv-writer: https://github.com/samber/go-safe-csv-writer
 
 MIT License. See LICENSE.
+
+## ملاحظة التحقق
+
+يرفض المحلل علامات الاقتباس داخل الحقول غير المقتبسة حتى لا يعرض تقريرًا عن CSV مشوّه.

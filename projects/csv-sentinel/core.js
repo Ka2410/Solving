@@ -39,6 +39,7 @@ function parseCSV(input, delimiter) {
     }
     if (closed && ch !== sep && ch !== "\r" && ch !== "\n") throw new Error("Unexpected character after a closing quote at character " + (i + 1) + ".");
     if (ch === '"' && field === "" && !closed) quoted = true;
+    else if (ch === '"') throw new Error("Unexpected quote in an unquoted field at character " + (i + 1) + ".");
     else if (ch === sep) { row.push(field); field = ""; closed = false; }
     else if (ch === "\n" || ch === "\r") { if (ch === "\r" && source[i + 1] === "\n") i++; row.push(field); rows.push(row); row = []; field = ""; closed = false; }
     else field += ch;

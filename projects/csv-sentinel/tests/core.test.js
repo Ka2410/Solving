@@ -13,6 +13,11 @@ test("rejects malformed quoting", () => {
  assert.throws(() => core.parseCSV('a,"broken'), /Unclosed/);
  assert.throws(() => core.parseCSV('"x"oops,y'), /Unexpected/);
 });
+
+test("rejects quotes inside unquoted fields", () => {
+ assert.throws(() => core.parseCSV('name,value\nA,ab"cd'), /Unexpected quote/);
+ assert.deepEqual(core.parseCSV('name,value\nA,"ab""cd"').rows[1], ["A", 'ab"cd']);
+});
 test("finds formula prefixes after whitespace and full-width variants", () => {
  assert.equal(core.inspectCell(" =1+1").kind, "formula-prefix");
  assert.equal(core.inspectCell("＝1+1").kind, "unicode-formula-prefix");
