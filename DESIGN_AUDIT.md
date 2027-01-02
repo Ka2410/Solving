@@ -205,3 +205,7 @@ The slate and teal path diagram contrasts a direct payment with a routed payment
 ## 2027-01-02 — Movie Parts Audit / batch 4
 
 The film-strip illustration uses a dashed amber frame for a missing part against slate. Compared with Media Manifest Diff's console layout, the sequence gives the reader a visual explanation of gaps. Calendar Exception Review remains the provisional design selection for its timeline hierarchy. Movie Parts Audit is this batch's provisional product selection for its bounded filename workflow. Source review covered RTL, focus and narrow layouts. Rendered contrast, screenshots and assistive-technology checks remain pending. Media Manifest Diff and Srcset Review received functional validation fixes.
+
+## 2027-01-02 — Spreadsheet Intake Check / batch 5
+
+A forest-green file card and header-byte illustration explain the limited inspection. Compared with Movie Parts Audit, the layout emphasizes local file selection and per-file findings. Calendar Exception Review remains the provisional design selection for its timeline hierarchy. Spreadsheet Intake Check is this batch's provisional product selection. Source review covered RTL, labels, focus and narrow layouts. Screenshots, rendered contrast and assistive-technology checks remain pending.

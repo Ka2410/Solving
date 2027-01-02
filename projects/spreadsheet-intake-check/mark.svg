@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="t d">
+<title id="t">Spreadsheet header inspection</title><desc id="d">A file card is compared with a short byte signature.</desc>
+<rect width="640" height="220" rx="16" fill="#21483d"/>
+<text x="28" y="32" fill="#b8e5c9" font-family="system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing="2">FILE / HEADER CHECK</text>
+<rect x="30" y="55" width="190" height="135" rx="12" fill="#e0eddf"/>
+<path d="M50 80h150v85H50z M50 108h150 M50 136h150 M100 80v85 M150 80v85" fill="none" stroke="#50846c" stroke-width="3"/>
+<path d="M235 122h65m-14-12 14 12-14 12" fill="none" stroke="#b8e5c9" stroke-width="4"/>
+<rect x="318" y="70" width="290" height="106" rx="12" fill="#16352c" stroke="#83b89e" stroke-width="2"/>
+<text x="340" y="112" fill="#f0d593" font-family="monospace" font-size="23">D0 CF 11 E0</text>
+<text x="340" y="147" fill="#b8e5c9" font-family="system-ui,sans-serif" font-size="16">HEADER BYTES</text>
+</svg>

@@ -87,3 +87,7 @@ Use slate for the working surface, teal for a direct route and amber for the alt
 ## 2027-01-02 — Movie parts
 
 Use slate film frames with amber outlines for missing sequence numbers. Keep actual paths readable left-to-right and show findings as text. Preserve visible focus and reduced-motion rules.
+
+## 2027-01-02 — Spreadsheet intake
+
+Use forest green and pale paper for local file inspection. Keep the byte-signature illustration separate from textual findings. Preserve focus visibility and reduced-motion rules.

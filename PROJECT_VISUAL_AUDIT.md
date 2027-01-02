@@ -171,3 +171,7 @@ Added an original route diagram and paired input panels. Compared with BillSplit
 ## 2027-01-02 — Movie Parts Audit
 
 Added an original film-strip illustration and a responsive path review. Compared with Media Manifest Diff, the sequence emphasizes missing parts. Source review checked labels, focus, RTL and narrow-screen rules. Screenshots and rendered contrast remain unverified. Media Manifest Diff now reports missing incoming entries and parses Arabic byte counts. Srcset Review rejects unsafe numeric descriptors.
+
+## 2027-01-02 — Spreadsheet Intake Check
+
+Added original file-header artwork and a responsive local file picker. Compared with Movie Parts Audit, results emphasize individual file findings. Source review covered labels, focus, RTL and narrow layouts. Screenshots and measured contrast remain pending. EPUB Description XML, Multipart Index and OCR Query Preview received functional fixes.
