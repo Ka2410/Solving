@@ -96,3 +96,10 @@ test("rejects impossible dates before changing the log", () => {
   assert.throws(() => recordPrice(log, 1, { date: "2026-02-30", shop: "A", price: "1" }));
   assert.deepEqual(log, {});
 });
+
+test("rejects ambiguous spacing and excess numeric precision", () => {
+  assert.throws(() => parsePrice("1 2"));
+  assert.throws(() => parsePrice(1.234));
+  assert.equal(parsePrice("1 234.50"), 123450);
+  assert.equal(parsePrice(0.29), 29);
+});

@@ -8,9 +8,14 @@ export function normalizeDigits(value) {
 export function parsePrice(value, label = "Price") {
   if (typeof value === "number") {
     if (!Number.isFinite(value) || value < 0 || value > 1e7) throw new RangeError(`${label} must be finite and non-negative.`);
-    return Math.round((value + Number.EPSILON) * 100);
+    const scaled = value * 100, cents = Math.round(scaled);
+    if (Math.abs(scaled - cents) > Number.EPSILON * Math.max(1, scaled) * 4) {
+      throw new TypeError(label + " must have up to two decimals.");
+    }
+    return cents;
   }
-  let raw = normalizeDigits(value).trim().replace(/\s+/g, "");
+  let raw = normalizeDigits(value).trim();
+  if (/^\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d{1,2})?$/.test(raw)) raw = raw.replace(/[ \u00a0\u202f]/g, "");
   if (!raw) throw new TypeError(`${label} must not be empty.`);
   if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(raw)) raw = raw.replace(/,/g, "");
   else if (raw.includes(",")) raw = raw.replace(",", ".");
