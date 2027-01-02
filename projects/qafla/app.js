@@ -1,6 +1,7 @@
-import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP} from "./core.js";
+import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,denominationEntryProgress,denominationEntryState,hasCloseoutInputs} from "./core.js";
 const $=id=>document.getElementById(id);
 const denominationList=$("denominationList"),reportPreview=$("reportPreview"),status=$("status");
+const countProgress=$("countProgress"),countProgressText=$("countProgressText");
 function makeElement(tag,className,text){
   const node=document.createElement(tag);
   if(className)node.className=className;
@@ -15,15 +16,15 @@ function renderDenominations(){
   for(const item of DEFAULT_DENOMINATIONS){
     const wrapper=makeElement("div","denomination"),label=makeElement("label");
     label.append(makeElement("span","denom-icon",item.id.includes(".")?"قرش":"جنيه"),makeElement("span","",item.label));
-    const input=makeElement("input");
+    const input=makeElement("input"),entryState=makeElement("span","denomination-state","لم تُراجع");
     input.type="number";input.min="0";input.step="1";input.inputMode="numeric";input.placeholder="0";input.value="";
     input.dataset.denomination=item.id;input.setAttribute("aria-label","عدد "+item.label);input.addEventListener("input",refresh);
-    wrapper.append(label,input);fragment.append(wrapper);
+    wrapper.append(label,input,entryState);fragment.append(wrapper);
   }
   denominationList.replaceChildren(fragment);
 }
 function readMovements(){
-  return Object.fromEntries(["openingCash","cashSales","cashRefunds","cashIn","cashOut","safeDrop"].map(id=>[id,$(id).value]));
+  return Object.fromEntries(["openingCash","cashSales","cashRefunds","cashIn","cashOut","safeDrop","cardSales","digitalSales"].map(id=>[id,$(id).value]));
 }
 function readCounts(){
   const counts={};
@@ -31,9 +32,7 @@ function readCounts(){
   return counts;
 }
 function hasFinancialInputs(){
-  const amountIds=["openingCash","cashSales","cashRefunds","cashIn","cashOut","safeDrop"];
-  return amountIds.some(id=>$(id).value.trim()!=="")||
-    [...denominationList.querySelectorAll("[data-denomination]")].some(input=>input.value.trim()!=="");
+  return hasCloseoutInputs(readMovements(),readCounts());
 }
 function showStatus(message,isError=false){status.textContent=message;status.dataset.error=String(isError);}
 function addReportRow(parent,label,value){
@@ -62,18 +61,23 @@ function buildReport(result){
   addReportRow(rows,"إيداع في الدرج",formatEGP(result.movements.cashIn));
   addReportRow(rows,"السحب والمصروف",formatEGP(result.movements.cashOut));
   addReportRow(rows,"التوريد للخزنة",formatEGP(result.movements.safeDrop));
-  addReportRow(rows,"مدفوعات البطاقات",formatEGP(Math.round(Number($("cardSales").value||0)*100)));
-  addReportRow(rows,"المحافظ والتحويلات",formatEGP(Math.round(Number($("digitalSales").value||0)*100)));
+  addReportRow(rows,"مدفوعات البطاقات",formatEGP(result.movements.cardSales));
+  addReportRow(rows,"المحافظ والتحويلات",formatEGP(result.movements.digitalSales));
+  addReportRow(rows,"إجمالي المبيعات قبل المرتجعات",formatEGP(result.totalSalesPiastres));
   const details=makeElement("div","report-meta"),parts=[];
   if(meta.storeName)parts.push("المحل: "+meta.storeName);
   if(meta.cashierName)parts.push("الكاشير: "+meta.cashierName);
   if(meta.shiftDate)parts.push("التاريخ: "+meta.shiftDate);
   details.textContent=parts.length?parts.join(" · "):"لم يتم إدخال اسم المحل أو الكاشير.";
+  const progress=denominationEntryProgress(readCounts());
   const state=closeoutStatus(result.differencePiastres),outcome=makeElement("div","report-verdict");
   outcome.classList.toggle("shortage",state==="shortage");
-  outcome.textContent=state==="balanced"?"الدرج متوازن: المبلغ الفعلي يساوي المتوقع."
+  outcome.classList.toggle("incomplete",progress.count<progress.total);
+  outcome.textContent=progress.count<progress.total
+    ?"النتيجة مبدئية: راجع كل فئات النقدية أولًا ("+progress.count+" من "+progress.total+")."
+    :state==="balanced"?"الدرج متوازن: المبلغ الفعلي يساوي المتوقع."
     :state==="shortage"?"عجز قدره "+formatEGP(Math.abs(result.differencePiastres))+". راجع الحركة والعدّ قبل التسليم."
-    :"زيادة قدرها "+formatEGP(result.differencePiastres)+". راجع الحركة والعدّ قبل التسليم.";
+    :"زيادة قدرها "+formatEGP(result.differencePiastres)+". راجع الحركة والعدّ قبل التسليم."
   reportPreview.replaceChildren(details,stats,rows,outcome);
 }
 function showEmptyState(message){
@@ -82,7 +86,20 @@ function showEmptyState(message){
   $("varianceAmount").textContent="—";$("varianceHint").textContent=message;
   reportPreview.replaceChildren(makeElement("p","empty-state","أدخل بيانات الوردية وعدّ الفلوس لعرض ملخص التسليم هنا."));
 }
+function refreshCountProgress(){
+  const progress=denominationEntryProgress(readCounts());
+  countProgress.max=progress.total;
+  countProgress.value=progress.count;
+  countProgressText.textContent=progress.count+" من "+progress.total;
+  for(const input of denominationList.querySelectorAll("[data-denomination]")){
+    const state=denominationEntryState(input.value),row=input.closest(".denomination");
+    row.dataset.entry=state;
+    row.querySelector(".denomination-state").textContent=state==="entered"?"تمت المراجعة":"لم تُراجع";
+  }
+  countProgress.closest(".count-progress").dataset.state=progress.count===progress.total?"complete":"incomplete";
+}
 function refresh(){
+  refreshCountProgress();
   if(!hasFinancialInputs()){
     showEmptyState("أدخل حركة الوردية وعدّ النقدية لعرض النتيجة.");
     showStatus("البيانات لا تغادر الصفحة. نزّل التقرير قبل إغلاق التبويب للاحتفاظ به.");
@@ -100,13 +117,26 @@ function refresh(){
     $("varianceHint").textContent=state==="balanced"?"الموجود يساوي المبلغ المتوقع بالضبط."
       :state==="shortage"?"المبلغ الفعلي أقل من المتوقع. راجع السحوبات والمرتجعات والعدّ."
       :"المبلغ الفعلي أكبر من المتوقع. راجع الإيداعات وحركة البيع والعدّ.";
-    showStatus("الحساب اتحدّث. راجع الأرقام قبل اعتماد الإغلاق.");buildReport(result);return result;
+    const progress=denominationEntryProgress(readCounts());
+    showStatus(progress.count<progress.total
+      ?"الحساب مبدئي: أدخل عدد كل فئة، واكتب 0 للفئات غير الموجودة."
+      :"الحساب اتحدّث. راجع الأرقام قبل اعتماد الإغلاق.",progress.count<progress.total);
+    buildReport(result);return result;
   }catch(error){
     showEmptyState(error.message);$("varianceLabel").textContent="راجع الإدخالات";showStatus(error.message,true);return null;
   }
 }
+function ensureCompleteCount(action){
+  const progress=denominationEntryProgress(readCounts());
+  if(progress.count===progress.total)return true;
+  const firstBlank=denominationList.querySelector("[data-denomination]:not([value])");
+  const blankInputs=[...denominationList.querySelectorAll("[data-denomination]")].filter(input=>input.value.trim()==="");
+  showStatus("لا يمكن "+action+" قبل مراجعة كل الفئات. أدخل عدد الأوراق والقطع، أو اكتب 0 إذا لم توجد فئة.",true);
+  (blankInputs[0]||firstBlank)?.focus();
+  return false;
+}
 function exportReport(){
-  const result=refresh();if(!result)return;
+  const result=refresh();if(!result||!ensureCompleteCount("تنزيل التقرير"))return;
   const payload={
     product:"Qafla",schemaVersion:1,exportedAt:new Date().toISOString(),...metadata(),
     movements:Object.fromEntries(["openingCash","cashSales","cashRefunds","cashIn","cashOut","safeDrop","cardSales","digitalSales"].map(id=>[id,$(id).value])),
@@ -141,5 +171,5 @@ document.querySelectorAll("input,select").forEach(node=>node.addEventListener("i
 document.querySelectorAll("select").forEach(node=>node.addEventListener("change",refresh));
 $("loadSample").addEventListener("click",loadSample);$("resetAll").addEventListener("click",resetAll);
 $("downloadReport").addEventListener("click",exportReport);
-$("printReport").addEventListener("click",()=>{if(refresh())window.print();});
+$("printReport").addEventListener("click",()=>{if(refresh()&&ensureCompleteCount("طباعة التقرير"))window.print();});
 refresh();

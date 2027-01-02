@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,moneyToPiastres,normalizeDigits} from "../core.js";
+import {DEFAULT_DENOMINATIONS,calculateCashCloseout,closeoutStatus,formatEGP,moneyToPiastres,normalizeDigits,denominationEntryProgress,denominationEntryState,hasCloseoutInputs} from "../core.js";
 
 test("converts decimal amounts to integer piastres without float drift",()=>{
   assert.equal(moneyToPiastres("0.10"),10);
@@ -34,10 +34,28 @@ test("reports a shortage and a surplus with the right sign",()=>{
   const surplus=calculateCashCloseout(movements,{"100":13});
   assert.equal(surplus.differencePiastres,10000);assert.equal(closeoutStatus(surplus.differencePiastres),"surplus");
 });
+test("summarizes gross sales across cash, card and digital payments without changing drawer cash",()=>{
+  const result=calculateCashCloseout({openingCash:"500",cashSales:"2400",cardSales:"680",digitalSales:"420",cashRefunds:"100"});
+  assert.equal(result.totalSalesPiastres,350000);
+  assert.equal(result.expectedPiastres,280000);
+  assert.equal(result.movements.cardSales,68000);
+  assert.equal(result.movements.digitalSales,42000);
+});
+
 test("cashless payments do not change expected cash",()=>{
   const baseline=calculateCashCloseout({openingCash:100,cashSales:50});
   const digital=calculateCashCloseout({openingCash:100,cashSales:50,cardSales:50000,digitalSales:90000});
   assert.equal(digital.expectedPiastres,baseline.expectedPiastres);
+  assert.equal(digital.movements.cardSales,5000000);
+  assert.equal(digital.movements.digitalSales,9000000);
+});
+test("validates non-cash totals without adding them to the cash drawer",()=>{
+  assert.throws(()=>calculateCashCloseout({cardSales:"12xyz"}),/Enter a non-negative amount/);
+  assert.throws(()=>calculateCashCloseout({digitalSales:"-1"}),/Enter a non-negative amount/);
+  const result=calculateCashCloseout({openingCash:100,cashSales:50,cardSales:"25.50",digitalSales:"١٠"});
+  assert.equal(result.expectedPiastres,15000);
+  assert.equal(result.movements.cardSales,2550);
+  assert.equal(result.movements.digitalSales,1000);
 });
 test("rejects impossible negative expected cash",()=>{
   assert.throws(()=>calculateCashCloseout({openingCash:10,cashOut:20}),/negative expected balance/);
@@ -61,4 +79,42 @@ test("formats EGP and preserves exact major/minor totals",()=>{
 test("zero count and zero movement produce a balanced closeout",()=>{
   const result=calculateCashCloseout({},{});
   assert.deepEqual([result.expectedPiastres,result.actualPiastres,result.differencePiastres],[0,0,0]);
+});
+test("tracks entered denomination fields without confusing zero with blank",()=>{
+  assert.deepEqual(denominationEntryProgress({}),{count:0,total:9});
+  assert.deepEqual(denominationEntryProgress({"200":"0","100":"2","50":""}),{count:2,total:9});
+  assert.deepEqual(denominationEntryProgress(Object.fromEntries(DEFAULT_DENOMINATIONS.map(item=>[item.id,"0"]))),{count:9,total:9});
+  assert.throws(()=>denominationEntryProgress(null));
+  assert.throws(()=>denominationEntryProgress({},[]));
+});
+
+test("accepts common thousands-grouped EGP input without weakening decimal validation",()=>{
+  assert.equal(moneyToPiastres("1,250"),125000);
+  assert.equal(moneyToPiastres("12,500"),1250000);
+  assert.equal(moneyToPiastres("1,250.50"),125050);
+  assert.equal(moneyToPiastres("١٬٢٥٠٫٥٠ جنيه"),125050);
+  assert.equal(moneyToPiastres("12,50"),1250);
+  assert.throws(()=>moneyToPiastres("12,50,0"));
+  assert.throws(()=>moneyToPiastres("1234,567"));
+});
+
+test("exposes a clear pending/entered state and treats explicit zero as reviewed",()=>{
+  assert.equal(denominationEntryState(""),"pending");
+  assert.equal(denominationEntryState("   "),"pending");
+  assert.equal(denominationEntryState("0"),"entered");
+  assert.equal(denominationEntryState(0),"entered");
+  assert.equal(denominationEntryState("12"),"entered");
+});
+
+test("recognizes non-cash-only shift input so it reaches the report",()=>{
+  assert.equal(hasCloseoutInputs(),false);
+  assert.equal(hasCloseoutInputs({cardSales:"125"}),true);
+  assert.equal(hasCloseoutInputs({digitalSales:"٠"}),true);
+  assert.equal(hasCloseoutInputs({openingCash:"0"}),true);
+  assert.equal(hasCloseoutInputs({},{"200":"0"}),true);
+  assert.equal(hasCloseoutInputs({cardSales:"  "},{}),false);
+});
+test("rejects invalid closeout input containers",()=>{
+  assert.throws(()=>hasCloseoutInputs(null,{}),/Movements must be an object/);
+  assert.throws(()=>hasCloseoutInputs({},[]),/Counts must be an object/);
 });

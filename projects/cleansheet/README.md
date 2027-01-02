@@ -10,6 +10,7 @@ A bilingual (English/Arabic), local-first CSV cleaner. It profiles a file, highl
 - Quoted fields, escaped quotes, embedded line breaks, UTF-8 BOM, CRLF, and uneven row widths.
 - Values stay as text, preserving identifiers such as `00123` and avoiding risky date/number conversion.
 - Profile: row count, column count, empty cells, exact duplicate rows, and a simple quality score.
+- Key-based duplicate review: choose one identifier column, find repeated non-empty values, and flag groups where other fields differ. This is a non-destructive review, not automatic deduplication.
 - Explicit fixes: trim surrounding/invisible whitespace, remove fully empty rows, remove exact duplicate rows.
 - One-step undo, searchable preview, and CSV export to a new file.
 - English/Arabic interface with RTL layout.
@@ -41,7 +42,8 @@ The app reads the selected file with the browser File API and processes it in me
 ## Important behavior
 
 - All imported values remain strings. The tool does not guess whether `01/02/2026` means January 2 or February 1.
-- Exact duplicate removal compares every cell in a row and keeps the first occurrence. It is not fuzzy or key-based deduplication.
+- Exact duplicate removal compares every cell in a row and keeps the first occurrence.
+- Key review is separate: it matches exact values after trimming outer whitespace, is case-sensitive, ignores blank keys, and reports conflicting groups without deleting or merging rows. It uses one selected column, not fuzzy or composite matching.
 - Empty cells are reported, not automatically filled or deleted.
 - Preview is capped at 100 rows; cleanup and export operate on the full in-memory dataset.
 - Maximum accepted file size is 20 MB.

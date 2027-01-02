@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Bitaqati spaced-repetition cards</title>
+  <desc id="desc">A pair of study cards above five Leitner review boxes.</desc>
+  <rect width="960" height="520" fill="#f4f1e9"/>
+  <path d="M0 414H960" stroke="#d9d4c9" stroke-width="2"/>
+  <text x="72" y="82" fill="#655a70" font-family="system-ui,sans-serif" font-size="16" font-weight="700" letter-spacing="3">BITAQATI / REVIEW DESK</text>
+  <rect x="102" y="132" width="294" height="193" rx="8" fill="#d6cce4" transform="rotate(-7 102 132)"/>
+  <rect x="120" y="145" width="294" height="193" rx="8" fill="#fffdfa" stroke="#c9bfd5" stroke-width="2"/>
+  <text x="267" y="207" text-anchor="middle" fill="#54465f" font-family="system-ui,sans-serif" font-size="18" font-weight="700">FRONT</text>
+  <path d="M175 232h184" stroke="#d9d4c9" stroke-width="2"/>
+  <text x="267" y="280" text-anchor="middle" fill="#9c675b" font-family="system-ui,sans-serif" font-size="30" font-weight="700">سؤال؟</text>
+  <path d="M444 235h87" stroke="#aa795c" stroke-width="4" stroke-linecap="round"/>
+  <path d="m514 216 20 19-20 19" fill="none" stroke="#aa795c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="573" y="137" width="274" height="188" rx="8" fill="#54465f"/>
+  <text x="710" y="202" text-anchor="middle" fill="#e7dfee" font-family="system-ui,sans-serif" font-size="18" font-weight="700">REVIEW BOX 03</text>
+  <path d="M636 227h148" stroke="#9588a1" stroke-width="2"/>
+  <text x="710" y="277" text-anchor="middle" fill="#fffdfa" font-family="system-ui,sans-serif" font-size="27" font-weight="700">إجابة</text>
+  <g transform="translate(120 372)">
+    <g fill="#74647f"><rect x="0" y="0" width="112" height="58" rx="4"/><rect x="136" y="0" width="112" height="58" rx="4"/><rect x="272" y="0" width="112" height="58" rx="4"/><rect x="408" y="0" width="112" height="58" rx="4"/><rect x="544" y="0" width="112" height="58" rx="4"/></g>
+    <g fill="#fffdfa" font-family="ui-monospace,monospace" font-size="16" font-weight="700" text-anchor="middle"><text x="56" y="36">1 DAY</text><text x="192" y="36">2 DAYS</text><text x="328" y="36">4 DAYS</text><text x="464" y="36">8 DAYS</text><text x="600" y="36">16 DAYS</text></g>
+  </g>
+</svg>

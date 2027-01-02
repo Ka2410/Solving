@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="بطاقتي: بطاقات مراجعة بنظام لايتنر للتكرار المتباعد — أنشئ مجموعتك، راجع المستحق اليوم، وتتبع تقدم الصناديق. محليًا في متصفحك بلا حساب.">
+  <title>بطاقتي — بطاقات مراجعة بتكرار متباعد محليًا</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">صناديق لايتنر</p>
+    <h1>راجع ما تعلمته قبل أن ينساه عقلك</h1>
+    <p class="lead">التكرار المتباعد أعلى فاعلية من التراكم في حفظ البطاقات. أنشئ بطاقاتك (سؤال | جواب)، وراجع المستحق اليوم: الإجابة الصحيحة ترفع البطاقة صندوقًا وفترة مراجعتها تتضاعف، والخطأ يعيدها للبداية — كل شيء في متصفحك.</p>
+
+    <section class="panel" aria-labelledby="manage-h">
+      <h2 id="manage-h">مجموعتي</h2>
+      <div class="field">
+        <label for="decktext">الصق بطاقاتك (كل سطر: وجه | ظهر)</label>
+        <textarea id="decktext" rows="5" placeholder="عاصمة مصر | القاهرة&#10;كلمة Hello | مرحبًا&#10;2 × 14 | 28"></textarea>
+      </div>
+      <button type="button" id="import">استورد المجموعة</button>
+      <button type="button" class="ghost" id="export">صدّر المجموعة</button>
+      <button type="button" class="ghost danger" id="clear">امسح المجموعة والتقدم</button>
+      <p class="err" role="alert" id="imperr"></p>
+    </section>
+
+    <section class="panel" id="stats-panel" hidden aria-labelledby="stats-h">
+      <h2 id="stats-h">حالة الصناديق</h2>
+      <div id="boxes" class="boxes"></div>
+      <table aria-label="ملخص المجموعة">
+        <tbody>
+          <tr><th scope="row">إجمالي البطاقات</th><td id="st-total">—</td></tr>
+          <tr class="best"><th scope="row">المستحق اليوم</th><td id="st-due">—</td></tr>
+          <tr><th scope="row">نسبة الإتقان (الصندوق الخامس)</th><td id="st-mastery">—</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="session" hidden aria-labelledby="s-h">
+      <h2 id="s-h">جلسة المراجعة</h2>
+      <p id="card-front" class="cardfront"></p>
+      <button type="button" class="ghost" id="reveal">اكشف الجواب</button>
+      <p id="card-back" class="cardback" hidden></p>
+      <div id="judge" hidden>
+        <button type="button" class="good" id="know">ذكرت ✔</button>
+        <button type="button" class="bad" id="forgot">لم أذكر ✘</button>
+      </div>
+      <p class="hint" id="queue-info"></p>
+    </section>
+
+    <p class="note">الأساس العلمي: التجارب المنشورة تُظهر أن دراسة البطاقات بتوزيع زمني (تباعد) أنفع من التراكم — Kornell (2009)، Applied Cognitive Psychology، «Optimising learning using flashcards: Spacing is more effective than cramming» (<a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/acp.1537">الملخص على Wiley</a>)، ونظرة تاريخية لـ130 عامًا من أبحاث التكرار المتباعد (<a href="https://en.wikipedia.org/wiki/Spaced_repetition">ويكيبيديا — Spaced repetition</a>)، اطلاع 2026-12-25. فترات لايتنر هنا 1/2/4/8/16 يومًا. بطاقاتك وتقدمها في متصفحك فقط (localStorage) ولا تُرسل لأي جهة.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

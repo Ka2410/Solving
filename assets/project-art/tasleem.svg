@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Tasleem project handoff</title><desc id="desc">A warm editorial illustration of a completed handoff document with checked items and a signed closeout marker.</desc>
+<rect width="1200" height="700" rx="36" fill="#f1e8d9"/><circle cx="970" cy="135" r="220" fill="#b45c3b" opacity=".08"/><path d="M0 550 Q300 470 600 560 T1200 530 V700 H0Z" fill="#dce7db"/>
+<rect x="315" y="95" width="570" height="510" rx="24" fill="#fffdf8" stroke="#d5d6ca" stroke-width="3"/>
+<rect x="365" y="145" width="115" height="115" rx="20" fill="#253a31"/><path d="M397 202l25 25 48-58" fill="none" stroke="#e9ae91" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="515" y="188" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#253a31">TASLEEM</text><text x="515" y="225" font-family="Arial,sans-serif" font-size="18" fill="#65716a">PROJECT CLOSEOUT</text>
+<g fill="#253a31"><rect x="370" y="310" width="22" height="22" rx="5"/><rect x="370" y="375" width="22" height="22" rx="5"/><rect x="370" y="440" width="22" height="22" rx="5"/></g>
+<g stroke="#b45c3b" stroke-width="4" fill="none"><path d="M375 320l7 7 14-17"/><path d="M375 385l7 7 14-17"/></g>
+<g fill="#d5d6ca"><rect x="415" y="310" width="370" height="12" rx="6"/><rect x="415" y="375" width="300" height="12" rx="6"/><rect x="415" y="440" width="340" height="12" rx="6"/></g>
+<rect x="720" y="490" width="120" height="65" rx="14" fill="#e9ae91"/><text x="780" y="530" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#253a31">DONE</text>
+<path d="M175 210l70 70m0-70l-70 70" stroke="#b45c3b" stroke-width="10" stroke-linecap="round" opacity=".6"/><circle cx="1000" cy="500" r="70" fill="#253a31"/><path d="M968 502l22 22 45-54" fill="none" stroke="#e9ae91" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

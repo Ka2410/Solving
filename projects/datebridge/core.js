@@ -82,10 +82,11 @@ export function ageBetween(birthIso, onIso) {
   const [by, bm, bd] = b.split("-").map(Number);
   const [oy, om, od] = o.split("-").map(Number);
   let years = oy - by, months = om - bm, days = od - bd;
-  if (days < 0) {
-    const prevMonthDays = new Date(Date.UTC(oy, om - 1, 0, 12)).getUTCDate();
-    days += prevMonthDays;
+  let borrowMonth = om - 1;
+  while (days < 0) {
+    days += new Date(Date.UTC(oy, borrowMonth, 0, 12)).getUTCDate();
     months -= 1;
+    borrowMonth -= 1;
   }
   if (months < 0) { months += 12; years -= 1; }
   return { years, months, days };
@@ -106,7 +107,7 @@ export function extractDates(text) {
     const iso = `${y}-${pad(m)}-${pad(d)}`;
     if (isValidIsoDate(iso)) out.push({ raw, iso, kind });
   };
-  const isoRe = /(\d{4})-(\d{1,2})-(\d{1,2})/g;
+  const isoRe = /(?<![\d-])(\d{4})-(\d{1,2})-(\d{1,2})(?![\d-])/g;
   let m;
   while ((m = isoRe.exec(t))) push(m[0], Number(m[1]), Number(m[2]), Number(m[3]), "iso");
   const dmyRe = /(?<![\d\/.\-])(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2,4})(?![\d\/.\-])/g;

@@ -1,166 +1,185 @@
 
 
-## 2026-12-15 — BillSplit visual redesign (source-inspected)
+## 2026-12-30 — VCard Check
 
-**Start-of-run main:** `ffe443cc327fac75c81bf2fb2217696d34cb175f`. The recursive tree contained 60+ product folders and a new 10-project Vibe GLM batch merged by PR #16: Exit Rights, Leave Ledger, Paycheck Egypt, Kilowatt Lab, CV Match, JobPipe, DebtPlan AR, Umrah Fund, EV KM and Contract Check. No open PRs were returned. The latest Quality and Pages workflows for the starting main both completed successfully.
+The address-card motif, purple accent and file-to-review flow support the contact import task. Compared with ReceiptVault Lite, the intended improvement is explicit batch selection and warnings alongside each record. Source checks confirm labels, visible focus, responsive stacking and reduced-motion rules. No rendered screenshots, contrast measurements or independent ranking are available. Product value and visual quality remain unranked.
 
-**Pages reviewed:** deployed gallery, Qafla and DishCost URLs were attempted but inaccessible to the available page reader. Source reviewed: gallery styling, BillSplit HTML/CSS/JS, Qafla HTML/CSS, Paycheck Egypt HTML/CSS, plus project tree and recent commit/PR metadata. No live-render claim is made.
+## 2026-12-25 — Generated gallery keyboard entry
 
-### Comparable source-based visual scorecard (0–5; provisional)
-| Dimension | BillSplit before | Qafla | Paycheck Egypt |
-|---|---:|---:|---:|
-| Identity / art direction | 2 | 4 | 4 |
-| Typography | 2 | 3 | 4 |
-| Color / contrast | 3 | 4 | 4 |
-| Composition / grid | 2 | 4 | 4 |
-| Responsive source rules | 3 | 4 | 4 |
-| Original/local imagery | 1 | 1 | 1 |
-| Motion / reduced motion | 2 | 3 | 3 |
-| Interaction states | 2 | 4 | 3 |
-| Accessibility source evidence | 2 | 3 | 3 |
-| Landing / app coherence | 3 | 4 | 4 |
+**Starting main:** `9d9ecb2b9e1277545423028a02b8a96d5c2eca49`. Latest main included three independently built products in commit `61a66ea7ef44a8b5a123e11d9bf8a7193c59a868`: Basma EXIF (darkroom red/black), Bitaqati (warm kraft/Leitner cards), and Maqadi (chalkboard green/seating grid). Current open competitor PRs are #36, #34, #32 and #25; none was modified. Tree retrieval was complete (1,270 entries; not truncated). Live gallery and deployed Qafla/BillSplit pages were attempted but the page reader returned inaccessible for all three URLs. Source inspection covered generated gallery markup/CSS in `scripts/build-pages.mjs`, plus Qafla, CopyClean, Basma EXIF, Bitaqati and Maqadi HTML/CSS.
 
-Evidence: BillSplit's prior UI used a generic dark gradient, same-weight two-column field grid, and a result panel visually similar in weight to the input area. It had focus styling and a basic mobile breakpoint but no strong receipt/table identity. Qafla has a more task-specific denomination workflow and distinct green cash-control language. Paycheck Egypt has a clearer Arabic-first audience hierarchy and policy-note structure. Scores are source-level estimates, not browser-tested measurements or a ranking.
+### Source-based scorecard (0–5; not browser measurements)
+| Dimension | Gallery before | Qafla | CopyClean | Basma EXIF | Bitaqati | Maqadi |
+|---|---:|---:|---:|---:|---:|---:|
+| Identity / art direction | 4 | 4 | 4 | 4 | 4 | 4 |
+| Typography | 3 | 3 | 4 | 4 | 4 | 3 |
+| Color / contrast | 4 | 4 | 4 | 4 | 4 | 4 |
+| Composition / grid | 4 | 4 | 4 | 3 | 3 | 4 |
+| Responsive source | 4 | 4 | 4 | 4 | 4 | 3 |
+| Original/local imagery | 3 | 1 | 1 | 1 | 1 | 1 |
+| Motion / reduced motion | 4 | 3 | 3 | 3 | 3 | 3 |
+| Interaction states | 3 | 4 | 4 | 3 | 4 | 4 |
+| Accessibility source | 3 | 3 | 4 | 4 | 4 | 4 |
+| Landing / app coherence | 4 | 4 | 4 | 4 | 4 | 4 |
 
-**Strongest visual challenger:** Qafla for operational hierarchy. The concrete BillSplit weakness selected was weak separation between data entry and the financial artifact users need to settle.
+Evidence: gallery source had explicit focus styling for hero actions, controls and project links, but no skip link and no explicit focus-visible treatment for the brand/footer anchors. CopyClean and all three recent additions contain skip links and main targets. The gallery was the selected improvement target. CopyClean is the visual/accessibility challenger for this comparison; its explicit project-level skip path highlights the missing gallery entry path.
 
-**Shipped:** `projects/billsplit/styles.css` only. Reframed the interface as an editorial bill ledger: warm paper canvas, ink-blue calculation receipt, vermilion editorial rule, serif headline, tabular numeric fields, stronger input/result separation, receipt-like dashed breakdown, and distinct share slips. Existing HTML, IDs, calculator logic, CSP, and copy workflow are unchanged. No external fonts, images, scripts, or network requests. The existing division mark remains; no decorative stock image was added.
+**Shipped:** `scripts/build-pages.mjs` emits a focus-revealed “Skip to projects” link before the wrapper and gives generated main `id="main"`. The skip link uses the existing gallery accent and a high-contrast dark-on-accent treatment. Brand and footer anchors receive explicit focus-visible outlines. No card layout, project palette, search/filter logic, schema, sitemap, or external dependency changed.
 
-**Responsive and accessibility source checks:** two-column entry/result composition becomes a single column at 760px; fields become one column at 480px; all input IDs and label wrappers remain unchanged; explicit focus-visible outlines remain for inputs, buttons and links; native controls and text error/status regions are preserved; reduced-motion disables transitions and smooth scrolling. The CSS contains no fixed-width page canvas or fixed-height text panel.
+**Responsive/accessibility source checks:** existing breakpoints 900/720/420px retained; the skip link is fixed and does not consume layout space while hidden; focus state brings it into view; `main#main` target exists; existing `prefers-reduced-motion` disables transitions. No browser execution, actual 320/390/1440px rendering, zoom, keyboard traversal, computed WCAG contrast, screenshot, or console check is claimed.
 
-**Limitations:** GitHub Pages gallery and project URLs were inaccessible to the browser reader. No browser runtime was available for actual 360px/1440px rendering, zoom, keyboard traversal, computed WCAG contrast, screenshot capture, or console/network inspection. No after screenshot is claimed. Existing JavaScript and calculator tests were not modified; CI on the new commit is the runtime verification gate.
-
-
-## 2026-12-16 — ContrastLab keyboard visibility improvement
-
-**Start-of-run main:** d9fb41837ffe3841aa6c8b304842e7216b604019. Recent commits include BillSplit named settlement receipts, blank-number validation, and fresh product research. The recursive tree was complete (not truncated). Open PRs: #18 (ten proposed projects: CarKeep, CopyClean, DateBridge, ExamTime, FlatCompare, Gameya, IBANCheck, LendKeep, PrintCount, SavingCert) and #19 (independent challenger research). Neither was modified or merged by this run.
-
-**Pages attempted:** deployed gallery, BillSplit, Qafla, and Arabic Rescue were requested from the live Pages host; the page reader reported each URL inaccessible. Source pages inspected: BankStep, Qafla, Arabic Rescue, BillSplit, and ContrastLab. Proposed competitor artifacts inspected at PR #18 head: CopyClean, DateBridge, and PrintCount. These are source inspections, not live browser screenshots.
-
-### Source-based comparison (0–5; provisional)
-| Dimension | ContrastLab before | BankStep | CopyClean (PR #18) |
-|---|---:|---:|---:|
-| Identity / art direction | 4 | 3 | 4 |
-| Typography | 3 | 3 | 4 |
-| Color / contrast | 4 | 4 | 4 |
-| Composition / grid | 4 | 4 | 3 |
-| Responsive source rules | 4 | 4 | 3 |
-| Original/local imagery | 1 | 1 | 1 |
-| Motion / reduced motion | 3 | 3 | 2 |
-| Interaction states | 2 | 3 | 3 |
-| Accessibility source evidence | 2 | 4 | 4 |
-| Landing / app coherence | 4 | 4 | 4 |
-
-Evidence: ContrastLab already has a coherent forest palette, side-by-side controls/results, a responsive stack, and a reduced-motion rule. Its HTML had no skip link and its stylesheet had no explicit focus-visible treatment despite multiple color inputs and buttons. BankStep has explicit focus styling on inputs, buttons, and links. CopyClean includes a skip link and native labeled controls. Scores are source-based estimates, not rendered measurements.
-
-**Concrete weakness selected:** keyboard users had no direct skip path and depended on inconsistent browser-default focus indicators across the dense control panel.
-
-**Shipped:** projects/contrastlab/index.html adds a skip link and main landmark target. projects/contrastlab/src/styles.css adds a visible amber skip-link treatment and consistent high-visibility focus rings for links, buttons, inputs, selects, textareas, and tabindex controls. Existing forest-green palette, live preview, calculator JS, IDs, and responsive grid remain unchanged. No image was needed for a data-driven contrast tool.
-
-**Objective source checks:** confirmed the skip target exists exactly once; all interactive element types are covered by the focus-visible selector; the existing 760px single-column breakpoint and reduced-motion rule remain present; no new dependencies or remote assets were introduced. Automated runtime checks and browser rendering were not available in this environment.
-
-**Limitations / screenshot inventory:** no live Pages URL was accessible to the reader or container network, so there is no genuine before/after screenshot. No actual keyboard traversal, 320px/1440px viewport, zoom, computed contrast measurement of the focus indicator, or console check is claimed. The focus ring is visually specified but still requires browser verification.
-
-**Next challenger:** CopyClean Arabic text-cleaning workflow from PR #18. Review how its large text inputs, option fieldset, and change-summary chips behave at narrow widths if and when that proposal becomes part of main; do not alter the open PR.
+**Screenshot inventory:** no before/after screenshots available; live gallery URL attempt failed in the page reader. No victory claim. Next visual challenger: Maqadi's seating-board layout at narrow widths, after browser inspection is available.
 
 
-## 2026-12-17 — AccessMap field-notebook redesign
+## 2026-12-26 — AccessMap implicit-label recognition
 
-**Start-of-run main:** `1ee408997373aadcecd32a3c32e103661c08e892` (tree `825c9da7c0f0e08ec6c09d191c66ef425701764e`). Latest merge was PR #20, adding ten visible products: Zakat, WaterBill EG, Land Units, TimeMark, RegexSafe, Print3D Cost, Commute EG, Jadwali, Butagaz EG and CookPower. The merged commit's exact-SHA Quality run #372 and Pages run #186 both failed before project JavaScript checks/build; the failing step was `Run every project test suite`. No open PRs were returned. The project tree contains 80+ product directories. The deployed gallery and project URLs were attempted but inaccessible to the page reader.
+**Starting main:** `209948687e4691769135bb8c8b09bf9c718afab0`. Source reviewed: generated gallery, AccessMap, Qafla and ContrastLab; live gallery and project URLs were inaccessible to the page reader. Current competitor PR #41 adds Daghatti (blood-pressure log), FridgeSafe (food outage safety), Hawwilt, Jaraati, Khazzan, Maktabi, Sarrafi, Tarhal, Tayarti and WashSigns. PR #41 remains open and contributor-owned; its changed files were inspected, not merged.
 
-**Pages reviewed:** live gallery, AccessMap, Qafla, and ContrastLab URLs were attempted; all returned inaccessible. Source reviewed directly from `main`: AccessMap HTML/CSS/JS/tests, Qafla HTML/CSS, ContrastLab HTML/CSS, CopyClean HTML/CSS, WaterBill EG HTML/CSS, and RegexSafe HTML/CSS. No live-render or screenshot claim is made.
+### Source-based scorecard (0–5; not browser measurements)
+| Dimension | AccessMap | Qafla | ContrastLab | Daghatti (PR) | FridgeSafe (PR) |
+|---|---:|---:|---:|---:|---:|
+| Identity / art direction | 4 | 4 | 4 | 3 | 3 |
+| Typography | 3 | 3 | 3 | 3 | 3 |
+| Color / contrast | 4 | 4 | 4 | 4 | 4 |
+| Composition / grid | 4 | 4 | 4 | 3 | 3 |
+| Responsive source | 4 | 4 | 4 | 3 | 3 |
+| Original/local imagery | 1 | 1 | 1 | 1 | 1 |
+| Motion / reduced motion | 3 | 3 | 3 | 2 | 2 |
+| Interaction states | 3 | 4 | 4 | 3 | 3 |
+| Accessibility source | 3 | 3 | 4 | 3 | 3 |
+| Landing / app coherence | 4 | 4 | 4 | 3 | 3 |
 
-### Source-based visual scorecard (0–5; provisional)
-| Dimension | AccessMap before | Qafla | CopyClean |
-|---|---:|---:|---:|
-| Identity / art direction | 2 | 4 | 4 |
-| Typography | 2 | 3 | 4 |
-| Color / contrast | 2 | 4 | 4 |
-| Composition / grid | 2 | 4 | 3 |
-| Responsive source rules | 3 | 4 | 3 |
-| Original/local imagery | 0 | 1 | 1 |
-| Motion / reduced motion | 1 | 3 | 2 |
-| Interaction states | 2 | 4 | 4 |
-| Accessibility source evidence | 2 | 3 | 4 |
-| Landing / app coherence | 2 | 4 | 4 |
+Evidence: Daghatti and FridgeSafe use warm/cool color variants of a compact single-column panel pattern, with skip links and visible focus rules. AccessMap retains the more distinct field-notebook composition and explicit limitation copy. These scores are source-level judgments; no live rendering was accessible.
 
-Evidence: AccessMap previously used a generic dark gradient, a single undifferentiated panel, and a large textarea followed by a plain result list. Qafla has a more task-specific operational hierarchy and a clear RTL cash-counting workflow. CopyClean has a stronger editor/result separation, a skip path and more explicit control states. Scores are source inspections, not browser measurements.
+**Shipped:** AccessMap's control-name heuristic now recognizes a control nested inside a wrapping `<label>`, which is a valid HTML labeling pattern even without a `for`/ID pair. Added regression coverage for a wrapped email input and for an orphan input following a closed label. Existing explicit label, ARIA-name, IDREF, and hidden-control behavior remains.
 
-**Strongest challenger:** CopyClean for editor/result hierarchy and accessible workflow framing. Qafla remains the stronger operational dashboard. AccessMap's selected weakness was the lack of a clear visual distinction between source input, inspection action, and actionable findings.
+**Limitations:** the scanner is still regex-based and cannot reliably parse malformed HTML, comments containing markup, shadow DOM, frames, or runtime-created labels. This is a focused false-positive reduction, not a DOM accessibility audit or WCAG conformance check.
 
-**Shipped:** `projects/accessmap/index.html` and `projects/accessmap/styles.css`. The page now uses a warm technical field-notebook art direction: paper `#f5f1e7`, ink `#172b3b`, blueprint blue `#2157a6`, review orange `#c95f36`, and pass teal `#2e7168`. A local CSS grid stamp replaces stock imagery. The hero uses a restrained serif display face; code input and metadata use system monospace; the workspace has a strong top rule and the findings are individually tagged REVIEW/PASSED using their existing status classes. The source textarea and result area now read as separate stages. Added a skip link to the workspace, a focusable main workspace target, and explicit visible focus styling. No JavaScript, test logic, IDs, CSP policy, remote fonts, images, or dependencies changed.
-
-**Responsive and accessibility source checks:** CSS includes 700px and 480px layouts; the decorative stamp disappears on narrow screens; action buttons become full-width; findings collapse from two columns to one; textarea uses width:100% and min-width:0; focus-visible is defined for links, buttons and textarea; the workspace is the skip target; reduced-motion disables animations/transitions and smooth scrolling. Existing textarea label association, button types, and polite atomic live region remain. These are source-level checks only.
-
-**Tests and CI:** AccessMap's existing Node test file was inspected and left unchanged. Local execution was unavailable because the container could not resolve github.com. Before this change, the exact starting-main Quality and Pages runs failed at the all-project test step, before JavaScript checks or gallery build. Therefore the new design has not passed repository CI and deployment is not verified. Do not attribute the pre-existing failure to this CSS/HTML change without a failing-test log.
-
-**Screenshot inventory / limitations:** no genuine before/after screenshot exists. Live gallery and project pages were inaccessible. No browser-based 320px/1440px render, keyboard traversal, zoom, computed contrast, overflow, console, or network test is claimed. No screenshot was fabricated. The source change is limited to AccessMap and leaves all project logic untouched.
-
-**Next challenge:** inspect the ten new PR #20 products' actual UI states after the baseline test failure is resolved; prioritize the weakest dense mobile workflow rather than adding a new product or restyling the gallery globally.
+**Screenshot inventory:** none. The live gallery and deployed project pages were inaccessible to the page reader; no browser, viewport, zoom, keyboard, contrast calculation, or console test is claimed. Next challenger: review Daghatti/FridgeSafe's shared panel template for stronger product-specific hierarchy if PR #41 is merged.
 
 
-## 2026-12-18 — Butagaz-EG visual and integrity-gate refinement
+## 2026-12-27 — Qafla denomination-entry progress
 
-**Start-of-run main:** `af782704e51d971a61f4eb4b90e8657e5d207eac`. Recent main commits were three Butagaz input-integrity review notes; the latest commit changed only `COMPETITION_LOG.md`. The recursive tree contains 80+ project folders. Open PRs: #22 (ten proposed products including ACSize-EG, GasBill-EG, GemVisit, Generator-EG, HeatIndex-AR, Holidays-EG, Mokafa-EG, Mortgage-EG, Passport-EG and Train-EG) and #23 (independent review of ACSize-EG and the CI blocker). Both remain open and untouched. The latest Quality run on main (#50256266509) failed at the aggregate project-test step; no Pages run for the current main head was returned. The live gallery URL was attempted and is inaccessible to the available page reader.
+Reviewed source: Qafla, AccessMap and ContrastLab; also inspected the unmerged PR #43 product artifacts Dawaai and BloodNext. The live gallery and deployed project pages were inaccessible to the web page reader, so no live visual inspection or screenshot is claimed.
 
-**Pages reviewed:** deployed gallery (inaccessible); source pages: Butagaz-EG, Qafla and CopyClean. Proposed competitor pages inspected at PR #22 head: ACSize-EG and GasBill-EG. No deployed visual state was available, so this is a source-only review.
+### Source-based scorecard (0–5; not browser measurements)
+| Dimension | Qafla before | Qafla after |
+|---|---:|---:|
+| Identity / art direction | 4 | 4 |
+| Typography | 3 | 3 |
+| Color / contrast | 4 | 4 |
+| Composition / grid | 4 | 4 |
+| Responsive source | 4 | 4 |
+| Original/local imagery | 1 | 1 |
+| Motion / reduced motion | 3 | 3 |
+| Interaction states | 3 | 4 |
+| Accessibility source | 3 | 4 |
+| Landing / app coherence | 4 | 4 |
 
-### Source-based scorecard (0–5; provisional)
-| Dimension | Butagaz before | Qafla | CopyClean |
-|---|---:|---:|---:|
-| Identity / art direction | 2 | 4 | 4 |
-| Typography | 2 | 3 | 4 |
-| Color / contrast | 3 | 4 | 4 |
-| Composition / grid | 2 | 4 | 4 |
-| Responsive source rules | 3 | 4 | 3 |
-| Original/local imagery | 0 | 1 | 1 |
-| Motion / reduced motion | 2 | 3 | 2 |
-| Interaction states | 2 | 4 | 4 |
-| Accessibility source evidence | 2 | 3 | 4 |
-| Landing / app coherence | 2 | 4 | 4 |
+Evidence: Qafla already had a distinctive cash-closeout workflow, separate cash/non-cash fields, a sticky desktop result panel and a print-only report. The denomination grid previously showed nine count inputs but no indication of how many denominations had been explicitly reviewed. Added a compact progress strip beneath the denomination grid. It counts non-empty denomination fields, including an explicit zero, and uses a native labeled `<progress>` element plus visible text.
 
-Evidence: Butagaz previously used a narrow 44rem centered page, plain two-column fields, default-looking table and one shared visual weight for inputs and calculated outputs. Qafla has a more distinct RTL operational flow and stronger task-specific labels. CopyClean has a clearer hierarchy between editor, controls and output. PR #22's ACSize-EG uses a cool blue/white HVAC palette; GasBill-EG uses a dark navy/amber tariff palette. Those are visible source artifacts only, not deployed competitors.
+The indicator does not claim that the cash count is complete or accurate; it only reports how many denomination fields received an entry. It does not infer correctness from the amount or force every denomination to be entered.
 
-**Strongest challenger:** Qafla for task-specific hierarchy and operational composition. The selected weakness was Butagaz's generic calculator form, which did not make the comparison table and monthly household cost read as the primary decision artifacts.
+**Responsive/accessibility source checks:** progress remains in the denomination column and inherits the existing 920/620/380px layout behavior; native progress has an accessible name; the numeric text remains visible; mint accent is reused from Qafla's existing palette. Existing reduced-motion rules remain. No new animation or external asset was introduced.
 
-**Shipped:** `projects/butagaz-eg/styles.css` and `projects/butagaz-eg/index.html`. Butagaz now uses a kitchen-utility editorial direction: warm enamel/cream canvas `#f4eee4`, ink `#28231e`, burner-copper `#a94f24`, and restrained teal for household-energy information. Georgia is used for the display title and monthly-cost result; local system UI labels and monospace tabular numerals distinguish editable prices and quantities. The 62rem layout gives the input ledger a dark top rule and the comparison table a high-contrast header; monthly cost is visually promoted as the key result. At 680px the input grid stacks, and table cells tighten with overflow wrapping; 360px receives a further compact table rule. No decorative remote image was needed; the product is a numeric household utility. Reduced-motion disables transitions and smooth scrolling.
+**Screenshot inventory:** none. The live gallery and Qafla/AccessMap URLs were inaccessible to the page reader. No browser rendering at 320/390/1440px, keyboard traversal, zoom, computed contrast, console or print preview was available in this run.
 
-**Integrity gate repair:** added a restrictive local-only CSP to Butagaz HTML: default deny; local scripts/styles only; local/data images; no network connections, objects, base URL changes or form submissions. Existing module script and stylesheet are local, and the page contains no inline script/style. This directly addresses the missing-CSP condition documented in PR #23 without weakening the policy. The PR itself was not changed.
+Reference: MDN documents native `<progress>` as the semantic task-progress element and recommends an accessible label: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress (checked 2026-12-27).
 
-**Objective source checks:** confirmed the existing IDs `priceDate`, `egpS`, `kgS`, `egpL`, `kgL`, `weeklyKg`, `kgLeft`, `out`, `monthly`, `energy`, `left`, and `err` remain present; labels remain explicitly associated; the existing best-row class remains styled; the CSP permits only the referenced local module and stylesheet; 680px/360px rules and reduced-motion are present. This is static source inspection, not an executed browser test.
-
-**Limitations / screenshot inventory:** live gallery and project pages were inaccessible to the page reader. No genuine before/after screenshot is available. No actual 320px/1440px browser render, zoom, keyboard traversal, computed WCAG contrast, overflow measurement, console inspection, or network-policy browser test is claimed. The Quality run failure is pre-existing at the starting head; the precise failing test output was not exposed by the available Actions response. The new commit must be checked by exact-SHA CI and Pages before deployment is claimed.
-
-**Next challenge:** inspect the new PR #22 projects after merge; ACSize-EG's responsive calculation and GasBill-EG's tariff table are the strongest distinct visual directions to compare. Keep the open PRs untouched and do not duplicate their products.
+Next challenger: compare Dawaai and BloodNext after PR #43 is merged, especially whether their status/entry grids remain distinguishable at narrow widths.
 
 
-## 2026-12-19 — BankStep complaint-dossier redesign (source-inspected)
+## 2026-12-28 — Qafla closeout safety states
 
-Start-of-run main: 1317a36e9c99faaa9e97ad8107b437d7da8ad64d. The recursive tree contains 92 project directories. Open PRs #22, #23, #25 and #26 were observed and left untouched. PR #25 proposes ten projects; PR #26 is an independent review of the AppliancePayback test failure. Source-inspected the PR #25 Solar-EG and ExamNeed styles as challenger artifacts, not merged products.
+Source review identified that the denomination progress indicator was informational only: a partially entered count could still produce a printable/exportable variance. The app now labels live results as preliminary until all nine denominations are explicitly reviewed; print and JSON export are gated until every row has a value, including explicit zero. The first blank field receives focus when the gate blocks an action. Non-cash card/wallet amounts are validated with the same integer-piastre parser as cash while remaining outside the drawer equation.
 
-Pages attempted: the deployed gallery URL and project Pages URLs were inaccessible to the available reader. Source pages reviewed on main: BankStep, Qafla and CopyClean. PR #25 challenger styles reviewed: Solar-EG and ExamNeed. These are source inspections, not rendered browser captures.
+Source-based interaction score: Qafla's closeout state handling improves from 4/5 to 5/5 for this specific workflow because incomplete counts are now distinguished from a final report and invalid non-cash values cannot break report rendering. This is a source-level judgement, not a browser or user-study measurement. No visual screenshot, contrast measurement, or assistive-technology test is claimed. Next verification: browser interaction test for disabled-by-validation export/print behavior.
 
-### Comparable source scorecard (0–5; provisional)
 
-| Dimension | BankStep before | BankStep after | Qafla | CopyClean |
-|---|---:|---:|---:|---:|
-| Identity / art direction | 3 | 4 | 4 | 4 |
-| Typography | 3 | 4 | 3 | 4 |
-| Color / contrast | 4 | 4 | 4 | 4 |
-| Composition / grid | 4 | 4 | 4 | 3 |
-| Responsive rules | 4 | 4 | 4 | 3 |
-| Original/local imagery | 1 | 1 | 1 | 1 |
-| Motion / reduced motion | 3 | 3 | 3 | 2 |
-| Interaction states | 3 | 4 | 4 | 4 |
-| Accessibility source evidence | 4 | 5 | 3 | 4 |
-| Landing / app coherence | 4 | 4 | 4 | 4 |
+## 2026-12-28 — Qafla denomination review states
 
-Evidence: BankStep's previous mint radial-gradient, rounded green panels and generic two-column form did not visually distinguish a private complaint record from its live memo. Qafla is the strongest operational challenger for explicit task staging; CopyClean is strongest for editor/output separation. Solar-EG uses a warm contractor notebook palette and ExamNeed an exam-sheet palette; both are distinct proposals, not merged competitors. BankStep was selected because its product is a private case record and can use a legible paper-dossier language without changing the workflow.
+Reviewed source pages: Qafla and AccessMap on current main; competitor artifacts Dawaai and BloodNext from open PR #43 (head `15e1c459`). Qafla uses a dark forest/mint cash-counter identity with tabular EGP figures; AccessMap uses a warm paper/blue field-notebook identity. Dawaai uses a light paper/green medication schedule; BloodNext uses a pale rose/red donor-date tracker. These are source observations, not live-browser comparisons. The deployed gallery and both current project URLs could not be opened by the page reader.
 
-Shipped: projects/bankstep/index.html adds a keyboard skip link, main landmark target, explicit form/preview headings and panel sequence labels. projects/bankstep/styles.css replaces mint radial SaaS styling with a warm case-paper canvas, navy ink, restrained rust review accent, serif document heading, monospace memo preview, dossier stamp, clear form/preview separation, responsive single-column layout below 780px, one-column fields and full-width actions below 500px, focus-visible rings, reduced-motion support and print-only memo styling. Existing IDs, labels, app.js, engine logic, CSP and local-only processing are preserved. No image was added because the product is a text memo; a decorative illustration would add no information.
+### Qafla scorecard (0–5; source-level)
+| Dimension | Before | After | Evidence |
+|---|---:|---:|---|
+| Identity / art direction | 4 | 4 | Existing forest/mint cash workflow retained |
+| Typography | 3 | 3 | System UI and tabular monospace figures retained |
+| Color / contrast | 4 | 4 | Existing mint; muted amber reserved for pending review |
+| Composition / grid | 4 | 4 | Denomination grid unchanged; each row gains a compact state line |
+| Responsive behavior | 4 | 4 | Existing 3/2/1-column denomination breakpoints retained |
+| Original/local imagery | 1 | 1 | No imagery needed for a numeric counting tool |
+| Motion / reduced motion | 3 | 3 | No new motion; new transitions inherit existing reduced-motion override |
+| Interaction states | 4 | 5 | Each row now visibly distinguishes pending from entered, including explicit zero as entered |
+| Accessibility | 4 | 4 | State is visible as text as well as color; input accessible names and native progress remain |
+| Landing / app coherence | 4 | 4 | Same product identity and workflow retained |
 
-Source checks: verified all six JavaScript selectors remain; #main and skip target exist; field IDs and labels are unchanged; focus-visible covers anchors, buttons and form controls; 780px/500px breakpoints and reduced-motion are present; print rules keep the memo while hiding editing controls; no remote assets or dependencies were added.
+**Shipped:** denomination rows now show “لم تُراجع” until a quantity is entered, then “تمت المراجعة”. Explicit `0` is entered/reviewed, consistent with the existing closeout gate. The progress panel and incomplete report verdict use a restrained amber pending state; completion returns to the existing mint/forest palette. No remote assets, font requests, network calls, or new dependencies.
 
-Limitations / screenshot inventory: no genuine before/after screenshot is available. The deployed gallery and live Pages pages were inaccessible to the page reader. No browser test at 320px/390px/1440px, zoom, keyboard traversal, computed WCAG contrast, overflow measurement, CSP network test or console check was performed. Scores are source-level estimates only. Exact-commit CI and Pages remain required; main's latest Quality run #433 failed in the all-project test step before JavaScript checks. The specific failing assertion was not exposed by the connected job summary, so this visual-only change does not claim to repair that gate.
+**Checks and limitations:** added pure-state regression coverage for blank, whitespace, numeric zero, string zero and positive quantity. Existing 920/620/380px layout rules remain. Source review confirms state text is a real DOM span, not CSS generated content. CI is the authoritative project/full-repository test; no browser viewport, keyboard traversal, zoom, computed contrast, print preview, console, or screenshot was available in this run.
 
-Next visual challenger: compare PR #25 product pages after they reach main, especially Solar-EG's contractor ledger and ExamNeed's exam-sheet composition; prioritize real mobile behavior and state clarity over decorative similarity.
+**Screenshot inventory:** none. Live gallery, Qafla and AccessMap page-reader attempts failed; source only was inspected. Next visual challenger: after PR #43 is resolved by its owner, reassess Dawaai's medication schedule density at 320–390px and BloodNext's date/history hierarchy. No competitor branch was modified.
+
+
+## 2026-12-29 — README catalog count integrity
+
+**Starting main:** `837d99540bec4fd743ed1f678c7fe1302735ab8b`. GitHub's recursive tree response was complete (1,272 entries, not truncated); it contains 127 `projects/*/index.html` routes. README category headings total 127 (3 + 17 + 1 + 19 + 19 + 27 + 14 + 14 + 13), and the descriptive paragraph already said 127. The hero shortcut alone said “Browse all 124 products”.
+
+**Shipped:** corrected that stale shortcut to 127. No project, category, route, gallery generator, product UI, or competitor contribution changed. This is a catalog-integrity correction, not a visual redesign.
+
+**Verification limits:** exact counts were derived from the recursive tree and README category headings; the live gallery and deployed project pages could not be retrieved by the web page reader in this run. No screenshot or browser rendering claim. Next challenge: verify the generated gallery and README catalog remain synchronized in CI, then review the newest competitor PR artifacts in a browser.
+
+
+## 2026-12-30 — AccessMap findings hierarchy
+
+**Starting main:** abfe0798569b12c4fa996c98e5139b59b5c2492b. Recursive tree: 1,272 entries, 127 project directories and 127 project entry pages; not truncated. Quality checks passed on main SHA abfe0798569b12c4fa996c98e5139b59b5c2492b (run [52697301073](https://github.com/Ka2410/Solving/actions/runs/52697301073)); latest Pages success is run [52572645117](https://github.com/Ka2410/Solving/actions/runs/52572645117) on `718fa4ed`, not the latest docs-only SHA.
+
+**Pages reviewed:** live gallery, Qafla, AccessMap and Dawaai URLs were attempted; the page reader could not access any. Source reviewed on main: AccessMap, Qafla and ContrastLab. PR #43 source artifacts Dawaai and BloodNext were inspected on `ai-competitor/2026-12-27`; neither is on main. PR #43, #41, #44, #36, #34, #32 and #25 remain open and contributor-owned.
+
+### Source scorecard (0–5; not browser measurements)
+| Dimension | AccessMap before | AccessMap after | Qafla | Dawaai (PR #43) | BloodNext (PR #43) |
+|---|---:|---:|---:|---:|---:|
+| Identity / art direction | 4 | 4 | 4 | 3 | 3 |
+| Typography | 4 | 4 | 3 | 3 | 3 |
+| Color / contrast | 4 | 4 | 4 | 3 | 3 |
+| Composition / grid | 3 | 4 | 4 | 3 | 3 |
+| Responsive source | 4 | 4 | 4 | 3 | 3 |
+| Original/local imagery | 1 | 1 | 1 | 1 | 1 |
+| Motion / reduced motion | 3 | 3 | 3 | 2 | 2 |
+| Interaction states | 3 | 4 | 5 | 3 | 3 |
+| Accessibility source | 4 | 4 | 4 | 3 | 3 |
+| Landing / app coherence | 4 | 4 | 4 | 3 | 3 |
+
+Evidence: AccessMap previously placed every finding in one undifferentiated vertical list. The scan now starts with a compact count summary and native progress bar, so the user sees passed checks and review workload before reading details. The summary is not a severity grade. Existing paper/ink/blue/orange/teal palette, Georgia/monospace type pairing, one-column findings, and field-note stamp remain. No imagery or new motion was added; existing reduced-motion behavior remains in force.
+
+**Responsive/accessibility source checks:** summary collapses to one column at the existing 480px breakpoint; progress is a native element with an accessible name; numeric counts remain visible independently of color; output remains in the existing polite live region; existing focus-visible rules and reduced-motion override remain. Node tests were added for all-pass, mixed, and empty summaries. No browser rendering at 320/390/1440px, zoom, keyboard traversal, computed WCAG contrast, screen-reader, console or screenshot is claimed.
+
+**Screenshot inventory:** no screenshots available; deployed gallery and app pages were inaccessible to the page reader. No live visual comparison or victory claim. Next challenger: Dawaai's daily-dose timeline versus BloodNext's eligibility result, after PR #43 is owner-reviewed and a browser path is available.
+
+## 2026-12-30 — Tarhal
+
+Selected the Arabic moving inventory workflow from PR #41. The blue label palette, crate artwork and printable inventory distinguish it from Waqt Mushtarak's timeline. Added backup validation, label printing and responsive table overflow. No independent visual ranking or browser screenshots were available.
+
+
+## 2026-12-31 — Qafla keyboard entry
+
+Reviewed the current Qafla source alongside AccessMap and ContrastLab. The deployed gallery and project URLs were attempted but were not accessible to the page reader, so this is a source-based review only. Qafla's header preceded the main workspace and the page had no skip link, while AccessMap and ContrastLab already expose direct skip paths. Shipped a localized Arabic skip link before the header, a focusable `main#main` target, and a high-contrast focus-visible treatment. The cash-counter palette, denomination grid, reports, calculations, and existing reduced-motion behavior are unchanged. Added three node:test checks for the link/target contract, visible keyboard focus, and retained reduced-motion override. No screenshot, browser traversal, viewport, zoom, computed contrast, screen-reader, or console result is claimed. Next challenger: Qafla's report panel at 320px, once a real browser preview is available.
+
+## 2027-01-01 — Lamma and VCard Check
+
+Lamma uses a warm kitchen ledger, olive accents and a measuring-bowl mark. Compared with DishCost, the result is a shopping list grouped by ingredient rather than a price card. VCard Check now displays the line-level notices outside cards, so users can find text that will be excluded from exports. Source review covers RTL, native labels, focus and reduced-motion rules. Rendered mobile and desktop checks remain pending.
+
+
+## 2027-01-01 — PackValue count-unit safety
+
+Source review found that PackValue normalized every count label with factor 1, then ranked unlike units such as sheets, laundry loads and uses. The revised result state blocks a winner claim for mixed count units, explains the incompatibility in English and Arabic, and lists each price per its own unit without a comparative bar or “best value” label. Same-unit count comparisons remain rankable. The warning is differentiated with a restrained amber state inside the existing warm-paper/green identity. This is a source-level correctness and interaction review only: no browser rendering, viewport screenshot, keyboard traversal, computed contrast or assistive-technology check is claimed. NIST SP 1181 (June 2025) supports consistent measurement units within product categories and explicitly rejects “loads” and “uses” as unit-pricing measures: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1181e2025/NIST.SP.1181e2025.html.
+
+## 2027-01-01 — Filename Check and Week Compare
+
+Filename Check uses blue typographic sheets for relative-path comparison. Compared with ZipShareCheck, the intended improvement is direct review of folder names without opening an archive. Week Compare uses paired calendar cards and distinct week-system labels. Compared with DateBridge, the result emphasizes week-year boundaries. VCard Check now explains its notice display limit. Skip-link targets are focusable in the reviewed tools. Source review only, with desktop and mobile screenshots and contrast measurement pending.
+
+## 2027-01-01 — Local utility batch
+
+Thirty bounded tools use four reading layouts. Ledger pages pair input and result at wide widths. Console pages use a dark surface and monospace output. Timeline pages number results, and card pages group compact answers. Each tool has its own original symbol and accent. The shared keyboard focus and reduced-motion treatment remains available in all modes.
+
+Source review and automated tests cover input validation and result rendering contracts. Real desktop and mobile screenshots, contrast measurements, and user trials remain pending. The provisional product and visual assessments are recorded separately in competition/2027-01-01/BATCH_RESEARCH.md.

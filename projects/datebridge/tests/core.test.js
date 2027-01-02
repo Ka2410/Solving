@@ -72,3 +72,10 @@ test("أسماء الشهور الهجرية الاثنا عشر", () => {
   assert.equal(HIJRI_MONTHS.length, 12);
   assert.equal(HIJRI_MONTHS[8], "رمضان");
 });
+
+test("استعارة الأيام عبر شهر قصير لا تنتج أيامًا سالبة", () => {
+  assert.deepEqual(ageBetween("2025-01-31", "2025-03-01"), { years: 0, months: 0, days: 29 });
+});
+test("لا يستخرج بادئة تاريخ من رقم أطول", () => {
+  assert.equal(extractDates("2026-01-150").length, 0);
+});

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مقاعدي: وزّع مقاعد فصلك عشوائيًا وبانصاف — أسماء الطلاب، مقاعد مثبتة، وقائمة «لا يجتمعان»، مع خطة قابلة للطباعة. يعمل محليًا بلا حساب.">
+  <title>مقاعدي — توزيع مقاعد الفصل عشوائيًا وبانصاف</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">خطة أسبوعية</p>
+    <h1>وزّع مقاعد الفصل بعدل وعشوائية</h1>
+    <p class="lead">التوزيع العشوائي المعلن يقطع شكوى «الجلسة للصديق دائمًا»، وترتيب المقاعد نفسه أثر موثق في السلوك والمشاركة. أدخل أسماء طلابك وقيودك (مثبتات و«لا يجتمعان»)، واحصل على خطة جلوس قابلة للطباعة — محليًا في متصفحك.</p>
+
+    <section class="panel">
+      <div class="field"><label for="roster">أسماء الطلاب (اسم في كل سطر)</label><textarea id="roster" rows="6" placeholder="أحمد&#10;سارة&#10;يوسف&#10;مريم"></textarea></div>
+      <div class="grid3">
+        <div class="field"><label for="rows">عدد الصفوف</label><input type="number" id="rows" min="1" max="20" value="4"></div>
+        <div class="field"><label for="cols">مقاعد في الصف</label><input type="number" id="cols" min="1" max="20" value="6"></div>
+        <div class="field"><label for="seed">رقم الخطة (لإعادة نفس التوزيع)</label><input type="number" id="seed" min="0" placeholder="عشوائي"></div>
+      </div>
+      <div class="field"><label for="avoid">لا يجتمعان (جوار مباشر ممنوع — كل سطر: اسم | اسم)</label><textarea id="avoid" rows="3" placeholder="أحمد | يوسف"></textarea></div>
+      <div class="field"><label for="locked">مقاعد مثبتة (اختياري — كل سطر: الاسم: رقم المقعد من 1)</label><textarea id="locked" rows="2" placeholder="مريم: 1"></textarea></div>
+      <button type="button" id="generate">وزّع المقاعد</button>
+      <p class="err" role="alert" id="err"></p>
+    </section>
+
+    <section class="panel" id="board" hidden>
+      <h2>خطة الجلوس</h2>
+      <p class="hint" id="meta"></p>
+      <div id="grid" class="seatgrid" aria-label="خطة المقاعد"></div>
+      <p class="hint">الترقيم: ص رقم الصف - رقم المقعد في الصف، من يمين المعلم.</p>
+      <button type="button" id="print">طباعة الخطة</button>
+    </section>
+
+    <p class="note">الأساس التربوي: مراجعة أدلة ترتيب المقاعد توثق أثر التوزيع على السلوك أثناء المهام الفردية (<a href="https://www.corelearn.com/files/Archer/Seating_Arrangements.pdf">Wannarka &amp; Ruh — Seating Arrangements, PDF</a>)، ودراسات حديثة تربط ترتيب الجلوس بالعمليات المعرفية والمشاركة في المرحلة الابتدائية (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7602767/">PMC — Classroom seating and cognitive processes</a>)، اطلاع 2026-12-25. «لا يجتمعان» يعني منع الجوار الأفقي والرأسي فقط؛ الجلوس القطري مسموح. لا تُرسل أسماء الطلاب لأي جهة — كل شيء في متصفحك.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Basma EXIF metadata inspection and removal</title>
+  <desc id="desc">A photo frame, a location marker, and a local metadata checklist.</desc>
+  <rect width="960" height="520" fill="#f1eee6"/>
+  <path d="M0 412H960" stroke="#d8d3c8" stroke-width="2"/>
+  <rect x="64" y="62" width="832" height="396" rx="6" fill="#faf9f5" stroke="#ccc7bb" stroke-width="2"/>
+  <text x="100" y="112" fill="#625c54" font-family="system-ui,sans-serif" font-size="16" font-weight="700" letter-spacing="3">BASMA / IMAGE CHECK</text>
+  <rect x="102" y="151" width="359" height="245" rx="3" fill="#d9e4e1"/>
+  <path d="M102 334 206 232l67 66 53-48 135 146H102Z" fill="#8ba19a"/>
+  <circle cx="355" cy="215" r="25" fill="#d28c67"/>
+  <path d="M172 396c8-48 36-74 77-74s69 26 77 74" fill="#465d5e"/>
+  <path d="M354 240c-30 39-42 62-42 82a42 42 0 0 0 84 0c0-20-12-43-42-82Z" fill="#b54f3b"/>
+  <circle cx="354" cy="322" r="10" fill="#faf9f5"/>
+  <rect x="501" y="152" width="341" height="244" rx="4" fill="#fff" stroke="#d8d3c8"/>
+  <text x="531" y="192" fill="#192b2d" font-family="system-ui,sans-serif" font-size="21" font-weight="700">Before sharing</text>
+  <g font-family="ui-monospace,monospace" font-size="15" fill="#596765">
+    <text x="532" y="239">GPS LOCATION</text><text x="532" y="284">CAPTURE TIME</text><text x="532" y="329">DEVICE MODEL</text>
+  </g>
+  <g fill="#b54f3b"><circle cx="804" cy="233" r="7"/><circle cx="804" cy="278" r="7"/><circle cx="804" cy="323" r="7"/></g>
+  <path d="M531 355h280" stroke="#d8d3c8" stroke-width="2"/>
+  <text x="531" y="382" fill="#276b59" font-family="system-ui,sans-serif" font-size="14" font-weight="700">LOCAL FILE · CLEAN COPY</text>
+</svg>

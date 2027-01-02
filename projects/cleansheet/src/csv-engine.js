@@ -107,3 +107,32 @@ export function serializeCSV(headers, rows, delimiter = ',') {
   };
   return [headers, ...rows].map(row => row.map(quote).join(delimiter)).join('\r\n');
 }
+
+/**
+ * Find repeated, non-empty values in one selected identifier column.
+ * Matching is exact after trimming surrounding whitespace and remains case-sensitive.
+ * Blank identifiers are ignored; no rows are removed or merged.
+ */
+export function findKeyDuplicates(rows, keyIndex) {
+  if (!Array.isArray(rows)) throw new TypeError('Rows must be an array.');
+  if (!Number.isInteger(keyIndex) || keyIndex < 0) throw new RangeError('Choose a valid key column.');
+  const groups = new Map();
+  rows.forEach((row, index) => {
+    if (!Array.isArray(row)) throw new TypeError('Each row must be an array.');
+    if (keyIndex >= row.length) throw new RangeError('The selected key column is outside the row.');
+    const key = String(row[keyIndex] ?? '').trim();
+    if (!key) return;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(index);
+  });
+  return [...groups.entries()]
+    .filter(([, indexes]) => indexes.length > 1)
+    .map(([key, indexes]) => {
+      const first = rows[indexes[0]];
+      const conflicting = indexes.slice(1).some(index =>
+        rows[index].some((value, column) => column !== keyIndex &&
+          String(value ?? '') !== String(first[column] ?? ''))
+      );
+      return Object.freeze({ key, indexes: Object.freeze([...indexes]), conflicting });
+    });
+}

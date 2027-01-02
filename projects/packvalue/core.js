@@ -52,6 +52,8 @@ export function calculateOffer({ price, quantity, unit, family, packs = 1, usabl
 export function rankOffers(offers) {
   const valid = offers.map((offer, index) => ({ ...offer, index })).filter((offer) => offer.unitPrice !== null && Number.isFinite(offer.unitPrice));
   if (!valid.length) return [];
+  const countUnits = new Set(valid.filter((offer) => offer.family === "count").map((offer) => offer.unit));
+  if (countUnits.size > 1) throw new RangeError("Count offers must use the same unit to be compared.");
   const lowest = Math.min(...valid.map((offer) => offer.unitPrice));
   return valid.map((offer) => ({ ...offer, isBest: Math.abs(offer.unitPrice - lowest) < 1e-10 }));
 }

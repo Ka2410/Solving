@@ -9,6 +9,22 @@ export const DEFAULT_DENOMINATIONS = Object.freeze([
   Object.freeze({id:"0.5",label:"٥٠ قرش",value:50}),
   Object.freeze({id:"0.25",label:"٢٥ قرش",value:25}),
 ]);
+export function denominationEntryState(value){
+  return String(value??"").trim()===""?"pending":"entered";
+}
+export function denominationEntryProgress(counts={},denominations=DEFAULT_DENOMINATIONS){
+  if(!counts||typeof counts!=="object"||Array.isArray(counts))throw new TypeError("Counts must be an object.");
+  if(!Array.isArray(denominations)||denominations.length===0)throw new TypeError("At least one cash denomination is required.");
+  const count=denominations.reduce((total,item)=>total+(denominationEntryState(counts[item.id])==="entered"?1:0),0);
+  return Object.freeze({count,total:denominations.length});
+}
+export function hasCloseoutInputs(movements={},counts={}) {
+  if(!movements||typeof movements!=="object"||Array.isArray(movements))throw new TypeError("Movements must be an object.");
+  if(!counts||typeof counts!=="object"||Array.isArray(counts))throw new TypeError("Counts must be an object.");
+  const movementKeys=["openingCash","cashSales","cashRefunds","cashIn","cashOut","safeDrop","cardSales","digitalSales"];
+  return movementKeys.some(key=>String(movements[key]??"").trim()!=="")||
+    Object.values(counts).some(value=>denominationEntryState(value)==="entered");
+}
 export function normalizeDigits(value){
   return String(value??"").replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x0660))
     .replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x06f0)).replace(/٫/g,".").replace(/٬/g,",");
@@ -21,7 +37,11 @@ export function moneyToPiastres(value){
   let raw=normalizeDigits(value).trim().replace(/\s+/g,"").replace(/(?:جنيه(?:مصري)?|EGP|LE)/gi,"");
   if(!raw)return 0;
   if(raw.includes(",")&&raw.includes("."))raw=raw.replace(/,/g,"");
-  else if(raw.includes(","))raw=raw.replace(",",".");
+  else if(raw.includes(",")){
+    // A three-digit final group is thousands notation; otherwise a single comma is decimal notation.
+    if(/^[0-9]{1,3}(?:,[0-9]{3})+$/.test(raw))raw=raw.replace(/,/g,"");
+    else raw=raw.replace(",",".");
+  }
   if(!/^\d+(?:\.\d{1,2})?$/.test(raw))throw new TypeError("Enter a non-negative amount with up to two decimal places.");
   const [whole,fraction=""]=raw.split(".");
   const major=Number(whole);
@@ -54,11 +74,14 @@ export function calculateCashCloseout(movements={},counts={},denominations=DEFAU
   const cashIn=amountField(movements,"cashIn");
   const cashOut=amountField(movements,"cashOut");
   const safeDrop=amountField(movements,"safeDrop");
+  const cardSales=amountField(movements,"cardSales");
+  const digitalSales=amountField(movements,"digitalSales");
   const expectedPiastres=opening+sales+cashIn-refunds-cashOut-safeDrop;
+  const totalSalesPiastres=sales+cardSales+digitalSales;
   if(!Number.isSafeInteger(expectedPiastres))throw new RangeError("The expected amount is too large.");
   if(expectedPiastres<0)throw new RangeError("Cash movements produce a negative expected balance. Check the entries.");
-  return Object.freeze({expectedPiastres,actualPiastres,differencePiastres:actualPiastres-expectedPiastres,counted,
-    movements:Object.freeze({opening,sales,refunds,cashIn,cashOut,safeDrop})});
+  return Object.freeze({expectedPiastres,actualPiastres,differencePiastres:actualPiastres-expectedPiastres,totalSalesPiastres,counted,
+    movements:Object.freeze({opening,sales,refunds,cashIn,cashOut,safeDrop,cardSales,digitalSales})});
 }
 export function formatEGP(piastres,locale="ar-EG"){
   if(!Number.isSafeInteger(piastres))throw new TypeError("Amount must be integer piastres.");

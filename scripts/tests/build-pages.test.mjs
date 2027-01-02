@@ -64,6 +64,11 @@ test("adds the shared, reduced-motion-aware project theme to real app pages", as
     assert.match(built, /<body class="app" data-solving-project="claimflow">/);
     assert.match(built, /<link rel="canonical" href="https:\/\/ka2410\.github\.io\/Solving\/projects\/claimflow\//);
     assert.match(built, /<meta property="og:description" content="Organize a warranty request\."/);
+    assert.match(built, /<meta property="og:image" content="https:\/\/ka2410\.github\.io\/Solving\/assets\/project-art\/claimflow\.svg"/);
+    assert.match(built, /<meta name="twitter:card" content="summary_large_image"/);
+    assert.match(built, /<meta name="twitter:title" content="Claims"/);
+    assert.match(built, /<meta name="twitter:description" content="Organize a warranty request\."/);
+    assert.match(built, /<meta name="twitter:image" content="https:\/\/ka2410\.github\.io\/Solving\/assets\/project-art\/claimflow\.svg"/);
     const appData = JSON.parse(built.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.equal(appData.name, "Claims");
     assert.equal(appData.url, "https://ka2410.github.io/Solving/projects/claimflow/");
