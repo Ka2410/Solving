@@ -153,3 +153,5 @@ Added original symbols and four layouts for local review tools. The ledger empha
 ## 2027-01-02 — Calendar tools
 
 Calendar Exception Review adds an original indigo and amber timeline and a responsive pair of input panels. Compared with Alarm Count Review, it makes the relationship between two versions explicit. Alarm Count Review now uses a mauve trigger inventory illustration and rejects incomplete component structures. Folded and lowercase trigger cases are covered by tests. Source review checked labels, status announcements, focus rules, RTL and narrow-screen CSS. Browser preview attachment failed. No screenshots or rendered contrast and keyboard measurements were obtained.
+
+The Pages build previously replaced custom gallery artwork with generated fallback images. It now preserves the tracked artwork when present. A build regression test and file hash comparison verify the fix.

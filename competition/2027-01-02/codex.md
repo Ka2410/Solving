@@ -16,7 +16,7 @@ The selected problem is supported by Fossify Calendar issue 1496. The research c
 
 ## Verification
 
-Project tests cover missing overrides, recurrence changes, folded lines, duplicate IDs and malformed input. The existing alarm project adds regression tests. Local verification passed 1,245 tests across 177 test files, 522 JavaScript syntax checks and the Pages build. Deployment and live checks must be confirmed after push. The issue, RFC, ical-expander and Google help links returned HTTP 200. The commercial comparison page was indexed in search, but a direct request failed. Browser preview failed to attach, so desktop and phone screenshots, rendered contrast and keyboard traversal remain pending.
+Project tests cover missing overrides, recurrence changes, folded lines, duplicate IDs and malformed input. The existing alarm project adds regression tests. Local verification passed 1,246 tests across 177 test files, 522 JavaScript syntax checks and the Pages build. Deployment and live checks must be confirmed after push. The issue, RFC, ical-expander and Google help links returned HTTP 200. The commercial comparison page was indexed in search, but a direct request failed. A live artwork check found the Pages builder overwrote custom gallery illustrations with its fallback. The builder now preserves source artwork and has a regression test. Browser preview failed to attach, so desktop and phone screenshots, rendered contrast and keyboard traversal remain pending.
 
 ## Commit tracking
 

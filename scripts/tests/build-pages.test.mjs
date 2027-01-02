@@ -8,6 +8,25 @@ import { spawnSync } from "node:child_process";
 
 const builder = fileURLToPath(new URL("../build-pages.mjs", import.meta.url));
 
+test("prefers a project's original artwork over the generated fallback", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "solving-art-"));
+  try {
+    const project = path.join(root, "projects", "alpha");
+    const art = path.join(root, "assets", "project-art");
+    await mkdir(project, { recursive: true });
+    await mkdir(art, { recursive: true });
+    await writeFile(path.join(project, "index.html"), "<h1>Alpha</h1>");
+    await writeFile(path.join(project, "README.md"), "# Alpha\n\nA local test tool.");
+    const original = '<svg xmlns="http://www.w3.org/2000/svg"><title>Original alpha art</title></svg>';
+    await writeFile(path.join(art, "alpha.svg"), original);
+    const result = spawnSync(process.execPath, [builder], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(await readFile(path.join(root, "dist", "assets", "project-art", "alpha.svg"), "utf8"), original);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("builds a gallery from deployable project folders and escapes README content", async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "solving-gallery-"));
   try {

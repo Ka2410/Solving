@@ -139,7 +139,12 @@ for (const project of projects) {
   const safeTitle = esc(project.title);
   const hue = project.hue;
   const art = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t d"><title id="t">${safeTitle} — product illustration</title><desc id="d">Original abstract artwork for the ${safeTitle} project in a restrained, individual accent color.</desc><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#111722"/><stop offset="1" stop-color="#0b0e14"/></linearGradient><radialGradient id="glow"><stop stop-color="hsl(${hue} 54% 62%)" stop-opacity=".26"/><stop offset="1" stop-color="hsl(${hue} 54% 62%)" stop-opacity="0"/></radialGradient></defs><rect width="720" height="360" rx="18" fill="url(#g)"/><circle cx="520" cy="164" r="188" fill="url(#glow)"/><g fill="none" stroke="hsl(${hue} 62% 76%)" stroke-opacity=".22"><circle cx="520" cy="172" r="118"/><circle cx="520" cy="172" r="82"/><path d="M390 172h260M520 42v260"/></g><rect x="72" y="62" width="230" height="236" rx="16" fill="#151b25" stroke="#ffffff" stroke-opacity=".1"/><rect x="94" y="84" width="186" height="192" rx="10" fill="#10151e" stroke="hsl(${hue} 52% 70%)" stroke-opacity=".38"/><text x="187" y="202" text-anchor="middle" font-family="system-ui,sans-serif" font-size="58" font-weight="560" letter-spacing="-2" fill="hsl(${hue} 62% 78%)">${icon}</text><path d="M350 230h250M350 260h184M350 290h128" stroke="#d9deea" stroke-opacity=".42" stroke-width="6" stroke-linecap="round"/><circle cx="638" cy="70" r="5" fill="hsl(${hue} 62% 76%)"/></svg>`;
-  await writeFile(path.join(out, "assets", "project-art", `${project.slug}.svg`), art);
+  const customArt = await readFile(path.join(root, "assets", "project-art", project.slug + ".svg"), "utf8")
+    .catch(error => {
+      if (error.code === "ENOENT") return null;
+      throw error;
+    });
+  await writeFile(path.join(out, "assets", "project-art", project.slug + ".svg"), customArt ?? art);
 }
 const html = `<!doctype html>
 <html lang="en">
