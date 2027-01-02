@@ -199,3 +199,8 @@ Notable repository changes are recorded here. Individual project behavior and li
 ## 2027-01-01 — Qafla non-cash-only shift visibility
 - Fixed the empty-state gate so entering only card or digital payments still produces the shift summary. Non-cash totals remain excluded from expected physical drawer cash; blank fields still do not count as input.
 - Extracted the input-presence rule into pure core logic and added regression coverage for card-only, digital-only, explicit zero and invalid containers.
+
+
+## 2027-01-02 — README gallery count integrity
+- The recursive main tree contains 165 deployable `projects/<slug>/index.html` pages. Updated the root gallery shortcut and made the README sync generator derive that shortcut from the discovered project count.
+- Added regression coverage for normal, missing, ambiguous and invalid count inputs. No project was added or removed.

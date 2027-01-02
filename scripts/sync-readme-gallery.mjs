@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { categoryDescriptions, categoryFor, categoryGroups, describeProject } from "./project-catalog.mjs";
+import { updateProjectCountLink } from "./readme-gallery-count.mjs";
 
 const root = process.cwd();
 const projectsRoot = path.join(root, "projects");
@@ -58,7 +59,10 @@ const gallery = [
   sections,
   "",
 ].join("\n");
-const updated = (readme.slice(0, sectionStart) + gallery + readme.slice(nextSection + 1))
-  .replace(/\b\d+ deployable web apps\b/, `${projects.length} deployable web apps`);
+const updated = updateProjectCountLink(
+  (readme.slice(0, sectionStart) + gallery + readme.slice(nextSection + 1))
+    .replace(/\b\d+ deployable web apps\b/, `${projects.length} deployable web apps`),
+  projects.length,
+);
 await writeFile(readmePath, updated, "utf8");
 console.log(`Updated README gallery with ${projects.length} projects across ${Object.keys(categoryGroups).filter(category => projects.some(project => project.category === category)).length} categories.`);
