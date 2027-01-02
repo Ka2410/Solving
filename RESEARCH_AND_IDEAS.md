@@ -375,3 +375,18 @@ Competitor feature pages establish existing alternatives, not demand. No search-
 ## 2026-12-17 — Butagaz comparison regression review
 
 The current-day 32-hypothesis screen is maintained in [competition/2026-12-17/IDEAS.md](competition/2026-12-17/IDEAS.md). For this run, repository quality evidence outranked another speculative product: the latest CI log isolated one failing Butagaz assertion. The current government-set depot prices are EGP 300 for 12.5 kg and EGP 600 for 25 kg effective 10 December 2026, making both EGP 24/kg; the UI should therefore show no savings at the defaults. The test's custom comparison uses EGP 580 for the 25 kg cylinder, making that cylinder cheaper per kg and placing the positive saving on the first (best) sorted row. Sources: [Al-Masdar, 10 Dec 2026](https://www.almasdar.com/176912), [Youm7, 10 Dec 2026](https://www.youm7.com/story/2026/12/10/الجريدة-الرسمية-تنشر-قرارًا-جديدًا-بأسعار-أسطوانات-البوتاجاز-والغاز-الصب/7650155). This is a regression-test correction, not new demand validation.
+
+
+## 2027-01-02 — Classroom group handoff validation
+
+This cycle did not claim a 60-idea research sweep. One focused existing-product gap was validated for implementation: a teacher can generate a roster but must currently print or manually select text to move it into a class message/document.
+
+Public alternatives checked 2027-01-02:
+- [ClassDojo Groups](https://www.classdojo.com/en-us/groups/): classroom teams and ongoing group-point workflows; broader classroom ecosystem.
+- [ClassDojo Group Maker](https://www.classdojo.com/en-gb/toolkit/groupmaker/?redirect=true): random groups by size in the ClassDojo app context.
+- [Flippity Random Name Picker](https://www.flippity.net/): groups, jigsaw, seating and printable rosters; spreadsheet-oriented setup.
+- [Questgen Random Group Generator](https://www.questgen.ai/random-group-generator): balanced groups with print, Excel and CSV export.
+- [ClassRows](https://classrows.com/grouping): constraints, saved classes and export/share workflow.
+- [MDN Clipboard.writeText](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText): browser clipboard writing is secure-context constrained and can reject with NotAllowedError.
+
+The selected gap is deliberately narrower than competitors' full workflows: use the existing rosterText formatter to copy a deterministic Arabic roster with group labels. It does not add student analytics, cloud sync or student profiling. Evidence is public feature documentation, not user interviews or hands-on comparative testing. Demand remains a hypothesis.

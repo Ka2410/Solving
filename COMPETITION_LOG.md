@@ -117,3 +117,14 @@
 - Scorecard and rationale are recorded in DESIGN_AUDIT.md and DESIGN_SYSTEM.md. No genuine screenshot is available. No victory claim.
 - CI caveat: exact starting-main Quality run #433 failed in the aggregate test step. Job metadata does not expose the failing assertion; this HTML/CSS-focused change does not claim to repair it. Exact-commit Quality and Pages status must be checked after push.
 - Next challenger: PR #25 Solar-EG and ExamNeed visual systems after they are merged, focusing on narrow-screen state and input hierarchy.
+
+
+## 2027-01-02 — Majmoo3at roster handoff
+
+- Start main: `0ab9526af9bd7c809d1a4a2b73ae5bd0a11ebe5c`; published commit: `9bdc1c9a5ca57dce4ffe04995269ca95d3d9ff88`.
+- Reviewed the integrated Majmoo3at core, UI, README and tests. Its deterministic grouping core already had a tested plain-text formatter, but the interface exposed print only and did not let a teacher copy the roster into a class message or document.
+- Shipped a copy action wired to the existing formatter. It stays disabled until a valid grouping exists and distinguishes success from unsupported/denied clipboard access. No names are sent to a server; clipboard permission is requested only after an explicit click.
+- Competitor evidence: ClassDojo Groups (https://www.classdojo.com/en-us/groups/), ClassDojo Group Maker (https://www.classdojo.com/en-gb/toolkit/groupmaker/), Flippity (https://www.flippity.net/), Questgen (https://www.questgen.ai/random-group-generator), and ClassRows (https://classrows.com/grouping). Public descriptions show established grouping, print/export, and constraint workflows; this is not a hands-on benchmark.
+- Technical reference: MDN Clipboard.writeText (https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText), checked 2027-01-02. Clipboard access is secure-context and permission/activation constrained; the UI reports rejection and retains print as fallback.
+- Added a regression test for labelled roster order. Local tests were unavailable; CI run 53247437585 was queued at last check. Pages run 53247437552 was in progress, with project tests still running. Do not treat deployment as complete until the run concludes and the live route is confirmed.
+- No new product shipped; no independent product-value or visual-design winner is declared.
