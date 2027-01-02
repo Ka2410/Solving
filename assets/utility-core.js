@@ -1,10 +1,10 @@
 export function lines(value, columns) {
   if (typeof value !== 'string' || value.length > 100000) throw new Error('النص كبير أو غير صالح');
-  const rows = value.split(/\r?\n/).filter(s => s.trim());
+  const rows = value.split(/\r?\n/).map((text, index) => ({ text, line: index + 1 })).filter(row => row.text.trim());
   if (rows.length > 500) throw new Error('الحد 500 سطر');
-  return rows.map((line,i) => {
-    const cells = line.split('|').map(s => s.trim());
-    if (cells.length !== columns) throw new Error('عدد الحقول غير صحيح في السطر ' + (i+1));
+  return rows.map(({ text, line }) => {
+    const cells = text.split('|').map(s => s.trim());
+    if (cells.length !== columns) throw new Error('عدد الحقول غير صحيح في السطر ' + line);
     return cells;
   });
 }
