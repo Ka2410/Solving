@@ -47,6 +47,19 @@ test("formats minor units with an ISO currency code", () => {
   assert.throws(() => formatMoney(100, "EG"));
 });
 
+test("rejects currencies whose minor units differ from the two-decimal calculator", () => {
+  for (const code of ["JPY", "KWD"]) assert.throws(() => formatMoney(100, code), /two decimal/);
+  if (typeof Intl.supportedValuesOf === "function") assert.throws(() => formatMoney(100, "ZZZ"), /supported/);
+});
+
+test("parses decimal amounts exactly and rejects hidden fractions", () => {
+  assert.equal(calculateBill({ subtotal: "10.29", people: 1 }).subtotal, 1029);
+  assert.equal(calculateBill({ subtotal: ".50", people: 1 }).subtotal, 50);
+  assert.equal(calculateBill({ subtotal: "1.2300", people: 1 }).subtotal, 123);
+  assert.throws(() => calculateBill({ subtotal: "10.075", people: 1 }), /two decimal/);
+  assert.throws(() => calculateBill({ subtotal: "0x10", people: 1 }), /decimal notation/);
+});
+
 test("participant names default to numbered labels when blank",()=>assert.deepEqual(participantNames("",3),["Person 1","Person 2","Person 3"]));
 test("participant names are trimmed and retain order",()=>assert.deepEqual(participantNames(" Mona \n Omar\nSara ",3),["Mona","Omar","Sara"]));
 test("participant name count must match people",()=>assert.throws(()=>participantNames("Mona\nOmar",3),/exactly 3 names/));

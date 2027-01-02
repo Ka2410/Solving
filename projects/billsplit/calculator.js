@@ -10,7 +10,12 @@ function toCents(value, name) {
   const number = numericValue(value, name);
   if (number < 0) throw new RangeError(name + " must be a non-negative number.");
   if (number > 1_000_000_000) throw new RangeError(name + " is too large.");
-  return Math.round((number + Number.EPSILON) * 100);
+  const decimal = String(value).trim();
+  if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(decimal)) throw new RangeError(name + " must use decimal notation.");
+  const [whole, fraction = ""] = decimal.split(".");
+  const digits = fraction.replace(/0+$/, "");
+  if (digits.length > 2) throw new RangeError(name + " supports at most two decimal places.");
+  return Number(whole || 0) * 100 + Number(digits.padEnd(2, "0"));
 }
 function percentage(baseCents, rate, name) {
   const value = numericValue(rate, name);
@@ -37,11 +42,21 @@ export function calculateBill(input) {
     sumShares: shares.reduce((sum, share) => sum + share, 0)
   };
 }
+const supportedCurrencies = typeof Intl.supportedValuesOf === "function" ? new Set(Intl.supportedValuesOf("currency")) : null;
+const currencyFormatters = new Map();
 export function formatMoney(cents, currency = "EGP") {
   if (!Number.isSafeInteger(cents) || cents < 0) throw new RangeError("Money must be a non-negative integer number of cents.");
   const code = String(currency).trim().toUpperCase();
   if (!/^[A-Z]{3}$/.test(code)) throw new RangeError("Use a three-letter currency code.");
-  return new Intl.NumberFormat("en", { style: "currency", currency: code }).format(cents / 100);
+  if (supportedCurrencies && !supportedCurrencies.has(code)) {
+    throw new RangeError("Use a supported currency code.");
+  }
+  const formatter = currencyFormatters.get(code) || new Intl.NumberFormat("en", { style: "currency", currency: code });
+  if (formatter.resolvedOptions().maximumFractionDigits !== 2) {
+    throw new RangeError("BillSplit supports currencies with two decimal places.");
+  }
+  currencyFormatters.set(code, formatter);
+  return formatter.format(cents / 100);
 }
 
 export function participantNames(raw, count) {

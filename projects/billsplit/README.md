@@ -23,3 +23,5 @@ Run tests: `node --test projects/billsplit/tests/*.test.js`.
 
 ## License
 MIT. See LICENSE.
+
+Amounts support at most two decimal places. Currency codes must use two minor-unit digits. The calculator rejects currencies such as JPY and KWD because its allocation uses hundredths.
