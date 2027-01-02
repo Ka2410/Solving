@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="قارن نسختين من تقويم ICS محليًا واكتشف تغييرات قواعد التكرار والاستثناءات والأحداث.">
+  <meta name="theme-color" content="#f6f4ed">
+  <link rel="canonical" href="https://ka2410.github.io/Solving/projects/calendar-exception-review/">
+  <link rel="stylesheet" href="./styles.css">
+  <title>مراجعة استثناءات التقويم | Solving</title>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow" lang="en" dir="ltr">SOLVING / CALENDAR REVIEW</p>
+      <h1>مراجعة استثناءات التقويم</h1>
+      <p>قارن نسختين من ملف ICS قبل نقل تقويمك وبعده. راجع الأحداث والاستثناءات التي تغيّرت أو اختفت.</p>
+      <div class="timeline" aria-hidden="true"><span>01</span><i></i><span>02</span><i></i><span>03</span></div>
+      <img class="hero-art" src="./mark.svg" alt="" width="960" height="520">
+    </header>
+    <section aria-labelledby="input-title">
+      <h2 id="input-title">نسختا التقويم</h2>
+      <p>اختر ملفًا أو الصق محتواه. تبقى البيانات في متصفحك ولا تُرسل إلى خادم.</p>
+      <div class="inputs">
+        <div class="panel">
+          <label for="before">01 · النسخة السابقة</label>
+          <input id="before-file" type="file" accept=".ics,text/calendar" aria-label="اختر ملف النسخة السابقة">
+          <textarea id="before" dir="ltr" spellcheck="false" placeholder="BEGIN:VCALENDAR"></textarea>
+        </div>
+        <div class="panel">
+          <label for="after">02 · النسخة اللاحقة</label>
+          <input id="after-file" type="file" accept=".ics,text/calendar" aria-label="اختر ملف النسخة اللاحقة">
+          <textarea id="after" dir="ltr" spellcheck="false" placeholder="BEGIN:VCALENDAR"></textarea>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="compare" type="button">قارن النسختين</button>
+        <button id="example" class="secondary" type="button">جرّب مثالًا</button>
+        <button id="clear" class="secondary" type="button">مسح</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+    <section id="results" hidden aria-labelledby="result-title">
+      <h2 id="result-title">03 · نتائج المقارنة</h2>
+      <p id="summary"></p>
+      <div id="changes"></div>
+    </section>
+    <aside>
+      <h2>حدود المقارنة</h2>
+      <p>تُقارن خصائص الأحداث كما كُتبت في الملف. لا تُوسّع قواعد التكرار ولا تحوّل المناطق الزمنية. قد يظهر اختلاف شكلي بين قيمتين متكافئتين. احتفظ بالملفات الأصلية وراجع النتائج في تطبيق تقويمك.</p>
+    </aside>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
