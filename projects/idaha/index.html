@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إضاءة</title>
+<meta name="description" content="كم لومن تحتاج غرفتك؟ مخطط إضاءة عربي بالغرف ومقارنة المصابيح">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<header>
+<h1>إضاءة</h1>
+<p>كم لومن تحتاج غرفتك؟ مخطط إضاءة عربي بالغرف ومقارنة المصابيح</p>
+</header>
+<main id="main">
+<section>
+<h2>خطة إضاءة غرفة</h2>
+<label for="room">نوع الغرفة</label>
+<select id="room">
+<option value="living">غرفة جلوس</option>
+<option value="bedroom">غرفة نوم</option>
+<option value="kids">غرفة أطفال ودراسة</option>
+<option value="kitchen">مطبخ (إضاءة عامة)</option>
+<option value="counter">سطح تحضير المطبخ</option>
+<option value="study">مكتب ودراسة</option>
+<option value="bath">حمام (عام)</option>
+<option value="mirror">مرآة الحمام</option>
+<option value="corridor">ممر ودروب</option>
+<option value="stair">سلم</option>
+</select>
+<p id="lux-note" class="hint"></p>
+<label for="area">المساحة (متر مربع)</label>
+<input id="area" type="number" min="0.1" max="500" step="0.1" value="20">
+<label for="uf">معامل الاستخدام (0.3 إلى 1، اتركه فارغًا للافتراضي 0.65)</label>
+<input id="uf" type="number" min="0.3" max="1" step="0.05" placeholder="0.65">
+<p id="msg" class="hint" role="status" aria-live="polite"></p>
+<div id="plan-out"></div>
+<button id="print-btn" class="secondary">اطبع الخطة</button>
+<p class="hint">الأرقام تقديرات أولية اختيارًا للمشتري، مبنية على قيم إضاءة شائعة تُجمع من إرشادات مثل EN 12464-1 وIES في الحاسبات العامة؛ ليست تصميم إضاءة هندسيًا ولا ضمانًا لنتيجة نهائية. معامل الاستخدام الافتراضي 0.65 يعوض فقدًا تقريبيًا بالجدران والأثاث.</p>
+</section>
+</main>
+<footer>
+<p>تُعالَج بياناتك في متصفحك فقط ولا تُرسَل إلى أي خادم. <a href="../../../">معرض المشاريع</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

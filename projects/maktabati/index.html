@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبتي</title>
+<meta name="description" content="رف كتبك الشخصي: تقدم وتقييم وإحصاءات، محليًا وبلا حساب">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<header>
+<h1>مكتبتي</h1>
+<p>رف كتبك الشخصي: تقدم وتقييم وإحصاءات، محليًا وبلا حساب</p>
+</header>
+<main id="main">
+<section>
+<h2>أضف كتابًا</h2>
+<form id="book-form">
+<label for="b-title">العنوان</label>
+<input id="b-title" required maxlength="120">
+<label for="b-author">المؤلف (اختياري)</label>
+<input id="b-author" maxlength="80">
+<label for="b-pages">عدد الصفحات</label>
+<input id="b-pages" type="number" min="1" max="20000" required>
+<label for="b-read">الصفحات المقروءة حتى الآن</label>
+<input id="b-read" type="number" min="0" value="0">
+<label for="b-status">الحالة</label>
+<select id="b-status">
+<option value="toread">سأقرأه</option>
+<option value="reading">أقرؤه الآن</option>
+<option value="done">انتهيت</option>
+</select>
+<label for="b-rating">تقييمك (0 إلى 5، اختياري)</label>
+<input id="b-rating" type="number" min="0" max="5">
+<button type="submit">أضف الكتاب</button>
+</form>
+<p id="msg" class="hint" role="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>إحصاءات مكتبتك</h2>
+<div id="stats-out"></div>
+</section>
+<section>
+<h2>رفوفك</h2>
+<label for="sort">ترتيب حسب</label>
+<select id="sort">
+<option value="title">العنوان</option>
+<option value="progress">نسبة التقدم</option>
+<option value="rating">التقييم</option>
+</select>
+<div id="books-out"></div>
+<button id="csv-btn" class="secondary">نزّل CSV</button>
+<p class="hint">كل شيء محفوظ في هذا المتصفح فقط؛ صدّر CSV دوريًا كنسخة احتياطية.</p>
+</section>
+</main>
+<footer>
+<p>تُعالَج بياناتك في متصفحك فقط ولا تُرسَل إلى أي خادم. <a href="../../../">معرض المشاريع</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

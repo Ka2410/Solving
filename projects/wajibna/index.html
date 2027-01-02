@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>واجبنا</title>
+<meta name="description" content="جدول أعمال العائلة بتناوب عادل قابل للطباعة">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<header>
+<h1>واجبنا</h1>
+<p>جدول أعمال العائلة بتناوب عادل قابل للطباعة</p>
+</header>
+<main id="main">
+<section>
+<h2>أفراد العائلة</h2>
+<label for="members">الأسماء (اسم في كل سطر، حتى 8)</label>
+<textarea id="members" rows="4" placeholder="سلمى&#10;عمر"></textarea>
+</section>
+<section>
+<h2>المهام الأسبوعية</h2>
+<div id="tasks"></div>
+<button id="add-task" type="button" class="secondary">أضف مهمة</button>
+</section>
+<section>
+<h2>الجدول</h2>
+<button id="build-btn">ابنِ الجدول</button>
+<button id="print-btn" class="secondary">نزّل نص الجدول</button>
+<p id="fair-out" class="hint" role="status" aria-live="polite"></p>
+<div id="grid-out"></div>
+<p id="msg" class="hint" role="status" aria-live="polite"></p>
+<p class="hint">الفكرة من إرشادات تربية الأطفال: المهام المناسبة للعمر في وقت ثابت، مع جدول مرئي يقلل التذكير الشفهي. عدّل المهام لتناسب أعمار أطفالك.</p>
+</section>
+</main>
+<footer>
+<p>تُعالَج بياناتك في متصفحك فقط ولا تُرسَل إلى أي خادم. <a href="../../../">معرض المشاريع</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

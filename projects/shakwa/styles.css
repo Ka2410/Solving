@@ -1,0 +1,32 @@
+:root{
+--accent:#4a4a55; --deep:#33333d; --soft:#ececf0; --focus:#b23a48;
+--ink:#1f2430; --paper:#fdfcfa; --card:#ffffff; --line:#e3ded4;
+--radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+.skip{position:absolute;right:-9999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;border-radius:0 0 8px 0;z-index:10}
+.skip:focus{right:8px}
+header{padding:24px 16px 8px;max-width:760px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.6rem;color:var(--accent)}
+header p{margin:0;color:#5a5648}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0}
+h2{font-size:1.1rem;margin:0 0 10px;color:var(--deep)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.95rem}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
+button.secondary{background:var(--soft);color:var(--deep)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:right}
+th{background:var(--soft)}
+.hint{color:#6b6555;font-size:.9rem}
+.error{color:#a12622;font-weight:600}
+.empty{color:#6b6555;font-style:italic}
+footer{max-width:760px;margin:0 auto;padding:12px 16px 32px;color:#6b6555;font-size:.9rem}
+footer a{color:var(--deep)}
+@media (max-width:560px){h1{font-size:1.3rem}th,td{padding:5px 6px;font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff}.skip,footer,button{display:none}section{border:1px solid #bbb;page-break-inside:avoid}}
+h1{font-weight:800}

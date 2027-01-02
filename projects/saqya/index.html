@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سقاية</title>
+<meta name="description" content="نوافذ فحص سقي نباتاتك المنزلية بلا إفراط ولا إهمال">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<header>
+<h1>سقاية</h1>
+<p>نوافذ فحص سقي نباتاتك المنزلية بلا إفراط ولا إهمال</p>
+</header>
+<main id="main">
+<section>
+<h2>أضف نباتًا</h2>
+<form id="plant-form">
+<label for="p-name">اسم النبات (أو مكانه مثل: الصالة)</label>
+<input id="p-name" required maxlength="60">
+<label for="p-profile">النوع</label>
+<select id="p-profile">
+<option value="succulent">صبار وعصاريات (كل 14 إلى 30 يومًا)</option>
+<option value="tropical">نباتات استوائية (كل 5 إلى 10 أيام)</option>
+<option value="flowering">نباتات مزهرة (كل 3 إلى 7 أيام)</option>
+<option value="herbs">أعشاب مطبخ (كل 2 إلى 5 أيام)</option>
+<option value="seedling">شتلات (كل 1 إلى 2 يوم)</option>
+<option value="fern">سراخس (كل 2 إلى 4 أيام)</option>
+</select>
+<label for="p-last">تاريخ آخر سقي</label>
+<input id="p-last" type="date" required>
+<button type="submit">أضف النبات</button>
+</form>
+<p id="msg" class="hint" role="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>حالة اليوم</h2>
+<div id="status-out"></div>
+<p class="hint">الفكرة ليست سقيًا بالتقويم الأعمى: النافذة موعد فحص التربة، والسقي عند الحاجة فقط، كما تنصح إرشادات الزراعة المنزلية. النطاقات استرشادية عامة وتتغير بالموعد والرطوبة وحجم الوعاء؛ الدليل الأهم هو التربة نفسها.</p>
+</section>
+</main>
+<footer>
+<p>تُعالَج بياناتك في متصفحك فقط ولا تُرسَل إلى أي خادم. <a href="../../../">معرض المشاريع</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

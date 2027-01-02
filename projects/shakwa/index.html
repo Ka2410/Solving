@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شكواي</title>
+<meta name="description" content="سجل شكاوايك ومهل التصعيد بورقة إثبات جاهزة">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<header>
+<h1>شكواي</h1>
+<p>سجل شكاوايك ومهل التصعيد بورقة إثبات جاهزة</p>
+</header>
+<main id="main">
+<section>
+<h2>شكوى جديدة</h2>
+<form id="complaint-form">
+<label for="c-company">الجهة (متجر/شركة/خدمة)</label>
+<input id="c-company" required maxlength="80">
+<label for="c-subject">الموضوع</label>
+<input id="c-subject" required maxlength="120" placeholder="مثال: طلبية لم تصل بعد الدفع">
+<label for="c-amount">المبلغ محل النزاع (اختياري)</label>
+<input id="c-amount" maxlength="30">
+<label for="c-ref">رقم مرجعي للشكوى إن وُجد</label>
+<input id="c-ref" maxlength="40">
+<label for="c-channel">قناة الإرسال</label>
+<select id="c-channel">
+<option value="واتساب">واتساب</option>
+<option value="بريد إلكتروني">بريد إلكتروني</option>
+<option value="تطبيق الجهة">تطبيق الجهة</option>
+<option value="فرع مباشر">فرع مباشر</option>
+<option value="أخرى">أخرى</option>
+</select>
+<label for="c-sent">تاريخ الإرسال</label>
+<input id="c-sent" type="date" required>
+<label for="c-deadline">مهلة انتظار الرد (يوم، 1 إلى 120)</label>
+<input id="c-deadline" type="number" min="1" max="120" value="14" required>
+<button type="submit">سجّل الشكوى</button>
+</form>
+<p id="msg" class="hint" role="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>الملخص</h2>
+<div id="summary-out"></div>
+</section>
+<section>
+<h2>سجل شكاوايك</h2>
+<div id="list-out"></div>
+<p class="hint">الأداة تنظم سجلك وأدلتك الزمنية فقط؛ لا تراسل الجهات ولا تقدم شكاوى رسمية نيابة عنك. عند التصعيد اتبع قنوات التظلم المعلنة للجهة وجهات حماية المستهلك في بلدك.</p>
+</section>
+</main>
+<footer>
+<p>تُعالَج بياناتك في متصفحك فقط ولا تُرسَل إلى أي خادم. <a href="../../../">معرض المشاريع</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
