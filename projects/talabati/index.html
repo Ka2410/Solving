@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلباتي</title>
+<meta name="description" content="لوح طلبات للبائع الصغير: مراحل ودفع وتنبيه تأخر، محليًا بلا حساب">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<header>
+<h1>طلباتي</h1>
+<p>لوح طلبات للبائع الصغير: مراحل ودفع وتنبيه تأخر، محليًا بلا حساب</p>
+</header>
+<main id="main">
+<section>
+<h2>طلب جديد</h2>
+<form id="order-form">
+<label for="o-customer">اسم الزبون</label>
+<input id="o-customer" required maxlength="60">
+<label for="o-items">الأصناف</label>
+<input id="o-items" required maxlength="300" placeholder="مثال: 2 فساتين مقاس M">
+<label for="o-total">المجموع</label>
+<input id="o-total" type="number" min="0" step="0.01" required>
+<label for="o-channel">القناة</label>
+<select id="o-channel">
+<option value="whatsapp">واتساب</option>
+<option value="instagram">إنستغرام</option>
+<option value="phone">اتصال</option>
+<option value="other">أخرى</option>
+</select>
+<label for="o-payment">حالة الدفع</label>
+<select id="o-payment">
+<option value="unpaid">غير مدفوع</option>
+<option value="paid">مدفوع</option>
+<option value="cod">دفع عند التسليم</option>
+</select>
+<button type="submit">أضف الطلب</button>
+</form>
+<p id="msg" class="hint" role="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>الملخص</h2>
+<div id="summary-out"></div>
+</section>
+<section>
+<h2>الطلبات</h2>
+<label for="search">ابحث بالاسم أو الصنف أو الرقم</label>
+<input id="search" placeholder="اكتب للبحث">
+<div id="orders-out"></div>
+<button id="csv-btn" class="secondary">نزّل CSV</button>
+<p class="hint">الطلب يُعد متأخرًا إن لم يصل «سُلم» أو «ملغي» خلال 48 ساعة من إنشائه. هذا تذكير تنظيمي وليس نظام محاسبة.</p>
+</section>
+</main>
+<footer>
+<p>تُعالَج بياناتك في متصفحك فقط ولا تُرسَل إلى أي خادم. <a href="../../../">معرض المشاريع</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
