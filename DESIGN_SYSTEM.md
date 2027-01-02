@@ -75,3 +75,7 @@ Use an indigo calendar timeline, warm paper inputs and amber markers for structu
 ## 2027-01-02 — Recipe tag labels
 
 Use sage ink, cream label sheets and a restrained accent for duplicate counts. The original label illustration identifies the task. Stack input and results on small screens, keep JSON readable left-to-right within the Arabic interface, and retain visible focus and reduced-motion rules. The review and download states explain when results are current.
+
+## 2027-01-02 — Idaha
+
+Use restrained amber for light and slate for the room diagram. Keep calculation assumptions visible, preserve RTL labels and support print and reduced motion.

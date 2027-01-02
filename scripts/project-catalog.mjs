@@ -16,7 +16,7 @@ export const categoryGroups = {
     "shared-link-extract", "bookmark-csv-review", "srcset-review", "read-state-diff", "epub-description-xml", "attendee-role-review", "alarm-count-review", "media-manifest-diff", "card-transition", "preset-impact", "contact-field-match", "multipart-index", "ocr-query-preview"
   ],
   "Home & energy": [
-    "acsize-eg", "batri", "brickcalc-ar", "butagaz-eg", "cookpower", "ev-km", "flatcompare",
+    "idaha", "acsize-eg", "batri", "brickcalc-ar", "butagaz-eg", "cookpower", "ev-km", "flatcompare",
     "fuelline", "gasbill-eg", "generator-eg", "handover", "heatindex-ar", "homecare",
     "kilowatt-lab", "land-units", "meterproof", "paintcalc-ar", "scopebook", "waterbill-eg",
   ],

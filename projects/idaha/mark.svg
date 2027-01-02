@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="t d">
+<title id="t">Room lighting plan</title><desc id="d">A room diagram shows light spreading from a ceiling fixture.</desc>
+<rect width="640" height="300" rx="18" fill="#242f40"/>
+<path d="M45 247V72H595V247Z" fill="#34465a" stroke="#8295a9" stroke-width="3"/>
+<path d="M298 84 139 239h360L342 84Z" fill="#f9cf72" opacity=".32"/>
+<path d="M298 84 139 239M342 84l157 155" stroke="#f9cf72" stroke-width="3" stroke-dasharray="7 7"/>
+<rect x="284" y="72" width="72" height="15" rx="7" fill="#ffe5a8"/>
+<path d="M45 247H595M112 222H528" stroke="#8295a9" stroke-width="2"/>
+<text x="45" y="44" fill="#ffe5a8" font-family="system-ui,sans-serif" font-size="16" font-weight="700" letter-spacing="2">ROOM / LIGHT PLAN</text>
+<text x="321" y="191" text-anchor="middle" fill="#fff3d6" font-family="system-ui,sans-serif" font-size="20">LUX</text>
+</svg>

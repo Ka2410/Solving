@@ -193,3 +193,7 @@ The new calendar review uses paired input panels and a timeline illustration to 
 Recipe Tag Preflight uses a sage and cream label-sheet illustration with a clear duplicate count and a separate downloadable result. Compared with Recipe Change Review, it focuses on repeated labels rather than quantity changes. The intended improvement is a visible explanation of which labels will be removed. Calendar Exception Review remains the provisional design selection for paired comparison hierarchy. Recipe Tag Preflight is the provisional product selection for this batch based on the documented import failure. No independent judge or user trial has verified either selection.
 
 Source review covers Arabic RTL, labeled controls, visible focus, narrow layouts and reduced motion. Browser attachment was unavailable, so desktop/mobile screenshots, measured contrast and assistive-technology testing remain pending. Five existing projects received validation fixes without interface redesigns.
+
+## 2027-01-02 — Idaha selective adaptation
+
+Idaha uses warm amber lighting against a slate room diagram. The visual direction comes from the room-planning task. Compared with the tabular home calculators, the original room illustration makes the lighting context visible. Source review only. Rendered contrast, screenshots and keyboard interaction remain unverified.
