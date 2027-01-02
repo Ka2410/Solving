@@ -12,3 +12,8 @@ test('calculation is deterministic and does not modify input', () => {
 });
 
 test('handles a boundary case', () => { assert.throws(() => solve({...sample, ...{"rows": "أرز | 1 | -1"}})); });
+
+test('preserves small quantities and rejects unsupported precision', () => {
+  assert.deepEqual(solve({ rows: 'أرز | ١٫٠٠٠٠٠١ | ١' })[0], ['أرز', 'متبقٍ 0.000001 · فائض 0']);
+  assert.throws(() => solve({ rows: 'أرز | 1.0000001 | 1' }), /ست خانات/);
+});

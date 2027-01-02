@@ -20,3 +20,5 @@
 Grocy maintains shopping lists. This calculator shows remaining quantities for a pasted list.
 
 Units must already match within each row.
+
+Quantities support up to six decimal places. Extra nonzero decimal digits are rejected rather than silently rounded away.
