@@ -62,6 +62,9 @@ export function sharedWindows(people, minutes) {
 
 export function calendarEvent(start, minutes, title = 'موعد مشترك') {
   if (!Number.isFinite(start) || !Number.isInteger(minutes) || minutes < 1 || minutes > 1440) throw new Error('موعد غير صالح.');
+  if (typeof title !== 'string' || !title.trim() || title.length > 200) throw new Error('عنوان الموعد مطلوب وبحد أقصى 200 حرف.');
+  let titleId;
+  try { titleId = encodeURIComponent(title); } catch { throw new Error('عنوان الموعد يحتوي على محارف غير صالحة.'); }
   const format = t => {
     const date = new Date(t);
     if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() < 1000 || date.getUTCFullYear() > 9999) throw new Error('التاريخ خارج نطاق ملف التقويم.');
@@ -77,5 +80,5 @@ export function calendarEvent(start, minutes, title = 'موعد مشترك') {
     return out + part;
   };
   const escape = s => String(s).replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Solving//Waqt Mushtarak//AR', 'BEGIN:VEVENT', `UID:waqt-${start}-${minutes}@solving.local`, `DTSTAMP:${format(Date.now())}`, `DTSTART:${format(start)}`, `DTEND:${format(start + minutes * 60000)}`, `SUMMARY:${escape(title)}`, 'END:VEVENT', 'END:VCALENDAR', ''].map(fold).join('\r\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Solving//Waqt Mushtarak//AR', 'BEGIN:VEVENT', `UID:waqt-${start}-${minutes}-${titleId}@solving.local`, `DTSTAMP:${format(Date.now())}`, `DTSTART:${format(start)}`, `DTEND:${format(start + minutes * 60000)}`, `SUMMARY:${escape(title)}`, 'END:VEVENT', 'END:VCALENDAR', ''].map(fold).join('\r\n');
 }

@@ -36,3 +36,10 @@ test("folds long Unicode calendar lines by UTF-8 octets", () => {
   for (const line of text.split("\r\n")) assert.ok(Buffer.byteLength(line, "utf8") <= 75);
   assert.ok(text.replace(/\r\n /g, "").includes("SUMMARY:" + title));
 });
+
+test("calendar identities distinguish different titles at the same time", () => {
+  const uid = title => calendarEvent(0, 30, title).replace(/\r\n /g, "").match(/^UID:(.+)$/m)[1];
+  assert.equal(uid("Meeting A"), uid("Meeting A"));
+  assert.notEqual(uid("Meeting A"), uid("Meeting B"));
+  assert.throws(() => calendarEvent(0, 30, " "));
+});
