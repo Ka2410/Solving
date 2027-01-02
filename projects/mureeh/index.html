@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مُريح</title>
+<meta name="description" content="قارئ نصوص عربي مريح: حجم وتباعد وثيم وتركيز على جملة، محليًا بالكامل">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<header>
+<h1>مُريح</h1>
+<p>قارئ نصوص عربي مريح: حجم وتباعد وثيم وتركيز على جملة، محليًا بالكامل</p>
+</header>
+<main id="main">
+<section>
+<h2>النص</h2>
+<label for="source">الصق النص هنا (يبقى في متصفحك ولا يُرسل لأي مكان)</label>
+<textarea id="source" rows="5" placeholder="الصق مقالًا أو فقرة طويلة مزعجة للقراءة."></textarea>
+<p id="stats" class="hint"></p>
+<button id="clear-btn" class="secondary">امسح النص</button>
+</section>
+<section>
+<h2>الإعدادات</h2>
+<label for="fs">حجم الخط: <span id="fs-val"></span>px</label>
+<input id="fs" type="range" min="14" max="32" step="1" value="20">
+<label for="sp">تباعد الحروف (em): <span id="sp-val"></span></label>
+<input id="sp" type="range" min="0" max="0.3" step="0.02" value="0.12">
+<label for="lh">تباعد الأسطر: <span id="lh-val"></span></label>
+<input id="lh" type="range" min="1.4" max="2.4" step="0.1" value="1.9">
+<label for="wd">عرض السطر (أحرف): <span id="wd-val"></span></label>
+<input id="wd" type="range" min="40" max="100" step="5" value="70">
+<label for="theme">الثيم</label>
+<select id="theme">
+<option value="sepia">ورقي دافئ</option>
+<option value="light">فاتح</option>
+<option value="dark">داكن</option>
+<option value="contrast">تباين عالٍ</option>
+</select>
+</section>
+<section>
+<h2>القراءة</h2>
+<div id="reader" class="reader" style="padding:16px;border-radius:12px">
+<div id="reader-text" class="reader-text"></div>
+</div>
+<button id="focus-toggle" aria-pressed="false">ركّز على جملة واحدة</button>
+<button id="prev-s" class="secondary">الجملة السابقة</button>
+<button id="next-s" class="secondary">الجملة التالية</button>
+<p class="hint">وضع التركيز يخفض سطوع الجمل الأخرى ويزيد إبراز الجملة الحالية؛ اضغط أي جملة لتبدأ منها، وتنقّل بالأزرار. التباعد الأوسع للحروف ساعد قراءً بصرديّة في دراسة PNAS عام 2012، لكنه ليس علاجًا ولا يعمل لكل شخص بالطريقة نفسها.</p>
+<p id="msg" class="hint" role="status" aria-live="polite"></p>
+</section>
+<style id="dynamic-style"></style>
+</main>
+<footer>
+<p>تُعالَج بياناتك في متصفحك فقط ولا تُرسَل إلى أي خادم. <a href="../../../">معرض المشاريع</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
