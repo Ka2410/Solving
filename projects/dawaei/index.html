@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دوائي</title>
+<meta name="description" content="جدول جرعات دوائك قابل للطباعة، يعمل محليًا بلا حساب">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<header>
+<h1>دوائي</h1>
+<p>جدول جرعات دوائك قابل للطباعة، يعمل محليًا بلا حساب</p>
+</header>
+<main id="main">
+<section>
+<h2>أضف دواء</h2>
+<form id="med-form">
+<label for="med-name">اسم الدواء</label>
+<input id="med-name" name="med-name" required maxlength="60" placeholder="مثال: دواء الضغط">
+<label for="med-times">مواعيت الجرعات (بصيغة 8:00 و14:30)</label>
+<input id="med-times" name="med-times" required placeholder="8:00، 20:00" aria-describedby="times-hint">
+<p class="hint" id="times-hint">افصل بين المواقيت بفاصلة. الحد الأقصى 6 مواعيت لكل دواء.</p>
+<label for="med-days">عدد الأيام (1 إلى 365)</label>
+<input id="med-days" name="med-days" type="number" min="1" max="365" value="7" required>
+<label for="med-start">تاريخ البدء</label>
+<input id="med-start" name="med-start" type="date" required>
+<label for="med-food">علاقة الجرعة بالطعام</label>
+<select id="med-food" name="med-food">
+<option value="">غير محدد</option>
+<option value="before">قبل الأكل</option>
+<option value="with">مع الأكل</option>
+<option value="after">بعد الأكل</option>
+</select>
+<button type="submit">أضف الدواء</button>
+</form>
+<p id="msg" class="hint" role="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>أدويتك</h2>
+<div id="med-list"></div>
+<button id="build-btn" class="secondary">ابنِ الجدول</button>
+<button id="csv-btn" class="secondary">نزّل CSV</button>
+<p class="hint">اطبع الصفحة (Ctrl+P) للحصول على ورقة تعليمات أسبوعية للتعليق أمامك.</p>
+</section>
+<section>
+<h2>جدول الجرعات</h2>
+<div id="schedule-out"></div>
+<p class="hint">هذا الجدول أداة تنظيم وذكرى فقط، وليس استشارة طبية ولا يُغني عن تعليمات الطبيب أو الصيدلي. الجرعات وأوقاتها من طبيبك.</p>
+</section>
+</main>
+<footer>
+<p>تُعالَج بياناتك في متصفحك فقط ولا تُرسَل إلى أي خادم. <a href="../../../">معرض المشاريع</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
