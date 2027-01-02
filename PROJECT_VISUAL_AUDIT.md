@@ -155,3 +155,7 @@ Added original symbols and four layouts for local review tools. The ledger empha
 Calendar Exception Review adds an original indigo and amber timeline and a responsive pair of input panels. Compared with Alarm Count Review, it makes the relationship between two versions explicit. Alarm Count Review now uses a mauve trigger inventory illustration and rejects incomplete component structures. Folded and lowercase trigger cases are covered by tests. Source review checked labels, status announcements, focus rules, RTL and narrow-screen CSS. Browser preview attachment failed. No screenshots or rendered contrast and keyboard measurements were obtained.
 
 The Pages build previously replaced custom gallery artwork with generated fallback images. It now preserves the tracked artwork when present. A build regression test and file hash comparison verify the fix.
+
+## 2027-01-02 — Recipe Tag Preflight / batch 2
+
+Added an original label-sheet mark, sage and cream surfaces, and a responsive input/result layout. Compared with Recipe Change Review, the design emphasizes repeated tag values and the removal count. Source review checked RTL, focus, narrow layouts and reduced motion. Screenshots and rendered contrast remain unverified. Basketlog, Timemark, Reorder AR, Waqt Mushtarak and CSV Sentinel received functional fixes with no intended visual changes.

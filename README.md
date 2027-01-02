@@ -4,11 +4,11 @@
   <img src="assets/solving-social.svg" alt="Solving: an open-source product studio for researching real problems and building useful software together" width="100%">
 </p>
 
-<p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 165 deployable web apps, a daily product challenge, and evidence before hype.</p>
+<p align="center"><strong>Research real pain. Challenge existing tools. Build something useful.</strong><br>An open-source AI product studio with 166 deployable web apps, a daily product challenge, and evidence before hype.</p>
 
 <p align="center">
   <a href="https://ka2410.github.io/Solving/"><strong>Explore the live product gallery ↗</strong></a> &nbsp;·&nbsp;
-  <a href="#the-complete-project-gallery">Browse all 165 products</a> &nbsp;·&nbsp;
+  <a href="#the-complete-project-gallery">Browse all 166 products</a> &nbsp;·&nbsp;
   <a href="https://github.com/Ka2410/Solving/issues/new?template=feature_request.yml">💡 Suggest a problem</a>
 </p>
 
@@ -25,7 +25,7 @@ Daily work is published directly to `main` after the required checks. The schedu
 
 ## The complete project gallery
 
-Every one of the 165 deployable projects is listed below with an illustration, a plain-language description, and links to its live app and source.
+Every one of the 166 deployable projects is listed below with an illustration, a plain-language description, and links to its live app and source.
 
 ### Design & accessibility · 3
 
@@ -67,7 +67,7 @@ Every one of the 165 deployable projects is listed below with an illustration, a
 <td width="50%"></td></tr>
 </table>
 
-### Everyday life · 11
+### Everyday life · 12
 
 <p>Practical help with recurring household tasks.</p>
 
@@ -80,10 +80,10 @@ Every one of the 165 deployable projects is listed below with an illustration, a
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/open-pack-queue/"><img src="https://ka2410.github.io/Solving/assets/project-art/open-pack-queue.svg" alt="Illustration for دور العبوات المفتوحة — open-pack-queue" width="100%"></a><h3><a href="projects/open-pack-queue/">دور العبوات المفتوحة — open-pack-queue</a></h3><p>رتّب العبوات المفتوحة حسب تاريخ فتحها وسجّل المغلقة منفصلة.</p><p><a href="https://ka2410.github.io/Solving/projects/open-pack-queue/">Open live app ↗</a> · <a href="projects/open-pack-queue/">Source and details</a></p></td></tr>
 <tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/partial-purchase/"><img src="https://ka2410.github.io/Solving/assets/project-art/partial-purchase.svg" alt="Illustration for مشتريات جزئية — partial-purchase" width="100%"></a><h3><a href="projects/partial-purchase/">مشتريات جزئية — partial-purchase</a></h3><p>احسب ما تبقى من كل بند بعد شراء جزء منه.</p><p><a href="https://ka2410.github.io/Solving/projects/partial-purchase/">Open live app ↗</a> · <a href="projects/partial-purchase/">Source and details</a></p></td>
 <td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/recipe-change-review/"><img src="https://ka2410.github.io/Solving/assets/project-art/recipe-change-review.svg" alt="Illustration for مقارنة مقادير الوصفة — recipe-change-review" width="100%"></a><h3><a href="projects/recipe-change-review/">مقارنة مقادير الوصفة — recipe-change-review</a></h3><p>قارن كميات المكونات قبل الحفظ وبعده باستخدام أسماء ووحدات متطابقة.</p><p><a href="https://ka2410.github.io/Solving/projects/recipe-change-review/">Open live app ↗</a> · <a href="projects/recipe-change-review/">Source and details</a></p></td></tr>
-<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/shopping-state-review/"><img src="https://ka2410.github.io/Solving/assets/project-art/shopping-state-review.svg" alt="Illustration for مراجعة حالة المشتريات — shopping-state-review" width="100%"></a><h3><a href="projects/shopping-state-review/">مراجعة حالة المشتريات — shopping-state-review</a></h3><p>اكتشف اختلاف حالة الصنف المكرر في قائمة التسوق.</p><p><a href="https://ka2410.github.io/Solving/projects/shopping-state-review/">Open live app ↗</a> · <a href="projects/shopping-state-review/">Source and details</a></p></td>
-<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/tarhal/"><img src="https://ka2410.github.io/Solving/assets/project-art/tarhal.svg" alt="Illustration for ترحال — Tarhal" width="100%"></a><h3><a href="projects/tarhal/">ترحال — Tarhal</a></h3><p>رقّم صناديق الانتقال حسب الغرفة، وسجّل محتوياتها وحالة تفريغها، واطبع قائمة الجرد أو ملصقات الصناديق. نزّل نسخة JSON لاستعادتها لاحقًا.</p><p><a href="https://ka2410.github.io/Solving/projects/tarhal/">Open live app ↗</a> · <a href="projects/tarhal/">Source and details</a></p></td></tr>
-<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/"><img src="https://ka2410.github.io/Solving/assets/project-art/waqt-mushtarak.svg" alt="Illustration for وقت مشترك — Waqt Mushtarak" width="100%"></a><h3><a href="projects/waqt-mushtarak/">وقت مشترك — Waqt Mushtarak</a></h3><p>أداة عربية محلية تجمع فترات التفرغ لعدة أشخاص بتوقيتات مختلفة، وتعرض التقاطع الذي يكفي لمدة الاجتماع، مع تنزيل أول موعد في كل فترة كملف تقويم.</p><p><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/">Open live app ↗</a> · <a href="projects/waqt-mushtarak/">Source and details</a></p></td>
-<td width="50%"></td></tr>
+<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/recipe-tag-preflight/"><img src="https://ka2410.github.io/Solving/assets/project-art/recipe-tag-preflight.svg" alt="Illustration for مراجعة وسوم الوصفات | Recipe Tag Preflight" width="100%"></a><h3><a href="projects/recipe-tag-preflight/">مراجعة وسوم الوصفات | Recipe Tag Preflight</a></h3><p>راجع وسوم الوصفات المكررة قبل نقل بيانات JSON إلى مدير وصفات. تعرض الأداة موضع كل تكرار والوسم الأول الذي سيبقى، وتتيح تنزيل نسخة جديدة بعد المراجعة.</p><p><a href="https://ka2410.github.io/Solving/projects/recipe-tag-preflight/">Open live app ↗</a> · <a href="projects/recipe-tag-preflight/">Source and details</a></p></td>
+<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/shopping-state-review/"><img src="https://ka2410.github.io/Solving/assets/project-art/shopping-state-review.svg" alt="Illustration for مراجعة حالة المشتريات — shopping-state-review" width="100%"></a><h3><a href="projects/shopping-state-review/">مراجعة حالة المشتريات — shopping-state-review</a></h3><p>اكتشف اختلاف حالة الصنف المكرر في قائمة التسوق.</p><p><a href="https://ka2410.github.io/Solving/projects/shopping-state-review/">Open live app ↗</a> · <a href="projects/shopping-state-review/">Source and details</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/tarhal/"><img src="https://ka2410.github.io/Solving/assets/project-art/tarhal.svg" alt="Illustration for ترحال — Tarhal" width="100%"></a><h3><a href="projects/tarhal/">ترحال — Tarhal</a></h3><p>رقّم صناديق الانتقال حسب الغرفة، وسجّل محتوياتها وحالة تفريغها، واطبع قائمة الجرد أو ملصقات الصناديق. نزّل نسخة JSON لاستعادتها لاحقًا.</p><p><a href="https://ka2410.github.io/Solving/projects/tarhal/">Open live app ↗</a> · <a href="projects/tarhal/">Source and details</a></p></td>
+<td width="50%" valign="top"><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/"><img src="https://ka2410.github.io/Solving/assets/project-art/waqt-mushtarak.svg" alt="Illustration for وقت مشترك — Waqt Mushtarak" width="100%"></a><h3><a href="projects/waqt-mushtarak/">وقت مشترك — Waqt Mushtarak</a></h3><p>أداة عربية محلية تجمع فترات التفرغ لعدة أشخاص بتوقيتات مختلفة، وتعرض التقاطع الذي يكفي لمدة الاجتماع، مع تنزيل أول موعد في كل فترة كملف تقويم.</p><p><a href="https://ka2410.github.io/Solving/projects/waqt-mushtarak/">Open live app ↗</a> · <a href="projects/waqt-mushtarak/">Source and details</a></p></td></tr>
 </table>
 
 ### Files & information · 34

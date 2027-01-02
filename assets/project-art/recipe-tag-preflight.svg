@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="t d">
+  <title id="t">Recipe tag review</title>
+  <desc id="d">Two matching labels are compared and one is retained.</desc>
+  <rect width="640" height="300" rx="18" fill="#263e34"/>
+  <path d="M32 55H608M32 258H608" stroke="#658071" stroke-width="2"/>
+  <text x="32" y="38" fill="#efd291" font-family="system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing="2">RECIPE / LABEL REVIEW</text>
+  <g transform="translate(40 88)">
+    <path d="M0 0h142l35 40-35 40H0z" fill="#e5dfc7"/><circle cx="141" cy="40" r="8" fill="#263e34"/>
+    <path d="M18 30h75m-75 20h50" stroke="#587260" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(64 160)" opacity=".8">
+    <path d="M0 0h142l35 40-35 40H0z" fill="#e5dfc7"/><circle cx="141" cy="40" r="8" fill="#263e34"/>
+    <path d="M18 30h75m-75 20h50" stroke="#587260" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <path d="M280 150h70m-14-14 14 14-14 14" stroke="#efd291" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g transform="translate(390 110)">
+    <path d="M0 0h142l35 40-35 40H0z" fill="#b6c9a9"/><circle cx="141" cy="40" r="8" fill="#263e34"/>
+    <path d="m19 41 12 12 25-28" fill="none" stroke="#263e34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="32" y="281" fill="#efd291" font-family="system-ui,sans-serif" font-size="14">COMPARE BEFORE EXPORT</text>
+</svg>

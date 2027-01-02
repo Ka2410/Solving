@@ -71,3 +71,7 @@ The shared utility kit supports ledger, console, timeline and card compositions.
 ## 2027-01-02 — Calendar Exception Review
 
 Use an indigo calendar timeline, warm paper inputs and amber markers for structural changes. The paired source panels follow the before/after task. The original timeline illustration depicts a missing exception. Keep literal property values readable in left-to-right text areas within the Arabic interface. At narrow widths the panels stack. Focus outlines and reduced-motion rules remain explicit.
+
+## 2027-01-02 — Recipe tag labels
+
+Use sage ink, cream label sheets and a restrained accent for duplicate counts. The original label illustration identifies the task. Stack input and results on small screens, keep JSON readable left-to-right within the Arabic interface, and retain visible focus and reduced-motion rules. The review and download states explain when results are current.

@@ -6,7 +6,7 @@ export const categoryGroups = {
     "schemasentry", "sirrqawi", "tokenlens", "trustcheck", "zipsharecheck",
     "hls-master-review", "cors-response-review", "url-template-preview", "stock-id-labels"
   ],
-  "Everyday life": ["basketlog", "lamma", "tarhal", "waqt-mushtarak",
+  "Everyday life": ["recipe-tag-preflight", "basketlog", "lamma", "tarhal", "waqt-mushtarak",
     "notification-age", "battery-rotation", "partial-purchase", "open-pack-queue", "shopping-state-review", "recipe-change-review", "dual-scale"
   ],
   "Files & information": [

@@ -187,3 +187,9 @@ Source review and automated tests cover input validation and result rendering co
 ## 2027-01-02 — Calendar Exception Review and Alarm Count Review
 
 The new calendar review uses paired input panels and a timeline illustration to explain before/after comparison. Alarm Count Review previously used a single bell graphic. Its revised mauve illustration now shows separate triggers and a missing trigger. The new interface is the provisional design selection for its clearer comparison hierarchy. Calendar Exception Review is also the provisional product selection for this cycle, based on a documented recurrence-loss report and a testable local workflow. These are source-review judgments without an independent design judge. Browser preview attachment failed, so rendered appearance, contrast measurements, screen-reader behavior and mobile screenshots remain unverified.
+
+## 2027-01-02 — Recipe Tag Preflight / batch 2
+
+Recipe Tag Preflight uses a sage and cream label-sheet illustration with a clear duplicate count and a separate downloadable result. Compared with Recipe Change Review, it focuses on repeated labels rather than quantity changes. The intended improvement is a visible explanation of which labels will be removed. Calendar Exception Review remains the provisional design selection for paired comparison hierarchy. Recipe Tag Preflight is the provisional product selection for this batch based on the documented import failure. No independent judge or user trial has verified either selection.
+
+Source review covers Arabic RTL, labeled controls, visible focus, narrow layouts and reduced motion. Browser attachment was unavailable, so desktop/mobile screenshots, measured contrast and assistive-technology testing remain pending. Five existing projects received validation fixes without interface redesigns.

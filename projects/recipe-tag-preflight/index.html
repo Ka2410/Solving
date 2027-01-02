@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="راجع الوسوم المكررة في وصفات JSON قبل الاستيراد، وصدّر نسخة منقحة محليًا.">
+  <link rel="canonical" href="https://ka2410.github.io/Solving/projects/recipe-tag-preflight/">
+  <link rel="stylesheet" href="./styles.css">
+  <title>مراجعة وسوم الوصفات | Solving</title>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">SOLVING / RECIPE IMPORT</p>
+      <h1>مراجعة وسوم الوصفات</h1>
+      <p>اكتشف الوسوم المكررة داخل كل وصفة قبل استيراد بياناتها.</p>
+      <img src="./mark.svg" alt="" width="640" height="300">
+    </header>
+    <section aria-labelledby="input-title">
+      <h2 id="input-title">بيانات الوصفات</h2>
+      <p>ألصق مصفوفة JSON تحتوي على وصفات، ولكل وصفة حقل tags من نصوص.</p>
+      <label for="file">أو اختر ملف JSON محليًا</label>
+      <input id="file" type="file" accept=".json,application/json">
+      <label for="source">نص JSON</label>
+      <textarea id="source" dir="ltr" spellcheck="false" placeholder='[{"name":"Soup","tags":["Dinner","Dinner"]}]'></textarea>
+      <label for="mode">طريقة المقارنة</label>
+      <select id="mode">
+        <option value="exact">تطابق النص حرفيًا</option>
+        <option value="normalized">تجاهل اختلاف الحالة والمسافات</option>
+      </select>
+      <p class="hint">المقارنة الثانية تطبّع Unicode وقد تجمع وسومًا تختلف في المعنى. راجع النتيجة قبل التصدير.</p>
+      <div class="actions">
+        <button id="review" type="button">راجع الوسوم</button>
+        <button id="example" class="secondary" type="button">جرّب مثالًا</button>
+        <button id="download" class="secondary" type="button" disabled>نزّل النسخة المنقحة</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="results" hidden aria-labelledby="results-title">
+      <h2 id="results-title">الوسوم المتكررة</h2>
+      <ul id="duplicates"></ul>
+    </section>
+    <aside>تُعالج البيانات في المتصفح فقط. تدعم الأداة JSON المبسط، ولا تفك أرشيف Paprika ولا تتصل بتطبيقات الوصفات.</aside>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
