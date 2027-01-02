@@ -197,3 +197,7 @@ Source review covers Arabic RTL, labeled controls, visible focus, narrow layouts
 ## 2027-01-02 — Idaha selective adaptation
 
 Idaha uses warm amber lighting against a slate room diagram. The visual direction comes from the room-planning task. Compared with the tabular home calculators, the original room illustration makes the lighting context visible. Source review only. Rendered contrast, screenshots and keyboard interaction remain unverified.
+
+## 2027-01-02 — Settlement Path Review / batch 3
+
+The slate and teal path diagram contrasts a direct payment with a routed payment. Compared with BillSplit, paired JSON panels make the before/after relationship explicit. The provisional design selection remains Calendar Exception Review for its timeline hierarchy. Settlement Path Review is this batch's provisional product selection based on a documented cross-client discrepancy. The report does not establish the cause, and there is no independent judge. Source review covers RTL, focus, narrow layouts and reduced motion. Rendered contrast and screenshots remain pending.

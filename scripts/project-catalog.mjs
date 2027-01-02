@@ -26,7 +26,7 @@ export const categoryGroups = {
     "latepay", "leave-ledger", "lendkeep", "mokafa-eg", "mortgage-eg", "old-rent",
     "paycheck-eg", "real-installment", "rentview", "sa3a", "savingcert", "shiftlog",
     "true-rate", "tasleem", "zakat",
-    "budget-periods", "date-entry-preview"
+    "settlement-path-review", "budget-periods", "date-entry-preview"
   ],
   "Small business": [
     "carkeep", "cashrecon", "dishcost", "fixdesk", "hagm-weight", "hassalty", "jobpipe",

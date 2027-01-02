@@ -79,3 +79,7 @@ Use sage ink, cream label sheets and a restrained accent for duplicate counts. T
 ## 2027-01-02 — Idaha
 
 Use restrained amber for light and slate for the room diagram. Keep calculation assumptions visible, preserve RTL labels and support print and reduced motion.
+
+## 2027-01-02 — Settlement paths
+
+Use slate for the working surface, teal for a direct route and amber for the alternative. Keep signed balances separate from path differences, with paired inputs stacking on narrow screens. Preserve visible focus and text-based result states.

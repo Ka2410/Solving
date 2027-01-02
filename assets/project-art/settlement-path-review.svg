@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="t d">
+<title id="t">Settlement paths</title><desc id="d">A direct path and a path through an intermediary connect the same endpoints.</desc>
+<rect width="640" height="300" rx="18" fill="#24475b"/>
+<path d="M90 150H550" stroke="#8fddd0" stroke-width="7" fill="none"/>
+<path d="M90 150L320 250 550 150" stroke="#ffd28a" stroke-width="6" stroke-dasharray="12 9" fill="none"/>
+<g fill="#e8f5f1" stroke="#173044" stroke-width="4">
+<circle cx="90" cy="150" r="24"/><circle cx="550" cy="150" r="24"/><circle cx="320" cy="250" r="20"/>
+</g>
+<text x="32" y="42" fill="#a5e0d5" font-family="system-ui,sans-serif" font-size="16" font-weight="700" letter-spacing="2">SETTLEMENT / PATHS</text>
+</svg>

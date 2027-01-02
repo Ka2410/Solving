@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="قارن مسارات تسوية المصروفات وأرصدة المشاركين بين نسختين محليًا.">
+  <link rel="stylesheet" href="./styles.css">
+  <title>مراجعة مسارات التسوية | Solving</title>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">SOLVING / SHARED EXPENSES</p>
+      <h1>مراجعة مسارات التسوية</h1>
+      <p>اعرف إن كانت نسختان تغيّران رصيد كل شخص أو تغيّران طريق الدفع فقط.</p>
+      <img src="./mark.svg" alt="مساران مختلفان يصلان إلى الرصيد نفسه" width="640" height="300">
+    </header>
+    <section aria-labelledby="inputs">
+      <h2 id="inputs">نسختا التسوية</h2>
+      <p>ألصق مصفوفتين بصيغة JSON. المبالغ أعداد صحيحة بوحدة العملة الصغرى، مثل 100 قرش لجنيه واحد.</p>
+      <div class="pair">
+        <label>قبل<textarea id="before" dir="ltr" rows="9" spellcheck="false"></textarea></label>
+        <label>بعد<textarea id="after" dir="ltr" rows="9" spellcheck="false"></textarea></label>
+      </div>
+      <div class="actions">
+        <button id="compare" type="button">قارن النسختين</button>
+        <button id="sample" type="button" class="secondary">جرّب مثالًا</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">نتيجة المقارنة</h2>
+      <h3>اختلاف الأرصدة</h3>
+      <div id="balances"></div>
+      <h3>اختلاف مسارات الدفع</h3>
+      <div id="paths"></div>
+    </section>
+    <footer>المقارنة محلية، وكل عملة مستقلة. لا تنفّذ الأداة دفعات ولا تقترح تسوية. <a href="../../">معرض المشاريع</a></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

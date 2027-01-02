@@ -163,3 +163,7 @@ Added an original label-sheet mark, sage and cream surfaces, and a responsive in
 ## 2027-01-02 — Idaha
 
 Adapted the contributor's responsive lighting planner and added original room artwork. Source review covered labels, focus styling, narrow layout and print rules. Screenshots and measured contrast remain pending.
+
+## 2027-01-02 — Settlement Path Review
+
+Added an original route diagram and paired input panels. Compared with BillSplit's single calculation, this layout emphasizes version differences. Source review covered labels, keyboard focus, RTL and narrow-screen rules. Screenshots and measured contrast remain pending. BillSplit and Partial Purchase received precision validation fixes, and shared row errors now preserve physical line numbers.
