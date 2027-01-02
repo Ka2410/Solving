@@ -11,7 +11,7 @@ Different pack sizes and units make shelf comparisons slow. A larger pack can ha
 ## Features
 
 - Compare two or three offers at a time.
-- Convert supported weight and volume units; compare count offers only when they use the same count unit.
+- Convert weight, volume, and count units to a shared measure.
 - Include multi-packs and an optional estimated usable share.
 - See upfront spend, cost per standard unit, and estimated unused value.
 - Switch between English and Arabic; choose a currency label for all offers.
@@ -19,7 +19,7 @@ Different pack sizes and units make shelf comparisons slow. A larger pack can ha
 
 ## Honest limits
 
-PackValue compares the numbers entered. Usable share is the shopper's estimate, and the app cannot judge whether products are equivalent in quality, size, ingredients, or usefulness. Prices in different currencies cannot be mixed; changing the selected currency only changes how the same amounts are labeled and formatted. Volume and weight are not interchangeable. Count labels such as sheets, items, loads, and uses are not interchangeable either; count offers must use the same selected unit before PackValue ranks them.
+PackValue compares the numbers entered. Usable share is the shopper's estimate, and the app cannot judge whether products are equivalent in quality, size, ingredients, or usefulness. Prices in different currencies cannot be mixed; changing the selected currency only changes how the same amounts are labeled and formatted. Volume and weight are not interchangeable.
 
 ## Research
 

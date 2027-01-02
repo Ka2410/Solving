@@ -145,7 +145,3 @@ html[dir="rtl"] .secondary-stats { align-items: flex-start; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
-
-/* Mixed count units are shown separately, never as a ranked winner. */
-.winner-callout.is-warning { background: #fff3df; color: #70451f; border: 1px solid #e8c58d; }
-html[dir="rtl"] .winner-callout { text-align: right; }

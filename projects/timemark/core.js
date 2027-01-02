@@ -13,29 +13,16 @@ export function parseTimestamp(input) {
     if (Number.isNaN(d.getTime())) throw new RangeError("الطابع الزمني خارج النطاق المدعوم.");
     return d;
   }
-  const m = /^(\d{4}-\d{2}-\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2}))?$/.exec(s);
-  if (!m) throw new RangeError("تعذر تحليل التاريخ. استخدم ISO مع إزاحة زمنية أو Z.");
-  const calendar = new Date(m[1] + "T00:00:00Z");
-  if (!Number.isFinite(calendar.getTime()) || calendar.toISOString().slice(0,10) !== m[1] ||
-      +(m[2] || 0) > 23 || +(m[3] || 0) > 59 || +(m[4] || 0) > 59) throw new RangeError("تعذر تحليل تاريخ غير صالح.");
-  if (m[5] && m[5] !== "Z") {
-    const h = +m[5].slice(1,3), min = +m[5].slice(4);
-    if (h > 14 || min > 59 || (h === 14 && min !== 0) || m[5] === "-00:00") throw new RangeError("تعذر تحليل الإزاحة الزمنية.");
-  }
   const d = new Date(s);
   if (Number.isNaN(d.getTime())) throw new RangeError("تعذر تحليل المدخل — استخدم طابع Unix أو تاريخ ISO 8601 مثل 2026-12-17T10:00:00Z.");
   return d;
 }
 
-function utcDate(year, month, day) {
-  const d = new Date(0); d.setUTCFullYear(year, month, day); d.setUTCHours(0, 0, 0, 0); return d;
-}
-
 export function isoWeek(date) {
-  const d = utcDate(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+  const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
   const dayNum = (d.getUTCDay() + 6) % 7;
   d.setUTCDate(d.getUTCDate() - dayNum + 3);
-  const firstThursday = utcDate(d.getUTCFullYear(), 0, 4);
+  const firstThursday = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
   const fDay = (firstThursday.getUTCDay() + 6) % 7;
   firstThursday.setUTCDate(firstThursday.getUTCDate() - fDay + 3);
   return 1 + Math.round((d.getTime() - firstThursday.getTime()) / (7 * 86400000));

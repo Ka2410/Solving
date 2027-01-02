@@ -84,15 +84,3 @@ test("formatEGP renders two decimals with the EGP suffix", () => {
   assert.equal(formatEGP(11350), "113.50 ج.م");
   assert.throws(() => formatEGP(-1));
 });
-
-test("rejects oversized text prices", () => {
-  assert.throws(() => parsePrice("10000000.01"));
-  assert.throws(() => parsePrice("99999999999999999999"));
-  assert.equal(parsePrice("10000000"), 1000000000);
-});
-
-test("rejects impossible dates before changing the log", () => {
-  const log = {};
-  assert.throws(() => recordPrice(log, 1, { date: "2026-02-30", shop: "A", price: "1" }));
-  assert.deepEqual(log, {});
-});

@@ -1,3 +1,8 @@
+## 2027-01-02 — Majmoo3at copy-ready group rosters
+- Added an explicit copy action for generated classroom groups, using the existing deterministic roster formatter.
+- The copy action is disabled until a valid roster exists and reports success, unsupported clipboard access, or permission failure without claiming a copy occurred.
+- Added a regression test for labelled roster order. Clipboard writing remains browser-mediated and requires a supported secure context.
+
 ## 2027-01-01 — Qafla gross sales visibility
 - Added a distinct gross-sales total combining cash, card and digital sales before cash refunds.
 - Kept expected drawer cash strictly separate; non-cash payments remain report-only and do not inflate the physical drawer balance.

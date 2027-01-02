@@ -16,9 +16,7 @@ export function parsePrice(value, label = "Price") {
   else if (raw.includes(",")) raw = raw.replace(",", ".");
   if (!/^\d+(\.\d{1,2})?$/.test(raw)) throw new TypeError(`${label} must be a non-negative price with up to two decimals.`);
   const [whole, fraction = ""] = raw.split(".");
-  const cents = Number(whole) * 100 + Number((fraction + "00").slice(0, 2));
-  if (!Number.isSafeInteger(cents) || cents > 1e9) throw new RangeError(label + " is too large.");
-  return cents;
+  return Number(whole) * 100 + Number((fraction + "00").slice(0, 2));
 }
 
 export function addItem(basket, name, unit = "") {
@@ -33,16 +31,14 @@ export function addItem(basket, name, unit = "") {
 }
 
 export function recordPrice(log, itemId, { date, shop, price }) {
-  if (!Number.isInteger(itemId) || itemId < 1) throw new TypeError("Item id must be an integer.");
+  if (!log.entries) log.entries = [];
+  if (!Number.isInteger(itemId)) throw new TypeError("Item id must be an integer.");
   const iso = normalizeDigits(date).trim();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) throw new TypeError("Date must use the YYYY-MM-DD form.");
-  const dateValue = new Date(iso + "T00:00:00Z");
-  if (!Number.isFinite(dateValue.getTime()) || dateValue.toISOString().slice(0, 10) !== iso) throw new RangeError("Date is not a valid calendar day.");
   const shopName = String(shop ?? "").trim();
   if (!shopName) throw new TypeError("Shop must not be empty.");
   const pricePiastres = parsePrice(price, "Price");
   const entry = { itemId, date: iso, shop: shopName, pricePiastres };
-  if (!log.entries) log.entries = [];
   log.entries.push(entry);
   return entry;
 }

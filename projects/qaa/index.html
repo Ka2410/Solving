@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="قاعة: كم ضيفًا تتسع القاعة؟ أو كم مترًا تحتاج لضيوفك؟ حساب سعة المناسبات بأنماط الترتيب المعيارية — بلا أي إرسال.">
+  <title>قاعة — حساب سعة قاعات المناسبات بلا إرسال</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">قاعة</p>
+    <h1>كم ضيفًا تتسع القاعة؟</h1>
+    <p class="lead">أدخل مساحة القاعة الصالحة أو عدد ضيوفك واختر نمط الترتيب، وستعرف السعة أو المساحة المطلوبة وفق معايير تنظيم الفعاليات. كل الحساب في متصفحك.</p>
+    <div class="panel">
+      <div class="row">
+        <label for="mode">المطلوب</label>
+        <select id="mode">
+          <option value="capacity">من المساحة إلى عدد الضيوف</option>
+          <option value="guests">من عدد الضيوف إلى المساحة</option>
+        </select>
+      </div>
+      <div id="blockArea">
+        <div class="row"><label for="area">مساحة القاعة (م²)</label><input type="number" id="area" min="1" step="1" value="120"></div>
+      </div>
+      <div id="blockGuests" style="display:none">
+        <div class="row"><label for="guests">عدد الضيوف</label><input type="number" id="guests" min="1" step="1" value="100"></div>
+      </div>
+      <div class="row">
+        <label for="layout">نمط الترتيب</label>
+        <select id="layout">
+          <option value="cocktail">وقوف / كوكتيل</option>
+          <option value="theater">مقاعد مسرحية</option>
+          <option value="banquet" selected>وليمة — مائدة مستديرة</option>
+          <option value="banquetDance">وليمة مع رقصة/منصة</option>
+          <option value="classroom">فصل دراسي / طاولات</option>
+          <option value="ushape">حدوة U</option>
+        </select>
+      </div>
+      <div class="row"><label for="extra">مساحة منصة/بوفيه/رقصة تُطرح (م²)</label><input type="number" id="extra" min="0" step="1" value="0"></div>
+    </div>
+    <p class="answer" id="single"></p>
+    <p class="sub" id="needArea"></p>
+    <table aria-label="سعة كل الترتيبات">
+      <thead><tr><th scope="col">الترتيب</th><th scope="col">السعة التقديرية</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المعاملات من دليل <a href="https://www.socialtables.com/blog/event-planning/capacity-party-space-calculator/">Social Tables لحساب سعة الفعاليات</a> وأدلة الترتيب المنشورة (6 قدم²/شخص للوقوف، ~8 للمسرحي، ~12 للمائدة المستديرة، اطلاع 2026-12-22) محوّلة إلى متر مربع ومقرّبة. الأرقام تقدير راحة لا اشتراط سلامة: تحقق دائمًا من الطاقة المعلنة للقاعة واشتراطات الحريق والسلامة المحلية قبل الحجز.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -66,3 +66,9 @@ test('the largest allowed seed produces a nonzero shuffle state', () => {
   assert.deepEqual(seededShuffle(items, 2147483647), seededShuffle(items, 1));
   assert.notDeepEqual(seededShuffle(items, 2147483647), items);
 });
+
+
+test('roster text preserves labels and group order for clipboard export', () => {
+  const groups = [['سارة', 'عمر'], ['ليلى']];
+  assert.equal(rosterText(groups, ['أ', 'ب']), 'أ: سارة، عمر\nب: ليلى');
+});

@@ -4,38 +4,32 @@ export const categoryGroups = {
     "bugpack", "commitsmith", "cronpilot", "envdoctor", "envshield", "ibancheck",
     "launchcheck", "opsrunbook", "queryguard", "raqamcheck", "regexsafe", "restoreproof",
     "schemasentry", "sirrqawi", "tokenlens", "trustcheck", "zipsharecheck",
-    "hls-master-review", "cors-response-review", "url-template-preview", "stock-id-labels"
   ],
-  "Everyday life": ["basketlog", "lamma", "tarhal", "waqt-mushtarak",
-    "notification-age", "battery-rotation", "partial-purchase", "open-pack-queue", "shopping-state-review", "recipe-change-review", "dual-scale"
-  ],
+  "Everyday life": ["basketlog"],
   "Files & information": [
-    "arabic-rescue", "basma-exif", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport", "filename-check",
+    "arabic-rescue", "chat-evidence", "cleansheet", "copyclean", "csv-sentinel", "dataport",
     "json-lens", "policydiff", "printcount", "receiptvault-lite", "smsqisma", "stamp-my-copy",
-    "subsync", "subwatch", "tableforge", "tanqih", "textdiff", "timemark", "vcard-check",
-    "shared-link-extract", "bookmark-csv-review", "srcset-review", "read-state-diff", "epub-description-xml", "attendee-role-review", "alarm-count-review", "media-manifest-diff", "card-transition", "preset-impact", "contact-field-match", "multipart-index", "ocr-query-preview"
+    "subsync", "subwatch", "tableforge", "tanqih", "textdiff", "timemark",
   ],
   "Home & energy": [
     "acsize-eg", "batri", "brickcalc-ar", "butagaz-eg", "cookpower", "ev-km", "flatcompare",
     "fuelline", "gasbill-eg", "generator-eg", "handover", "heatindex-ar", "homecare",
-    "kilowatt-lab", "land-units", "meterproof", "paintcalc-ar", "scopebook", "waterbill-eg",
+    "kilowatt-lab", "land-units", "meterproof", "paintcalc-ar", "waterbill-eg",
   ],
   "Money & work": [
     "bankstep", "billsplit", "buildingfund", "chequebook", "claimflow", "contract-check",
     "debtplan-ar", "exit-rights", "extra-hour", "gameya", "goldscale", "iou-receipt",
     "latepay", "leave-ledger", "lendkeep", "mokafa-eg", "mortgage-eg", "old-rent",
     "paycheck-eg", "real-installment", "rentview", "sa3a", "savingcert", "shiftlog",
-    "true-rate", "tasleem", "zakat",
-    "budget-periods", "date-entry-preview"
+    "true-rate", "zakat",
   ],
   "Small business": [
     "carkeep", "cashrecon", "dishcost", "fixdesk", "hagm-weight", "hassalty", "jobpipe",
     "packvalue", "print3d-cost", "qafla", "quotekit", "reorder-ar", "shoppilot", "shelfprice",
   ],
-  "Study & planning": ["majmoo3at",
-    "arabic-plurals", "bitaqati", "cv-match", "dawri", "examtime", "finalneed", "ghiyab", "hafla",
-    "jadwali", "khutba", "maqadi", "momayaz", "revision-plan", "shanta", "week-compare",
-    "repeat-clock", "interval-board", "org-tree-review", "listening-time"
+  "Study & planning": [
+    "arabic-plurals", "cv-match", "dawri", "examtime", "finalneed", "ghiyab", "hafla",
+    "jadwali", "khutba", "momayaz", "revision-plan", "shanta",
   ],
   "Travel & public services": [
     "accidentpack", "commute-eg", "date-label-guide", "datebridge", "gemvisit", "holidays-eg",

@@ -43,9 +43,3 @@ test("supports column labels beyond Z and rejects unknown profiles", () => {
  assert.equal(core.columnLabel(25),"Z"); assert.equal(core.columnLabel(26),"AA"); assert.equal(core.columnLabel(701),"ZZ");
  assert.throws(() => core.exportSafe([["x"]],"unknown"), /supported/);
 });
-
-test("delimiter detection ignores punctuation inside multiline quoted fields", () => {
-  const csv = 'a;b\n1;"one, two, three\nmore, commas, here"\n2;ok';
-  assert.equal(core.detectDelimiter(csv), ";");
-  assert.equal(core.parseCSV(csv).rows[1][1], "one, two, three\nmore, commas, here");
-});

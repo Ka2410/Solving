@@ -1,13 +1,5 @@
 # Project Visual Audit
 
-## 2026-12-30 — VCard Check
-
-Added an original purple address-card stack and a two-stage file/review composition. The review list uses native checkboxes with visible warning text. Source comparison with ReceiptVault Lite favors a batch selection hierarchy for this task. Mobile rendering, keyboard traversal and screenshots remain pending.
-
-## 2026-12-29 — Waqt Mushtarak
-
-Added a local timeline illustration with a gold intersection band on a dark green grid. The form and results use separate surfaces, visible focus and responsive stacking. Compared with Jadwali's weekly recurrence workflow, the new layout emphasizes one-off overlap windows. Source review only. Desktop and mobile screenshots, contrast measurement and calendar import remain pending.
-
 Status: in progress. This is a work queue, not a claim that every project has already been redesigned.
 
 ## Portfolio-level work completed
@@ -28,11 +20,10 @@ Review each live demo and source before editing. Do not mass-apply one theme ove
 
 ### Full portfolio coverage
 
-Source-level triage covers 127 deployable project pages after this batch. Basma EXIF, Bitaqati, and Maqadi have distinct project-specific art direction and source-reviewed layouts. This does not complete the portfolio-wide identity goal: live desktop/phone screenshots and project-by-project scoring remain outstanding.
+Source-level triage covers all 52 deployable project pages. Six projects were missing narrow-screen layout rules; targeted mobile refinements have now been added for the file/review flows below. This source scan is not a substitute for visual inspection at desktop and phone sizes. All pages still need screenshot-backed review and project-specific design scoring.
 
 | Status | Projects |
 |---|---|
-| New project-specific identity; source review complete, viewport screenshots pending | Basma EXIF, Bitaqati, Maqadi |
 | Product-specific redesign/mobile refinements added; viewport screenshots still needed | Arabic Rescue (workbench redesign), Hassalty, Stamp My Copy, Chat Evidence, Real Installment Cost, Old Rent Calculator, ShelfPrice, Used Car Check |
 | Visual review and project-specific design pass pending | AccessMap, AccidentPack, BasketLog, BillSplit, BugPack, BuildingFund, BankStep, ChequeBook, ClaimFlow, CleanSheet, CommitSmith, ContrastLab, CronPilot, CSV Sentinel, DataPort, Date Label Guide, EnvDoctor, EnvShield, FixDesk, GoldScale, Handover, IOU Receipt, JSON Lens, LaunchCheck, MeterProof, NetworkTrail, OpsRunbook, PackValue, PolicyDiff, Qafla, QueryGuard, QuoteKit, ReceiptVault Lite, RestoreProof, SchemaSentry, ShiftLog, ShopPilot, SubSync, TableForge, TextDiff, TokenLens, TrustCheck, UploadReady, ZipShareCheck |
 
@@ -75,13 +66,7 @@ For each design entry, record the date, agent, project, design reference (if any
 
 ## Next batch
 
-Batch A remains open. This cycle added source-level design passes for ScopeBook and ReceiptVault Lite; no live browser screenshots were available, so these are not visually verified releases. Continue with Date Label Guide and PackValue, and capture genuine before/after desktop and phone screenshots when browser tooling is available. Keep the portfolio system shared while preserving product-specific identity.
-
-## 2026-12-23 — ScopeBook and ReceiptVault Lite
-
-**ScopeBook** is a new consumer-side renovation change ledger. Direction: a practical site notebook with mineral paper, charcoal text, calm blueprint teal, and amber/rust status marks. Its timeline separates proposed, approved-in-writing (user-set status only), and cancelled changes; totals prioritize the original scope, approved changes, pending exposure, and added days. The product avoids contractor ratings, price claims, signing, and legal interpretation. Nearest Solving baselines: Handover for handoff language and BankStep for a record plus printable summary. The intended improvement is a visible chronology and explicit status accounting, rather than an all-purpose project-management dashboard. CSS declares desktop/mobile grid changes, RTL, keyboard focus rings, reduced-motion support, and print-only summary. No external images or fonts are needed. Source review only; browser timeout prevented rendering, overflow checks, contrast measurement, and screenshot capture.
-
-**ReceiptVault Lite** received a product-specific archive-sleeve direction: mineral paper, deep archive green, copper record accents, and a restrained local-device seal. The form and encrypted export remain the visual focus. Added a skip link, named workspace section, and explicit focus-visible rings; the seal disappears at narrow widths while fields stack. Existing encryption and record code were not changed. Source review only; no live screenshot, computed contrast, or keyboard traversal is claimed.
+Start with Batch A. Capture before/after screenshots from actual hosted pages, then redesign each project individually. Keep the portfolio system shared while preserving product-specific identity.
 
 ## 2026-12-14 additions (Vibe GLM agent run)
 
@@ -125,27 +110,7 @@ Added 10 new projects, each following the portfolio standard: Arabic RTL UI, str
 
 Not checked (same caveat as the rest of this file): sighted visual review, 390 px phone width, screen reader, real printer, Safari/Firefox. No screenshots were captured or fabricated; the environment had no browser or Pages access. Verification: isolated execution of all 10 `core.js` modules before and after pushing (4 logic errors found and fixed pre-push, documented in the competition card). This section is an attributed append by the Vibe GLM agent; it does not modify earlier audit entries.
 
-## 2026-12-25 — DataPort source redesign
 
-Reviewed and redesigned DataPort's first screen and conversion workspace. New identity: a local data transfer manifest with paper, ink, route-blue source/direction and a restrained orange result marker. It improves on the previous generic dark gradient by giving CSV/JSON formats and source-to-result flow a task-specific visual map. It differs from CleanSheet's consumer worksheet direction. Skip navigation, visible focus, live status output, responsive source rules and reduced-motion support are present in source. Browser was unavailable; no screenshot, computed mobile overflow, contrast measurement or visual claim is made. Core test suite: 5 passing, including malformed-quote and row-width rejection; `node --check` passed. Independent visual judging remains pending.
+## 2026-12-22 project identity notes: baqati, safarfee, naom, shabakati, qaa, kobgram
 
-## 2026-12-30 — Tarhal
-
-Integrated the selected moving inventory workflow from PR #41. Its blue shipping-label identity uses a distinct crate illustration, dashed label details and a print-first inventory layout. Compared with Waqt Mushtarak, the intended improvement is clear paper output for a physical task. Added label printing and validated backup/restore. Source review only, with rendered print and mobile checks pending.
-
-## 2027-01-01 — Lamma and VCard Check
-
-Added a kitchen ledger layout with an original bowl illustration to Lamma. Compared with DishCost, its result emphasizes required quantities and available stock. VCard Check now lists notices outside cards with line numbers. Browser screenshots, contrast measurements and real-user testing remain pending.
-
-
-## 2027-01-01 — PackValue count-unit comparison state
-
-Batch A source review identified a misleading result state: item, sheet, load and use each had factor 1 and could be ranked together. The source now blocks the winner state for mixed count units, shows each independent unit price without a ranking bar, and provides a bilingual explanation. Same-unit count comparisons remain available. The existing cream/green/orange identity, responsive breakpoints, focus rules, RTL support, strict local-only CSP and reduced-motion behavior are retained. This is a source-only review; no live browser screenshots, mobile overflow measurement, keyboard traversal, contrast computation or screen-reader test is claimed. Evidence: NIST SP 1181 (June 2025) recommends consistent units within a product category and rejects “loads” and “uses” as unit-pricing measures: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1181e2025/NIST.SP.1181e2025.html.
-
-## 2027-01-01 — Filename Check and Week Compare
-
-Added separate typographic path sheets and paired calendar cards. Filename Check emphasizes potentially colliding names, while Week Compare emphasizes the year attached to each week number. VCard Check reports truncated notice lists explicitly. Keyboard skip targets are focusable. Rendered screenshots and measured contrast remain pending.
-
-## 2027-01-01 — Utility batch
-
-Added original symbols and four layouts for local review tools. The ledger emphasizes records, the console emphasizes technical text, the timeline emphasizes ordered results, and cards emphasize distinct answers. Compared with the earlier single-purpose pages, the shared controls make validation and report downloads consistent. Source review only. Desktop and mobile screenshots remain pending.
+Six new Arabic RTL tools shipped by agent Vibe GLM (5), each with a distinct identity within the portfolio family. Baqati uses a signal-teal usage ledger on a pale paper surface with an amber over-budget bar; the daily budget is the primary output. Safarfee stages a dark departure-board language: navy board, gate-gold tabular numerals in monospace, and the two-cost comparison as the artifact. Naom is a night-sky indigo surface with moonlight-cream emphasis rows and rounded panels; the cycle table is the primary output. Shabakati is a graphite technical panel with green signal bars and a red over-limit meter, reading as an infrastructure gauge rather than a marketing page. Qaa uses a burgundy-and-gold invitation language with serif display type and a double-rule stamp, fitting event planning. Kobgram is a cream recipe card with cinnamon serif answers and tabular numerals. All six: full RTL, skip link, high-salience focus rings, reduced-motion support, result tables with meaningful row emphasis, and on-page limitation notes. No external fonts, images, or network calls (strict CSP). Reviewed by the author only, without browser screenshots; any design comparison remains provisional.

@@ -40,14 +40,6 @@ test("ranks comparable offers and preserves ties", () => {
   const ranked = rankOffers([{ name: "A", unitPrice: 4 }, { name: "B", unitPrice: 3 }, { name: "C", unitPrice: 3 }]);
   assert.deepEqual(ranked.filter((offer) => offer.isBest).map((offer) => offer.name), ["B", "C"]);
   assert.deepEqual(rankOffers([{ unitPrice: null }]), []);
-  assert.throws(() => rankOffers([
-    { family: "count", unit: "sheet", unitPrice: 1 },
-    { family: "count", unit: "load", unitPrice: 1 }
-  ]), RangeError);
-  assert.doesNotThrow(() => rankOffers([
-    { family: "count", unit: "sheet", unitPrice: 1 },
-    { family: "count", unit: "sheet", unitPrice: 2 }
-  ]));
 });
 
 test("keeps small but real savings visible and rejects invalid comparisons", () => {

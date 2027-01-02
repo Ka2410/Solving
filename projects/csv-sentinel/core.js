@@ -3,23 +3,16 @@
 const FORMULA_PREFIXES = new Set(["=", "+", "-", "@", "\t", "\r", "\n", "＝", "＋", "－", "＠"]);
 const FULL_WIDTH = new Set(["＝", "＋", "－", "＠"]);
 function detectDelimiter(text) {
-  const candidates = [",", ";", "\t"], counts = [0, 0, 0];
-  let quoted = false, records = 0;
-  for (let i = 0; i < text.length && records < 12; i++) {
-    const ch = text[i];
-    if (ch === '"') {
-      if (quoted && text[i + 1] === '"') i++;
-      else quoted = !quoted;
-    } else if (!quoted) {
-      if (ch === "\r" || ch === "\n") {
-        if (ch === "\r" && text[i + 1] === "\n") i++;
-        records++;
-      } else {
-        const index = candidates.indexOf(ch);
-        if (index >= 0) counts[index]++;
-      }
+  const lines = text.split(/\r?\n/).slice(0, 12);
+  const candidates = [",", ";", "\t"];
+  const counts = candidates.map((d) => lines.reduce((sum, line) => {
+    let quoted = false, count = 0;
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === '"') { if (quoted && line[i + 1] === '"') i++; else quoted = !quoted; }
+      else if (!quoted && line[i] === d) count++;
     }
-  }
+    return sum + count;
+  }, 0));
   let best = 0;
   for (let i = 1; i < counts.length; i++) if (counts[i] > counts[best]) best = i;
   return counts[best] ? candidates[best] : ",";

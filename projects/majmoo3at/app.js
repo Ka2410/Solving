@@ -1,10 +1,11 @@
-import { parseStudents, assignByCount, assignBySize, balanceCheck } from './core.js';
+import { parseStudents, assignByCount, assignBySize, balanceCheck, rosterText } from './core.js';
 
 const STORE = 'majmoo3at-settings';
 const COLORS = ['#a33d2f', '#1d4d3b', '#1d3557', '#8a5a0e', '#5b3a86', '#0e6b6b', '#8c2f6b', '#4a5a1e', '#7b2d26', '#2f4a8c', '#6b3a1e', '#2e6b46', '#5a4a8c', '#1e6b5a', '#8c5a2f', '#2f5a8c', '#6b1e4a', '#1e4a6b', '#4a6b1e', '#8c1e5a'];
 const LABELS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي', 'ك', 'ل', 'م', 'ن', 'س', 'ع', 'ف', 'ص', 'ق', 'ر'];
 const el = id => document.getElementById(id);
 const out = el('out'), errorBox = el('error'), status = el('status');
+let currentGroups = null;
 
 function colorFor(i) {
   return COLORS[i % COLORS.length];
@@ -12,7 +13,10 @@ function colorFor(i) {
 
 function render() {
   errorBox.textContent = '';
+  status.textContent = '';
   out.textContent = '';
+  currentGroups = null;
+  el('copy').disabled = true;
   let students, groups, modeCount;
   try {
     students = parseStudents(el('students').value);
@@ -24,6 +28,8 @@ function render() {
     errorBox.textContent = e.message;
     return;
   }
+  currentGroups = groups;
+  el('copy').disabled = false;
   const balance = balanceCheck(groups);
   groups.forEach((members, i) => {
     const card = document.createElement('div');
@@ -79,6 +85,19 @@ function init() {
     render();
   });
   el('print').addEventListener('click', () => window.print());
+  el('copy').addEventListener('click', async () => {
+    if (!currentGroups) return;
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+      status.textContent = 'النسخ غير متاح في هذا المتصفح أو السياق؛ استخدم الطباعة بدلًا منه.';
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(rosterText(currentGroups));
+      status.textContent = 'تم نسخ أسماء المجموعات إلى الحافظة.';
+    } catch (e) {
+      status.textContent = 'تعذر الوصول إلى الحافظة. تحقق من إذن النسخ أو استخدم الطباعة.';
+    }
+  });
   el('count').disabled = el('mode').value !== 'count';
   el('size').disabled = el('mode').value === 'count';
   render();

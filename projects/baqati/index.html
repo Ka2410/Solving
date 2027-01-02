@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="باقتي: خطط عمر باقة الإنترنت المتنقلة — كم ميجابايت تحتاج يوميًا ومتى ستنتهي الباقة، حسب عاداتك في الفيديو والتواصل — بلا أي إرسال.">
+  <title>باقتي — تخطيط باقة الإنترنت المتنقلة بلا إرسال</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <main id="main">
+    <p class="stamp">باقتي</p>
+    <h1>متى ستنتهي باقة الإنترنت؟</h1>
+    <p class="lead">اكتب حجم باقتك وعدد الأيام وعاداتك اليومية، وستعرف ميزانيتك اليومية بالحقيقي ومتى ستنفد الباقة. كل الحساب في متصفحك — لا يُرسل شيء.</p>
+    <div class="panel">
+      <div class="row"><label for="bundle">حجم الباقة (جيجابايت)</label><input type="number" id="bundle" min="0.5" step="0.5" value="20"></div>
+      <div class="row"><label for="days">عدد أيام صلاحيتها</label><input type="number" id="days" min="1" step="1" value="30"></div>
+    </div>
+    <div class="panel">
+      <h2>عاداتك اليومية (ساعات لكل نشاط)</h2>
+      <div id="acts"></div>
+    </div>
+    <table aria-label="النتيجة">
+      <tbody>
+        <tr class="best"><th scope="row">استهلاكك اليومي التقديري</th><td id="daily">—</td></tr>
+        <tr><th scope="row">ميزانيتك اليومية المتاحة</th><td id="budget">—</td></tr>
+        <tr><th scope="row">الباقة ستكفي</th><td id="lasts">—</td></tr>
+        <tr><th scope="row">نسبة استهلاكك</th><td id="pct">—</td></tr>
+      </tbody>
+    </table>
+    <div class="meter" aria-hidden="true"><span id="bar"></span></div>
+    <p class="verdict" id="verdict"></p>
+    <p class="err" role="alert" id="err"></p>
+    <p class="note">المعدلات الافتراضية من Netflix Help Center (SD ≈ 0.7 جيجا/ساعة، HD ≈ 3، 4K ≈ 7) ودليل Vodacom ومقال tbreak عن مستهلكي البيانات (اطلاع 2026-12-22)، وقابلة للتعديل. النواتج تقديرات من عادات معلنة وليست قياسًا لجهازك — راجع إحصاءات الاستخدام في هاتفك للمعايرة.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

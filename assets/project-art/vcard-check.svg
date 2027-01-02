@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="بطاقات جهات اتصال للمراجعة">
-<rect width="640" height="320" rx="22" fill="#302752"/><g stroke="#a99cdb" stroke-width="3"><rect x="150" y="65" width="260" height="170" rx="14" fill="#51428a" transform="rotate(-12 280 150)"/><rect x="205" y="64" width="260" height="170" rx="14" fill="#796bb2" transform="rotate(10 335 149)"/><rect x="190" y="74" width="260" height="170" rx="14" fill="#f5f3fa"/></g>
-<circle cx="245" cy="130" r="22" fill="#796bb2"/><path d="M211 192c4-32 64-32 68 0" fill="#796bb2"/><g stroke="#51428a" stroke-width="7" stroke-linecap="round"><path d="M305 120h105M305 145h80M305 170h95"/></g><circle cx="443" cy="232" r="24" fill="#f3c969"/><path d="m432 232 8 8 15-17" stroke="#302752" stroke-width="4" fill="none" stroke-linecap="round"/>
-</svg>
