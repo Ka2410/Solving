@@ -20,3 +20,5 @@
 Jellyfin indexes media. This checker groups explicitly numbered part, cd or disc filenames.
 
 Naming conventions vary; missing final parts cannot be inferred.
+
+The list is limited to 2,000 nonblank entries and 200,000 characters.

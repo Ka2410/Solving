@@ -12,3 +12,8 @@ test('calculation is deterministic and does not modify input', () => {
 });
 
 test('handles a boundary case', () => { assert.deepEqual(solve({...sample, ...{"files": "Film part1.mkv\nFilm part3.mkv"}})[0], ["Film", "الأجزاء 1, 3 · مفقود 2 · تكرار 0"]); });
+
+test("ignores blank lines and bounds the list", () => {
+  assert.deepEqual(solve({ files: "\n  \nFilm part1.mkv" })[0], ["Film", "الأجزاء 1 · مفقود لا يوجد · تكرار 0"]);
+  assert.throws(() => solve({ files: "x\n".repeat(2001) }));
+});
