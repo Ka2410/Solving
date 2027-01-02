@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رضّاع</title>
+<meta name="description" content="سجل رضعات ومناديل مولودك في أيامه الأولى، محليًا وبخصوصية">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<header>
+<h1>رضّاع</h1>
+<p>سجل رضعات ومناديل مولودك في أيامه الأولى، محليًا وبخصوصية</p>
+</header>
+<main id="main">
+<section>
+<h2>أضف سجلًا</h2>
+<form id="entry-form">
+<div>
+<label for="e-type">النوع</label>
+<select id="e-type" name="e-type">
+<option value="breast">رضعة ثدي</option>
+<option value="bottle">رضعة صناعية</option>
+<option value="pump">ضخ حليب</option>
+<option value="nappy">منديل</option>
+</select>
+</div>
+<label for="e-time">الوقت</label>
+<input id="e-time" type="time" required>
+<div>
+<label for="e-amount">الكمية (مل) — للرضعة الصناعية أو الضخ</label>
+<input id="e-amount" type="number" min="0" max="500" disabled>
+</div>
+<fieldset style="border:1px solid var(--line);border-radius:8px;margin:10px 0">
+<legend>المنديل (للمنديل فقط)</legend>
+<label style="display:inline"><input type="checkbox" id="e-wet" style="width:auto"> مبلل</label>
+<label style="display:inline"><input type="checkbox" id="e-dirty" style="width:auto"> متسخ</label>
+</fieldset>
+<label for="e-note">ملاحظة قصيرة (اختياري)</label>
+<input id="e-note" maxlength="120" placeholder="مثال: نام أثناء الرضعة">
+<button type="submit">سجّل</button>
+</form>
+<p id="msg" class="hint" role="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>ملخص يوم</h2>
+<label for="day">اختر اليوم</label>
+<input id="day" type="date">
+<div id="summary-out"></div>
+<button id="csv-btn" class="secondary">نزّل السجل CSV</button>
+</section>
+<section>
+<h2>سجل اليوم</h2>
+<div id="log-out"></div>
+</section>
+<section>
+<h2>مرجع المناديل المبللة حسب العمر</h2>
+<label for="age-days">عمر الطفل بالأيام (0 إلى 28)</label>
+<input id="age-days" type="number" min="0" max="28" value="3">
+<button id="age-btn" class="secondary">اعرض المرجع</button>
+<p id="expect-out" class="hint"></p>
+<p class="hint">هذا المرجع استرشادي لتخفيف القلق فقط. إن شككت في تغذية طفلك أو قلة مناديله فاستشيري طبيب الأطفال أو ممرضة الرعاية، ولا تعتمدي على هذه الأداة كحكم طبي.</p>
+</section>
+</main>
+<footer>
+<p>تُعالَج بياناتك في متصفحك فقط ولا تُرسَل إلى أي خادم. <a href="../../../">معرض المشاريع</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
