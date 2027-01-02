@@ -12,3 +12,9 @@ test('calculation is deterministic and does not modify input', () => {
 });
 
 test('handles a boundary case', () => { assert.throws(() => solve({...sample, ...{"query": ""}})); });
+
+test("matches complete word sequences without matching word fragments", () => {
+  assert.equal(solve({ text: "فاتورة الكهرباء الشهرية", query: "فاتورة الكهرباء" })[1][1], "نعم");
+  assert.equal(solve({ text: "فاتورة الكهرباء", query: "كهرب" })[1][1], "لا");
+  assert.throws(() => solve({ text: "abc", query: "!!!" }));
+});

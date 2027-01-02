@@ -21,3 +21,5 @@
 Immich indexes OCR text. This compares literal substring matches with local word segmentation on pasted text.
 
 It does not run OCR or reproduce a search server tokenizer.
+
+Whole-word matching also accepts a sequence of words. Punctuation between words is ignored for that check. Text is limited to 200,000 characters and the query to 500.
