@@ -376,17 +376,389 @@ Competitor feature pages establish existing alternatives, not demand. No search-
 
 The current-day 32-hypothesis screen is maintained in [competition/2026-12-17/IDEAS.md](competition/2026-12-17/IDEAS.md). For this run, repository quality evidence outranked another speculative product: the latest CI log isolated one failing Butagaz assertion. The current government-set depot prices are EGP 300 for 12.5 kg and EGP 600 for 25 kg effective 10 December 2026, making both EGP 24/kg; the UI should therefore show no savings at the defaults. The test's custom comparison uses EGP 580 for the 25 kg cylinder, making that cylinder cheaper per kg and placing the positive saving on the first (best) sorted row. Sources: [Al-Masdar, 10 Dec 2026](https://www.almasdar.com/176912), [Youm7, 10 Dec 2026](https://www.youm7.com/story/2026/12/10/الجريدة-الرسمية-تنشر-قرارًا-جديدًا-بأسعار-أسطوانات-البوتاجاز-والغاز-الصب/7650155). This is a regression-test correction, not new demand validation.
 
+## 2026-12-25 — Tasleem: website project handoff record
 
-## 2027-01-02 — Classroom group handoff validation
+**Audience and intent:** Arabic-speaking freelance web developers and small studios preparing a website/app handoff. Primary search intent: Arabic website project handover checklist / محضر تسليم مشروع موقع.
 
-This cycle did not claim a 60-idea research sweep. One focused existing-product gap was validated for implementation: a teacher can generate a roster but must currently print or manually select text to move it into a class message/document.
+**Evidence and alternatives reviewed (2026-12-25):**
+- Dropbox freelancer offboarding checklist: https://www.dropbox.com/resources/freelancer-offboarding-checklist — practical guidance on final scope, deliverables, context and permissions.
+- FileCheckout website handoff checklist: https://www.filecheckout.com/blog/website-handoff-checklist-for-freelancers — website-specific items including source, accounts, database and design assets.
+- Lineproof freelance project handoff checklist: https://getlineproof.com/freelance-project-handoff-checklist/ — emphasizes ownership, acceptance, open work and support boundaries.
+- Checklister client handover PDF: https://checklist.com/downloads/pdf/client-project-handover-checklist.pdf — printable checklist with roles, scope and acceptance basis.
 
-Public alternatives checked 2027-01-02:
-- [ClassDojo Groups](https://www.classdojo.com/en-us/groups/): classroom teams and ongoing group-point workflows; broader classroom ecosystem.
-- [ClassDojo Group Maker](https://www.classdojo.com/en-gb/toolkit/groupmaker/?redirect=true): random groups by size in the ClassDojo app context.
-- [Flippity Random Name Picker](https://www.flippity.net/): groups, jigsaw, seating and printable rosters; spreadsheet-oriented setup.
-- [Questgen Random Group Generator](https://www.questgen.ai/random-group-generator): balanced groups with print, Excel and CSV export.
-- [ClassRows](https://classrows.com/grouping): constraints, saved classes and export/share workflow.
-- [MDN Clipboard.writeText](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText): browser clipboard writing is secure-context constrained and can reject with NotAllowedError.
+**Differentiation hypothesis:** a compact Arabic RTL browser tool that tracks five technical closeout stages, shows completion, and exports a portable Markdown record without signup, network calls or credential collection. The alternatives are mostly articles or static templates; this tool turns the workflow into an interactive local checklist. This is a product hypothesis, not validated demand.
 
-The selected gap is deliberately narrower than competitors' full workflows: use the existing rosterText formatter to copy a deterministic Arabic roster with group labels. It does not add student analytics, cloud sync or student profiling. Evidence is public feature documentation, not user interviews or hands-on comparative testing. Demand remains a hypothesis.
+**Risks and limits:** it cannot verify live links, actual account ownership, access transfer, payment or legal acceptance. The export explicitly states these limits. Do not put secrets in the report.
+
+
+## 2026-12-25 — Fresh opportunity scan and Tasleem security improvement
+
+### 32 candidate opportunities reviewed
+
+Reviewed the dated public candidate set contributed in PR #38, file competition/2026-12-25/IDEAS.md. It contains 32 hypotheses, cross-checked against the current 124-project main tree:
+
+1. Newborn feeding/diaper/sleep log (radea)
+2. Egypt child vaccination schedule (laqahati)
+3. Local EXIF viewer/remover (basma-exif)
+4. Home blood-pressure log (daghty)
+5. Classroom seat assignment with constraints (maqadi)
+6. Arabic Leitner flashcards (bitaqati)
+7. Arabic typing speed/accuracy practice (naqrati)
+8. Annualized job-offer comparison (offer-compare-ar)
+9. Multiplication-table practice (darbati)
+10. Fair elder-care rota (nubati)
+11. Gold/cash zakat calculator
+12. Egyptian tiered utility bill calculator
+13. Umrah budget planner
+14. Used-car inspection
+15. Subscription renewal reminder
+16. Text version comparison
+17. Document copy-stamp
+18. Shift planner
+19. Unit-price shelf comparison
+20. Upload file/link preflight
+21. Translator token counter
+22. Egypt train timetable
+23. Schengen requirements guide
+24. SMS transaction classifier
+25. Arabic text normalization
+26. Egyptian savings certificate return calculator
+27. Exam revision planner
+28. Freelancer hourly-rate calculator
+29. DPI/print-size converter
+30. Medication reminder
+31. WHO child growth percentile chart
+32. Pregnancy week calculator.
+
+This is a screening set, not proof of 32 validated markets. Several overlap main products (zakat, waterbill-eg, umrah-fund, usedcarcheck, subwatch, textdiff, stamp-my-copy, shiftlog, shelfprice, uploadready, tokenlens, train-eg, schengen-ar, smsqisma, tanqih, savingcert, revision-plan and sa3a). Medical calculations were deferred for safety and data-quality reasons. The ten candidate implementations remain on an open PR and are not published products.
+
+### Why improve Tasleem instead of adding another app
+
+Tasleem already creates a handoff record and explicitly warns users not to put passwords/API keys in it. That relied on the user noticing the warning. A local pre-export guard is a bounded improvement with no external service, account or upload.
+
+Competitor evidence:
+- Dropbox freelancer offboarding (https://www.dropbox.com/resources/freelancer-offboarding-checklist), reviewed 2026-12-25: scope completion, deliverables and secure file/access handoff.
+- Lineproof handoff checklist (https://getlineproof.com/freelance-project-handoff-checklist/), reviewed 2026-12-25: deliverable versions, owners, open items, support limits and retention.
+- Checklister client handover (https://checklist.com/client-project-handover-checklist), reviewed 2026-12-25: customizable handoff, acceptance basis, access tests and print/export.
+- GitGuardian detector documentation (https://docs.gitguardian.com/secrets-detection/quick_start), reviewed 2026-12-25: specific/generic detectors, post-validation and placeholder filtering.
+- TruffleHog (https://github.com/trufflesecurity/trufflehog), reviewed 2026-12-25: broad source scanning and provider verification. These are materially more comprehensive than Tasleem's limited pattern tripwire.
+
+### Implemented boundary
+
+Tasleem checks only user-entered project/client/owner/URL/notes fields for selected common token/key formats and generic secret-like assignments. It returns detector labels only, blocks copy/download while a match is present, and runs entirely in the browser. It does not scan repositories, attachments, browser storage or every possible credential format; it cannot prove a report is safe. Users should not paste secrets into handoff notes at all.
+
+### Search guidance checked
+- Google Search Essentials: https://developers.google.com/search/docs/essentials
+- People-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Crawlable links: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Sitemap best practices: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+
+No SEO landing page or keyword doorway was added in this cycle.
+
+
+## 2026-12-26 — Daily discovery: small workflow gaps
+
+Screened 30 directions across small business, education, household administration, personal finance, privacy/data portability, accessibility and local-first utilities. The full candidate table, overlap decisions and top ten are in [competition/2026-12-26/IDEAS.md](competition/2026-12-26/IDEAS.md).
+
+The strongest small-business signal was a 21 Dec 2026 discussion about comparing supplier offers with different pack sizes, minimums, delivery charges and usable-unit costs: https://www.reddit.com/r/smallbusiness/comments/1yq3jgl/trying-to-organize-suppliers-and-pricing/. Existing products already cover this space deeply: Sorsivo, Boa Procurement, Proceny, CostRift and TradeBeyond. PackValue and QuoteKit also overlap locally, so no standalone product is justified.
+
+Return-window tracking is crowded. ReturnMate, SnapReturn, ReturnGuard and Returno advertise reminders, receipt capture and refund status. ReceiptVault Lite and ClaimFlow cover adjacent workflows. Do not create another return tracker.
+
+For accessibility, Pa11y provides CLI/CI/dashboard tooling and WAVE combines automated findings with human evaluation. AccessMap should remain an explicitly narrow source-level teaching aid until its results are benchmarked against mature tools.
+
+### Sources
+- Supplier comparison discussion (21 Dec 2026): https://www.reddit.com/r/smallbusiness/comments/1yq3jgl/trying-to-organize-suppliers-and-pricing/
+- Sorsivo: https://sorsivo.com/solutions/supplier-quote-comparison
+- Boa Procurement: https://www.useboa.com/procurement/quote-comparison
+- Proceny: https://proceny.com/features/quote-comparison
+- CostRift: https://costrift.com/compare-supplier-quotes
+- Pa11y: https://pa11y.org/
+- WAVE: https://wave.webaim.org/
+- Google Search Central SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- Google crawlable links: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Google sitemap guidance: https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
+
+
+## Fresh opportunity screen — 2026-12-26 (30 hypotheses)
+
+These are discovery hypotheses, not evidence of demand. Scores are qualitative feasibility/risk notes; no market-size or search-volume claims are made.
+
+| # | Opportunity | Audience / locale | Query intent | Existing gap / decision | Feasibility | Privacy / maintenance |
+|---:|---|---|---|---|---|---|
+| 1 | Supplier invoice line matcher | Small retailers / Egypt/Arabic | match supplier invoice rows to purchase orders | manual matching | low | local CSV parsing; no finance credentials |
+| 2 | School fee installment calendar | Parents/schools / Egypt/Arabic | school fees installment planner | generic calendar apps | low | manual amounts only |
+| 3 | Shared appliance warranty timeline | Households / Global/Arabic | warranty expiry tracker | warranty apps | medium | local reminders/export only |
+| 4 | Accessible PDF reading order checklist | Educators/admins / Arabic/English | PDF reading order checker | PAC, Acrobat | medium | manual file inspection |
+| 5 | Rental move-in meter record | Tenants / Egypt/Arabic | move in utility meter record | generic notes | low | local photos/notes |
+| 6 | Freelance scope change ledger | Freelancers / Arabic/English | scope change approval log | project management suites | low | local export |
+| 7 | Food allergen cross-contact planner | Small kitchens / Arabic | allergen prep checklist | enterprise kitchen systems | high | safety-critical; no medical claims |
+| 8 | Care shift handover board | Families / Arabic | caregiver shift handover checklist | care platforms | medium | sensitive household data |
+| 9 | Public transport fare comparer | Commuters / Egypt/Arabic | commute fare comparison | maps/transit apps | medium | requires maintained fare data |
+| 10 | Student exam topic confidence map | Students / Arabic | exam topic confidence tracker | flashcard apps | low | local-only learning data |
+| 11 | Small shop supplier price history | Retailers / Egypt/Arabic | supplier price history spreadsheet | inventory suites | medium | manual entries; no scraping |
+| 12 | Home maintenance part compatibility log | Homeowners / Arabic | appliance spare part compatibility | manufacturer portals | medium | manual model numbers |
+| 13 | Personal document expiry bundle | Families / Egypt/Arabic | family document expiry checklist | calendar apps | low | sensitive document metadata |
+| 14 | Community event volunteer rota | Organizers / Arabic | volunteer shift rota | When2Meet, SignUpGenius | medium | no accounts in MVP |
+| 15 | Arabic keyboard shortcut trainer | Learners / Arabic | Arabic typing shortcut practice | typing tutors | low | no personal data |
+| 16 | Accessible color token auditor | Frontend teams / Global | design token contrast audit | Stark, axe | medium | computed colors require browser |
+| 17 | Website form field inventory | Agencies / Arabic/English | website form inventory export | browser devtools | low | static HTML only |
+| 18 | Local data retention register | Small organizations / Arabic/English | data retention schedule template | OneTrust, spreadsheets | high | legal/compliance implications |
+| 19 | Invoice payment allocation planner | Freelancers / Arabic | allocate partial payments to invoices | accounting suites | medium | manual figures only |
+| 20 | Used device condition report | Resellers / Arabic | used phone condition checklist | marketplace templates | low | manual inspection |
+| 21 | Household bulk purchase split | Families / Arabic | bulk grocery split calculator | split bill apps | low | local only |
+| 22 | Classroom accommodation note planner | Teachers / Arabic | classroom accommodation planning | LMS tools | high | sensitive disability data |
+| 23 | Website redirect chain worksheet | Developers / Global | redirect chain analyzer | Screaming Frog | medium | requires URL fetch |
+| 24 | Privacy notice change highlighter | Consumers / Arabic/English | privacy policy change comparison | Polisis, diff tools | medium | no legal interpretation |
+| 25 | Water tank refill log | Households / Egypt/Arabic | water tank refill tracker | generic logs | low | local data |
+| 26 | Workshop job photo checklist | Repair shops / Arabic | repair job before after checklist | shop software | low | local images only |
+| 27 | Medication schedule print sheet | Caregivers / Arabic | medicine schedule printable | medication apps | high | health safety risk |
+| 28 | Donation receipt organizer | NGOs / Arabic | donation receipt log | accounting tools | medium | sensitive donor data |
+| 29 | Arabic subtitle line-length checker | Video editors / Arabic | subtitle line length checker Arabic | Subtitle Edit | low | local SRT parsing |
+| 30 | Website heading and landmark outline | Frontend teams / Arabic/English | HTML landmark outline checker | axe, WAVE | low | static source only |
+
+### Selected improvement: AccessMap ID-reference integrity
+AccessMap already checks common static HTML accessibility patterns. The next bounded gap was unresolved references in `label[for]` and ARIA IDREF/IDREFS attributes. The shipped check is local, dependency-free, and explicitly scoped to pasted source snapshots. It does not infer runtime DOM state or certify WCAG conformance.
+
+### Competitor validation (checked 2026-12-26)
+- WAVE (WebAIM): browser extension, online checker and paid API; useful visual feedback, but automated results still need human interpretation. https://wave.webaim.org/
+- axe-core / axe DevTools (Deque): mature rule engine and developer integrations; still cannot decide every context-dependent accessibility requirement. https://github.com/dequelabs/axe-core
+- Pa11y: open-source automated accessibility testing for CI and command-line workflows. https://pa11y.org/
+- Equalify: open-source multi-page HTML/PDF scanning, scheduled audits and blocker tracking. https://github.com/EqualifyEverything/equalify
+- W3C WAI tools list and selection guidance explain tool capabilities and limitations: https://www.w3.org/WAI/test-evaluate/tools/list/ and https://www.w3.org/WAI/test-evaluate/tools/selecting/
+- Stanford's accessibility testing guidance notes automated tools can miss issues and that manual testing is necessary: https://uit.stanford.edu/accessibility/testing/tools
+
+### Decision
+No new standalone idea was selected. The existing AccessMap workflow had a concrete, testable gap and was cheaper to improve than shipping another generic checker. Audience: frontend developers and small agencies working with static HTML; language: English now, with Arabic guidance a later validation question. Query intent: check missing HTML label/ARIA references. Cost: low, no runtime dependencies. Privacy: pasted HTML stays in the current browser; no network request is added. Maintenance: regex/static source heuristic only.
+
+### SEO / content policy
+No landing-page route or metadata changed in this release. Google Search Central's current people-first guidance was checked on 2026-12-26: https://developers.google.com/search/docs/fundamentals/creating-helpful-content . We avoided creating 30 thin landing pages; these ideas are recorded for prioritization only. Technical SEO and indexing remain separate; no Search Console evidence is available.
+
+
+## Fresh opportunity screen — 2026-12-27 (30 hypotheses)
+
+Screened during this run across household/admin, small business, education, personal finance, privacy/data portability, accessibility and open-source maintenance. These are hypotheses, not validated demand. “Defer” means the concept overlaps an existing Solving tool or requires evidence/integrations beyond a safe MVP.
+
+| # | Area | Opportunity | Audience / language | Query intent | Feasibility and boundary |
+|---:|---|---|---|---|---|
+| 1 | Household | Appliance serial/model inventory with warranty evidence | Households / Arabic | Find model number and warranty organizer | Medium; local notes, no manufacturer lookup |
+| 2 | Household | Move-out room condition checklist | Renters / Arabic | Rental move-out inspection checklist | Low; photo checklist only |
+| 3 | Household | Shared freezer batch/date ledger | Families / Arabic | Freezer food date tracker | Low; manual entries, no food-safety guarantee |
+| 4 | Household | Water filter cartridge change log | Households / Arabic | Water filter replacement reminder | Low; user-supplied intervals |
+| 5 | Household | Home paint color and batch register | Homeowners / Global | Save wall paint color codes | Low; local export |
+| 6 | Small business | Supplier delivery discrepancy log | Retail / Arabic | Record short or damaged deliveries | Low; no supplier integration |
+| 7 | Small business | Cash purchase receipt-to-job allocator | Repair shops / Arabic | Allocate material receipts to jobs | Medium; manual accounting only |
+| 8 | Small business | Pop-up stall stock count sheet | Micro-retail / Arabic | Temporary stall stock count | Low; overlaps inventory tools, defer |
+| 9 | Small business | Service quote expiry tracker | Freelancers / Arabic | Track quotation validity dates | Low; overlaps CRM, defer |
+| 10 | Small business | Reusable packaging deposit ledger | Food vendors / Arabic | Track reusable container deposits | Medium; needs local workflow validation |
+| 11 | Education | Oral exam practice timer and rubric | Students / Arabic | Oral exam practice rubric | Low; no grading claims |
+| 12 | Education | Lab equipment checkout sheet | Schools / Arabic | Track borrowed lab equipment | Low; local-only |
+| 13 | Education | Citation DOI/URL field completeness check | Students / English/Arabic | Check bibliography completeness | Medium; no DOI API lookup |
+| 14 | Education | Study group session notes exporter | Students / Arabic | Study group meeting notes template | Low; generic notes, weak differentiation |
+| 15 | Education | Offline spelling dictation practice | Learners / Arabic | Arabic spelling dictation practice | Medium; audio and curriculum maintenance |
+| 16 | Personal finance | Irregular income envelope planner | Freelancers / Arabic | Budget irregular freelance income | Medium; no bank sync |
+| 17 | Personal finance | Installment due-date collision calendar | Households / Arabic | View overlapping installment dates | Low; overlaps finance planners, defer |
+| 18 | Personal finance | Shared utility bill contribution ledger | Households / Arabic | Split household utility contributions | Low; overlaps BillSplit, defer |
+| 19 | Personal finance | Refund evidence checklist | Consumers / Arabic | Prepare online purchase refund evidence | Low; legal rules vary |
+| 20 | Personal finance | Subscription price-change log | Consumers / Arabic | Track subscription price increases | Low; overlaps SubWatch, defer |
+| 21 | Privacy | Image filename privacy scrubber | Consumers / Global | Remove personal details from filenames | Low; local batch rename plan |
+| 22 | Privacy | Clipboard sensitive-data timer guide | Developers / Global | Reduce accidental secret exposure | Medium; browser permissions risks |
+| 23 | Privacy | Local JSON schema minimizer | Developers / Global | Remove unused fields from JSON samples | Medium; schema inference limits |
+| 24 | Privacy | Data export field dictionary generator | Small teams / Global | Document personal-data export fields | Medium; legal review needed |
+| 25 | Accessibility | ARIA live-region inventory | Frontend teams / Global | Find live regions in HTML | Low; static-only caveat |
+| 26 | Accessibility | Keyboard focus order annotation sheet | Frontend teams / Global | Document keyboard focus sequence | Low; manual annotation |
+| 27 | Accessibility | Accessible error-message checklist | Frontend teams / Global | Review form validation messages | Low; complements AccessMap |
+| 28 | Open source | Self-hosted status-page incident note formatter | Maintainers / Global | Format status incident updates | Low; overlaps ops tools, defer |
+| 29 | Open source | License notice inventory from package lock | Developers / Global | Review dependency license inventory | High; license parsing accuracy |
+| 30 | Open source | Changelog fragment validator | Maintainers / Global | Validate changelog release sections | Low; niche developer utility |
+
+### Selected improvement: static source false-positive reduction in AccessMap
+
+The selected audience is frontend developers and small agencies pasting HTML snapshots for a first-pass review. The intent is to check common HTML accessibility issues without uploading source. A specific defect was that comments, scripts, and styles could contain strings resembling tags and be interpreted as active markup. Removing these non-markup regions before the existing checks is a small, testable correction with no new runtime dependency.
+
+### Competitor evidence (checked 2026-12-27)
+
+- WAVE offers an online checker and browser extensions, including rendered/dynamic-page review. AccessMap does not offer rendered page inspection or WAVE's visual annotation: https://wave.webaim.org/
+- axe-core is a mature accessibility engine designed for integration into test environments; AccessMap's heuristic scanner is not a substitute: https://github.com/dequelabs/axe-core
+- Pa11y provides automated accessibility testing through CLI/CI workflows; AccessMap remains a paste-and-review static snapshot: https://pa11y.org/
+- W3C WAI lists evaluation tools and explicitly cautions that tools cannot evaluate all accessibility aspects; human judgement is required: https://www.w3.org/WAI/test-evaluate/tools/list/ and https://www.w3.org/WAI/test-evaluate/tools/selecting/
+- UK DWP guidance also notes automated tools are a starting point, not a guarantee: https://accessibility-manual.dwp.gov.uk/tools-and-resources/automated-accessibility-testing
+
+### Engineering and privacy assessment
+
+Implementation cost is low: a deterministic preprocessor plus fixtures. Maintenance risk remains moderate because regex is not a full HTML tokenizer and malformed/unclosed raw-text elements need future parser-level handling. No HTML leaves the browser, no account is required, and no source is persisted. Search intent is narrow: “ignore script/comment HTML in accessibility source checker”; no separate landing page was justified.
+
+### Search guidance checked 2026-12-27
+
+Google Search Central says content should be useful, original and people-first, and that technical eligibility does not guarantee crawling, indexing or ranking. This functional fix does not warrant a new SEO page or metadata change: https://developers.google.com/search/docs/fundamentals/creating-helpful-content and https://developers.google.com/search/docs/essentials.
+
+
+## 2026-12-28 — Fresh opportunity screen and Qafla competitor check
+
+### Thirty fresh hypotheses screened
+These are idea hypotheses, not validated demand. The screen was used to avoid shipping a duplicate when a correctness improvement had clearer value.
+
+| # | Area | Hypothesis | Initial disposition |
+|---:|---|---|---|
+| 1 | Consumer | Warranty expiry timeline from receipt photos | Defer; needs OCR accuracy and reminders |
+| 2 | Consumer | Product recall lookup by barcode | Defer; reliable recall feeds required |
+| 3 | Consumer | Return-window tracker with proof checklist | Defer; policy varies by merchant |
+| 4 | Consumer | Shared appliance repair history | Defer; low urgency for one-off users |
+| 5 | Consumer | Travel document expiry planner | Defer; sensitive data handling |
+| 6 | Small business | Petty-cash voucher register | Defer; overlaps cash books |
+| 7 | Small business | Stocktake variance worksheet | Defer; needs item import and units |
+| 8 | Small business | Supplier price-change ledger | Defer; overlaps purchasing spreadsheets |
+| 9 | Small business | Shift handover note with sign-off | Defer; overlaps task/shift logs |
+| 10 | Small business | Cash collection route sheet | Defer; local route and cash-security concerns |
+| 11 | Education | Lab equipment checkout register | Defer; needs multi-user coordination |
+| 12 | Education | Group assignment contribution log | Defer; trust and dispute concerns |
+| 13 | Education | Exam timetable collision checker | Defer; calendar import needed |
+| 14 | Education | Citation completeness checker for student drafts | Defer; source parsing limitations |
+| 15 | Education | Offline Arabic dictation worksheet | Defer; audio/content maintenance |
+| 16 | Household/admin | Appliance maintenance interval log | Defer; overlaps generic reminders |
+| 17 | Household/admin | Shared utility meter reading ledger | Defer; overlaps household bill tools |
+| 18 | Household/admin | School fee schedule organizer | Defer; school-specific formats |
+| 19 | Household/admin | Document expiry checklist for a family | Defer; sensitive document storage |
+| 20 | Household/admin | Rotating shared chores board | Defer; coordination and sync needed |
+| 21 | Personal finance | Irregular income cash runway planner | Defer; overlaps budget tools |
+| 22 | Personal finance | Installment affordability stress test | Defer; assumptions could mislead |
+| 23 | Personal finance | Debt payoff scenario comparison | Defer; crowded category |
+| 24 | Personal finance | Cash envelope allocation worksheet | Defer; overlaps budget planners |
+| 25 | Privacy/data portability | PDF metadata inspection and scrubber | Defer; format/security edge cases |
+| 26 | Privacy/data portability | Local contacts export deduplicator | Defer; vCard parsing and data sensitivity |
+| 27 | Privacy/data portability | Browser bookmark export normalizer | Defer; browser export variants |
+| 28 | Accessibility | Heading outline and skipped-level inspector | Research further; static/dynamic gap |
+| 29 | Accessibility | Keyboard focus sequence worksheet | Defer; rendered DOM needed |
+| 30 | Open-source alternative | Local incident handoff note builder | Defer; overlaps OpsRunbook |
+
+### Qafla alternative evidence (checked 2026-12-28)
+- Posflect documents POS shift opening and closing with expected-vs-counted cash and shift history: https://posflect.com/docs/pos-checkout/shifts/
+- QuantDev offers both a cash-register closeout worksheet and a denomination count sheet: https://quantdev.co/en/tools/cash-register-close and https://quantdev.co/en/tools/cash-count-template
+- RH Now offers a daily retail register/payment reconciliation worksheet covering opening float, refunds, paid-outs and variance: https://rhnow.com/pages/retail-register-reconciliation
+- Fuze Store includes an end-of-day cash count template with denomination rows and variance: https://www.fuze-store.com/resources
+
+These alternatives confirm the task is real but also show that Qafla is not a novel category. Its defensible scope is an Arabic-first, Egyptian-pound, no-account worksheet for a manual closeout, not a POS replacement. No search-volume, conversion, or field-demand data was available. The chosen work this cycle is correctness hardening, not a new product.
+
+
+### 2026-12-28 — Qafla amount-format regression
+
+A focused input-format review found that the parser rejected `1,250` because a lone comma was always treated as a decimal separator. The parser now distinguishes an unambiguous three-digit thousands grouping from decimal-comma input. Regression cases cover Western and Arabic separators, grouped integers, mixed thousands/decimal notation, decimal comma, and malformed grouping.
+
+Current competitor references rechecked:
+- [Loyverse shift management](https://help.loyverse.com/help/shift-management-loyverse-pos) documents expected-versus-actual cash reconciliation, cash in/out, and shift reports.
+- [Odoo POS 16](https://www.odoo.com/documentation/16.0/applications/sales/point_of_sale.html) documents denomination-based cash counting during closing control.
+- [Tillsheet](https://apps.apple.com/eg/app/tillsheet-count-money/id6806662791) describes per-denomination closeout, blind count, saved protocol and offline use.
+
+The opportunity remains a narrow Arabic/Egyptian-pound manual closeout worksheet. No field validation, market-size or search-volume evidence is claimed. Google Search Central people-first guidance (updated 2026-10-05) supports prioritizing a useful correction over creating another thin landing page: https://developers.google.com/search/docs/fundamentals/creating-helpful-content.
+
+
+## 2026-12-29 — Fresh idea screen (30 hypotheses, not demand claims)
+
+The current catalog already contains 127 projects. This screen deliberately favors extensions or narrow workflow ideas over another generic calculator. Concepts were checked against the existing project names and the public alternatives below. No item is treated as validated demand.
+
+| # | Area | Fresh hypothesis | Initial disposition |
+|---:|---|---|---|
+| 1 | Consumer | Parcel failed-delivery evidence pack | Defer: overlaps general receipt/document capture; validate courier-specific workflow first |
+| 2 | Consumer | Household shared recurring-charge split calendar | Defer: overlaps SubWatch and BillSplit |
+| 3 | Consumer | Used-appliance condition checklist with photo evidence | Explore: distinct from UsedCarCheck and HomeCare |
+| 4 | Consumer | Utility meter reading drift detector | Defer: WaterBill/GasBill/Kilowatt tools cover adjacent calculations |
+| 5 | Consumer | Event vendor deposit and cancellation ledger | Explore: narrow evidence workflow, but interview event organizers first |
+| 6 | Small business | Supplier lead-time variance notebook | Explore: operational data gap; validate against reorder and QuoteKit workflows |
+| 7 | Small business | Purchase-order versus delivered-quantity discrepancy sheet | Explore: concrete receiving workflow; compare with inventory/POS suites |
+| 8 | Small business | Cash float handover with dual sign-off | Defer: overlaps Qafla and Tasleem |
+| 9 | Small business | Food prep yield and waste variance log | Defer: overlaps DishCost and CookPower |
+| 10 | Small business | Customer credit promise-to-pay follow-up board | Defer: overlaps Hassalty and LatePay |
+| 11 | Education | Lab equipment checkout and return evidence | Explore: distinct from general Jadwali/exam planning |
+| 12 | Education | Group assignment contribution log with export | Defer: needs anti-surveillance and consent design |
+| 13 | Education | Exam accommodation request checklist | Explore cautiously: avoid collecting sensitive diagnoses or health details |
+| 14 | Education | Syllabus change impact tracker | Explore: version diff for course dates and assessment weights |
+| 15 | Education | Lab practical station reset checklist | Explore: low-risk repeatable workflow for teaching labs |
+| 16 | Household/admin | Appliance filter and consumable compatibility notebook | Defer: HomeCare already covers maintenance records |
+| 17 | Household/admin | Rental move-in photo-to-room index | Explore: distinguish from Tasleem handover and RentView |
+| 18 | Household/admin | Home renovation variation-order ledger | Explore: scope, approval and cost deltas without becoming a full PM suite |
+| 19 | Household/admin | Shared building water-tank cleaning log | Explore: local facility workflow, validate with building managers |
+| 20 | Personal finance | Bank fee statement line-item explainer | Explore: narrow fee taxonomy, no account connection |
+| 21 | Personal finance | Cash-envelope allocation rehearsal | Defer: overlaps DebtPlan and SavingCert |
+| 22 | Personal finance | Installment early-settlement comparison | Defer: overlaps RealInstallment |
+| 23 | Personal finance | Household irregular-expense sinking-fund planner | Defer: overlaps UmrahFund/SavingCert |
+| 24 | Privacy/data portability | Batch filename and metadata disclosure report | Defer: overlaps Basma EXIF and DataPort |
+| 25 | Privacy/data portability | PDF redaction leak checker for hidden text layers | Explore: meaningful privacy gap; compare with mature PDF redaction tools before implementation |
+| 26 | Privacy/data portability | Browser export package manifest and missing-file audit | Explore: complements DataPort without claiming automatic migration |
+| 27 | Accessibility | Static HTML custom-element/native-tag boundary regression suite | Selected as AccessMap quality improvement; reduces false positives in current scanner |
+| 28 | Accessibility | Accessible-name IDREF graph visualizer | Defer: overlaps AccessMap; could be a focused next extension after differential tests |
+| 29 | Accessibility | Form validation error-summary association checker | Explore: real gap, but requires careful static-vs-rendered labeling |
+| 30 | Open-source alternatives | Local-first changelog and release-note evidence builder | Defer: overlaps CommitSmith; needs a clearly distinct audience |
+
+### Evidence and shortlist rationale
+
+- **AccessMap quality opportunity:** axe-core supports browser, static and in-memory testing; Pa11y and Pa11y CI support rendered URL/local-file workflows and CI/sitemap runs; WAVE provides rendered-page evaluation and browser extensions. Their capabilities make a differential corpus more valuable than expanding AccessMap's heuristic rule count. Sources: [axe-core](https://github.com/dequelabs/axe-core), [Pa11y](https://pa11y.org/), [Pa11y CI](https://github.com/pa11y/pa11y-ci), [WAVE](https://wave.webaim.org/).
+- **PDF redaction verification:** shortlisted only for research; do not claim safe redaction without testing text extraction, metadata, embedded files, annotations and visual overlays against established PDF tooling.
+- **Receiving discrepancy notebook:** shortlist for user interviews, not a build decision; compare with inventory systems and spreadsheet workflows before proceeding.
+- **Search intent:** initial query families are task-based (e.g. “check PDF redaction hidden text”, “compare purchase order to delivery quantity”, “track supplier lead time variance”) and problem-aware. No keyword-volume, ranking or demand claims are made.
+- **Decision:** ship no new product from this screen. Improve AccessMap's correctness first because the repository already has a relevant product and the defect is reproducible.
+
+
+## 2026-12-29 — Qafla report-integrity finding
+
+A source-level review found a concrete reporting defect: the browser form collected card and digital payment totals, but the UI adapter passed only cash movement fields to the calculation model. The report consequently displayed zero for non-cash totals even when the user entered values. The adapter now forwards both fields; the calculation continues to exclude them from physical drawer cash. This is a correctness fix, not evidence of user demand.
+
+Competitor evidence checked 2026-12-29: [Loyverse shift management](https://help.loyverse.com/help/shift-management-loyverse-pos), [TillClosr](https://tillclosr.com/), [TIJAR shift close](https://tijar.app/en/features/shift-close-cash-count), [DOKUNTAG Cash Close](https://publish.dokuntag.com/en/apps/cash-close). Public descriptions indicate that cash counting, expected-versus-actual reconciliation and reporting are established features. Qafla's narrow differentiation remains a lightweight Arabic, no-account browser worksheet; no competitor comparison proves product-market fit.
+
+Thirty fresh opportunity hypotheses reviewed across consumer, small-business, education, household/admin, personal finance, privacy and accessibility: warranty register; rental handover checklist; freezer expiry rotation; household meter handover; recurring bill calendar; school consent pack; Arabic spelling drills; spaced-recall planner; tutor attendance slips; supplier delivery discrepancy log; reusable-container deposit ledger; repair intake tickets; tailoring measurement card; market-stall margin sheet; freelancer irregular-income planner; invoice due-date tracker; subscription cancellation checklist; bank CSV column mapper; privacy-safe file renamer; local document redaction checklist; personal-data export manifest; accessible form label checker; keyboard-flow recorder; contrast token linter; caption QA checklist; plain-language PDF checker; offline medication list template; family document expiry tracker; shared household inventory; volunteer rota planner. These remain hypotheses and were not shipped without stronger user evidence.
+
+Google Search Central checked 2026-12-29: create people-first content and use crawlable descriptive links; avoid search-first thin pages. [Helpful content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) and [link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable).
+
+
+# Fresh opportunity screen — 2027-01-01
+
+This pass screened 30 small, bounded opportunities across consumer, small-business, education, household, finance, privacy and accessibility workflows. They are hypotheses, not validated demand. The screen was used to avoid duplicating existing Solving products and the ten candidates currently visible in open PR #52.
+
+| # | Opportunity hypothesis | Audience / intent | Screen decision |
+|---:|---|---|---|
+| 1 | Gross sales roll-up across cash/card/wallet at shift close | Egyptian shop cashier; Arabic cash close report | Shipped as a Qafla report enhancement; no new app |
+| 2 | Supplier quote normalization by unit and delivery cost | Small retailers; compare supplier quotations | Defer; adjacent quote-comparison SaaS is established and scope needs real sample quotes |
+| 3 | Delivery short/overage evidence sheet | Small shops; record supplier delivery mismatch | Explore; distinguish from invoice/accounting suites with a printable offline proof sheet |
+| 4 | Customer-credit ageing by promised date | Neighborhood shops; track informal receivables | Defer; overlaps accounting/credit-ledger products and needs privacy safeguards |
+| 5 | Perishable batch expiry board | Grocers; expiry date and FIFO reminder | Explore only with real inventory workflow evidence; avoid duplicating stock tools |
+| 6 | Petty-cash voucher pack | Microbusinesses; printable petty cash log | Defer; generic forms are easy to copy and low differentiation |
+| 7 | Repair intake and device condition handover | Phone repair shops; intake checklist | Explore; requires field interviews and evidence of dispute frequency |
+| 8 | Supplier statement discrepancy checklist | Bookkeepers; reconcile supplier statements | Defer; higher accounting correctness and CSV-format burden |
+| 9 | Shift handover exceptions board | Small retail teams; record unresolved shift issues | Defer; overlaps handover and shop operations tools |
+| 10 | Daily gross-margin snapshot from manual inputs | Small merchants; calculate sales less cost | Defer; avoid presenting unaudited inputs as accounting truth |
+| 11 | Oral-reading practice log | Arabic teachers/parents; track reading fluency | Explore; needs careful child privacy and no diagnosis claims |
+| 12 | Classroom accommodation handoff sheet | Teachers; communicate non-sensitive learning supports | Explore cautiously; avoid collecting sensitive student health data |
+| 13 | Exam seating plan with accessibility constraints | Schools; printable seating arrangement | Defer; existing classroom/attendance products and complex constraints |
+| 14 | Lab equipment checkout sheet | School labs; track borrowed equipment | Explore; narrow paper-to-digital gap, validate school process |
+| 15 | Parent trip-consent pack | Schools; bilingual printable consent forms | Defer; legal wording varies by jurisdiction |
+| 16 | Lesson timing and materials checklist | Tutors; plan a class session | Reject as low differentiation without a specific teaching workflow |
+| 17 | Family appliance maintenance calendar | Households; filter/service interval tracker | Explore; adjacent home-maintenance products exist, needs offline-simple wedge |
+| 18 | Moving-day utility meter handover log | Renters; document readings and photos | Explore; local utility process and evidence requirements need validation |
+| 19 | Emergency household contact card | Families; printable emergency contact sheet | Defer; sensitive data and many existing templates |
+| 20 | Warranty claim evidence bundle | Consumers; organize receipt/date/serial/evidence | Defer; overlaps receipt/claim products already in Solving |
+| 21 | Subscription renewal cost calendar | Households; identify upcoming recurring charges | Defer; overlaps finance trackers and bank-linked budget apps |
+| 22 | Envelope budget closeout without bank sync | Privacy-focused households; offline cash envelope review | Defer; crowded category with Actual Budget, Goodbudget and GnuCash |
+| 23 | Irregular-income bill buffer planner | Freelancers; allocate volatile income to due bills | Explore; local currency and irregular-pay assumptions need interviews |
+| 24 | Shared household savings milestone sheet | Couples/families; offline goal contributions | Defer; needs collaboration/sync or careful single-device boundary |
+| 25 | Bank CSV category-mapping preflight | Personal finance users; clean export before import | Explore; support only documented formats and keep files local |
+| 26 | Contact export duplicate/field-loss preview | Migrating users; inspect VCF/CSV before import | Defer; overlaps VCard Check and DataPort |
+| 27 | File-manifest portability verifier | Privacy-conscious users; verify exported files by hashes | Defer; overlaps RestoreProof and existing checksum tools |
+| 28 | Local PDF redaction preflight | Freelancers; check visible/metadata leakage | Explore only if true redaction can be performed safely; avoid false security claims |
+| 29 | Plain-language Arabic form explainer | Public-service applicants; understand form fields | Explore; source-specific accuracy and frequent form changes create maintenance cost |
+| 30 | Keyboard-only interaction rehearsal checklist | Small web teams; manually verify focus order and dialogs | Defer; overlaps AccessMap and established tools such as Silktide/WAVE/axe |
+
+## Finalist validation and build choice
+
+The most defensible immediate improvement was not a new standalone product. Qafla already captures cash, card and digital sales separately, but its closeout report did not present the combined gross-sales total. The narrow upgrade adds that total without changing the physical-cash equation.
+
+Public competitor evidence checked 2027-01-01:
+
+- [TillClosr](https://tillclosr.com/): denomination counts, over/short checks, deposit log and multi-drawer plans; stronger multi-drawer workflow, subscription pricing, not an Arabic no-account single-tab utility.
+- [TIJAR Offline](https://tijar.app/en/features/shift-close-cash-count): offline POS editions and shift cash counting; broader POS workflow and paid one-time licence, not a minimal independent browser closeout sheet.
+- [CounterClose](https://apps.apple.com/us/app/counterclose/id6832674644): offline cash/card ledger, credit balances and daily closes; iPhone-focused app rather than a lightweight Arabic web report.
+- [CashClerk](https://getcashclerk.com/): multi-account cashbook, receivables/payables, recurring items and exports; broader account-based business ledger.
+- [Loyverse shift management](https://help.loyverse.com/help/shift-management-loyverse-pos): POS shift and cash-management workflow; requires adopting its POS environment.
+
+These are feature comparisons from public descriptions, not hands-on tests or evidence of competitor defects. No competitor is claimed to lack a feature unless the public source makes that absence clear. Egyptian demand remains unvalidated; the U.S. SMB survey cited in the competition log is directional context only.
+
+## Google Search guidance checked 2027-01-01
+
+Reviewed [Google Search Essentials](https://developers.google.com/search/docs/essentials), [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), and [sitemap best practices](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap). This product enhancement does not create a thin SEO landing page or alter canonical/robots/sitemap rules. Search visibility is not guaranteed by technical readiness.
